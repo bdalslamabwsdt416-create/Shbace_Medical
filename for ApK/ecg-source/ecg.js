@@ -676,9 +676,3 @@ function animate(now){
 requestAnimationFrame(animate);
 window.addEventListener('pagehide',e=>{if(!e.persisted)heart?.dispose();});
 window.addEventListener('pageshow',e=>{if(e.persisted)heart?.resize();});
-
-
-
-
-
-[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]
