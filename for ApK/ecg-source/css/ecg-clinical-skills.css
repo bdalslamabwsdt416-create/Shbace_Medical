@@ -140,5 +140,3 @@
 .ecg-rhythm-smallprint{padding-top:8px;border-top:1px solid #d9e2df;color:#786e70;font-size:11px}
 .ecg-rhythm-note{padding:12px 14px;border:1px solid #d9e2df;border-radius:11px;background:#f7fbfa;color:#596765;font-size:11px;line-height:1.65}
 @media(max-width:700px){.ecg-rhythm-form{grid-template-columns:1fr}.ecg-rhythm-actions{display:grid;grid-template-columns:1fr}.ecg-rhythm-actions .ecg-advanced-button{width:100%}}
-
-[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]

@@ -25,5 +25,3 @@ body{background:#f5f2eb}
  .brand-caption{font-size:8px;letter-spacing:1.3px;line-height:13px}
 }
 @media(max-width:380px){.topbar .text-button{max-width:72px;text-align:right;line-height:1.4}.brand{gap:8px}.brand-name{padding-left:10px}}
-
-[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]

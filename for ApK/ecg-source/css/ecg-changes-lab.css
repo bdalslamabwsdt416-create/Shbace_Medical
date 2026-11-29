@@ -66,5 +66,3 @@
 .ecg-change-axis-readouts strong{margin-bottom:4px;color:#657278;font-size:10px}
 .ecg-change-axis-readouts span{color:#334950;font-size:10px;font-weight:700}
 @media(max-width:900px){.ecg-change-axis-panel{grid-template-columns:1fr}}
-
-[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]
