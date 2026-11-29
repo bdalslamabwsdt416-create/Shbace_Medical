@@ -1,0 +1,190 @@
+:root {
+  --glossary-wine: #681c2c;
+  --glossary-ink: #243037;
+  --glossary-muted: #68747a;
+  --glossary-line: #e4dfe0;
+  --glossary-paper: #f8f7f5;
+  --glossary-card: #ffffff;
+}
+.ecg-glossary-page {
+  min-height: 100vh;
+  background: var(--glossary-paper);
+  color: var(--glossary-ink);
+}
+.glossary-topbar {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: max(28px, env(safe-area-inset-top)) 34px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid var(--glossary-line);
+}
+.glossary-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 42px;
+}
+.glossary-brand img:first-child { width: 38px; height: 32px; object-fit: contain; }
+.glossary-brand img:last-child {
+  width: 125px; height: 35px; object-fit: contain;
+  border-left: 1px solid #cbbcbf; padding-left: 15px; box-sizing: content-box;
+}
+.glossary-topbar nav { display: flex; align-items: center; gap: 24px; }
+.glossary-topbar nav a, .glossary-footer a {
+  color: var(--glossary-muted); font-size: 13px; text-decoration: none;
+}
+.glossary-topbar nav a:hover, .glossary-footer a:hover { color: var(--glossary-wine); }
+.glossary-main { max-width: 1000px; margin: 0 auto; padding: 44px 34px 56px; }
+.glossary-hero { padding: 18px 0 28px; }
+.glossary-kicker {
+  color: var(--glossary-wine); font-size: 11px; font-weight: 700;
+  letter-spacing: .15em; margin: 0 0 14px;
+}
+.glossary-hero h1 {
+  margin: 0; font-size: clamp(38px, 6vw, 60px); line-height: 1.05;
+  letter-spacing: -.045em; color: var(--glossary-ink);
+}
+.glossary-intro {
+  max-width: 760px; margin: 20px 0 18px; color: #526168;
+  font-size: clamp(16px, 2vw, 19px); line-height: 1.75;
+}
+.glossary-meta { display: flex; flex-wrap: wrap; gap: 9px 22px; color: var(--glossary-muted); font-size: 12px; }
+.glossary-guide {
+  background: #f0eceb; border-left: 3px solid var(--glossary-wine);
+  padding: 14px 18px; margin: 10px 0 26px; border-radius: 4px;
+}
+.glossary-guide strong { font-size: 14px; }
+.glossary-guide p { margin: 6px 0 0; color: #526168; font-size: 13px; line-height: 1.75; }
+.glossary-sections { display: grid; gap: 12px; }
+.glossary-section {
+  background: var(--glossary-card); border: 1px solid var(--glossary-line);
+  border-radius: 9px; overflow: clip; box-shadow: 0 4px 18px rgba(50,30,35,.035);
+}
+.glossary-section > summary {
+  min-height: 80px; display: grid; grid-template-columns: 38px minmax(0,1fr) auto 18px;
+  align-items: center; gap: 14px; padding: 16px 20px; cursor: pointer; list-style: none;
+}
+.glossary-section > summary::-webkit-details-marker,
+.glossary-term > summary::-webkit-details-marker { display: none; }
+.glossary-section-number {
+  font-size: 12px; color: var(--glossary-wine); font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.glossary-section-heading { display: grid; gap: 4px; min-width: 0; }
+.glossary-section-heading strong { font-size: 16px; font-weight: 650; }
+.glossary-section-heading small { color: var(--glossary-muted); font-size: 12px; line-height: 1.5; }
+.glossary-section-count { font-size: 11px; color: var(--glossary-muted); white-space: nowrap; }
+.glossary-section-chevron, .glossary-term-chevron {
+  color: var(--glossary-wine); font-size: 20px; transition: transform .18s ease;
+}
+.glossary-section[open] > summary { border-bottom: 1px solid var(--glossary-line); background: #fcfbfa; }
+.glossary-section[open] > summary .glossary-section-chevron { transform: rotate(180deg); }
+.glossary-terms { padding: 8px 18px 16px; }
+.glossary-term { border-bottom: 1px solid #eee9e8; }
+.glossary-term:last-child { border-bottom: 0; }
+.glossary-term > summary {
+  min-height: 54px; display: grid; grid-template-columns: minmax(0,1fr) 16px;
+  align-items: center; gap: 16px; padding: 12px 6px; cursor: pointer; list-style: none;
+}
+.glossary-term-title { font-size: 14px; line-height: 1.5; font-weight: 650; color: #29383d; }
+.glossary-term[open] > summary .glossary-term-chevron { transform: rotate(180deg); }
+.glossary-term-body {
+  padding: 3px 14px 18px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 22px;
+}
+.glossary-field { min-width: 0; }
+.glossary-field h4 {
+  margin: 0 0 5px; color: var(--glossary-wine); font-size: 11px;
+  font-weight: 700; letter-spacing: .03em;
+}
+.glossary-field p { margin: 0; color: #405058; font-size: 13px; line-height: 1.75; }
+.glossary-field.pediatric-note {
+  grid-column: 1 / -1; background: #f4f0ef; padding: 10px 12px; border-radius: 5px;
+}
+.glossary-source {
+  grid-column: 1 / -1; margin: 0; padding-top: 8px; border-top: 1px dashed #e5dddd;
+  color: #778187; font-size: 10px; line-height: 1.6;
+}
+.glossary-disclaimer {
+  margin-top: 24px; padding: 16px 18px; border-top: 1px solid var(--glossary-line);
+  color: #667177; font-size: 12px; line-height: 1.8;
+}
+.glossary-footer {
+  max-width: 1000px; margin: 0 auto; padding: 20px 34px max(30px,env(safe-area-inset-bottom));
+  border-top: 1px solid var(--glossary-line); display: flex; flex-wrap: wrap; gap: 12px 24px;
+}
+.glossary-section summary:focus-visible, .glossary-term summary:focus-visible,
+.glossary-topbar a:focus-visible, .glossary-footer a:focus-visible {
+  outline: 2px solid var(--glossary-wine); outline-offset: 4px; border-radius: 4px;
+}
+@media (max-width: 650px) {
+  .glossary-topbar { padding: max(18px,env(safe-area-inset-top)) 20px 14px; }
+  .glossary-brand { gap: 10px; }
+  .glossary-brand img:first-child { width: 31px; height: 28px; }
+  .glossary-brand img:last-child { width: 102px; height: 30px; padding-left: 10px; }
+  .glossary-topbar nav { gap: 12px; }
+  .glossary-topbar nav a { font-size: 11px; }
+  .glossary-main { padding: 30px 18px 40px; }
+  .glossary-hero { padding-top: 10px; }
+  .glossary-section > summary { grid-template-columns: 28px minmax(0,1fr) 16px; gap: 9px; padding: 14px 12px; }
+  .glossary-section-count { display: none; }
+  .glossary-section-heading strong { font-size: 14px; }
+  .glossary-section-heading small { font-size: 11px; }
+  .glossary-terms { padding: 6px 10px 12px; }
+  .glossary-term > summary { gap: 8px; padding: 12px 2px; }
+  .glossary-term-title { font-size: 13px; }
+  .glossary-term-body { grid-template-columns: 1fr; gap: 11px; padding: 4px 6px 16px; }
+  .glossary-field.pediatric-note, .glossary-source { grid-column: 1; }
+  .glossary-footer { padding: 18px 20px max(28px,env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glossary-section-chevron, .glossary-term-chevron { transition: none; }
+}
+
+
+/* Adaptive teaching sections: the labels change with the type of ECG concept. */
+.glossary-field-definition {
+  grid-column: 1 / -1;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eee9e8;
+}
+.glossary-field-physiology,
+.glossary-field-interpretation {
+  min-width: 0;
+}
+.glossary-field-practical,
+.glossary-field-pediatric,
+.glossary-field-note {
+  grid-column: 1 / -1;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: #f3f1ef;
+}
+.glossary-field-practical h4,
+.glossary-field-pediatric h4,
+.glossary-field-note h4 {
+  color: var(--glossary-wine);
+}
+.glossary-field-interpretation p,
+.glossary-field-physiology p {
+  line-height: 1.9;
+}
+@media (max-width: 650px) {
+  .glossary-field-definition,
+  .glossary-field-physiology,
+  .glossary-field-interpretation,
+  .glossary-field-practical,
+  .glossary-field-pediatric,
+  .glossary-field-note {
+    grid-column: 1;
+  }
+  .glossary-field-practical,
+  .glossary-field-pediatric,
+  .glossary-field-note {
+    padding: 10px 11px;
+  }
+}
+
+[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]

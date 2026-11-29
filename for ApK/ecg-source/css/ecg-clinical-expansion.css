@@ -1,0 +1,125 @@
+/* Medara clinical ECG expansion — original interactive learning components */
+.rhythm-study-tabs{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  width:min(100%,760px)!important;
+  gap:5px!important;
+}
+.rhythm-study-tab{white-space:normal;line-height:1.3}
+.ecx-section-heading{max-width:88ch;margin:0 0 18px}
+.ecx-section-heading .ecx-overline,.ecx-overline{
+  margin:0 0 8px;color:#8a6a52;font:10px/1.45 var(--mono,monospace);
+  letter-spacing:.65px;text-transform:uppercase
+}
+.ecx-section-heading h2{margin:0 0 8px;color:#302e2a;font:500 clamp(23px,3vw,31px)/1.2 Arial,sans-serif}
+.ecx-section-heading>p:last-child{margin:0;color:#6f6b62;font-size:13px;line-height:1.7}
+.ecx-pacemaker-panel,.ecx-clinical-atlas,.ecx-case-library{
+  margin:22px 0 0;padding:clamp(15px,2.5vw,24px);
+  border:1px solid #d5d0c6;background:#f7f5ef;color:#393630
+}
+.ecx-pacemaker-panel[hidden]{display:none!important}
+.ecx-pacer-layout{display:grid;grid-template-columns:minmax(190px,.72fr) minmax(0,1.8fr);gap:14px;align-items:start}
+.ecx-pacer-list{display:grid;gap:7px;padding:7px;border:1px solid #d5d0c6;background:#ebe8e0}
+.ecx-pacer-choice,.ecx-atlas-tab,.ecx-case-button{
+  min-width:0;padding:11px 12px;border:1px solid #d5d0c6;background:#f8f6f0;
+  color:#3b3934;text-align:left;font:12px/1.4 Arial,sans-serif;cursor:pointer
+}
+.ecx-pacer-choice[aria-pressed=true],.ecx-atlas-tab[aria-pressed=true],.ecx-case-button[aria-pressed=true]{
+  border-color:#8b3a48;background:#fffdfa;box-shadow:inset 3px 0 #681c2c
+}
+.ecx-pacer-choice:focus-visible,.ecx-atlas-tab:focus-visible,.ecx-case-button:focus-visible,
+.ecx-answer:focus-visible{outline:3px solid #b88f5a;outline-offset:2px}
+.ecx-pacer-detail,.ecx-atlas-detail,.ecx-case-display{
+  min-width:0;padding:clamp(14px,2.2vw,22px);border:1px solid #d5d0c6;background:#fbfaf6
+}
+.ecx-pacer-detail h3,.ecx-atlas-detail h3,.ecx-case-top h3{
+  margin:0 0 8px;color:#302e2a;font:500 clamp(21px,2.4vw,28px)/1.2 Arial,sans-serif
+}
+.ecx-pacer-summary,.ecx-case-vignette{margin:0 0 14px;color:#625c54;font-size:13px;line-height:1.7}
+.ecx-pacer-figure,.ecx-case-figure{margin:0 0 14px;padding:9px;border:1px solid #dfd5ce;background:#fffafa}
+.ecx-pacer-svg,.ecx-ecg-svg{display:block;width:100%;height:auto}
+.ecx-pacer-figure figcaption,.ecx-case-figure figcaption{padding:7px 3px 0;color:#83756d;font-size:10px;line-height:1.55}
+.ecx-pacer-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ecx-pacer-facts>section,.ecx-atlas-fact,.ecx-atlas-caution{
+  min-width:0;padding:13px 14px;border:1px solid #e0dbd1;background:#f0eee8
+}
+.ecx-pacer-facts h4,.ecx-atlas-fact h4,.ecx-atlas-caution h4,.ecx-case-answer h4{
+  margin:0 0 7px;color:#754d43;font:10px/1.4 var(--mono,monospace);letter-spacing:.3px;text-transform:uppercase
+}
+.ecx-pacer-facts p,.ecx-atlas-fact p,.ecx-atlas-caution p,.ecx-case-answer p{
+  margin:0;color:#554f47;font-size:12px;line-height:1.7
+}
+.ecx-pacer-facts ul{margin:0;padding-left:18px}
+.ecx-pacer-facts li{margin:4px 0;color:#554f47;font-size:12px;line-height:1.65}
+.ecx-pacer-pitfall,.ecx-atlas-caution{border-left:3px solid #a9855d!important;background:#eee9de!important}
+.ecx-pacer-action{margin-top:10px;padding:13px 14px;border:1px solid #d9d2c7;background:#f2efe8}
+.ecx-pacer-action h4{margin:0 0 6px;color:#754d43;font:10px var(--mono,monospace);text-transform:uppercase}
+.ecx-pacer-action p{margin:0;color:#554f47;font-size:12px;line-height:1.7}
+.ecx-pacer-question{margin-top:13px;padding:15px;border:1px solid #d7d0c5;background:#f1eee7}
+.ecx-pacer-question h3,.ecx-atlas-quiz h4,.ecx-case-task h4{margin:0 0 7px;color:#302e2a;font:600 15px/1.35 Arial,sans-serif}
+.ecx-pacer-question>p,.ecx-atlas-quiz>p,.ecx-case-task>p{margin:0 0 10px;color:#59544c;font-size:12px;line-height:1.65}
+.ecx-pacer-answers,.ecx-atlas-options,.ecx-case-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.ecx-answer{min-width:0;padding:10px 11px;border:1px solid #d2ccc1;background:#fbfaf6;color:#46413a;text-align:left;font-size:11px;line-height:1.5;cursor:pointer}
+.ecx-answer:disabled{cursor:default;opacity:1}
+.ecx-answer.is-correct{border-color:#71917e;background:#e8efe9;color:#294a37}
+.ecx-answer.is-wrong{border-color:#b87878;background:#f5e8e6;color:#793c3c}
+.ecx-feedback{margin:10px 0 0;color:#625c54;font-size:11px;line-height:1.65}
+.ecx-feedback.is-correct{color:#315e43}
+.ecx-atlas-tabs,.ecx-case-selector{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 13px}
+.ecx-atlas-tab,.ecx-case-button{width:auto;max-width:100%;text-align:center}
+.ecx-atlas-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ecx-atlas-quiz{margin-top:12px;padding:14px;border:1px solid #d7d0c5;background:#f1eee7}
+.ecx-case-library{margin-top:25px}
+.ecx-case-warning{margin:0 0 14px;padding:11px 13px;border-left:3px solid #a9855d;background:#eee9de;color:#5a5145;font-size:11px;line-height:1.7}
+.ecx-case-task{padding:14px;border:1px solid #d7d0c5;background:#f1eee7}
+.ecx-case-reveal{margin-top:12px;padding-top:10px;border-top:1px solid #d8d1c7}
+.ecx-case-reveal summary{padding:7px 0;color:#722d3b;font-size:12px;font-weight:600;cursor:pointer}
+.ecx-case-answer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding-top:9px}
+.ecx-case-answer>section{padding:12px;background:#f8f6f0;border:1px solid #e0dbd1}
+.ecx-case-answer>section.ecx-atlas-caution{background:#eee9de}
+@media(max-width:850px){
+  .ecx-pacer-layout{grid-template-columns:1fr}
+  .ecx-pacer-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:280px;overflow:auto}
+  .ecx-pacer-choice{min-height:46px}
+}
+@media(max-width:600px){
+  .rhythm-study-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important}
+  .rhythm-study-tab{font-size:10px!important;padding:10px 7px!important}
+  .ecx-pacemaker-tab{grid-column:1/-1}
+  .ecx-pacer-list{grid-template-columns:1fr 1fr;max-height:260px}
+  .ecx-pacer-facts,.ecx-atlas-grid,.ecx-case-answer{grid-template-columns:1fr}
+  .ecx-pacer-answers,.ecx-atlas-options,.ecx-case-options{grid-template-columns:1fr}
+  .ecx-atlas-tabs,.ecx-case-selector{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ecx-atlas-tab,.ecx-case-button{width:100%;font-size:11px;padding:10px 7px}
+}
+@media(max-width:390px){
+  .ecx-pacer-list{grid-template-columns:1fr}
+  .ecx-pacemaker-panel,.ecx-clinical-atlas,.ecx-case-library{padding:12px}
+}
+
+/* Keep the clinical expansion compact until a learner chooses to open it. */
+.ecx-atlas-disclosure>summary,.ecx-case-disclosure>summary{
+  position:relative;display:flex;align-items:center;gap:10px;min-height:48px;
+  padding:12px 15px;border:1px solid #d7d0c5;background:#f0eee8;
+  color:#68303d;font:600 12px/1.45 Arial,sans-serif;cursor:pointer;
+  list-style:none
+}
+.ecx-atlas-disclosure>summary::-webkit-details-marker,.ecx-case-disclosure>summary::-webkit-details-marker{display:none}
+.ecx-atlas-disclosure>summary:before,.ecx-case-disclosure>summary:before{
+  content:"+";display:grid;place-items:center;flex:none;width:22px;height:22px;
+  border:1px solid #c8b8ad;border-radius:50%;font:16px/1 Arial,sans-serif;color:#754d43
+}
+.ecx-atlas-disclosure[open]>summary:before,.ecx-case-disclosure[open]>summary:before{content:"−"}
+.ecx-atlas-disclosure>summary:hover,.ecx-case-disclosure>summary:hover{background:#eae6dd}
+.ecx-atlas-content,.ecx-case-content{padding-top:16px}
+.ecx-source-line{margin:14px 0 7px;color:#766b60;font:10px/1.6 var(--mono,monospace)}
+.ecx-source-links{display:flex;gap:8px 14px;flex-wrap:wrap;margin:0 0 4px}
+.ecx-source-links a,.ecx-reference-link{color:#70424b;font-size:11px;text-decoration:underline;text-underline-offset:3px}
+.ecx-source-links a:hover,.ecx-reference-link:hover{color:#401c26}
+.ecx-pacemaker-panel>.ecx-source-line{margin-top:16px}
+.ecx-pacemaker-panel>.ecx-reference-link{display:inline-block;margin:0 0 3px}
+@media(max-width:560px){
+  .ecx-atlas-disclosure>summary,.ecx-case-disclosure>summary{font-size:11px;padding:11px 12px}
+  .ecx-source-links{display:grid;gap:7px}
+}
+
+[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]

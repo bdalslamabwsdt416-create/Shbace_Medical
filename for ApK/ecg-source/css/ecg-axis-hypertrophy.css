@@ -1,0 +1,62 @@
+.ecg-pediatric-axis-profile,.ecg-axis-learning,.hypertrophy-assessment-lab{margin-top:18px;padding:18px;border:1px solid rgba(130,91,83,.18);border-radius:16px;background:linear-gradient(145deg,#fffdfb,#f7f1ed);color:#293b42}
+.ecg-pediatric-axis-profile{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:8px 14px;align-items:center;margin-top:14px;padding:13px}
+.ecg-pediatric-axis-profile label,.hv-reference-control label{font-size:.78rem;font-weight:800;letter-spacing:.04em;color:#76505a}
+.ecg-pediatric-axis-profile select,.hv-reference-control select{width:100%;min-height:40px;padding:8px 10px;border:1px solid #d8c8c0;border-radius:9px;background:#fff;color:#283c43;font:inherit}
+#ecg-axis-age-range{grid-column:1/-1;margin:0;color:#465d63;font-size:.87rem;font-weight:700}
+#ecg-axis-age-explanation{grid-column:1/-1;margin:0;color:#62747a;font-size:.82rem;line-height:1.55}
+.ecg-axis-learning{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ecg-axis-learning h4,.hypertrophy-assessment-lab h3{margin:0 0 9px;color:#703b4b;font-size:1.04rem}
+.ecg-axis-method ol{margin:0;padding-left:20px;display:grid;gap:8px;color:#52666d;font-size:.88rem;line-height:1.5}
+.ecg-axis-practice{padding:14px;border:1px solid #e4d6ce;border-radius:12px;background:#fff}
+.ecg-axis-practice-head,.hv-section-head,.hv-case-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#ecg-axis-case-prompt{color:#465b63;font-size:.9rem;line-height:1.55}
+#ecg-axis-case-next,.hv-next-case{border:0;border-radius:8px;padding:9px 12px;background:#7d4052;color:#fff;font-weight:750;cursor:pointer}
+#ecg-axis-case-options,.hv-case-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ecg-axis-answer,.hv-answer{min-height:42px;padding:9px 11px;border:1px solid #d9c9c1;border-radius:9px;background:#fff;color:#374b52;font:inherit;font-size:.83rem;font-weight:700;text-align:left;cursor:pointer}
+.ecg-axis-answer:hover,.hv-answer:hover{border-color:#8d5261;background:#fcf5f4}
+.ecg-axis-answer:disabled,.hv-answer:disabled{opacity:.63;cursor:default}
+.ecg-axis-case-feedback,.hv-case-feedback{margin:10px 0 0;padding:10px 12px;border-radius:9px;background:#f3ede9;color:#465c63;font-size:.85rem;line-height:1.55}
+.ecg-axis-case-feedback.is-correct,.hv-case-feedback.is-correct{background:#eaf5f0;color:#245744}
+.ecg-axis-case-feedback.is-incorrect,.hv-case-feedback.is-incorrect{background:#fbefec;color:#8b3c36}
+.hypertrophy-assessment-lab{margin-top:18px;padding:20px}
+.hv-section-head{align-items:flex-start;margin-bottom:12px}
+.hv-section-head p{max-width:760px;margin:6px 0 0;color:#64767b;font-size:.88rem;line-height:1.55}
+.hv-study-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.hv-study-card{padding:13px;border:1px solid #e5d8d0;border-radius:11px;background:#fff}
+.hv-study-card strong{display:block;margin-bottom:6px;color:#774555}
+.hv-study-card p{margin:0;color:#586a70;font-size:.82rem;line-height:1.5}
+.hv-reference-control{display:grid;grid-template-columns:minmax(160px,240px) 1fr;gap:12px;align-items:center;margin:16px 0 10px;padding:12px;border-radius:11px;background:#fff}
+#hypertrophy-reference-table{overflow-x:auto}
+#hypertrophy-reference-table table,.hv-table-wrap table{width:100%;border-collapse:collapse;font-size:.83rem}
+#hypertrophy-reference-table th,#hypertrophy-reference-table td,.hv-table-wrap th,.hv-table-wrap td{padding:8px 10px;border-bottom:1px solid #ece2dc;text-align:left;white-space:nowrap}
+#hypertrophy-reference-table thead th,.hv-table-wrap thead th{background:#f1e8e3;color:#704655;font-size:.76rem}
+.hv-reference-caption{padding:7px 0;color:#65777c;font-size:.78rem}
+.hv-case-workspace{margin-top:20px;padding:16px;border:1px solid #dfd0c8;border-radius:13px;background:#fff}
+.hv-case-age{flex:none;padding:6px 9px;border-radius:20px;background:#f5e9e7;color:#804858;font-size:.75rem;font-weight:800}
+.hv-case-head h4{margin:5px 0;color:#293e45;font-size:1.1rem}
+.hv-axis-reading{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:10px 0;padding:10px 12px;border-radius:9px;background:#f8f1ee;color:#475e65;font-size:.85rem}
+.hv-axis-reading strong{color:#774454}
+.hv-table-wrap{overflow-x:auto}
+.hv-value-status{display:inline-block;padding:4px 7px;border-radius:6px;font-size:.72rem;font-weight:800}
+.hv-value-status.is-high{background:#fae9e5;color:#983f3a}
+.hv-value-status.is-within{background:#e9f3ee;color:#35634e}
+.hv-associated{margin-top:12px;color:#53666d;font-size:.84rem;line-height:1.5}
+.hv-associated strong{color:#704655}
+.hv-associated ul{margin:6px 0 0;padding-left:20px}
+.hv-disclaimer{margin:10px 0 0;color:#79858a;font-size:.75rem;line-height:1.45}
+.hv-case-options{margin-top:13px}
+.hv-case-feedback p{margin:6px 0 0}
+.hv-source-note{margin:15px 0 0;padding:12px;border-left:3px solid #987080;background:#f5efeb;color:#5d6f74;font-size:.8rem;line-height:1.55}
+.hv-case-footer{display:flex;justify-content:flex-end;margin-top:10px}
+@media(max-width:700px){
+ .ecg-axis-learning{grid-template-columns:1fr}
+ .hv-study-grid{grid-template-columns:1fr}
+ .hv-reference-control{grid-template-columns:1fr}
+ .hv-case-options{grid-template-columns:1fr}
+ .ecg-pediatric-axis-profile{grid-template-columns:1fr}
+ .ecg-axis-practice-head{align-items:flex-start}
+ .hypertrophy-assessment-lab{padding:13px}
+ .hv-section-head{flex-direction:column}
+}
+
+[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]
