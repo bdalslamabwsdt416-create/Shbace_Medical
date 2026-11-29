@@ -35,6 +35,7 @@
   var selectedSubcategory = '';
   var backStack = [];
   var lastDownloadError = '';
+  var lastDownloadPhase = '';
   var renderOriginal = null;
   var navBackOriginal = null;
 
@@ -145,6 +146,43 @@
       ':is(.phone.light,body.light) .shb-ecg-library .shb-ecg-package-chip{color:#176cb4!important;background:#e8f0f7!important;border-color:#d6e0e9!important}',
       ':is(.phone.light,body.light) .shb-ecg-library .shb-ecg-resume{color:#fff!important;background:linear-gradient(105deg,#176cb4,#247ea9)!important}'
     ].join('');
+    style.textContent += `
+      .shb-ecg-library .shb-ecg-gate{--ecg-gate-surface:rgba(12,34,57,.82);position:relative;isolation:isolate;max-width:620px;min-height:460px;margin:18px auto 22px;padding:28px 22px 24px;overflow:hidden;border-radius:28px;border:1px solid rgba(115,190,239,.24);background:radial-gradient(ellipse at 50% 1%,rgba(49,151,226,.22),transparent 48%),linear-gradient(145deg,rgba(17,49,78,.92),rgba(7,23,40,.96));box-shadow:0 22px 58px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(18px);text-align:center}
+      .shb-ecg-library .shb-ecg-gate:after{content:"";position:absolute;z-index:-1;left:15%;right:-18%;bottom:-58%;height:70%;border-radius:50%;background:radial-gradient(ellipse,rgba(55,152,225,.17),transparent 68%);pointer-events:none}
+      .shb-ecg-library .shb-ecg-hero{position:relative;width:116px;height:116px;margin:0 auto 21px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,rgba(72,171,232,.18),rgba(39,120,194,.05) 65%,transparent 72%);box-shadow:0 0 48px rgba(48,159,225,.16)}
+      .shb-ecg-library .shb-ecg-gate-icon{width:104px;height:104px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(129,199,241,.22);background:linear-gradient(145deg,rgba(61,143,212,.22),rgba(26,68,111,.18));animation:shbEcgHeroPulse 4s ease-in-out infinite}
+      .shb-ecg-library .shb-ecg-gate-icon svg{width:84px;height:84px;filter:drop-shadow(0 8px 14px rgba(30,114,182,.24));transition:opacity .2s ease}
+      .shb-ecg-library .shb-ecg-hero.is-downloading .shb-ecg-gate-icon svg{opacity:.2}
+      .shb-ecg-library .shb-ecg-progress-ring{position:absolute;inset:0;display:grid;place-items:center;width:auto;height:auto;overflow:visible;border:0;border-radius:50%;background:conic-gradient(from -90deg,#54d4f5 calc(var(--progress,0)*1%),rgba(134,187,224,.17) 0);accent-color:initial;filter:drop-shadow(0 0 10px rgba(56,190,238,.22))}
+      .shb-ecg-library .shb-ecg-progress-ring[hidden]{display:none!important}
+      .shb-ecg-library .shb-ecg-progress-ring:before{content:"";position:absolute;inset:6px;border:1px solid rgba(119,191,231,.19);border-radius:50%;background:var(--ecg-gate-surface)}
+      .shb-ecg-library .shb-ecg-progress-ring span{position:relative;z-index:1;padding:6px 9px;border:1px solid rgba(93,188,235,.22);border-radius:999px;background:rgba(9,29,49,.9);color:#e8f8ff;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+      .shb-ecg-library .shb-ecg-gate h1{margin:0;color:#f0f8ff;font-size:25px;line-height:1.2;font-weight:780;letter-spacing:-.025em}
+      .shb-ecg-library .shb-ecg-gate-description{max-width:340px;margin:10px auto 15px!important;color:#b1c8dd!important;font-size:14px!important;line-height:1.55!important}
+      .shb-ecg-library .shb-ecg-size-pill{display:inline-flex;align-items:center;min-height:28px;padding:5px 11px;border:1px solid rgba(92,185,232,.24);border-radius:999px;background:rgba(36,135,191,.13);color:#92def8;font-size:12px;font-weight:760}
+      .shb-ecg-library .shb-ecg-package-status{min-height:22px;margin:16px 0 4px;color:#9ebad2;font-size:13px;line-height:1.45}
+      .shb-ecg-library .shb-ecg-package-status.is-error{color:#ffb5bd}
+      .shb-ecg-library .shb-ecg-package-bytes{display:block;margin:0 0 12px;color:#8edbf5;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+      .shb-ecg-library .shb-ecg-package-bytes[hidden]{display:none!important}
+      .shb-ecg-library .shb-ecg-primary{width:100%;min-height:56px;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;padding:14px 18px;border:1px solid rgba(151,220,255,.34);border-radius:17px;background:linear-gradient(110deg,#176fce,#178fc8 58%,#28b5d3);color:#fff;font-family:inherit;font-size:15px;line-height:1.2;font-weight:750;box-shadow:0 11px 28px rgba(18,119,195,.27),inset 0 1px rgba(255,255,255,.22);transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+      .shb-ecg-library .shb-ecg-primary:active{transform:translateY(1px) scale(.99)}
+      .shb-ecg-library .shb-ecg-primary:disabled{opacity:.78;cursor:progress}
+      .shb-ecg-library .shb-ecg-primary svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+      :is(.phone.light,body.light) .shb-ecg-library .shb-ecg-gate{--ecg-gate-surface:rgba(249,252,254,.95);border-color:rgba(53,120,169,.18);background:radial-gradient(ellipse at 50% 0%,rgba(91,174,225,.2),transparent 49%),linear-gradient(145deg,rgba(255,255,255,.95),rgba(239,246,250,.95));box-shadow:0 22px 56px rgba(31,73,105,.13),inset 0 1px #fff}
+      :is(.phone.light,body.light) .shb-ecg-library .shb-ecg-gate h1{color:#17314a}
+      :is(.phone.light,body.light) .shb-ecg-library .shb-ecg-gate-description{color:#536c81!important}
+      :is(.phone.light,body.light) .shb-ecg-library .shb-ecg-size-pill{border-color:rgba(38,126,181,.18);background:rgba(55,147,199,.09);color:#176895}
+      :is(.phone.light,body.light) .shb-ecg-library .shb-ecg-package-status{color:#5b7185}
+      :is(.phone.light,body.light) .shb-ecg-library .shb-ecg-package-status.is-error{color:#ac3f50}
+      :is(.phone.light,body.light) .shb-ecg-library .shb-ecg-package-bytes{color:#176f9b}
+      :is(.phone.light,body.light) .shb-ecg-library .shb-ecg-progress-ring{background:conic-gradient(from -90deg,#188fc7 calc(var(--progress,0)*1%),rgba(43,113,159,.16) 0)}
+      :is(.phone.light,body.light) .shb-ecg-library .shb-ecg-progress-ring:before{background:var(--ecg-gate-surface);border-color:rgba(53,121,168,.17)}
+      :is(.phone.light,body.light) .shb-ecg-library .shb-ecg-progress-ring span{background:rgba(246,251,254,.96);border-color:rgba(53,121,168,.18);color:#174768}
+      :is(.phone.light,body.light) .shb-ecg-library .shb-ecg-primary{background:linear-gradient(110deg,#176fbd,#188cb9 58%,#1599b3);box-shadow:0 11px 26px rgba(32,119,173,.2),inset 0 1px rgba(255,255,255,.3)}
+      @keyframes shbEcgHeroPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(75,181,235,.05)}50%{transform:scale(1.025);box-shadow:0 0 30px 4px rgba(75,181,235,.13)}}
+      @media(max-width:430px){.shb-ecg-library .shb-ecg-gate{min-height:0;margin:14px auto 20px;padding:24px 18px 20px;border-radius:24px}.shb-ecg-library .shb-ecg-gate h1{font-size:23px}.shb-ecg-library .shb-ecg-hero{margin-bottom:18px}}
+      @media(prefers-reduced-motion:reduce){.shb-ecg-library .shb-ecg-gate-icon{animation:none!important}}
+    `;
     document.head.appendChild(style);
   }
 
@@ -193,19 +231,16 @@
     persistentRoot.className = 'shb-ecg-library';
     persistentRoot.innerHTML = [
       '<section class="shb-ecg-gate" id="shbEcgDownloadGate">',
-        '<div class="shb-ecg-gate-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h3l2.2-6 4.1 12 2.2-7 1.5 4H21"/></svg></div>',
-        '<span class="shb-ecg-eyebrow">SHBACE MEDICAL · OFFLINE LEARNING</span>',
-        '<h1>Electrocardiography</h1>',
-        '<p>Download the complete ECG library once. The six learning sections, clinical cases and interactive anatomy will then be available offline.</p>',
-        '<div class="shb-ecg-gate-facts">',
-          '<div><b>6</b><small>Main sections</small></div>',
-          '<div><b>5</b><small>Interpretation topics</small></div>',
-          '<div><b>15.3</b><small>MB download</small></div>',
+        '<div class="shb-ecg-hero">',
+          '<div class="shb-ecg-gate-icon" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><linearGradient id="shbEcgHeartFill" x1="25" y1="24" x2="94" y2="98" gradientUnits="userSpaceOnUse"><stop stop-color="#83e3f4"/><stop offset="1" stop-color="#367fdf"/></linearGradient></defs><path d="M60 96S22 73 22 47c0-14 10-23 23-23 8 0 13 5 15 12 3-7 9-12 17-12 13 0 22 9 22 23 0 26-39 49-39 49Z" fill="url(#shbEcgHeartFill)" fill-opacity=".92" stroke="#b6f3ff" stroke-width="2.4" stroke-linejoin="round"/><path d="M17 59h22l8-14 10 29 10-18h12l6-10 7 15h11" fill="none" stroke="#fff" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>',
+          '<div class="shb-ecg-progress shb-ecg-progress-ring" id="shbEcgPackageProgress" role="progressbar" aria-label="ECG library download progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span id="shbEcgProgressLabel">0%</span></div>',
         '</div>',
-        '<div class="shb-ecg-package-status" id="shbEcgPackageStatus" role="status">One complete package · 3D anatomy · clinical ECG tracings</div>',
-        '<progress class="shb-ecg-progress" id="shbEcgPackageProgress" max="100" value="0" hidden></progress>',
-        '<button class="shb-ecg-primary" id="shbEcgPackageDownload" type="button">Download complete ECG package</button>',
-        '<small class="shb-ecg-gate-note">The ECG calculation and learning engine is included in the Android app. This package supplies the verified 3D models and case media required for offline use.</small>',
+        '<h1>Electrocardiography</h1>',
+        '<p class="shb-ecg-gate-description">Explore clinical ECGs and interactive learning tools, offline.</p>',
+        '<span class="shb-ecg-size-pill">15.3 MB</span>',
+        '<div class="shb-ecg-package-status" id="shbEcgPackageStatus" role="status">Ready to download</div>',
+        '<div class="shb-ecg-package-bytes" id="shbEcgPackageBytes" hidden>0.0 MB / 15.3 MB</div>',
+        '<button class="shb-ecg-primary" id="shbEcgPackageDownload" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 18v3h16v-3"/></svg><span id="shbEcgPackageDownloadLabel">Download ECG library</span></button>',
       '</section>',
       '<section class="shb-ecg-home" id="shbEcgHome" hidden>',
         '<span class="shb-ecg-package-chip"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg> Complete ECG package installed · Offline ready</span>',
@@ -304,7 +339,11 @@
     var home = persistentRoot.querySelector('#shbEcgHome');
     var status = persistentRoot.querySelector('#shbEcgPackageStatus');
     var progress = persistentRoot.querySelector('#shbEcgPackageProgress');
+    var progressLabel = persistentRoot.querySelector('#shbEcgProgressLabel');
+    var bytesLabel = persistentRoot.querySelector('#shbEcgPackageBytes');
+    var hero = persistentRoot.querySelector('.shb-ecg-hero');
     var button = persistentRoot.querySelector('#shbEcgPackageDownload');
+    var buttonLabel = persistentRoot.querySelector('#shbEcgPackageDownloadLabel');
     if (s.installed) {
       gate.hidden = true;
       home.hidden = stage !== 'home';
@@ -313,17 +352,24 @@
     }
     gate.hidden = false;
     home.hidden = true;
-    var pct = Number(detail && detail.totalBytes ? (Number(detail.downloadedBytes || 0) / Number(detail.totalBytes)) * 100 :
-      (s.totalBytes ? Number(s.downloadedBytes || 0) / Number(s.totalBytes) * 100 : 0));
-    pct = Math.max(0, Math.min(100, Math.round(pct)));
+    var downloaded = Number(detail && detail.downloadedBytes != null ? detail.downloadedBytes : s.downloadedBytes || 0);
+    var total = Number(detail && detail.totalBytes || s.totalBytes || s.packageBytes || 16074650);
+    var pct = total > 0 ? Math.max(0, Math.min(100, Math.round(downloaded / total * 100))) : 0;
+    var verifying = !!s.downloading && (lastDownloadPhase === 'verifying' || pct >= 100);
+    var failed = !s.downloading && !!(s.error || lastDownloadError);
     progress.hidden = !s.downloading;
-    progress.value = pct;
+    progress.style.setProperty('--progress', pct);
+    progress.setAttribute('aria-valuenow', String(pct));
+    progressLabel.textContent = pct + '%';
+    hero.classList.toggle('is-downloading', !!s.downloading);
+    bytesLabel.hidden = !s.downloading;
+    bytesLabel.textContent = (downloaded / 1048576).toFixed(1) + ' MB / 15.3 MB';
     button.disabled = !!s.downloading;
-    button.textContent = s.downloading ? 'Downloading ECG package…' : 'Download complete ECG package';
-    if (s.downloading) status.textContent = 'Downloading and verifying all ECG files · ' + pct + '%';
-    else if (s.error) status.textContent = 'Download could not be completed. ' + s.error;
-    else if (lastDownloadError) status.textContent = lastDownloadError;
-    else status.textContent = 'One complete package · 3D anatomy · clinical ECG tracings · 15.33 MB';
+    buttonLabel.textContent = s.downloading ? (verifying ? 'Verifying…' : 'Downloading…') : failed ? 'Retry download' : 'Download ECG library';
+    status.classList.toggle('is-error', failed);
+    if (s.downloading) status.textContent = verifying ? 'Verifying ECG files…' : 'Downloading ECG library…';
+    else if (failed) status.textContent = 'Download failed. Check your connection and try again.';
+    else status.textContent = 'Ready to download';
   }
 
   function refreshDrawerButton() {
@@ -350,8 +396,10 @@
     catch (error) { lastDownloadError = String(error && error.message || error); }
     if (started) {
       lastDownloadError = '';
+      lastDownloadPhase = 'downloading';
       notify('The complete ECG package download has started.');
     } else {
+      lastDownloadPhase = 'error';
       if (!lastDownloadError) lastDownloadError = 'Check the internet connection and available storage, then try again.';
       notify('The ECG package could not start downloading.');
     }
@@ -531,9 +579,7 @@
         '<button type="button" class="shb-ecg-drawer-open" data-shb-ecg-open>' +
           '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l2.2-6 4.1 12 2.2-7 1.5 4H21"/></svg>' +
           '<span>Electrocardiography</span>' +
-        '</button>' +
-        '<button type="button" class="shb-ecg-download" data-shb-ecg-download aria-label="Download ECG package" title="Download ECG package">' +
-          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 18v3h16v-3"/></svg>' +
+          '<svg class="shb-ecg-drawer-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>' +
         '</button>' +
       '</div></section>';
   }
@@ -546,6 +592,7 @@
       '.phone .shb-ecg-drawer-row{display:flex;align-items:center;gap:7px;padding:4px 6px;border:1px solid rgba(56,189,248,.25);border-radius:13px;background:linear-gradient(110deg,rgba(47,139,255,.13),rgba(56,189,248,.045))}',
       '.phone .shb-ecg-drawer-open{flex:1;min-width:0;min-height:43px;display:flex;align-items:center;gap:10px;padding:8px 7px;border:0;background:transparent;color:#e7f4ff;text-align:left;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer}',
       '.phone .shb-ecg-drawer-open svg{width:20px;height:20px;flex:none;stroke:#62c6ff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}',
+      '.phone .shb-ecg-drawer-open .shb-ecg-drawer-chevron{width:15px;height:15px;margin-left:auto;stroke:#8fc6ff;opacity:.76}',
       '.phone .shb-ecg-download{width:34px;height:34px;flex:none;display:grid;place-items:center;border:1px solid rgba(56,189,248,.2);border-radius:10px;background:rgba(44,139,210,.1);color:#8fd8ff;cursor:pointer}',
       '.phone .shb-ecg-download svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}',
       '.phone .shb-ecg-download:disabled{opacity:.62;cursor:default}',
@@ -641,7 +688,10 @@
 
   document.addEventListener('click', onClick, true);
   window.addEventListener('shbace-ecg-pack-progress', function (event) {
-    refreshPackageUI(event && event.detail);
+    var detail = event && event.detail || {};
+    if (detail.status === 'verifying') lastDownloadPhase = 'verifying';
+    else if (detail.downloading || detail.status === 'progress') lastDownloadPhase = 'downloading';
+    refreshPackageUI(detail);
     refreshDrawerButton();
   });
   window.addEventListener('shbace-ecg-pack-result', function (event) {
@@ -649,8 +699,10 @@
     if (detail.status === 'installed') {
       notify('The complete ECG package is installed and ready offline.');
       lastDownloadError = '';
+      lastDownloadPhase = 'installed';
     } else if (detail.status === 'error') {
       lastDownloadError = String(detail.error || 'The ECG package download failed.');
+      lastDownloadPhase = 'error';
       notify('The ECG package could not be installed: ' + lastDownloadError);
     }
     refreshPackageUI(detail);
