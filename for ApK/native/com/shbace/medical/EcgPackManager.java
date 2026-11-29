@@ -281,7 +281,7 @@ final class EcgPackManager {
 
     private static boolean isAllowedEcgAsset(String path) {
         String lower = path.toLowerCase(java.util.Locale.US);
-        if (lower.matches("assets/models/chunks/[a-z0-9._-]+\\.bin\\.part[0-9]{3}")) return true;
+        if (lower.matches("assets/models/chunks/[a-z0-9_-]+\\.bin\\.part[0-9]{3}")) return true;
         return lower.endsWith(".json") || lower.endsWith(".jpg") || lower.endsWith(".jpeg") ||
                 lower.endsWith(".png") || lower.endsWith(".webp") || lower.endsWith(".svg") ||
                 lower.endsWith(".pdf") || lower.endsWith(".mp3") || lower.endsWith(".ogg") ||
