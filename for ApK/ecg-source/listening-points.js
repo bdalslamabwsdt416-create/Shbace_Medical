@@ -25,5 +25,3 @@ export const LUNG_GUIDE={
  'back-left-low':{lobe:'Left lower lobe',view:'back',pair:'back-right-low',reverse:'lung-left-low',detail:'The lower lobes are best accessed from the back. Listen below the scapula and compare both bases.'}
 };
 export function pointForView(id,view){const guide=LUNG_GUIDE[id];return guide&&guide.view!==view?guide.reverse:id;}
-
-[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]

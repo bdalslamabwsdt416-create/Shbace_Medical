@@ -110,6 +110,3 @@ export const PEDIATRIC_READING_STEPS = [
   ["Intervals","College general intervals: PR 120–200 ms (slide 46), QRS 60–100 ms (slide 48), QT usually <450 ms with Bazett (slide 51). For infants and children, check the supplemental RCH age/rate-specific PR and QRS tables and RCH QTc guidance. State the correction formula: the live simulator's Fridericia setting is not the same as the college/manual Bazett calculation."],
   ["Clinical synthesis","Summarise rate, rhythm, axis, waves, intervals and chamber clues systematically (college slide 27). Compare with the right age and wake/sleep state, correlate with history/examination, and escalate red flags even when the ECG appears normal."]
 ];
-
-
-[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]

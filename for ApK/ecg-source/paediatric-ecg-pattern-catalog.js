@@ -128,5 +128,3 @@ function parseRow(row) {
 export const PAEDIATRIC_ECG_PATTERN_CATALOG=Object.freeze(raw.map(parseRow));
 export const PAEDIATRIC_ECG_PATTERN_BY_ID=Object.freeze(Object.fromEntries(PAEDIATRIC_ECG_PATTERN_CATALOG.map(r=>[r.ruleId,r])));
 export const PAEDIATRIC_ECG_PATTERN_CATALOG_VERSION="v0.1+v0.2-local-draft-2026-11-29";
-
-[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]

@@ -108,5 +108,3 @@ export const PEDIATRIC_COURSE_QRS_AGE_REFERENCE = [
   {ageBand:'12–16 years',maxMonths:192,meanMs:70,upperLimitMs:100,slide:48},
   {ageBand:'Adult',maxMonths:Infinity,meanMs:80,upperLimitMs:100,slide:48}
 ];
-
-[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]
