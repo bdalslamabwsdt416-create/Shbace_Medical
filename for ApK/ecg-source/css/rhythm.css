@@ -1,0 +1,164 @@
+.rhythm-options{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}.rhythm-options button{display:flex;align-items:center;gap:18px;background:transparent;border:1px solid #cec9bf;padding:13px 21px;min-height:46px;color:#56544e;font-size:13px}.rhythm-options button span{font:10px var(--mono);color:#918779}.rhythm-options button[aria-pressed=true]{background:#681c2c;border-color:#681c2c;color:#fff8ed}.rhythm-options button[aria-pressed=true] span{color:#d7bcb4}.rhythm-layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr);border:1px solid #cec9bf}.rhythm-visual{min-width:0;background:radial-gradient(ellipse at 48% 40%,#334043,#1c272a 75%);color:#ece6db}.rhythm-top{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px;font:10px var(--mono)}.rhythm-top label{font:11px Arial,sans-serif;display:flex;gap:8px;align-items:center}.rhythm-top input{accent-color:#d5af7c}#rhythm-heart{height:420px;position:relative;isolation:isolate}#rhythm-heart canvas{display:block;width:100%;height:100%;touch-action:none}#rhythm-loading{position:absolute;inset:0;z-index:8;display:grid;place-content:center;padding:30px;background:#202c2e;text-align:center;font-size:13px;line-height:1.7}.rhythm-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}.rhythm-labels button{position:absolute;pointer-events:auto;font:10px Arial,sans-serif;color:#e3c8a1;background:#1f2b2de8;padding:9px 10px;border:1px solid #8a7d694d;min-height:32px;white-space:nowrap}.rhythm-view{padding:0 20px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#9babaa;font-size:10px}.rhythm-view button{background:transparent;border:1px solid #ffffff25;color:#d6dcd5;font-size:11px;min-height:36px;padding:8px 12px}.rhythm-legend{display:flex;gap:20px;font-size:10px;padding:8px 22px 18px;color:#a9b8b3}.rhythm-legend span:before{content:'';display:inline-block;width:16px;height:2px;background:#e5af6b;margin:0 7px 3px 0}.rhythm-legend span:nth-child(2):before{background:#65c4f1}.rhythm-legend span:nth-child(3):before{background:#ec8caa}.rhythm-trace{border-top:1px solid #ffffff20;padding:15px 12px 0}.rhythm-trace-title{display:flex;justify-content:space-between;gap:15px;padding:0 10px;font:9px var(--mono);color:#acbcb7}.rhythm-trace-title span:last-child{color:#d7c6a8}#rhythm-strip{width:100%;height:150px;display:block}.rhythm-live{display:flex;justify-content:space-between;gap:15px;padding:12px 22px 17px;font-size:11px;color:#c2d3cc}#rhythm-time{font:10px var(--mono);white-space:nowrap}.rhythm-info{padding:28px 29px;background:#f3f1eb}.rhythm-info h2{font:500 30px/1.15 Arial,sans-serif;letter-spacing:-1px;margin:16px 0 22px}.rhythm-info h3{font:10px var(--mono);letter-spacing:.6px;color:#754d43;margin:24px 0 8px}.rhythm-info p{font-size:13px;line-height:1.8;color:#6c685f;margin:0}.rhythm-info .rhythm-tag{font:10px/1.6 var(--mono);color:#887766;letter-spacing:.2px}.rhythm-rate{padding:17px 0;border-top:1px solid #d8d2c7;border-bottom:1px solid #d8d2c7;display:flex;align-items:center;justify-content:space-between;gap:12px}.rhythm-rate span{font-size:11px;color:#7d766b}.rhythm-rate strong{font:22px var(--mono);font-weight:400;color:#681c2c;white-space:nowrap}.rhythm-info .rhythm-watch{margin-top:24px;padding-top:18px;border-top:1px solid #d8d2c7;font-size:12px}.rhythm-info .rhythm-node-note{margin-top:15px;padding:12px;border-left:2px solid #b18c62;background:#eae4d8;font-size:11px}.rhythm-transport{display:flex;align-items:center;gap:14px;padding:15px 18px;border:1px solid #cec9bf;border-top:0;background:#eeece5;flex-wrap:wrap}.rhythm-transport>label{display:flex;align-items:center;gap:9px;font-size:11px;color:#69655e}.rhythm-transport select{min-width:90px;min-height:44px;padding:10px 25px 10px 12px}.rhythm-transport .rhythm-scrub{flex:1;min-width:170px;margin-left:10px}.rhythm-scrub input{width:100%;min-width:70px}.rhythm-footnote{font:10px/1.7 Arial,sans-serif;color:#888173;margin:14px 0 0;max-width:95ch}.ecg-tabs button{min-height:46px}
+@media(max-width:850px){.rhythm-layout{grid-template-columns:1fr}.rhythm-info{padding:23px}.rhythm-info h2{font-size:27px}.rhythm-info h3{margin-top:18px}#rhythm-heart{height:390px}.rhythm-info .rhythm-watch{margin-top:18px}.rhythm-rate{max-width:400px}.rhythm-info p{max-width:75ch}.rhythm-options button{flex:1;padding:12px 15px;justify-content:space-between;gap:10px}.rhythm-transport .rhythm-scrub{flex-basis:100%;margin-left:0}}
+@media(max-width:480px){#rhythm-heart{height:335px}.rhythm-options{gap:6px}.rhythm-options button{font-size:12px;flex:1 1 28%;padding:10px 12px}.rhythm-top{padding:15px;font-size:9px}.rhythm-view{padding:0 12px 12px}.rhythm-view>span{max-width:90px;line-height:1.6}.rhythm-view button{padding:9px;min-height:42px}.rhythm-labels button{font-size:9px;padding:8px}.rhythm-legend{padding:4px 15px 16px;gap:12px;font-size:9px;flex-wrap:wrap}.rhythm-live{padding:12px 15px 16px;font-size:10px;min-height:48px}.rhythm-transport{gap:8px;padding:12px}.rhythm-transport .solid-button,.rhythm-transport .outline-button{padding:10px 14px}.rhythm-info h2{font-size:27px}.rhythm-trace-title{font-size:8px}.rhythm-info{padding:22px 19px}}
+
+.rhythm-layout>.rhythm-visual{grid-column:1;grid-row:1}.rhythm-layout>.rhythm-info{grid-column:2;grid-row:1}.rhythm-layout>.rhythm-transport{grid-column:1/-1;grid-row:2;border-width:1px 0 0;border-top-color:#cec9bf}
+@media(max-width:850px){.rhythm-layout>.rhythm-info{grid-column:1;grid-row:3}.rhythm-layout>.rhythm-transport{grid-column:1;grid-row:2;border-bottom:1px solid #cec9bf}}
+
+@media(max-width:480px){.ecg-tabs{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;overflow:visible}.ecg-tabs button{text-align:left;padding:10px 0;font-size:12px}}
+
+.rhythm-legend .recovery-legend:before{background:#ad8dd6}.rhythm-legend #accessory-legend:before{background:#ec8caa}.rhythm-detail-note{position:absolute;left:15px;bottom:9px;font:9px/1.5 Arial,sans-serif;color:#d5c5a9;background:#202b2de6;padding:7px 10px}.rhythm-detail-note[hidden]{display:none}@media(max-width:480px){.rhythm-transport{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.rhythm-transport button{padding:10px 7px!important}.rhythm-transport>label:not(.rhythm-scrub){grid-column:1/-1;justify-content:space-between}.rhythm-transport .rhythm-scrub{grid-column:1/-1}.rhythm-legend{gap:8px 14px}.rhythm-detail-note{font-size:8px}}
+
+.rhythm-legend span.recovery-legend:before{background:#ad8dd6}
+
+.rhythm-labels button.is-active{border-color:#dec29a;background:#ead3b0;color:#252c2c}
+
+
+/* Course-led Rhythm learning modes */
+.rhythm-study-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 20px;padding:5px;background:#e9e5dc;border:1px solid #cec9bf;width:max-content;max-width:100%}
+.rhythm-study-tab{border:1px solid transparent!important;background:transparent!important;color:#5e5a52!important;padding:11px 18px!important;min-height:42px;font:12px Arial,sans-serif!important}
+.rhythm-study-tab[aria-selected=true]{background:#681c2c!important;border-color:#681c2c!important;color:#fff8ed!important}
+.rhythm-study-tab:focus-visible,.rhythm-filter:focus-visible,.rhythm-library-item:focus-visible,.rhythm-open-mechanism:focus-visible{outline:3px solid #b88f5a;outline-offset:2px}
+.rhythm-study-panel[hidden]{display:none!important}
+.rhythm-learning-heading{margin:0 0 20px;max-width:88ch}
+.rhythm-eyebrow{font:10px var(--mono);letter-spacing:.7px;color:#8a6a52!important;margin:0 0 8px!important}
+.rhythm-learning-heading h2{font:500 clamp(23px,3vw,31px)/1.2 Arial,sans-serif;color:#302e2a;margin:0 0 9px}
+.rhythm-learning-heading>p:last-child{font-size:13px;line-height:1.75;color:#6f6b62;margin:0}
+.rhythm-library-tools{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.rhythm-library-search{flex:1 1 240px;min-width:200px;max-width:420px;min-height:44px;padding:10px 13px;border:1px solid #cec9bf;background:#fbfaf6;color:#302e2a;font:13px Arial,sans-serif}
+.rhythm-library-filters{display:flex;gap:6px;flex-wrap:wrap}
+.rhythm-filter{min-height:40px;padding:8px 12px;border:1px solid #d2ccc1;background:#f3f0e9;color:#5e5a52;font-size:11px}
+.rhythm-filter[aria-pressed=true]{background:#ded6c8;border-color:#9b866f;color:#3b3029}
+.rhythm-library-layout{display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1.8fr);gap:14px;align-items:start}
+.rhythm-library-list{display:grid;gap:6px;max-height:780px;overflow:auto;padding:7px;border:1px solid #d5d0c6;background:#ebe8e0}
+.rhythm-library-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 9px;text-align:left;min-height:64px;padding:10px 11px;border:1px solid #d5d0c6;background:#f8f6f0;color:#3b3934}
+.rhythm-library-item[aria-selected=true]{border-color:#8b3a48;background:#fffdfa;box-shadow:inset 3px 0 #681c2c}
+.rhythm-library-item-title{font-size:12px;font-weight:600;line-height:1.35}
+.rhythm-library-item-meta{font-size:10px;color:#82796d;align-self:center;text-align:right}
+.rhythm-library-item .rhythm-source-pill{grid-column:1/-1;justify-self:start}
+.rhythm-source-pill{display:inline-flex;align-items:center;width:max-content;max-width:100%;padding:4px 7px;border:1px solid #d4c9b9;background:#eee8dc;color:#665546;font:9px/1.2 var(--mono);letter-spacing:.2px}
+.rhythm-source-pill.is-course{background:#f0e4e1;border-color:#d7b8b3;color:#742f3c}
+.rhythm-source-pill.is-supplement{background:#e8ece9;border-color:#c8d2cd;color:#476057}
+.rhythm-library-detail{min-width:0;padding:22px;background:#f7f5ef;border:1px solid #d5d0c6}
+.rhythm-detail-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.rhythm-detail-category{font-size:10px;color:#82796d}
+.rhythm-library-detail>h3{font:500 clamp(22px,2.4vw,29px)/1.2 Arial,sans-serif;color:#302e2a;margin:0 0 8px}
+.rhythm-detail-summary{font-size:13px;line-height:1.65;color:#68635b;margin:0 0 16px}
+.rhythm-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+.rhythm-field{padding:11px 12px;background:#eeece5;border:1px solid #e0dbd1;min-width:0}
+.rhythm-field dt{font:10px var(--mono);color:#7b5b4b;margin:0 0 6px}
+.rhythm-field dd{font-size:12px;line-height:1.65;color:#4f4b44;margin:0}
+.rhythm-interpretation-lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.rhythm-interpretation-block{padding:13px 14px;background:#f0eee8;border:1px solid #dfd9cd}
+.rhythm-interpretation-block h4,.rhythm-source-list h4{font:10px var(--mono);letter-spacing:.3px;color:#754d43;margin:0 0 8px}
+.rhythm-interpretation-block ul,.rhythm-case-answer ul{margin:0;padding-left:18px}
+.rhythm-interpretation-block li,.rhythm-case-answer li{font-size:11px;line-height:1.65;color:#5c574f;margin:4px 0}
+.rhythm-pediatric-note{margin-top:12px;padding:13px 15px;border-left:3px solid #a9855d;background:#eae5d9}
+.rhythm-pediatric-note strong,.rhythm-case-caution strong{font:10px var(--mono);color:#644b39}
+.rhythm-pediatric-note p,.rhythm-case-caution p{font-size:12px;line-height:1.7;color:#59544c;margin:5px 0 0}
+.rhythm-source-list{margin-top:14px;padding-top:12px;border-top:1px solid #d9d3c8}
+.rhythm-source-list p{display:flex;align-items:flex-start;gap:8px;margin:6px 0;font-size:11px;line-height:1.5;color:#655f56}
+.rhythm-source-list a{color:#695044;text-decoration:underline;text-underline-offset:2px}
+.rhythm-source-dot{flex:none;font:9px var(--mono);padding:3px 5px;background:#eee8dc;color:#665546}
+.rhythm-source-dot.is-course{background:#f0e4e1;color:#742f3c}
+.rhythm-source-dot.is-supplement{background:#e8ece9;color:#476057}
+.rhythm-open-mechanism{margin-top:14px;padding:11px 15px;min-height:42px;background:#681c2c;color:#fff8ed;border:1px solid #681c2c;font-size:12px}
+.rhythm-empty{font-size:12px;color:#777064;padding:12px}
+.rhythm-case-safety-note{padding:12px 15px;margin:0 0 16px;background:#eee9de;border-left:3px solid #a9855d;color:#5a5145;font-size:11px;line-height:1.7}
+.rhythm-case-card{padding:20px;margin:0 0 14px;border:1px solid #d5d0c6;background:#f7f5ef}
+.rhythm-case-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.rhythm-case-number{font:10px var(--mono);letter-spacing:.5px;color:#7b3040}
+.rhythm-case-source{font:10px var(--mono);color:#82796d}
+.rhythm-case-card>h3{font:500 20px/1.25 Arial,sans-serif;color:#302e2a;margin:0 0 7px}
+.rhythm-case-patient{font-size:12px;line-height:1.6;color:#6c665e;margin:0 0 14px}
+.rhythm-case-figure{margin:0 0 15px;padding:10px;background:#e6e2d9;border:1px solid #d4cfc4}
+.rhythm-case-figure img{display:block;width:100%;max-height:430px;object-fit:contain;background:#fff}
+.rhythm-case-figure figcaption{font-size:10px;color:#756e63;padding:8px 3px 0}
+.rhythm-case-question{font:10px var(--mono);color:#754d43;margin:0 0 6px}
+.rhythm-case-card>p:not(.rhythm-case-patient){font-size:12px;line-height:1.7;color:#5b564e;margin:0 0 14px}
+.rhythm-case-reveal{border-top:1px solid #d6d0c5;padding-top:11px}
+.rhythm-case-reveal summary{cursor:pointer;color:#722d3b;font-size:12px;font-weight:600;padding:7px 0}
+.rhythm-case-answer{padding:10px 2px 2px}
+.rhythm-case-answer h4{font:10px var(--mono);letter-spacing:.3px;color:#754d43;margin:14px 0 6px}
+.rhythm-case-answer p{font-size:12px;line-height:1.75;color:#555047;margin:0 0 9px}
+.rhythm-case-caution{margin-top:12px;padding:12px 14px;background:#ece6dc;border-left:3px solid #a9855d}
+.rhythm-case-sources{font-size:10px!important;color:#81786c!important;margin-top:12px!important}
+@media(max-width:850px){
+ .rhythm-library-layout{grid-template-columns:1fr}
+ .rhythm-library-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:290px}
+ .rhythm-library-detail{padding:18px}
+ .rhythm-case-card{padding:16px}
+}
+@media(max-width:560px){
+ .rhythm-study-tabs{width:100%;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}
+ .rhythm-study-tab{padding:10px 7px!important;font-size:10px!important}
+ .rhythm-library-tools{align-items:stretch}
+ .rhythm-library-search{max-width:none;flex-basis:100%;min-width:0}
+ .rhythm-library-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .rhythm-filter{padding:8px 5px;font-size:10px}
+ .rhythm-library-list{grid-template-columns:1fr;max-height:260px}
+ .rhythm-field-grid,.rhythm-interpretation-lists{grid-template-columns:1fr}
+ .rhythm-library-detail{padding:14px}
+ .rhythm-case-card{padding:13px}
+ .rhythm-case-header{align-items:flex-start;flex-direction:column;gap:5px}
+ .rhythm-case-figure{padding:6px}
+}
+
+
+/* Unified Pediatric ECG learning: mechanism, ECG and interpretation stay together. */
+.rhythm-study-tabs{display:grid;grid-template-columns:1fr 1fr;width:min(100%,520px);margin:0 0 18px}
+.rhythm-study-tab{min-width:0;text-align:center}
+.rhythm-study-integrated[hidden],.rhythm-study-cases[hidden]{display:none!important}
+.rhythm-study-integrated>.rhythm-learning-heading{margin-top:26px}
+.rhythm-library-tools{align-items:flex-start}
+.rhythm-library-filters{display:flex;gap:6px;flex-wrap:wrap}
+.rhythm-filter{white-space:nowrap}
+.rhythm-source-line{margin:14px 0 0;padding-top:10px;border-top:1px solid #d9d3c8;font:10px/1.55 var(--mono);color:#81766a}
+.rhythm-mechanism-card{margin:0 0 14px;padding:14px 15px;background:#eae7df;border:1px solid #d9d3c8;border-left:3px solid #8d6d52}
+.rhythm-mechanism-card h4,.rhythm-mechanism-variants>h4{font:10px var(--mono);letter-spacing:.3px;color:#754d43;margin:0 0 7px}
+.rhythm-mechanism-card p{font-size:12px;line-height:1.7;color:#4f4a42;margin:0}
+.rhythm-mechanism-card .rhythm-open-mechanism{margin-top:10px}
+.rhythm-mechanism-variants{margin-top:15px;padding-top:13px;border-top:1px solid #d8d2c7}
+.rhythm-mechanism-variant{padding:13px 14px;margin-top:8px;border:1px solid #ded8cd;background:#f0eee8}
+.rhythm-mechanism-variant strong{display:block;font-size:12px;color:#3c3934;margin-bottom:6px}
+.rhythm-mechanism-variant p{font-size:11px;line-height:1.6;color:#5d574f;margin:5px 0}
+.rhythm-mechanism-variant ul{margin:6px 0;padding-left:18px}
+.rhythm-mechanism-variant li{font-size:11px;line-height:1.6;color:#5c574f;margin:3px 0}
+.rhythm-mechanism-variant .rhythm-open-mechanism{margin-top:8px}
+@media(max-width:850px){
+ .rhythm-study-integrated>.rhythm-learning-heading{margin-top:22px}
+ .rhythm-mechanism-card{padding:12px}
+}
+@media(max-width:560px){
+ .rhythm-study-tabs{grid-template-columns:1fr 1fr;width:100%;gap:5px}
+ .rhythm-study-tab{font-size:11px!important;padding:10px 7px!important}
+ .rhythm-library-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+ .rhythm-filter{white-space:normal;min-width:0;padding:8px 5px;font-size:10px}
+ .rhythm-source-line{font-size:9px}
+}
+
+
+/* Rhythm-only topic groups; the shared 3D heart/Lead II workspace is nested in the selected topic. */
+.rhythm-library-list{gap:13px;max-height:820px}
+.rhythm-topic-group{display:grid;gap:5px}
+.rhythm-topic-group-title{margin:7px 5px 3px;padding-bottom:7px;border-bottom:1px solid #d3ccc1;color:#704c4a;font:10px var(--mono);letter-spacing:.45px;text-transform:uppercase}
+.rhythm-library-item{display:block;width:100%;min-height:0;padding:11px 12px;border:1px solid #d5d0c6;background:#f8f6f0;color:#3b3934;text-align:left;font-size:12px;line-height:1.4}
+.rhythm-library-item[aria-selected=true]{border-color:#8b3a48;background:#fffdfa;box-shadow:inset 3px 0 #681c2c}
+.rhythm-topic-heading{margin:0 0 14px}
+.rhythm-topic-heading h3{margin:0 0 7px;color:#302e2a;font:500 clamp(22px,2.4vw,29px)/1.2 Arial,sans-serif}
+.rhythm-topic-summary{margin:0;color:#68635b;font-size:13px;line-height:1.65}
+.rhythm-library-detail>.rhythm-layout{margin:0 0 14px}
+.rhythm-library-detail>.rhythm-footnote{margin:0 0 9px}
+.rhythm-library-detail>#pediatric-rhythm-context{margin:0 0 14px}
+.rhythm-mechanism-variants{margin:14px 0;padding-top:12px;border-top:1px solid #d8d2c7}
+.rhythm-mechanism-variants>h4{font:10px var(--mono);color:#754d43;margin:0 0 8px}
+.rhythm-mechanism-variant{display:grid;gap:6px;width:100%;margin:7px 0;padding:12px 14px;border:1px solid #d9d2c8;border-radius:5px;background:#f0eee8;color:#4f4a42;text-align:left;cursor:pointer}
+.rhythm-mechanism-variant[aria-pressed=true]{border-color:#8b3a48;background:#fffdfa;box-shadow:inset 3px 0 #681c2c}
+.rhythm-mechanism-variant strong{font-size:12px;color:#3c3934}
+.rhythm-mechanism-variant span{font-size:11px;line-height:1.6;color:#5d574f}
+.rhythm-mechanism-variant small{font:9px/1.5 var(--mono);color:#81766a}
+@media(max-width:850px){.rhythm-library-list{max-height:340px}.rhythm-library-detail>.rhythm-layout{margin-bottom:12px}}
+
+.rhythm-case-source-note{padding:10px 12px;margin:0 0 12px!important;border-left:3px solid #b9b1a1;background:rgba(130,120,100,.07);color:#514b42!important;font-size:12px!important;line-height:1.7!important}
+
+[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]
