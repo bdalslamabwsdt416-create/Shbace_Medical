@@ -20,12 +20,9 @@ import { evaluatePaediatricECGPatterns } from './paediatric-ecg-expert-engine.js
     <section class="pedi-interpreter">
       <header class="pedi-hero">
         <div class="pedi-hero-copy">
-          <span class="pedi-overline">SHBACE · PAEDIATRIC CARDIOLOGY</span>
-          <h2>Paediatric ECG Interpreter</h2>
-          <p>A structured 12-lead ECG interpretation for infants, children and adolescents. Enter the findings you can verify; leave unavailable measurements blank. The interpreter prioritises the most likely ECG pattern, why it fits, alternative ECG diagnoses and the features needed to distinguish them. Clinical context is optional and does not gate ECG pattern recognition.</p>
-          <div class="pedi-hero-tags"><span>Age-aware review</span><span>Flexible input</span><span>Evidence + differentials</span></div>
+          <h2>Pediatric ECG Interpreter</h2>
+          <p class="pedi-hero-hint">Enter what you know. Leave the rest blank.</p>
         </div>
-        <div class="pedi-hero-mark" aria-hidden="true"><span>ECG</span><i></i><b></b><em></em></div>
       </header>
       <div class="pedi-workspace-head">
         <div><span class="pedi-step-kicker">INTERPRETATION WORKSPACE</span><h3>Build the ECG picture</h3><p>Complete only the sections relevant to this tracing. A blank field is treated as unknown, never as normal.</p></div>
@@ -37,14 +34,14 @@ import { evaluatePaediatricECGPatterns } from './paediatric-ecg-expert-engine.js
         <button type="button" data-pedi-mode="advanced" aria-pressed="false">Advanced Review · full fields</button>
       </div>
       <div class="pedi-reference-strip">
-        <div><b>Age changes the ECG.</b><span>Rate, axis, PR, QRS, voltages and T-wave patterns must be compared with paediatric references.</span></div>
-        <a href="ecg.html?tab=knowledge#knowledge-pediatric-ecg" class="pedi-reference-link">Open paediatric reference tables <span>↗</span></a>
+        <div><b>Age changes the ECG.</b><span>Rate, axis, PR, QRS, voltages and T-wave patterns must be compared with pediatric references.</span></div>
+        <a href="ecg.html?tab=knowledge#knowledge-pediatric-ecg" class="pedi-reference-link">Open pediatric reference tables <span>↗</span></a>
       </div>
 
       <form id="pedi-ecg-form" novalidate>
         <section class="pedi-card pedi-card-featured">
-          <div class="pedi-card-heading"><span class="pedi-card-number">01</span><div><h3>Patient & ECG calibration</h3><p>Age and printed calibration determine the paediatric comparisons.</p></div><span class="pedi-card-status">BASIC</span></div>
-          <div class="pedi-field-grid">${field('Patient age','<div class="pedi-inline-input pedi-age-input">' + select('pedi-age-unit',[['days','days'],['months','months'],['years','years']],'Unit') + input('pedi-age','number','Enter age','min="0" max="6574" step="1"') + '</div>','Age selects paediatric reference ranges.')} ${field('State when recorded',select('pedi-activity',[['unknown','Not known'],['awake','Awake · resting'],['sleeping','Asleep'],['distressed','Crying / distressed'],['fever','Fever / unwell'],['exercise','During / after exercise']],'Not known','unknown'))} ${field('Cardiopulmonary state · C10',select('pedi-state',[['unknown','Not assessed / uncertain'],['stable','No cardiopulmonary compromise'],['compromise','Compromise · poor perfusion / shock / altered mental state']],'Not assessed','unknown'))} ${field('Pulse present?',select('pedi-pulse',[['unknown','Not assessed / unknown'],['present','Yes · pulse present'],['absent','No · pulseless']],'Not assessed','unknown'))} ${field('Paper speed + gain',select('pedi-calibration-preset',[
+          <div class="pedi-card-heading"><span class="pedi-card-number">01</span><div><h3>Patient & ECG calibration</h3><p>Age and printed calibration determine the pediatric comparisons.</p></div><span class="pedi-card-status">BASIC</span></div>
+          <div class="pedi-field-grid">${field('Patient age','<div class="pedi-inline-input pedi-age-input">' + select('pedi-age-unit',[['days','days'],['months','months'],['years','years']],'Unit') + input('pedi-age','number','Enter age','min="0" max="6574" step="1"') + '</div>','Age selects pediatric reference ranges.')} ${field('State when recorded',select('pedi-activity',[['unknown','Not known'],['awake','Awake · resting'],['sleeping','Asleep'],['distressed','Crying / distressed'],['fever','Fever / unwell'],['exercise','During / after exercise']],'Not known','unknown'))} ${field('Cardiopulmonary state · C10',select('pedi-state',[['unknown','Not assessed / uncertain'],['stable','No cardiopulmonary compromise'],['compromise','Compromise · poor perfusion / shock / altered mental state']],'Not assessed','unknown'))} ${field('Pulse present?',select('pedi-pulse',[['unknown','Not assessed / unknown'],['present','Yes · pulse present'],['absent','No · pulseless']],'Not assessed','unknown'))} ${field('Paper speed + gain',select('pedi-calibration-preset',[
   ['25|10','25 mm/s + 10 mm/mV · standard'],
   ['25|5','25 mm/s + 5 mm/mV'],
   ['25|20','25 mm/s + 20 mm/mV'],
@@ -213,7 +210,7 @@ import { evaluatePaediatricECGPatterns } from './paediatric-ecg-expert-engine.js
         <div id="pedi-result-body"></div>
         <footer class="pedi-result-footer"><p><b>Educational use only.</b> This tool interprets ECG measurements and visual descriptors entered by the learner; it does not automatically analyse an uploaded ECG image. It generates an educational pattern-based impression, not a confirmed diagnosis.</p><div><button type="button" id="pedi-print" class="pedi-secondary-button">Print report</button><button type="button" id="pedi-edit" class="pedi-secondary-button">Back to inputs</button></div></footer>
       </section>
-      <p class="pedi-source-line">ECG framework: rhythm, rate, axis, intervals, morphology and ST–T pattern, interpreted against age-specific paediatric references. See the linked reference tables and original guidance before using any numerical threshold.</p>
+      <p class="pedi-source-line">ECG framework: rhythm, rate, axis, intervals, morphology and ST–T pattern, interpreted against age-specific pediatric references. See the linked reference tables and original guidance before using any numerical threshold.</p>
     </section>`;
 
   // All sections remain on one continuous page; optional detail groups are collapsed by default.
@@ -468,13 +465,13 @@ import { evaluatePaediatricECGPatterns } from './paediatric-ecg-expert-engine.js
     if(qrsAboveCollegeReference&&d.msPerSmallSquare!=null&&(d.qrs-courseQRSReference.upperLimitMs)<=d.msPerSmallSquare)obs.push('Borderline: the QRS exceeds the age-band limit by no more than one small square ('+d.msPerSmallSquare+' ms), which is within normal reading error. Re-measure, preferably at 50 mm/s, before calling the QRS prolonged.');
     if(d.qt!=null)obs.push('QT interval measured in Lead '+(d.qtLead||'II')+', from QRS onset to the end of the T wave: '+d.qt+' ms.');
     if(d.stDeviationMm!=null)obs.push('Maximum ST deviation magnitude recorded: '+d.stDeviationMm+' mm in '+(d.stLeads||'an unspecified lead')+'. Compare with the TP baseline and the selected ST direction.');
-    if(d.pulse==='absent')safety.push('No pulse is reported. The PALS tachyarrhythmia-with-a-pulse pathway is not applicable; activate the paediatric cardiac-arrest response and follow the current local resuscitation algorithm.');
+    if(d.pulse==='absent')safety.push('No pulse is reported. The PALS tachyarrhythmia-with-a-pulse pathway is not applicable; activate the pediatric cardiac-arrest response and follow the current local resuscitation algorithm.');
     // Pulse status is deliberately not a prerequisite for ECG rhythm classification.
     if(rateInfo.palsRateThresholdCandidate){
       obs.push('PALS 2025 rate screen: '+d.hr+' bpm meets the age-group comparator ('+(rateInfo.palsAgeGroup==='infant'?'infants ≥220 bpm':'children ≥180 bpm')+'). Rate alone is not a rhythm diagnosis.');
       if(d.pulse==='unknown'||d.pulse==='')missing.push('PALS pulse status is unknown; confirm pulse before selecting a tachycardia-with-a-pulse clinical branch.');
       if(d.pulse==='present'&&d.state==='stable')obs.push('No cardiopulmonary compromise is reported. The stable with-pulse clinical branch is documented separately from the ECG rhythm impression.');
-      else if(d.pulse==='present'&&d.state==='compromise')safety.push('Cardiopulmonary compromise is reported in a rate-screen-positive child. Immediate clinician-led assessment under the current local paediatric resuscitation pathway is required.');
+      else if(d.pulse==='present'&&d.state==='compromise')safety.push('Cardiopulmonary compromise is reported in a rate-screen-positive child. Immediate clinician-led assessment under the current local pediatric resuscitation pathway is required.');
       else if(d.pulse==='present')missing.push('The PALS clinical branch cannot be selected until cardiopulmonary state is assessed.');
     }
     if(tachyRateCandidate)obs.push('QRS width category for rhythm differentiation: '+qrsTachyClassification+'. A measured duration takes priority; otherwise the visual narrow / wide assessment is used.');
@@ -508,7 +505,7 @@ import { evaluatePaediatricECGPatterns } from './paediatric-ecg-expert-engine.js
       } else {
         rhythmCandidates.push(['Wide-complex tachyarrhythmia — possible VT or SVT with aberrancy','The entered rate meets the age-group PALS 2025 screen and QRS is >90 ms. The algorithm lists possible ventricular tachycardia or SVT with aberrancy depending on cardiopulmonary compromise. The current fields do not establish pulse status or the complete haemodynamic pathway; confirm these clinically and inspect morphology and the baseline ECG.']);
         differentials.push('Ventricular tachycardia.','SVT with aberrant conduction.','Pre-excited tachycardia or baseline bundle-branch / intraventricular conduction abnormality.');
-        safety.push('A possible wide-complex tachyarrhythmia in a child requires urgent senior / paediatric cardiology assessment. Do not infer a definitive VT diagnosis or treatment from this educational report.');
+        safety.push('A possible wide-complex tachyarrhythmia in a child requires urgent senior / pediatric cardiology assessment. Do not infer a definitive VT diagnosis or treatment from this educational report.');
       }
     } else if(tachyRateCandidate&&qrsTachyClassification==='indeterminate'){
       if((d.p==='absent'||d.p==='retrograde')&&d.regularity==='regular'){
@@ -545,22 +542,22 @@ import { evaluatePaediatricECGPatterns } from './paediatric-ecg-expert-engine.js
       differentials.push('Sinus tachycardia — if P-wave morphology is actually sinus and varies with clinical state.','Re-entry SVT — especially with abrupt onset and hidden / retrograde P waves.');
     }    if(d.av==='dissociation'||d.av==='complete'){rhythmCandidates.push(['AV dissociation / complete AV block pattern requires confirmation','Independent atrial and ventricular activity is reported. Confirm that P waves are truly independent and identify whether any atrial impulses conduct.']);differentials.push('Complete AV block — if no atrial impulses conduct and an escape rhythm is present.','Isorhythmic AV dissociation or ventricular rhythm — consider when capture / fusion or changing relationships occur.','Ventricular tachycardia — if the ventricular rate is fast and QRS complexes are wide.');}
     if(d.av==='twoone'){rhythmCandidates.push(['2:1 AV conduction pattern','Every second atrial impulse is reported as non-conducted. A 2:1 pattern alone cannot reliably be labelled Mobitz I or Mobitz II.']);differentials.push('Mobitz I physiology.','Mobitz II / infranodal disease, especially with a wide QRS.','Blocked premature atrial beats — inspect timing and P-wave morphology.');}
-    if(d.av==='highgrade'){rhythmCandidates.push(['Possible high-grade AV block observation','Several consecutive P waves are reported as non-conducted. Establish whether any atrial impulses still reach the ventricles and exclude blocked atrial ectopy on a longer tracing.']);differentials.push('Advanced second-degree AV block.','Complete AV block if no atrial impulses conduct at all.','Blocked atrial ectopy — exclude premature P waves.');safety.push('A possible high-grade AV block observation requires urgent senior / paediatric cardiology review; confirm the tracing and clinical state.');}
+    if(d.av==='highgrade'){rhythmCandidates.push(['Possible high-grade AV block observation','Several consecutive P waves are reported as non-conducted. Establish whether any atrial impulses still reach the ventricles and exclude blocked atrial ectopy on a longer tracing.']);differentials.push('Advanced second-degree AV block.','Complete AV block if no atrial impulses conduct at all.','Blocked atrial ectopy — exclude premature P waves.');safety.push('A possible high-grade AV block observation requires urgent senior / pediatric cardiology review; confirm the tracing and clinical state.');}
     if(d.av==='twoone')safety.push('A 2:1 AV conduction observation requires clinical review and further rhythm-strip assessment; do not infer Mobitz I or Mobitz II from the ratio alone.');
     if(d.av==='dissociation'||d.av==='complete')safety.push('Possible AV dissociation / complete AV block requires urgent senior clinical review and confirmation on a sufficiently long rhythm strip.');
     if(['twoone','highgrade','complete','dissociation'].includes(d.av)&&d.p!=='sinus'&&d.p!=='abnormal')obs.push('Conduction block selection needs confirmation that atrial P waves are clearly identified and are not premature or artefactual.');
     if(d.rateStatus==='slow'&&d.p==='sinus'&&d.av==='one'){rhythmCandidates.push(['Sinus bradycardia pattern','Sinus P waves with 1:1 conduction and a rate below the selected age / state reference support sinus bradycardia. Assess sleep, athletic conditioning, medication, hypoxia and perfusion.']);differentials.push('Physiological sleep / high-vagal-tone slowing — if the child is well and the rate is appropriate for state.','Sinus node dysfunction — consider with symptoms, pauses or chronotropic incompetence, not from rate alone.');}
     if(d.prBehaviour==='progressive'&&d.p==='sinus'){rhythmCandidates.push(['Second-degree AV block · Mobitz I pattern','Progressive PR lengthening before a non-conducted P wave is characteristic. Confirm several consecutive cycles.']);differentials.push('Blocked premature atrial beat — inspect the timing and shape of the non-conducted P wave.');}
     if(d.prBehaviour==='fixed-drop'&&d.p==='sinus'&&d.av!=='twoone'&&d.av!=='highgrade'&&d.av!=='complete'){rhythmCandidates.push(['Second-degree AV block · Mobitz II pattern may be present','Fixed conducted PR intervals with intermittent non-conducted P waves support Mobitz II, but verify atrial timing and exclude 2:1 block or blocked ectopy.']);differentials.push('High-grade AV block — if multiple consecutive P waves fail to conduct.','2:1 AV conduction — cannot be labelled Mobitz I or II from the 2:1 pattern alone.');}
-    if(d.p==='sinus'&&d.av==='one'&&(d.prBehaviour==='prolonged-one'||(prUpper!=null&&d.pr!=null&&d.pr>prUpper))){obs.push('First-degree AV block pattern is possible if every atrial impulse conducts with a prolonged PR for age and rate.');differentials.push('Age- or rate-related PR variation and vagal / medication effects — compare with paediatric reference values.');}
+    if(d.p==='sinus'&&d.av==='one'&&(d.prBehaviour==='prolonged-one'||(prUpper!=null&&d.pr!=null&&d.pr>prUpper))){obs.push('First-degree AV block pattern is possible if every atrial impulse conducts with a prolonged PR for age and rate.');differentials.push('Age- or rate-related PR variation and vagal / medication effects — compare with pediatric reference values.');}
 
     if(d.prBehaviour==='short'||d.special==='wpw'||d.qrsMorph==='delta'){
       if(d.special==='wpw'||d.qrsMorph==='delta'){obs.push('Ventricular pre-excitation / WPW pattern is suspected when a PR interval short for age is accompanied by a delta wave and widened QRS.');differentials.push('Other causes of short PR or altered initial QRS activation — confirm delta-wave morphology and age/rate reference.');safety.push('Pre-excitation with palpitations or syncope requires specialist review; an irregular wide-complex tachycardia is a high-risk presentation.');}
       else obs.push('Short PR is recorded. Check for a delta wave and pre-excitation; short PR alone does not establish WPW.');
     }
     if(d.special==='brugada1'||d.special==='brugada2'||d.st==='coved'){obs.push('Brugada-type right-precordial ST morphology is reported. Confirm lead placement (including high right-precordial leads when indicated), morphology and clinical / family history.');differentials.push('Early repolarisation or other right-precordial ST patterns — specialist ECG review is required.');safety.push('A suspected Brugada pattern, especially with syncope or family history of sudden death, warrants urgent specialist assessment.');}
-    if(qtReferenceValue!=null&&qtReferenceValue>450){obs.push('Calculated / entered QTc is above the general course reference of usually <450 ms. Re-measure manually, verify the end of T wave and correction formula, and review medication, potassium, magnesium, calcium and clinical context; this value alone does not diagnose long-QT syndrome.');differentials.push('Congenital long-QT syndrome, acquired drug / electrolyte effect, and rate-correction or measurement error.');if(d.symptoms.includes('syncope')||d.context.includes('family-sudden')||d.context.includes('family-arrhythmia'))safety.push('QTc above the general course reference together with syncope or relevant family history requires senior and paediatric cardiology review.');}
-    if(qtReferenceValue!=null&&qtReferenceValue>500)safety.push('Calculated QTc is above 500 ms, a commonly used high-risk threshold (confirm the exact cut-off with your course source). Request urgent senior / paediatric cardiology review, repeat the ECG with a manual QT measurement, and check potassium, magnesium, calcium and QT-prolonging medicines. Do not rely on this educational report alone.');
+    if(qtReferenceValue!=null&&qtReferenceValue>450){obs.push('Calculated / entered QTc is above the general course reference of usually <450 ms. Re-measure manually, verify the end of T wave and correction formula, and review medication, potassium, magnesium, calcium and clinical context; this value alone does not diagnose long-QT syndrome.');differentials.push('Congenital long-QT syndrome, acquired drug / electrolyte effect, and rate-correction or measurement error.');if(d.symptoms.includes('syncope')||d.context.includes('family-sudden')||d.context.includes('family-arrhythmia'))safety.push('QTc above the general course reference together with syncope or relevant family history requires senior and pediatric cardiology review.');}
+    if(qtReferenceValue!=null&&qtReferenceValue>500)safety.push('Calculated QTc is above 500 ms, a commonly used high-risk threshold (confirm the exact cut-off with your course source). Request urgent senior / pediatric cardiology review, repeat the ECG with a manual QT measurement, and check potassium, magnesium, calcium and QT-prolonging medicines. Do not rely on this educational report alone.');
     if(qtReferenceValue!=null&&qtReferenceValue>450&&d.hr!=null&&d.hr>=100)obs.push('Bazett correction over-corrects at fast heart rates, which are common in infants and young children; re-measure manually, or compare with Fridericia, before calling a borderline QTc prolonged.');
     // REP-10 (short QTc) remains THRESHOLD_PENDING in the pattern catalogue; no numerical short-QTc rule is activated here.
     if(d.pMorph==='tall'){obs.push('Tall / peaked P waves may indicate right atrial enlargement (P pulmonale); verify amplitude, lead placement and age.');differentials.push('Right atrial enlargement / right-sided pressure or volume load; a prominent P wave alone is not definitive.');}
@@ -603,9 +600,9 @@ import { evaluatePaediatricECGPatterns } from './paediatric-ecg-expert-engine.js
     if(d.morphNotes)obs.push('Morphology note: '+d.morphNotes);
     if(d.stNotes)obs.push('ST–T note: '+d.stNotes);
     if(d.otherNotes)obs.push('Additional clinical / ECG note: '+d.otherNotes);
-    if(d.state==='compromise')safety.push('The child is reported as clinically unwell / compromised. Escalate immediately through local paediatric emergency pathways; do not wait for this educational report.');
+    if(d.state==='compromise')safety.push('The child is reported as clinically unwell / compromised. Escalate immediately through local pediatric emergency pathways; do not wait for this educational report.');
     if(d.symptoms.includes('exertional-syncope')||d.symptoms.includes('exertional-chest'))safety.push('Exertional syncope or exertional chest pain is a cardiac red flag, even if the ECG appears normal.');
-    if(d.symptoms.includes('syncope')&&d.context.some(x=>x==='family-sudden'||x==='family-arrhythmia'))safety.push('Syncope with a family history of premature sudden death / inherited arrhythmia requires senior and paediatric cardiology assessment.');
+    if(d.symptoms.includes('syncope')&&d.context.some(x=>x==='family-sudden'||x==='family-arrhythmia'))safety.push('Syncope with a family history of premature sudden death / inherited arrhythmia requires senior and pediatric cardiology assessment.');
     if(d.context.includes('family-sudden')||d.context.includes('family-arrhythmia'))safety.push('Family history of premature sudden death or inherited arrhythmia is a red flag; a normal ECG does not exclude inherited disease.');
     if(d.special==='brugada1'||d.special==='brugada2')safety.push('Suspected Brugada-pattern ECG should be reviewed by an experienced clinician; fever and medications may be relevant in susceptible patients.');
     if(d.special==='wpw'&&d.symptoms.includes('syncope'))safety.push('Pre-excitation with syncope / palpitations requires prompt specialist assessment.');
@@ -613,13 +610,13 @@ import { evaluatePaediatricECGPatterns } from './paediatric-ecg-expert-engine.js
     // ---- Independent review (28 Nov 2026): absolute rate red flags and atrial / ventricular consistency ----
     const rateMismatch=d.atrialRate!=null&&d.hr!=null&&d.hr>0&&d.atrialRateSource!=='1:1 P–QRS conduction; equal ventricular rate'&&Math.abs(d.atrialRate-d.hr)/d.hr>0.10;
     if(d.hr!=null&&d.hr>0&&d.hr<60){
-      obs.push('Ventricular rate '+d.hr+' bpm is below 60 bpm. A rate this slow is abnormal at any paediatric age, whatever the sleep or activity state.');
+      obs.push('Ventricular rate '+d.hr+' bpm is below 60 bpm. A rate this slow is abnormal at any pediatric age, whatever the sleep or activity state.');
       safety.push('Ventricular rate below 60 bpm: confirm the count and the recording, check for a pulse and signs of poor perfusion, and follow the current PALS bradycardia pathway. Do not accept “sinus bradycardia” as the explanation until AV conduction, rhythm and clinical state have been reviewed.');
     }
     if(rateMismatch&&d.atrialRate>d.hr){
       const ratio=Math.round(d.atrialRate/d.hr*2)/2;
       obs.push('Atrial rate ('+d.atrialRate+' bpm) is clearly faster than ventricular rate ('+d.hr+' bpm): A:V ratio about '+ratio+':1.');
-      safety.push('Atrial activity clearly exceeds ventricular activity: AV block, AV dissociation or an atrial tachyarrhythmia with block must be excluded. Urgent senior / paediatric cardiology review is needed; confirm on a longer rhythm strip.');
+      safety.push('Atrial activity clearly exceeds ventricular activity: AV block, AV dissociation or an atrial tachyarrhythmia with block must be excluded. Urgent senior / pediatric cardiology review is needed; confirm on a longer rhythm strip.');
       if(!['dissociation','complete','twoone','highgrade','atrial-more','variable'].includes(d.av)){
         rhythmCandidates.push(['Atrial rate exceeds ventricular rate — AV block or dissociation must be excluded','The measured atrial rate is more than 10% faster than the ventricular rate, so not every atrial impulse reaches the ventricles. Establish whether any P waves conduct, whether PR is fixed or variable, and whether the QRS is an escape rhythm.']);
         differentials.push('Second-degree or high-grade AV block.','Complete AV block with an escape rhythm.','Atrial flutter or atrial tachycardia with block.');
@@ -652,7 +649,7 @@ import { evaluatePaediatricECGPatterns } from './paediatric-ecg-expert-engine.js
       obs.push('Technical pattern flag: P, QRS and T are all reported negative in Lead I. Consider possible limb-lead reversal or dextrocardia; verify aVR, precordial R-wave progression and electrode placement on the original tracing.');
       missing.push('Confirm limb-lead placement and inspect precordial R-wave progression before interpreting axis or morphology.');
     }
-    if(d.c20Family==='yes'||d.familyRiskStatus==='yes')safety.push('Syncope or relevant family history is reported in Core+. A normal single ECG does not exclude inherited arrhythmia; obtain senior / paediatric cardiology review.');
+    if(d.c20Family==='yes'||d.familyRiskStatus==='yes')safety.push('Syncope or relevant family history is reported in Core+. A normal single ECG does not exclude inherited arrhythmia; obtain senior / pediatric cardiology review.');
     if(d.c20Electrolytes==='abnormal')obs.push('An electrolyte abnormality is reported in Core+; correlate the specific measured electrolyte with the tracing rather than inferring which electrolyte is abnormal.');
     if(d.c20Medication==='yes')obs.push('Relevant medication exposure is reported in Core+; identify the exact drug and review its rate, conduction and QT effects.');
     if(d.c20Surgery==='yes'&&!obs.some(x=>x.includes('Previous cardiac surgery')))obs.push('Previous cardiac surgery is reported in Core+; compare the current tracing with the postoperative baseline.');

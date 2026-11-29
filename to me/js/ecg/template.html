@@ -262,10 +262,6 @@
 </section>
 <section id="panel-leads" role="tabpanel" aria-labelledby="tab-leads" hidden>
 <section class="ecg-foundation-lab" aria-label="12-lead ECG and recording foundation laboratory">
-<div class="ecg-foundation-heading">
-  <div><p class="ecg-kicker">03 / ECG FOUNDATIONS LAB</p><h2>From chest anatomy to the ECG paper</h2><p>Explore the shared 3D thorax, place the ten electrodes, select each of the twelve leads, then change recording speed and calibration before practising heart-rate calculation.</p></div>
-  <span class="ecg-foundation-badge">INTERACTIVE TEACHING LAB</span>
-</div>
 
 <div class="ecg-foundation-grid">
   <article class="ecg-foundation-card">
@@ -320,7 +316,7 @@
       <output id="ecg-change-axis-value">+60°</output>
       <p id="ecg-change-axis-quadrant" class="ecg-change-axis-quadrant">Quadrant I</p>
 <p id="ecg-change-axis-classification" class="ecg-change-axis-quadrant">Normal adult QRS axis (−30° to +90° to +90ط¢°)</p>
-      <p class="ecg-change-axis-note">The vector display teaches frontal-plane polarity. The age selector below applies the separate paediatric reference range to the selected mean QRS axis.</p>
+      <p class="ecg-change-axis-note">The vector display teaches frontal-plane polarity. The age selector below applies the separate pediatric reference range to the selected mean QRS axis.</p>
       <div class="ecg-pediatric-axis-profile" data-content-tier="shared">
         <label for="ecg-axis-age">Patient age group</label>
         <select id="ecg-axis-age" aria-label="Select patient age group for QRS axis interpretation"></select>
@@ -429,24 +425,15 @@
 </section>
 <div class="ecg-measurement-lab" data-content-tier="shared">
     <header class="measurement-heading">
-      <div>
-        <p class="ecg-kicker">PRACTICAL ECG SKILLS</p>
-        <h2>ECG Measurement Lab</h2>
-        <p>Read the ECG strip, count the grid squares yourself, convert them into time or voltage, and calculate the heart rate when asked. Enter your numbers and let the programme check your working.</p>
-      </div>
-      <span id="measurement-phase-tag" class="measurement-phase-tag">MANUAL CALCULATION PRACTICE</span>
+      <h2>ECG Measurement Lab</h2>
+      <span id="measurement-phase-tag" class="measurement-phase-tag" hidden>MANUAL CALCULATION PRACTICE</span>
     </header>
-    <div class="measurement-steps" aria-label="How to use this practice">
-      <article><strong>01 / IDENTIFY</strong><span>Find the two landmarks or the baseline and peak named in the task.</span></article>
-      <article><strong>02 / MEASURE & COUNT</strong><span>Count the small squares or measure the vertical displacement on the ECG paper.</span></article>
-      <article><strong>03 / SEE CONVERSION & REVIEW</strong><span>The app shows the calculated ms, bpm or mV beneath your measurement. Review the full worked solution at the end.</span></article>
-    </div>
     <section class="measurement-challenge-selector" aria-labelledby="measurement-challenge-heading" data-content-tier="supplementary">
       <div class="measurement-challenge-heading">
         <div><p class="ecg-kicker">CLINICAL CASE BANK</p><h3 id="measurement-challenge-heading">Choose your challenge type</h3><p>Choose a focused bank or mix normal and abnormal clinical ECG cases. The diagnosis stays hidden until you submit your interpretation.</p></div>
         <label for="measurement-age-group">Patient age group
-          <select id="measurement-age-group"><option value="adult" selected>Adult</option><option value="paediatric">Paediatric</option></select>
-          <small class="measurement-bank-count">Adult bank: 19 cases · Paediatric bank: 24 cases</small>
+          <select id="measurement-age-group"><option value="adult" selected>Adult</option><option value="paediatric">Pediatric</option></select>
+          <small class="measurement-bank-count">Adult bank: 19 cases · Pediatric bank: 24 cases</small>
         </label>
       </div>
       <div class="measurement-mode-cards" role="group" aria-label="Challenge type">
@@ -584,39 +571,34 @@
         </div>
         <p id="measurement-feedback" role="status" aria-live="polite"></p>
         <div id="measurement-solution" hidden></div>
-        <p id="measurement-stats" class="measurement-stats">Challenges checked: 0 · Accurate: 0</p>
+        <p id="measurement-stats" class="measurement-stats" hidden>Challenges checked: 0 · Accurate: 0</p>
       </aside>
     </div>
     <div class="measurement-calibration-note">
-      <p><strong>Time calculation:</strong> interval (ms) = horizontal small squares × time per square. At 25 mm/s, one small square is 40 ms; at 50 mm/s, it is 20 ms. The calculated value appears beneath the square-count field; do not enter it twice.</p>
+      <p class="measurement-time-help"><span class="measurement-time-tooltip" role="note" tabindex="0" aria-label="Time calculation information" title="Interval (ms) = horizontal small squares × time per square. At 25 mm/s: 40 ms per square. At 50 mm/s: 20 ms per square.">ⓘ</span></p>
       <p><strong>Heart-rate calculation:</strong> for a regular rhythm, heart rate (bpm) = 60,000 &divide; RR interval (ms). Use the RR value you calculated.</p>
       <p><strong>Voltage calculation:</strong> amplitude (mV) = vertical height (mm) &divide; gain (mm/mV). At 10 mm/mV, 10 mm = 1 mV.</p>
     </div>
     <p class="measurement-clinical-note"><strong>Clinical measurement note:</strong> routine interval reporting should consider the earliest waveform onset and latest offset across time-aligned leads when available. For QT, choose a lead with a clearly visible T-wave end (often II or V5) and use a consistent method when comparing serial ECGs. This lab uses selected-lead drills to teach manual measurement; the 12-lead view is provided for lead comparison.</p>
-    <p class="measurement-disclaimer">The ECGs are synthetic educational examples, not patient recordings or diagnostic tracings. The morphology is simplified and does not reproduce every normal variant. Adult and paediatric reference limits differ; paediatric interpretation must use age-appropriate references.</p>
+    <p class="measurement-disclaimer">The ECGs are synthetic educational examples, not patient recordings or diagnostic tracings. The morphology is simplified and does not reproduce every normal variant. Adult and pediatric reference limits differ; pediatric interpretation must use age-appropriate references.</p>
   </div>
 </section>
 
 <section id="panel-interpretation" role="tabpanel" aria-labelledby="tab-interpretation" hidden>
   <header class="interpretation-heading">
-    <p class="ecg-kicker">ELECTROCARDIOGRAPHY / ECG INTERPRETATION</p>
     <h2>Interpret the complete ECG</h2>
-    <p>Move from waveform changes and rhythm recognition to clinical cases, pacing patterns and age-specific paediatric interpretation.</p>
   </header>
   <nav class="interpretation-tabs" role="tablist" aria-label="ECG interpretation topics">
 <button type="button" id="interpretation-tab-changes" class="interpretation-tab" role="tab" aria-controls="panel-changes" aria-selected="false" tabindex="-1" data-interpretation-tab="changes">ECG Changes</button>
 <button type="button" id="interpretation-tab-rhythm" class="interpretation-tab" role="tab" aria-controls="panel-rhythms" aria-selected="true" tabindex="0" data-interpretation-tab="rhythm">Rhythm Library</button>
-<button type="button" id="interpretation-tab-paediatric" class="interpretation-tab" role="tab" aria-controls="panel-paediatric" aria-selected="false" tabindex="-1" data-interpretation-tab="paediatric">Paediatric ECG Interpreter</button>
+<button type="button" id="interpretation-tab-paediatric" class="interpretation-tab" role="tab" aria-controls="panel-paediatric" aria-selected="false" tabindex="-1" data-interpretation-tab="paediatric">Pediatric ECG Interpreter</button>
 
 <button type="button" id="interpretation-tab-cases" class="interpretation-tab" role="tab" aria-controls="panel-interpretation-cases" aria-selected="false" tabindex="-1" data-interpretation-tab="cases">Clinical Cases</button>
 <button type="button" id="interpretation-tab-pacemaker" class="interpretation-tab" role="tab" aria-controls="panel-interpretation-pacemaker" aria-selected="false" tabindex="-1" data-interpretation-tab="pacemaker" data-content-tier="supplementary">Pacemaker ECG</button>
 </nav>
   <section id="panel-changes" class="interpretation-subpanel" role="tabpanel" aria-labelledby="interpretation-tab-changes" data-content-tier="college" hidden>
 <div class="ecg-changes-lab">
-  <header class="ecg-changes-heading">
-    <div><p class="ecg-changes-kicker">ELECTROCARDIOGRAPHY / ELECTRICAL CHANGES</p><h2>ECG Changes Lab</h2><p>Connect the physiology to the waveform. Choose a component, compare a normal reference with a teaching pattern, then answer a short interpretation question.</p></div>
-    <span class="ecg-changes-status" id="ecg-change-active-lead">Lead II · synced with 12-lead ECG</span>
-  </header>
+  <span class="ecg-changes-status" id="ecg-change-active-lead" aria-live="polite" hidden>Lead II · synced with 12-lead ECG</span>
     <nav id="ecg-change-part-list" class="ecg-change-part-list" aria-label="Choose an ECG component"></nav>
   <div class="ecg-changes-controls">
     <label>Selected lead
@@ -664,7 +646,7 @@
 <section id="hypertrophy-assessment-lab" class="hypertrophy-assessment-lab" aria-labelledby="hypertrophy-assessment-title">
   <header class="hv-section-head">
     <div>
-      <span class="learning-overline">PAEDIATRIC ECG / CHAMBER ASSESSMENT</span>
+      <span class="learning-overline">PEDIATRIC ECG / CHAMBER ASSESSMENT</span>
       <h3 id="hypertrophy-assessment-title">Ventricular hypertrophy — multi-feature assessment</h3>
       <p>Assess axis, age-adjusted voltages, R/S relationships, Q waves and repolarisation together. The lecture's descriptive clues are shown separately from the RCH reference tables.</p>
     </div>
@@ -689,7 +671,6 @@
     <div id="hypertrophy-case-options" class="hv-case-options" role="group" aria-label="Choose the most likely ECG pattern"></div>
     <div id="hypertrophy-case-feedback" class="hv-case-feedback" role="status" aria-live="polite"></div>
   </section>
-  <p class="hv-source-note"><strong>Interpretation safeguard:</strong> mildly elevated precordial voltages are common in healthy children. Voltage tables describe population reference limits, not definitive diagnostic cut-offs. Confirm calibration (10 mm/mV), lead placement and age; integrate multiple ECG features with symptoms, examination and echocardiography when clinically indicated. <a href="https://www.rch.org.au/clinicalguide/guideline_index/Basic_paediatric_ECG_interpretation/" target="_blank" rel="noopener">Royal Children's Hospital Melbourne — Basic paediatric ECG interpretation (age-specific QRS axis, voltage and hypertrophy patterns)</a></p>
 </section>
 </section>
   <section id="panel-rhythms" class="interpretation-subpanel" role="tabpanel" aria-labelledby="interpretation-tab-rhythm" hidden>
@@ -711,7 +692,7 @@
     
     <section class="interpretation-case-group interpretation-measurement-cases" data-content-tier="supplementary">
       <h3>Measurement-based ECG challenges</h3>
-      <p>Adult and paediatric cases with a two-stage workflow: measure the ECG first, then submit the clinical interpretation. All 43 adult and paediatric cases remain connected to the measurement engine so their calculations and answer checking stay intact.</p>
+      <p>Adult and pediatric cases with a two-stage workflow: measure the ECG first, then submit the clinical interpretation. All 43 adult and pediatric cases remain connected to the measurement engine so their calculations and answer checking stay intact.</p>
       <button type="button" class="ecg-primer-link" data-tab-jump="measurement">Open measurement-based clinical challenges</button>
     </section>
   </div>
@@ -724,16 +705,14 @@
       <div>
         <p class="ecg-kicker">CARDIOLOGY / REFERENCE &amp; ACTIVE RECALL</p>
         <h2>ECG Knowledge &amp; Review</h2>
-        <p>Build the language of ECG interpretation first. Open a topic, study each term, then use the questions below to check your understanding.</p>
       </div>
       <span id="knowledge-glossary-count" class="knowledge-core-count">Loading terms</span>
     </header>
     <section class="ecg-course-map" aria-labelledby="ecg-course-map-title">
       <div class="ecg-course-map-head">
         <div>
-          <p class="ecg-kicker">UNIVERSITY OF TRIPOLI / ECG 5TH YEAR 2026</p>
           <h3 id="ecg-course-map-title">University Course Map</h3>
-          <p>Find each part of the college lecture in this ECG library. Coverage refers to topic presence; it does not mean every clinical skill has been mastered.</p>
+          <p>Map the 2026 lecture topics to sections in this ECG library.</p>
         </div>
         <label class="ecg-course-scope-control" for="ecg-course-scope">Content view
           <select id="ecg-course-scope">
@@ -742,9 +721,9 @@
           </select>
         </label>
       </div>
-      <p id="ecg-course-scope-note" class="ecg-course-scope-note" aria-live="polite">The full ECG library is available. Select the college syllabus to focus the glossary, active-recall questions and rhythm topics that have a direct 2026 lecture source.</p>
+      <p id="ecg-course-scope-note" class="ecg-course-scope-note" aria-live="polite" hidden>The full ECG library is available. Select the college syllabus to focus the glossary, active-recall questions and rhythm topics that have a direct 2026 lecture source.</p>
       <details class="ecg-course-map-details">
-        <summary>View the 2026 lecture mapped to SHBACE sections</summary>
+        <summary>View the 2026 course map</summary>
         <div class="ecg-course-map-table-wrap">
           <table class="ecg-course-map-table">
             <thead><tr><th>PDF pages</th><th>Lecture content</th><th>ECG location</th><th>Coverage</th><th></th></tr></thead>
@@ -775,7 +754,7 @@
       <p class="glossary-disclaimer">Educational reference only. ECG findings in children must be interpreted using age-appropriate reference ranges and considered alongside heart rate, lead placement, calibration and clinical context.</p>
     </section>
       <section id="knowledge-pediatric-ecg" class="knowledge-pediatric-section" aria-labelledby="knowledge-pediatric-title" data-content-tier="shared">
-    <header class="knowledge-pediatric-heading"><p class="ecg-kicker">PEDIATRIC ECG / REFERENCE &amp; APPLICATION</p><h2 id="knowledge-pediatric-title">Pediatric ECG Reference &amp; Clinical Practice</h2><p>Age-specific reference values, a systematic reading sequence, ECG pattern recognition, pediatric clinical cases and normal variants are collected here. The live age profile remains in Cardiac Conduction &amp; ECG Intervals and continues to control the ECG model.</p></header>
+    <header class="knowledge-pediatric-heading"><h2 id="knowledge-pediatric-title">Pediatric ECG Reference &amp; Clinical Practice</h2></header>
   <section id="pediatric-study-panel" class="pediatric-study-panel">
   <div class="ped-study-heading"><div><p class="ecg-kicker">PRACTICAL APPLICATION</p><h2>Read the child’s ECG in clinical context</h2><p>Use age-specific reference values, follow a repeatable reading sequence, and connect ECG patterns to pediatric presentations. This material stays within the same Electrocardiography workspace.</p></div><span class="ped-study-source">AGE-SPECIFIC LEARNING</span></div>
   <div class="ped-study-columns">

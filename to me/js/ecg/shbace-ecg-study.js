@@ -231,15 +231,7 @@ function mountElectrodeGame(root) {
   });
   update();
 }
-function mountTraceComparison(root) {
-  const paper = $('.measurement-strip-card', root);
-  if (!paper || $('.shb-compare-traces', root)) return;
-  const compare = document.createElement('details');
-  compare.className = 'shb-compare-traces';
-  compare.innerHTML = '<summary>Compare ECG patterns</summary><div class="shb-compare-row"><span class="shb-compare-label">Reference</span><svg viewBox="0 0 720 140" role="img" aria-label="Reference teaching waveform"><defs><pattern id="shb-grid-a" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e4aeb4" stroke-width=".65"/></pattern><pattern id="shb-grid-b" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="url(#shb-grid-a)"/><path d="M50 0H0V50" fill="none" stroke="#cf8490" stroke-width="1"/></pattern></defs><rect width="720" height="140" fill="#fffaf7"/><rect width="720" height="140" fill="url(#shb-grid-b)"/><path d="M12 75h76l7-4 8 4h36l6-9 6 9h6l5-51 7 68 8-17h37l8-4 10 4h33l6-10 7 10h6l5-51 7 69 8-18h41l8-4 10 4h28l7-9 7 9h6l5-50 7 68 8-18h48l8-5 9 5h34l7-10 7 10h6l6-49 7 66 8-17h71" fill="none" stroke="#147e92" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="shb-compare-row"><span class="shb-compare-label">ST segment shifted</span><svg viewBox="0 0 720 140" role="img" aria-label="Synthetic teaching waveform with an elevated ST segment"><defs><pattern id="shb-grid-c" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e4aeb4" stroke-width=".65"/></pattern><pattern id="shb-grid-d" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="url(#shb-grid-c)"/><path d="M50 0H0V50" fill="none" stroke="#cf8490" stroke-width="1"/></pattern></defs><rect width="720" height="140" fill="#fffaf7"/><rect width="720" height="140" fill="url(#shb-grid-d)"/><rect x="140" y="58" width="55" height="18" fill="#f0b84b" opacity=".22"/><path d="M12 75h76l7-4 8 4h36l6-9 6 9h6l5-51 7 64 8-25h37l8-4 10 4h33l6-10 7 10h6l5-51 7 63 8-25h41l8-4 10 4h28l7-9 7 9h6l5-50 7 62 8-25h48l8-5 9 5h34l7-10 7 10h6l6-49 7 60 8-24h71" fill="none" stroke="#147e92" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div><p class="shb-compare-note">A visual comparison of synthetic teaching examples; use the measurement tools on the full tracing.</p>';
-  paper.after(compare);
-}
-function prepare(root) {
+function mountTraceComparison() {} function prepare(root) {
   const read = new Set(readJson(READ_KEY, []));
   $$('.cell-ap-module', root).forEach(detail => {
     const panel = detail.closest('[role="tabpanel"]') || detail.parentElement;

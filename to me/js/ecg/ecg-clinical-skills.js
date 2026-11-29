@@ -19,9 +19,15 @@
     const details=el('details','ecg-advanced-module');
     details.id=id;
     const summary=el('summary','ecg-advanced-summary');
-    summary.append(el('span','ecg-advanced-kicker',kicker),el('strong','',title),el('span','ecg-advanced-open','Open module'));
+    const icon=el('span','ecg-advanced-icon');
+    icon.setAttribute('aria-hidden','true');
+    icon.innerHTML='<svg viewBox="0 0 24 24" focusable="false"><path d="M4 12h4l2-5 4 10 2-5h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const copy=el('span','ecg-advanced-summary-copy');
+    copy.append(el('strong','',title),el('span','ecg-advanced-summary-description',description));
+    const chevron=el('span','ecg-advanced-chevron','›');
+    chevron.setAttribute('aria-hidden','true');
+    summary.append(icon,copy,chevron);
     const body=el('div','ecg-advanced-body');
-    appendText(body,'p','ecg-advanced-intro',description);
     details.append(summary,body);
     panel.append(details);
     return body;

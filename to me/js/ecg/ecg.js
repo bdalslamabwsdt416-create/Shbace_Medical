@@ -518,7 +518,7 @@ function renderAxisExplorer(){
   else if(norm< -30&&norm>=-90)classification='Left axis deviation (adult convention)';
   else if(norm>90&&norm<=180)classification='Right axis deviation (adult convention)';
   const axisClass=$('#ecg-change-axis-classification');
-  if(axisClass)axisClass.textContent=classification+' · paediatric values require age-specific limits';
+  if(axisClass)axisClass.textContent=classification+' · pediatric values require age-specific limits';
 }
 $('#ecg-change-axis-angle')?.addEventListener('input',renderAxisExplorer);
 renderAxisExplorer();

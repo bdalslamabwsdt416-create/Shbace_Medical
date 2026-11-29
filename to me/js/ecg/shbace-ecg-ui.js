@@ -238,6 +238,92 @@ body.shb-heart-fullscreen-open{overflow:hidden!important}
  #shbEcgOriginalRoot .ecg-main table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
  #shbEcgOriginalRoot .ecg-main :is(input,select,textarea){max-width:100%;min-width:0}
 }
+
+/* SHBACE ECG design system: readable type, flat teaching sections, consistent controls. */
+#shbEcgOriginalRoot{--shb-page:#0a1626;--shb-surface:#12233a;--shb-surface-raised:#172c46;--shb-text:#e6f0fa;--shb-text-strong:#f4f8fc;--shb-muted:#b8ccdf;--shb-line:rgba(139,170,198,.28);--shb-accent:#62b7e8;--shb-accent-fill:#176cb4;--shb-accent-contrast:#fff;--shb-soft:rgba(71,137,186,.12)}
+#shbEcgOriginalRoot .ecg-main{box-sizing:border-box;width:100%;max-width:100%;min-width:0;padding:24px 16px 36px!important;color:var(--shb-text)!important;font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+#shbEcgOriginalRoot .ecg-main :not(svg):not(svg *){font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+#shbEcgOriginalRoot .ecg-main :is(h1,h2,h3,h4,h5){color:var(--shb-text-strong)!important;line-height:1.25!important;letter-spacing:normal!important}
+#shbEcgOriginalRoot .ecg-main h1{font-size:clamp(26px,6vw,34px)!important}
+#shbEcgOriginalRoot .ecg-main h2{font-size:clamp(22px,5vw,27px)!important}
+#shbEcgOriginalRoot .ecg-main h3{font-size:19px!important}
+#shbEcgOriginalRoot .ecg-main :is(p,li){font-size:16px;line-height:1.6!important;overflow-wrap:anywhere}
+#shbEcgOriginalRoot .ecg-main :is(.ecg-kicker,.ecg-changes-kicker,.rhythm-eyebrow,.learning-overline,.pedi-overline,.ecg-advanced-kicker){font-size:12px!important;line-height:1.35!important;letter-spacing:.08em!important;color:var(--shb-accent)!important}
+#shbEcgOriginalRoot .ecg-main :is(p,li,label,summary,button,select,input,textarea,td,th){min-width:0}
+#shbEcgOriginalRoot .ecg-main :is(.ecg-heading,.interpretation-heading,.knowledge-core-heading,.knowledge-pediatric-heading,.measurement-heading,.ecg-changes-heading,.rhythm-learning-heading,.ecg-course-map-head,.ped-study-heading){background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding-inline:0!important;margin-bottom:20px}
+#shbEcgOriginalRoot .ecg-main :is(.knowledge-core-heading,.knowledge-pediatric-heading,.measurement-heading,.interpretation-heading){padding-block:0!important}
+#shbEcgOriginalRoot .ecg-main :is(.ecg-course-map,.rhythm-info,.rhythm-library-detail,.ecg-explanation,.ecg-change-explanation,.ecg-change-quiz,.measurement-calibration-note,.measurement-clinical-note,.ecg-source-note,.hv-source-note,.clinical-pattern-detail,.pedi-reference-strip,.pedi-study-heading,.cell-ap-phase-detail){background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:var(--shb-text)!important}
+#shbEcgOriginalRoot .ecg-main :is(.ecg-explanation,.ecg-change-explanation,.cell-ap-phase-detail,.clinical-pattern-detail){padding:16px 0!important;margin-top:12px!important;border-top:1px solid var(--shb-line)!important}
+#shbEcgOriginalRoot .ecg-main :is(.measurement-calibration-note>p,.measurement-clinical-note,.ecg-source-note,.hv-source-note,.pedi-source-note,.ecg-example-note){border:0!important;border-left:2px solid var(--shb-accent)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:8px 0 8px 12px!important;color:var(--shb-muted)!important}
+#shbEcgOriginalRoot .ecg-main .ecg-advanced-module{background:transparent!important;border:0!important;border-bottom:1px solid var(--shb-line)!important;border-radius:0!important;box-shadow:none!important;overflow:visible}
+#shbEcgOriginalRoot .ecg-main .ecg-advanced-summary{display:grid!important;grid-template-columns:36px minmax(0,1fr) 22px!important;gap:12px!important;align-items:center!important;padding:16px 0!important;color:var(--shb-text-strong)!important;list-style:none}
+#shbEcgOriginalRoot .ecg-main .ecg-advanced-summary::-webkit-details-marker{display:none}
+#shbEcgOriginalRoot .ecg-main .ecg-advanced-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--shb-soft);color:var(--shb-accent)}
+#shbEcgOriginalRoot .ecg-main .ecg-advanced-icon svg{width:21px;height:21px}
+#shbEcgOriginalRoot .ecg-main .ecg-advanced-summary-copy{display:grid;gap:3px;min-width:0}
+#shbEcgOriginalRoot .ecg-main .ecg-advanced-summary-copy strong{font-size:16px;line-height:1.35}
+#shbEcgOriginalRoot .ecg-main .ecg-advanced-summary-description{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;color:var(--shb-muted);font-size:14px;line-height:1.45}
+#shbEcgOriginalRoot .ecg-main .ecg-advanced-kicker,#shbEcgOriginalRoot .ecg-main .ecg-advanced-open{display:none!important}
+#shbEcgOriginalRoot .ecg-main .ecg-advanced-chevron{color:var(--shb-accent);font-size:27px;line-height:1;text-align:center}
+#shbEcgOriginalRoot .ecg-main .ecg-advanced-body{padding:10px 0 18px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#shbEcgOriginalRoot .ecg-main :is(button,[role=tab]){box-sizing:border-box;min-height:42px;padding:9px 15px;border:1px solid var(--shb-line)!important;border-radius:12px;background:var(--shb-surface)!important;color:var(--shb-text-strong)!important;font-size:15px!important;font-weight:600;line-height:1.3;box-shadow:none!important}
+#shbEcgOriginalRoot .ecg-main :is(button.primary,[type=submit],.primary){background:linear-gradient(135deg,#237fbd,#145c9a)!important;border-color:#328ac5!important;color:#fff!important}
+#shbEcgOriginalRoot .ecg-main :is(button,[role=tab]):is([aria-pressed=true],[aria-selected=true],.active,.selected){background:var(--shb-accent-fill)!important;border-color:var(--shb-accent-fill)!important;color:var(--shb-accent-contrast)!important}
+#shbEcgOriginalRoot .ecg-main :is(.ecg-change-part-list,.interpretation-tabs,.pedi-mode-switch,.pedi-guide-methods,.cell-ap-phase-tabs,.measurement-mode-cards,[role=group]){display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+#shbEcgOriginalRoot .ecg-main :is(.ecg-change-part-list,.pedi-mode-switch,.pedi-guide-methods,.cell-ap-phase-tabs) button{flex:1 1 auto;min-width:max-content;border-radius:999px!important}
+#shbEcgOriginalRoot .ecg-main .ecg-change-part-list{margin-block:8px 16px}
+#shbEcgOriginalRoot .ecg-main .measurement-mode-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#shbEcgOriginalRoot .ecg-main .measurement-mode-card{display:grid;gap:8px;min-width:0;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#shbEcgOriginalRoot .ecg-main .measurement-mode-select{display:grid;width:100%;height:100%;min-height:84px;align-content:center;justify-items:start;gap:5px;padding:14px 16px!important;text-align:left;border-radius:14px!important;background:var(--shb-surface)!important}
+#shbEcgOriginalRoot .ecg-main .measurement-mode-select span{color:var(--shb-muted);font-size:14px;line-height:1.45}
+#shbEcgOriginalRoot .ecg-main :is(select,input,textarea){box-sizing:border-box;min-height:44px;max-width:100%;padding:10px 13px;border:1px solid var(--shb-line)!important;border-radius:12px!important;background-color:var(--shb-surface)!important;color:var(--shb-text-strong)!important;font-size:15px!important;box-shadow:none!important}
+#shbEcgOriginalRoot .ecg-main select{appearance:none!important;-webkit-appearance:none!important;padding-right:40px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24'%3E%3Cpath d='m7 10 5 5 5-5' fill='none' stroke='%237da8c7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 12px center!important}
+#shbEcgOriginalRoot .ecg-main select option{background:#12233a;color:#e6f0fa}
+#shbEcgOriginalRoot .ecg-main :is(.rhythm-rate,.measurement-result,.measurement-derived-output){display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0!important;border-top:1px solid var(--shb-line)!important;border-bottom:1px solid var(--shb-line)!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;color:var(--shb-muted)!important}
+#shbEcgOriginalRoot .ecg-main .rhythm-rate strong{color:var(--shb-text-strong)!important;font-size:26px!important;font-variant-numeric:tabular-nums}
+#shbEcgOriginalRoot .ecg-main .pediatric-reference-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+#shbEcgOriginalRoot .ecg-main .pediatric-reference-item{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;align-items:baseline;padding:14px 0!important;background:transparent!important;border:0!important;border-bottom:1px solid var(--shb-line)!important;border-radius:0!important;box-shadow:none!important}
+#shbEcgOriginalRoot .ecg-main .pediatric-reference-item>span{color:var(--shb-accent)!important;font-size:12px!important;font-weight:700;letter-spacing:.06em}
+#shbEcgOriginalRoot .ecg-main .pediatric-reference-item>strong{grid-column:2;grid-row:1/3;color:var(--shb-text-strong)!important;font-size:22px!important;font-variant-numeric:tabular-nums;text-align:right}
+#shbEcgOriginalRoot .ecg-main .pediatric-reference-item>small{grid-column:1;color:var(--shb-muted)!important;font-size:13px!important;line-height:1.45}
+#shbEcgOriginalRoot .ecg-main .measurement-time-help{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:0}
+#shbEcgOriginalRoot .ecg-main .measurement-time-tooltip{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--shb-line);border-radius:50%;color:var(--shb-accent);font-size:18px;font-weight:700;cursor:help}
+#shbEcgOriginalRoot .ecg-main :is(.pedi-field,.pedi-reference-strip,.ecg-course-map,.measurement-calibration-note,.measurement-clinical-note){padding-inline:0!important}
+#shbEcgOriginalRoot .ecg-main .pedi-field{background:transparent!important;border:0!important;border-bottom:1px solid var(--shb-line)!important;border-radius:0!important;box-shadow:none!important}
+#shbEcgOriginalRoot .ecg-main .pedi-hero{padding:0!important;margin:0 0 18px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#shbEcgOriginalRoot .ecg-main .pedi-hero-hint{margin-top:4px;color:var(--shb-muted)!important;font-size:14px!important}
+#shbEcgOriginalRoot .ecg-main :is(.ecg-course-map-details,.ped-study-tables,.pediatric-reference-details){background:transparent!important;border:0!important;border-top:1px solid var(--shb-line)!important;border-radius:0!important;box-shadow:none!important}
+#shbEcgOriginalRoot .ecg-main :is(.ecg-course-map-details>summary,.ped-study-tables>summary,.pediatric-reference-details>summary){display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:12px 0!important;background:transparent!important;border:0!important;color:var(--shb-accent)!important;font-size:15px!important;font-weight:650}
+#shbEcgOriginalRoot .ecg-main :is(.ecg-course-map-table-wrap,.ped-table-scroll){max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+:is(.phone.light,body.light) #shbEcgOriginalRoot{--shb-page:#f1f4f7;--shb-surface:#f9fbfc;--shb-surface-raised:#edf2f5;--shb-text:#26384a;--shb-text-strong:#172d42;--shb-muted:#52677b;--shb-line:#d6e0e8;--shb-accent:#236d9f;--shb-accent-fill:#1768a4;--shb-accent-contrast:#fff;--shb-soft:#e4eef5;color:var(--shb-text)!important}
+:is(.phone.light,body.light) #shbEcgOriginalRoot .ecg-main :is(p,li,label,summary,td,th,small,.measurement-mode-select span,.pediatric-reference-item small){color:var(--shb-text)!important}
+:is(.phone.light,body.light) #shbEcgOriginalRoot .ecg-main :is(h1,h2,h3,h4,h5,strong,.rhythm-rate strong,.pediatric-reference-item>strong){color:var(--shb-text-strong)!important}
+:is(.phone.light,body.light) #shbEcgOriginalRoot .ecg-main :is(.pedi-card,.ecg-foundation-card,.ecg-lead-detail,.measurement-task-card,.measurement-challenge-selector,.rhythm-library-detail,.ecx-case-display,.hv-study-card,.ped-case-item,.measurement-mode-select){background:#f8fafb!important;color:var(--shb-text)!important;border-color:#d6e0e8!important;box-shadow:0 4px 14px rgba(26,52,74,.045)!important}
+:is(.phone.light,body.light) #shbEcgOriginalRoot .ecg-main select option{background:#f9fbfc;color:#26384a}
+#shbEcgOriginalRoot :is(.heart-stage,.rhythm-heart-wrap,#ecg-thorax-view,.measurement-strip-card,.measurement-strip-scroll,.ecg-paper,.ecg-waveform){color:initial}
+@media(max-width:700px){
+ #shbEcgOriginalRoot .ecg-main{padding:18px 16px 28px!important}
+ #shbEcgOriginalRoot .ecg-main .measurement-mode-cards{grid-template-columns:minmax(0,1fr)}
+ #shbEcgOriginalRoot .ecg-main :is(.ecg-course-map-head,.measurement-challenge-heading,.ecg-axis-practice-head){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px}
+ #shbEcgOriginalRoot .ecg-main .ecg-changes-controls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+ #shbEcgOriginalRoot .ecg-main .ecg-changes-controls>label{grid-column:1/-1;display:grid;gap:6px}
+ #shbEcgOriginalRoot .ecg-main .ecg-changes-controls>button{width:100%}
+ #shbEcgOriginalRoot .ecg-main :is(.interpretation-tabs,.ecg-change-part-list){width:100%;gap:8px}
+ #shbEcgOriginalRoot .ecg-main .interpretation-tabs>[role=tab]{flex:1 1 calc(50% - 8px);min-width:0}
+ #shbEcgOriginalRoot .ecg-main .ecg-change-part-list>button{flex:1 1 calc(50% - 8px);min-width:0;white-space:normal}
+ #shbEcgOriginalRoot .ecg-main :is(table,.ped-table-scroll,.ecg-course-map-table-wrap){max-width:100%}
+ #shbEcgOriginalRoot .ecg-main :is(input,select,textarea){width:100%;max-width:100%}
+ #shbEcgOriginalRoot .ecg-main .pediatric-reference-item{grid-template-columns:minmax(0,1fr) auto}
+}
+
+
+/* Keep 3D teaching stages dark in light mode; keep their labels readable. */
+:is(.phone.light,body.light) #shbEcgOriginalRoot .ecg-main :is(.rhythm-visual,.heart-stage,.ecg-thorax-viewport,#ecg-thorax-view){color:#e6f0fa!important}
+:is(.phone.light,body.light) #shbEcgOriginalRoot .ecg-main :is(.rhythm-visual,.heart-stage,.ecg-thorax-viewport,#ecg-thorax-view) :is(p,li,label,summary,td,th,small,span,strong,b,button){color:#e6f0fa!important}
+:is(.phone.light,body.light) #shbEcgOriginalRoot .ecg-main .heart-node.active{color:#1e2a2b!important}
+:is(.phone.light,body.light) #shbEcgOriginalRoot .ecg-main .rhythm-labels button{color:#f4dfbf!important;background:#1b2b31!important}
+:is(.phone.light,body.light) #shbEcgOriginalRoot .ecg-main .rhythm-detail-note{color:#edf4fa!important;background:#17252be8!important}
+
 `;
 
 function fitPaper(card) {

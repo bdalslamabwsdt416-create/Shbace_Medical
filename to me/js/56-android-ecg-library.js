@@ -23,7 +23,7 @@
     {id:'rhythm',title:'Rhythm Library',note:'Rhythm patterns, mechanisms and embedded practice'},
     {id:'cases',title:'Clinical Cases',note:'Clinical interpretation and case-based reasoning'},
     {id:'pacemaker',title:'Pacemaker ECG',note:'Pacing patterns and ECG recognition'},
-    {id:'paediatric',title:'Pediatric ECG',note:'Paediatric interpretation and age-based references'}
+    {id:'paediatric',title:'Pediatric ECG Interpreter',note:'Pediatric interpretation and age-based references'}
   ];
   var state = null;
   var persistentRoot = null;
@@ -450,7 +450,7 @@
       await loadScriptModule('js/ecg/ecg-pediatric-paper-guide.js');
       await loadScriptModule('js/ecg/shbace-ecg-study.js?v=study-tools-progress-1');
       runtimeReady = true;
-      status.textContent = 'Original ECG learning engine is ready';
+      status.textContent = '';
       return true;
     })().catch(function (error) {
       runtimePromise = null;

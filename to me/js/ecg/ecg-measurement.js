@@ -797,7 +797,7 @@ if (root) {
     $('#measurement-gain-note').textContent=gain+' mm/mV · '+gain+' mm vertically = 1 mV';
     $('#measurement-stats').textContent='Cases attempted: '+checkedCount+' · Fully correct interpretations: '+accurateCount;
     $('#measurement-lead-note').textContent=(ageGroup==='paediatric'
-      ?'Paediatric 12-lead ECG · use age-specific rate, interval and axis reference values.'
+      ?'Pediatric 12-lead ECG · use age-specific rate, interval and axis reference values.'
       :'Adult 12-lead ECG · inspect the whole tracing and the continuous rhythm strip.')+' Long rhythm strip: '+rhythmLead+'.';
     $('#measurement-view-label').textContent='12-LEAD CLINICAL CASE · DIAGNOSIS HIDDEN UNTIL SUBMISSION';
     $('#measurement-check').textContent='Check measurements';
