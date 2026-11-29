@@ -2998,5 +2998,3 @@ export const ECG_GLOSSARY_GROUPS = [
             "content": "Determine whether the premature beats are PACs or PVCs by examining the P wave and QRS morphology. Describe the pattern and burden rather than treating bigeminy as a separate mechanism.",
             "kind": "interpretation"
           }
-
-[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]

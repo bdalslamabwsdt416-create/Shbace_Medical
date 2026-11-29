@@ -147,5 +147,3 @@ export function renderECGGlossary(root, countElement = null) {
 
 const standaloneRoot = $('#glossary-sections');
 if (standaloneRoot) renderECGGlossary(standaloneRoot, $('#glossary-count'));
-
-[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]
