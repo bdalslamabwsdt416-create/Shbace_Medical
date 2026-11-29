@@ -32,7 +32,7 @@
     {
       "path": "assets/ecg-cases/drill-af.jpg",
       "bytes": 60513,
-      "sha256": "75c517c861230e495a22b64838054ff2af8b54f4f6ee5fbc99ce850dcca49a3c5"
+      "sha256": "75c517c861230e495a22b64838054ff2af8b54f4fee5fbc99ce850dcca49a3c5"
     },
     {
       "path": "assets/ecg-cases/drill-av-block-1st.jpg",
@@ -72,7 +72,7 @@
     {
       "path": "assets/ecg-cases/drill-sinus-tachycardia.jpg",
       "bytes": 66963,
-      "sha256": "a07685e164deb7dbbebe5f103b066484e14e7d89d8864d36552532c5145ba52e2"
+      "sha256": "a07685e164deb7dbb5a3f103b066484e14e7d89d8864d36552532c5145ba52e2"
     },
     {
       "path": "assets/ecg-cases/drill-torsades.jpg",
@@ -87,7 +87,7 @@
     {
       "path": "assets/ecg-cases/drill-vt.jpg",
       "bytes": 71056,
-      "sha256": "eb4b9e81ff6f158bb284b343a2c534786bff02e5a5d221cc04a88531dd76632"
+      "sha256": "eb4b9e81ff6f158bbe284b343a2c534786bff02e5a5d221cc04a88531dd76632"
     },
     {
       "path": "assets/models/chunks/thorax.bin.part000",
