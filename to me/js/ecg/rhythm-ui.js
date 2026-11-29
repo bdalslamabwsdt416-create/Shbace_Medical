@@ -26,6 +26,3 @@ export function initRhythms(){
  window.addEventListener('pageshow',e=>{if(e.persisted&&active)heart?.resize();});
  return {setActive(value){active=value;if(value){load();heart?.resize();paint();}},setMode(mode){learning.setMode(mode);},getCasesPanel:learning.getCasesPanel};
 }
-
-
-[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]

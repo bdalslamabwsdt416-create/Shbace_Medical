@@ -82,5 +82,3 @@ setActive(active){this.active=Boolean(active);if(!this.active){cancelAnimationFr
  fail(error){if(this.disposed||this.failed)return;this.failed=true;this.loadController.abort();cancelAnimationFrame(this.frame);this.labels.innerHTML='';this.cb.onError(error);}
  dispose(){this.disposed=true;this.active=false;this.loadController.abort();cancelAnimationFrame(this.frame);this.observer?.disconnect();this.controls?.dispose();this.scene.traverse(o=>{o.geometry?.dispose();if(o.material){for(const m of Array.isArray(o.material)?o.material:[o.material])m.dispose();}});if(this.renderer){this.renderer.domElement.removeEventListener('webglcontextlost',this.contextLost);this.renderer.dispose();this.renderer.forceContextLoss();this.renderer.domElement.remove();}this.labels.innerHTML='';}
 }
-
-[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]

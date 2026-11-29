@@ -131,5 +131,3 @@ totalEmissiveRadiance+=colour*light*1.15;
  }
  dispose(){this.disposed=true;this.observer.disconnect();this.controls.dispose();this.scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose();});this.renderer.dispose();this.renderer.domElement.remove();this.layer.remove();}
 }
-
-[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]
