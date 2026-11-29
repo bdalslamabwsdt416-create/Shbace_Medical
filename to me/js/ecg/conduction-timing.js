@@ -1,3 +1,4 @@
+import './shbace-ecg-ui.js';
 // One shared educational clock for pathways, phase labels and ECG overlays.
 // His activation precedes QRS; Purkinje activity overlaps ventricular activation.
 import {timing} from './ecg-model.js?v=integrated-5';
