@@ -137,6 +137,26 @@
           "name": "updateStudyTimer",
           "capability": "study-timer-service",
           "purpose": "Update the native foreground study-timer service state."
+        },
+        {
+          "name": "getEcgFileSize",
+          "capability": "offline-ecg-read",
+          "purpose": "Return the verified size of one file in the installed complete ECG package."
+        },
+        {
+          "name": "getEcgPackState",
+          "capability": "offline-ecg-metadata",
+          "purpose": "Read the installed/download state of the single complete ECG package."
+        },
+        {
+          "name": "readEcgFileBase64Chunk",
+          "capability": "offline-ecg-read",
+          "purpose": "Read a bounded Base64 chunk from a verified file in the installed ECG package."
+        },
+        {
+          "name": "startEcgPackDownload",
+          "capability": "offline-ecg-download",
+          "purpose": "Start the single verified download and atomic installation of the complete ECG data and media package."
         }
       ]
     },
