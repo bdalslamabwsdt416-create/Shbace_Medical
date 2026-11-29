@@ -1,5 +1,5 @@
-import * as THREE from 'three';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import * as THREE from '../auscultation/heart/vendor/three.module.js';
+import {OrbitControls} from '../auscultation/heart/vendor/controls/OrbitControls.js';
 import {timing} from './ecg-model.js?v=integrated-5';
 import {CONDUCTION_COLORS as C,conductionWindows,pathwayProgress} from './conduction-timing.js?v=live-follow-4';
 const V=p=>new THREE.Vector3(...p);

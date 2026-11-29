@@ -1,5 +1,5 @@
-import * as THREE from 'three';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import * as THREE from '../auscultation/heart/vendor/three.module.js';
+import {OrbitControls} from '../auscultation/heart/vendor/controls/OrbitControls.js';
 import {LANDMARKS,VENTRICULAR_SITES,ventricularArrival,atrialOrigin} from './rhythm-activation.js?v=physiology-2';
 const V=p=>new THREE.Vector3(...p);
 const {sa:SA,av:AV,his:HIS,upperNode:UPPER,lowerNode:LOWER,accessoryVentricle:APV,accessoryAtrium:APA}=LANDMARKS;
@@ -17,7 +17,7 @@ export class RhythmHeart{
   this.renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();this.onError?.('The 3D view was interrupted. Reload to retry; the ECG remains available.');});
  }
  async load(){
-  const [m,b]=await Promise.all([fetch('assets/models/valve-heart.json'),fetch('assets/models/valve-heart.bin')]);if(!m.ok||!b.ok)throw Error('Heart anatomy unavailable');const meta=await m.json(),bytes=await b.arrayBuffer();if(bytes.byteLength!==meta.bytes)throw Error('Incomplete heart anatomy');if(this.disposed)return;
+  const [m,b]=await Promise.all([(window.__shbEcgFetch||fetch)('assets/models/valve-heart.json'),(window.__shbEcgFetch||fetch)('assets/models/valve-heart.bin')]);if(!m.ok||!b.ok)throw Error('Heart anatomy unavailable');const meta=await m.json(),bytes=await b.arrayBuffer();if(bytes.byteLength!==meta.bytes)throw Error('Incomplete heart anatomy');if(this.disposed)return;
   for(const part of meta.meshes){
    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(bytes,part.positionOffset,part.positionCount),3));g.setIndex(new THREE.BufferAttribute(new Uint32Array(bytes,part.indexOffset,part.indexCount),1));g.computeVertexNormals();
    const pos=g.getAttribute('position'),arrival=new Float32Array(pos.count);for(let i=0;i<pos.count;i++)arrival[i]=ventricularArrival([pos.getX(i),pos.getY(i),pos.getZ(i)]);g.setAttribute('activationTime',new THREE.BufferAttribute(arrival,1));

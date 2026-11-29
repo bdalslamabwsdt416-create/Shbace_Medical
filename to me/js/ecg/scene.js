@@ -1,6 +1,6 @@
 import {loadAnatomy} from './anatomy-loader.js?v=mobile-load-1';
-import * as THREE from 'three';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import * as THREE from '../auscultation/heart/vendor/three.module.js';
+import {OrbitControls} from '../auscultation/heart/vendor/controls/OrbitControls.js';
 import {POINTS} from './listening-points.js?v=lung-1';
 export {POINTS};
 export class ThoraxScene {

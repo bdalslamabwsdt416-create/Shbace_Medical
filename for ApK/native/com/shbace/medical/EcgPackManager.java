@@ -30,7 +30,7 @@ import java.util.concurrent.Executors;
 final class EcgPackManager {
     private static final String TAG = "ShbaceEcg";
     private static final String BASE_URL =
-            "https://raw.githubusercontent.com/bdalslamabwsdt416-create/Shbace_Medical/main/for%20ApK/android-content/ecg/";
+            "https://raw.githubusercontent.com/bdalslamabwsdt416-create/Shbace_Medical/feat/android-ecg-library-20261129/for%20ApK/android-content/ecg/";
     private static final long MAX_MANIFEST_BYTES = 2L * 1024L * 1024L;
     private static final long MAX_FILE_BYTES = 32L * 1024L * 1024L;
     private static final long MAX_TOTAL_BYTES = 128L * 1024L * 1024L;
