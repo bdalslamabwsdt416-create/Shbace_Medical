@@ -1,0 +1,187 @@
+/* SHBACE Medical — unified dark-blue ECG skin.
+   Keep Medara's clinical tools and anatomy intact; replace only the presentation layer. */
+.shb-ecg-root{
+  --paper:#081727;
+  --sheet:#0d2035;
+  --ink:#e7f2ff;
+  --muted:#9bb4cc;
+  --line:rgba(95,157,207,.25);
+  --accent:#248bea;
+  --stage:#081a2b;
+  --glossary-wine:#39b8ed;
+  --glossary-ink:#e7f2ff;
+  --glossary-muted:#9bb4cc;
+  --glossary-line:rgba(95,157,207,.25);
+  --glossary-paper:#081727;
+  --glossary-card:#0d2035;
+  --pedi-wine:#248bea;
+  --pedi-wine-dark:#155fa8;
+  --pedi-teal:#30b5d8;
+  --pedi-gold:#83c8ee;
+  --pedi-ink:#e7f2ff;
+  --pedi-muted:#9bb4cc;
+  --pedi-line:rgba(95,157,207,.25);
+  --pedi-paper:#081727;
+  color:#e7f2ff!important;
+  color-scheme:dark;
+  font-family:Inter,"Segoe UI",Arial,sans-serif!important;
+  background:linear-gradient(180deg,#061321 0%,#081727 54%,#06111d 100%)!important;
+}
+.shb-ecg-root .ecg-main{
+  width:100%;max-width:100%;margin:0;padding:0 0 18px;
+  color:#e7f2ff;background:transparent;
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+}
+.shb-ecg-root .ecg-main :is(h1,h2,h3,h4,h5,strong,summary){
+  color:#edf6ff;
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+}
+.shb-ecg-root .ecg-main :is(p,li,label,small){color:#a9bfd5}
+.shb-ecg-root .ecg-main :is(.ecg-kicker,.learning-overline,.cell-ap-overline,.pedi-overline,.pedi-step-kicker,.learning-kicker){
+  color:#62c5ef!important;
+}
+.shb-ecg-root .ecg-main :is(.ecg-course-map,.ecg-hr-primer,.pediatric-study-panel,.ped-study-card,
+  .ecg-foundation-card,.cell-ap-card,.cell-ap-primer,.cell-ap-module,.cell-ap-graph-card,
+  .cell-ap-phase-detail,.ecg-explanation,.ecg-controls,.sequence-panel,.knowledge-core-assessment,
+  .knowledge-core-assessment-body,.glossary-section,.glossary-term,.glossary-guide,.ecg-question,
+  .measurement-systematic-checklist,.measurement-derived-output,.measurement-calculation-panel,
+  .measurement-interpretation-panel,.measurement-task-card,.measurement-strip-card,
+  .ecg-change-trace-card,.ecg-change-explanation,.ecg-change-quiz,.ecg-change-axis-panel,
+  .interpretation-case-group,.hv-study-card,.ecg-study-card,.ecg-advanced-body,
+  .ped-case-item,.ped-pattern-card,.ped-calculation-card,.ped-study-tables){
+  background:linear-gradient(145deg,#0e2339 0%,#0a1a2b 100%)!important;
+  color:#e7f2ff!important;
+  border:1px solid rgba(82,157,211,.28)!important;
+  border-radius:13px;
+  box-shadow:0 10px 26px rgba(0,0,0,.19),inset 0 1px 0 rgba(144,204,244,.035);
+}
+.shb-ecg-root .ecg-main :is(.ecg-course-map,.ecg-hr-primer,.pediatric-study-panel,
+  .ped-study-card,.ecg-foundation-card,.cell-ap-primer,.knowledge-core-assessment,
+  .knowledge-core-assessment-body,.glossary-section,.glossary-guide,.ped-study-tables){
+  padding:15px;
+}
+.shb-ecg-root .ecg-main :is(.ecg-course-map-head h3,.ped-study-heading h3,.cell-ap-card h3,
+  .cell-ap-section-heading h3,.ecg-foundation-heading h2,.measurement-heading h2,
+  .ecg-changes-heading h2,.interpretation-heading h2){
+  color:#edf6ff!important;
+}
+.shb-ecg-root .ecg-main :is(.ecg-course-map-head>div>p:last-child,.ecg-course-scope-note,
+  .ecg-course-map-footnote,.ped-source-note,.ped-study-source,.cell-ap-intro,
+  .cell-ap-reading,.cell-ap-primer p,.ecg-hr-primer-grid p,.ecg-hr-primer-note,
+  .hr-case-meta,.hr-rate-category-question p,.measurement-disclaimer,
+  .measurement-calibration-note,.measurement-clinical-note,.ecg-change-trace-note,
+  .ecg-change-context-note,.ecg-change-detail p,.pedi-source-note){
+  color:#9bb4cc!important;
+}
+.shb-ecg-root .ecg-main :is(.ecg-course-scope-control,.ecg-course-map-details>summary,
+  .ecg-course-map-table th,.ecg-course-map-table td,.ped-source-footer,
+  .ped-study-tables summary,.ped-study-card summary,.measurement-systematic-checklist>summary){
+  color:#c6d9ea!important;
+}
+.shb-ecg-root .ecg-main :is(.ecg-course-map-table,.ecg-course-map-table-wrap,
+  .ecg-course-map-table th,.ecg-course-map-table td,.ped-study-tables table,
+  .ped-study-tables th,.ped-study-tables td){
+  background:#0b1d30!important;
+  color:#dceafa!important;
+  border-color:rgba(95,157,207,.22)!important;
+}
+.shb-ecg-root .ecg-main :is(.ecg-course-map-table th,.ped-study-tables th){
+  background:#132d47!important;color:#cce8fa!important;
+}
+.shb-ecg-root .ecg-main :is(.ecg-course-map-table td,.ped-study-tables td){color:#b8cde0!important}
+.shb-ecg-root .ecg-main :is(.ecg-course-map,.ecg-hr-primer,.ped-study-card,
+  .pediatric-study-panel,.cell-ap-card,.cell-ap-primer,.ecg-foundation-card,
+  .measurement-systematic-checklist,.measurement-derived-output,.hr-age-profile-control,
+  .hr-rate-category-question,.hr-ruler-control,.ecg-change-detail,.ecg-change-context-note){
+  border-color:rgba(95,157,207,.28)!important;
+}
+.shb-ecg-root .ecg-main :is(.pedi-hero,.pedi-result-hero,.pedi-interpreter-header){
+  background:radial-gradient(ellipse at 88% 5%,rgba(48,181,216,.24),transparent 42%),
+    linear-gradient(135deg,#12395d 0%,#0d2742 58%,#081a2b 100%)!important;
+  border:1px solid rgba(73,170,226,.32)!important;
+  border-radius:16px!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.24)!important;
+}
+.shb-ecg-root .pedi-interpreter{
+  --pedi-wine:#248bea;--pedi-wine-dark:#155fa8;--pedi-teal:#30b5d8;
+  --pedi-gold:#83c8ee;--pedi-ink:#e7f2ff;--pedi-muted:#9bb4cc;
+  --pedi-line:rgba(95,157,207,.25);--pedi-paper:#081727;
+  color:#e7f2ff!important;
+}
+.shb-ecg-root :is(.ecg-glossary-page,.glossary-main,.glossary-section,.glossary-term){
+  background:#081727!important;color:#e7f2ff!important;
+}
+.shb-ecg-root :is(.glossary-section,.glossary-term){
+  border-color:rgba(95,157,207,.26)!important;
+}
+.shb-ecg-root :is(.glossary-term-title,.glossary-section-heading,.glossary-field h4){
+  color:#eaf5ff!important;
+}
+.shb-ecg-root :is(.glossary-term-body,.glossary-field p,.glossary-intro,.glossary-disclaimer){
+  color:#a9bfd5!important;
+}
+.shb-ecg-root .ecg-main :is(.ecg-primer-link,.measurement-mode-new,.hr-new-button,
+  .primary-button,.pedi-primary,.pedi-submit,.cell-ap-primer-glossary-link){
+  background:linear-gradient(105deg,#1678d7,#1b9dc8)!important;
+  border:1px solid rgba(85,195,239,.4)!important;
+  color:#fff!important;
+  border-radius:10px!important;
+  box-shadow:0 7px 20px rgba(20,132,206,.19)!important;
+}
+.shb-ecg-root .ecg-main :is(.solid-button,.outline-button,.text-control,.answer-button,
+  .cell-ap-nav-button,.cell-ap-mode-switch button,.cell-ap-choice-list button,
+  .cell-ap-phase-tabs button,.interval-tabs button,.interpretation-tab,
+  .measurement-toolbar button,.hr-inline-options button,.pedi-mode-button){
+  border-radius:9px!important;
+  border-color:rgba(83,157,210,.36)!important;
+}
+.shb-ecg-root .ecg-main :is(.solid-button,.answer-button,.cell-ap-mode-switch button[aria-pressed="true"],
+  .cell-ap-phase-tabs button[aria-pressed="true"],.interpretation-tab[aria-selected="true"],
+  .interval-tabs button[aria-pressed="true"],.ecg-change-part[aria-pressed="true"],
+  .measurement-mode-select[aria-pressed="true"],.hr-inline-options button.active){
+  background:linear-gradient(135deg,#15558a,#0d83b9)!important;
+  border-color:#35aee5!important;color:#f2f9ff!important;
+  box-shadow:0 0 0 1px rgba(53,174,229,.15),0 6px 18px rgba(0,109,180,.18)!important;
+}
+.shb-ecg-root .ecg-main :is(.outline-button,.text-control,.ecg-footer a,
+  .knowledge-glossary-tools a,.ecg-main a){
+  color:#63c5f0!important;
+}
+.shb-ecg-root .ecg-main :is(input,select,textarea){
+  background:#091b2d!important;color:#e7f2ff!important;
+  border:1px solid #315b7a!important;border-radius:9px!important;
+  color-scheme:dark;
+}
+.shb-ecg-root .ecg-main :is(input,select,textarea)::placeholder{color:#7894af!important}
+.shb-ecg-root .ecg-main :is(button,input,select,textarea,summary):focus-visible{
+  outline:2px solid #39b8ed!important;outline-offset:3px!important;
+}
+.shb-ecg-root .ecg-main :is(.ecg-footer,.knowledge-core-heading,.ecg-explain-grid,
+  .paper-footer,.transport,.phase-row,.section-title,.cell-ap-section-heading,
+  .ecg-foundation-card-head,.ecg-measurement-heading){
+  border-color:rgba(95,157,207,.25)!important;
+}
+.shb-ecg-root .ecg-main .heart-stage{
+  background:radial-gradient(ellipse at 45% 45%,#133b5b,#081a2b 78%)!important;
+  border:1px solid rgba(72,164,216,.28)!important;border-radius:16px!important;
+}
+.shb-ecg-root .ecg-main :is(.phase-row[aria-pressed="true"],.ecg-lead-choice[aria-pressed="true"],
+  .ecg-electrode-chip[aria-pressed="true"]){
+  background:linear-gradient(135deg,#12395d,#0d2944)!important;
+  border-color:#2c9bd6!important;color:#eaf6ff!important;
+}
+.shb-ecg-root .ecg-main :is(.ecg-paper-frame,.measurement-paper-zoom-stage,
+  .measurement-strip-scroll,.hr-practice-strip-wrap,#ecg-paper-lab){
+  background:#fffaf7!important;color:#303b45!important;
+  border-color:#d8a9ae!important;
+}
+.shb-ecg-root .ecg-main .ecg-footer{color:#91abc4!important}
+@media(max-width:620px){
+  .shb-ecg-root .ecg-main :is(.ecg-course-map,.pediatric-study-panel,.ped-study-card,
+    .cell-ap-primer,.cell-ap-card,.ecg-foundation-card,.knowledge-core-assessment){
+    padding:12px!important;border-radius:12px!important;
+  }
+  .shb-ecg-root .ecg-main :is(.ecg-course-map-head,.pedi-hero,.cell-ap-section-heading){
+    align-items:stretch!important;flex-direction:column!important;
+  }
+}
