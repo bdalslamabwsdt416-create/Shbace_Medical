@@ -193,3 +193,74 @@
     padding:11px!important;
   }
 }
+
+/* Repair remaining legacy cream reference surfaces inside the SHBACE runtime.
+   This intentionally excludes ECG paper images and waveform plotting surfaces. */
+.shb-ecg-root .ecg-main :is(.knowledge-pediatric-heading,.clinical-pattern-detail,.ped-study-tables,.glossary-field){
+  background:linear-gradient(145deg,#102b45 0%,#0a1d30 100%)!important;
+  color:#e7f2ff!important;
+  border:1px solid rgba(91,160,211,.3)!important;
+  border-radius:12px!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.18)!important;
+}
+.shb-ecg-root .ecg-main .knowledge-pediatric-heading :is(h2,h3,p,span){
+  color:#e7f2ff!important;
+}
+.shb-ecg-root .ecg-main .knowledge-pediatric-heading :is(.learning-overline,.ecg-kicker){
+  color:#64c8f1!important;
+}
+.shb-ecg-root .ecg-main .clinical-pattern-detail :is(h3,h4,strong){
+  color:#eaf5ff!important;
+}
+.shb-ecg-root .ecg-main .clinical-pattern-detail :is(p,li,small){
+  color:#b5cce1!important;
+}
+.shb-ecg-root .ecg-main :is(.glossary-field,.glossary-field-note,.glossary-field-practical,.glossary-field-pediatric){
+  background:rgba(17,46,73,.76)!important;
+  border:1px solid rgba(91,160,211,.24)!important;
+  border-left:3px solid #268fd0!important;
+  border-radius:9px!important;
+  color:#dcecff!important;
+}
+.shb-ecg-root .ecg-main .glossary-field :is(h4,strong){
+  color:#7dd2f7!important;
+}
+.shb-ecg-root .ecg-main .glossary-field :is(p,li){
+  color:#c0d3e5!important;
+}
+.shb-ecg-root .ecg-main :is(.ecg-course-map-table,.ped-study-tables table){
+  width:100%;
+  background:#091c2e!important;
+  color:#dcecff!important;
+  border-color:rgba(95,157,207,.26)!important;
+  border-collapse:collapse!important;
+}
+.shb-ecg-root .ecg-main :is(.ecg-course-map-table th,.ped-study-tables th){
+  background:#163653!important;
+  color:#cdeaff!important;
+  border-color:rgba(95,157,207,.28)!important;
+}
+.shb-ecg-root .ecg-main :is(.ecg-course-map-table td,.ped-study-tables td){
+  background:#0b2034!important;
+  color:#c1d4e7!important;
+  border-color:rgba(95,157,207,.2)!important;
+}
+.shb-ecg-root .ecg-main :is(.ecg-course-map-table caption,.ped-study-tables caption){
+  background:#102b45!important;
+  color:#a9d8f3!important;
+  border-color:rgba(95,157,207,.24)!important;
+}
+.shb-ecg-root .ecg-main .ped-study-tables>summary,
+.shb-ecg-root .ecg-main .ped-study-tables details>summary{
+  background:#112e49!important;
+  color:#d6ecfb!important;
+  border-color:rgba(95,157,207,.28)!important;
+}
+.shb-ecg-root .ecg-main .ped-study-tables{
+  background:linear-gradient(145deg,#0e2339,#081a2b)!important;
+  color:#e7f2ff!important;
+}
+.shb-ecg-root .ecg-main .ped-study-tables :is(p,small,.ped-source-note){
+  color:#9db8d1!important;
+}
+
