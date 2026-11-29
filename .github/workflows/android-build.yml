@@ -21,6 +21,7 @@ on:
       - android/navigation-route-contract-v1
       - integrate/for-apk-main-20261119
       - main
+      - feat/android-ecg-library-20261129
       - feat/basic-usage-analytics-20261121
       - fix/vercel-production-api-paths-20261122
     paths:
@@ -117,8 +118,27 @@ jobs:
 
       - name: Validate Android ECG source and offline package
         run: |
+          set -euo pipefail
           node --check "to me/js/56-android-ecg-library.js"
-          for file in "to me"/js/ecg/*.js; do node --input-type=module --check < "$file"; done
+          grep -Fq "shbace-ecg-theme.css" "to me/js/56-android-ecg-library.js"
+          for file in "to me"/js/ecg/*.js; do
+            node --input-type=module --check < "$file"
+            built="to me/www/${file#to me/}"
+            test -s "$built"
+            cmp -s "$file" "$built" || { echo "PWA output differs from ECG source: $file"; exit 1; }
+            node --input-type=module --check < "$built"
+          done
+          for file in "to me"/js/auscultation/heart/vendor/three.module.js "to me"/js/auscultation/heart/vendor/controls/OrbitControls.js; do
+            test -s "$file"
+            node --input-type=module --check < "$file"
+            built="to me/www/${file#to me/}"
+            cmp -s "$file" "$built" || { echo "PWA output differs from shared 3D dependency: $file"; exit 1; }
+          done
+          for file in "to me"/js/ecg/*.css; do
+            built="to me/www/${file#to me/}"
+            test -s "$built"
+            cmp -s "$file" "$built" || { echo "PWA output differs from ECG stylesheet: $file"; exit 1; }
+          done
           node --check "for ApK/android-content/ecg/validate.mjs"
           node "for ApK/android-content/ecg/validate.mjs"
 
@@ -133,6 +153,25 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon --stacktrace :app:assembleDebug
+
+      - name: Verify ECG runtime assets inside the APK
+        run: |
+          set -euo pipefail
+          APK="android/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          for file in "to me"/js/ecg/*.js; do
+            relative="${file#to me/}"
+            unzip -p "$APK" "assets/public/$relative" > "$RUNNER_TEMP/ecg-runtime.js"
+            cmp -s "$file" "$RUNNER_TEMP/ecg-runtime.js" || { echo "APK ECG JavaScript differs from verified source: $relative"; exit 1; }
+            node --input-type=module --check < "$RUNNER_TEMP/ecg-runtime.js"
+          done
+          for file in "to me"/js/ecg/*.css; do
+            relative="${file#to me/}"
+            unzip -p "$APK" "assets/public/$relative" > "$RUNNER_TEMP/ecg-runtime.css"
+            cmp -s "$file" "$RUNNER_TEMP/ecg-runtime.css" || { echo "APK ECG stylesheet differs from verified source: $relative"; exit 1; }
+          done
+          unzip -p "$APK" assets/public/js/ecg/shbace-ecg-theme.css | grep -Fq "SHBACE ECG theme layer"
+          echo "All ECG runtime modules and styles in the APK match the validated source."
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
