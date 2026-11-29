@@ -920,5 +920,3 @@ export const PEDIATRIC_ECG_ADDITIONS = [
     sourceLine:"Source: ECG 5th Year 2026 · p.80; Ali Bel Kheir · p.9; ECG Facts · p.96"
   }
 ];
-
-[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]

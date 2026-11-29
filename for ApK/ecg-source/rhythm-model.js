@@ -259,5 +259,3 @@ const phaseStops=[.05,.11,.18,.3,.45];
 export const PHASE_STOPS=Object.fromEntries(Object.keys(RHYTHMS).map(id=>[id,
  id==='avnrt'?[.12,.22,.273,.43]:id==='avrt'?[.14,.18,.233,.295,.35,.39]:id==='flutter'?[.05,.12,.173,.25,.45]:id==='af'?[.033,.29,.48]:phaseStops
 ]));
-
-[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]
