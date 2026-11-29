@@ -1,0 +1,70 @@
+/* ECG Changes Lab — a focused interactive extension of the shared ECG model. */
+.ecg-changes-lab{margin:24px 0 8px}
+.ecg-changes-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin:0 0 18px}
+.ecg-changes-heading h2{margin:5px 0 7px;font:600 clamp(24px,3vw,32px)/1.15 Georgia,serif;color:#27363c}
+.ecg-changes-heading p{max-width:790px;margin:0;color:#68767b;font-size:13px;line-height:1.6}
+.ecg-changes-kicker{margin:0;color:#905466;font-size:10px;font-weight:700;letter-spacing:.13em}
+.ecg-changes-status{padding:8px 11px;border:1px solid #d6c8c0;border-radius:4px;color:#7a3b4c;font-size:10px;white-space:nowrap}
+.ecg-change-part-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:0 0 15px}
+.ecg-change-part{min-width:0;min-height:64px;padding:10px 8px;border:1px solid #d9d2c8;border-radius:6px;background:#fffdfa;color:#405159;text-align:left;cursor:pointer}
+.ecg-change-part strong{display:block;margin-bottom:4px;font-size:12px}
+.ecg-change-part span{display:block;color:#7d898d;font-size:9px;line-height:1.35}
+.ecg-change-part[aria-pressed=true]{border-color:#8e4658;background:#f5e9e9;box-shadow:inset 0 -2px #8e4658;color:#702d40}
+.ecg-changes-controls{display:flex;flex-wrap:wrap;align-items:end;gap:12px;padding:14px 16px;border:1px solid #d9d2c8;border-bottom:0;border-radius:7px 7px 0 0;background:#f7f3ec}
+.ecg-changes-controls label{display:flex;flex-direction:column;gap:6px;color:#657177;font-size:10px}
+.ecg-changes-controls select{min-width:230px;min-height:38px;padding:7px 10px;border:1px solid #d0c7bc;border-radius:4px;background:#fff;color:#35464d;font-size:12px}
+.ecg-changes-controls input[type=range]{width:145px;accent-color:#843e51}
+.ecg-changes-controls button{min-height:38px;padding:8px 12px;border:1px solid #cfc5b9;border-radius:4px;background:#fffdfa;color:#46565c;font-size:11px;cursor:pointer}
+.ecg-changes-controls button.primary{border-color:#76384b;background:#76384b;color:#fff}
+.ecg-changes-traces{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;border:1px solid #d9d2c8;border-radius:0 0 7px 7px;background:#fffdfa}
+.ecg-change-trace-card{min-width:0;overflow:hidden;border:1px solid #e3dbd1;border-radius:5px;background:#fff}
+.ecg-change-trace-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-bottom:1px solid #e7dfd6;color:#405159;font-size:10px;font-weight:700}
+.ecg-change-trace-head span:last-child{color:#8a777a;font-size:9px;font-weight:500}
+.ecg-change-trace-card svg{display:block;width:100%;height:auto}
+.ecg-change-paper-track{animation:ecg-change-scroll var(--ecg-change-sweep-duration,4s) linear infinite;animation-play-state:paused;will-change:transform}
+.ecg-changes-traces.is-playing .ecg-change-paper-track{animation-play-state:running}
+.ecg-change-sweep{stroke:#8d4356;stroke-width:1.4;stroke-dasharray:4 4;opacity:.7;pointer-events:none}
+@keyframes ecg-change-scroll{from{transform:translateX(0)}to{transform:translateX(-1026px)}}
+.ecg-changes-trace-note{grid-column:1/-1;margin:0;color:#7c8589;font-size:10px;line-height:1.5}
+.ecg-changes-teaching-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,.7fr);gap:13px;margin-top:14px}
+.ecg-change-explanation,.ecg-change-quiz{min-width:0;padding:17px;border:1px solid #d9d2c8;border-radius:7px;background:#fffdfa}
+.ecg-change-explanation h3,.ecg-change-quiz h3{margin:5px 0 8px;color:#293b42;font:600 19px Georgia,serif}
+.ecg-change-explanation p{margin:7px 0;color:#5f6e74;font-size:12px;line-height:1.6}
+.ecg-change-explanation .learning-overline,.ecg-change-quiz .learning-overline{color:#925467;font-size:9px;font-weight:700;letter-spacing:.11em}
+.ecg-change-detail-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.ecg-change-detail{padding:10px;border-radius:5px;background:#f5f1ea}
+.ecg-change-detail strong{display:block;margin-bottom:5px;color:#41525a;font-size:10px}
+.ecg-change-detail p{margin:0;font-size:11px}
+.ecg-change-context-note{margin-top:12px!important;padding:10px 11px;border-left:3px solid #9a6573;background:#f7f0ef;color:#6f4a54!important;font-size:10px!important}
+#ecg-change-question{margin:8px 0 11px;color:#34474e;font-size:12px;line-height:1.5}
+#ecg-change-options{display:grid;gap:7px}
+.ecg-change-answer{padding:9px 10px;border:1px solid #d6cec4;border-radius:5px;background:#fff;color:#47575e;text-align:left;font-size:11px;cursor:pointer}
+.ecg-change-answer:disabled{cursor:default;opacity:1}
+.ecg-change-answer.correct{border-color:#619b82;background:#edf6f0;color:#285b44}
+.ecg-change-answer.wrong{border-color:#c6817d;background:#fbefed;color:#8c3e3b}
+.ecg-change-feedback{margin:10px 0 0;color:#5f6e74;font-size:11px;line-height:1.5}
+.ecg-change-feedback.correct{color:#286b50}
+.ecg-change-feedback.incorrect{color:#98504a}
+.ecg-change-explain{margin-top:9px;padding:10px;border-radius:5px;background:#f5f1ea;color:#59686e;font-size:10px;line-height:1.55}
+@media(max-width:900px){.ecg-change-part-list{grid-template-columns:repeat(4,minmax(0,1fr))}.ecg-changes-teaching-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.ecg-changes-heading{display:block}.ecg-changes-status{display:inline-block;margin-top:10px}.ecg-change-part-list{grid-template-columns:repeat(2,minmax(0,1fr))}.ecg-changes-traces{grid-template-columns:1fr;padding:9px}.ecg-changes-controls select{min-width:160px;max-width:100%}.ecg-change-detail-row{grid-template-columns:1fr}.ecg-changes-trace-note{grid-column:auto}}
+
+.ecg-change-axis-panel{display:grid;grid-template-columns:minmax(250px,.85fr) minmax(290px,1fr);gap:18px;align-items:center;margin:0 0 14px;padding:18px 20px;border:1px solid #d9d2c8;border-radius:7px;background:#fffdfa}
+.ecg-change-axis-panel[hidden]{display:none}
+.ecg-change-axis-controls h3{margin:6px 0 7px;color:#293b42;font:600 22px Georgia,serif}
+.ecg-change-axis-controls p{margin:7px 0;color:#647279;font-size:11px;line-height:1.55}
+.ecg-change-axis-controls label{display:block;margin:14px 0 5px;color:#68767b;font-size:10px}
+.ecg-change-axis-controls input{width:100%;accent-color:#147e92}
+#ecg-change-axis-value{display:inline-block;margin-top:4px;color:#7d3f50;font-size:18px;font-weight:700}
+.ecg-change-axis-quadrant{padding:8px 10px;border-left:3px solid #147e92;background:#f0f5f4;color:#40545a!important;font-weight:700}
+.ecg-change-axis-note{font-size:10px!important;color:#8a6067!important}
+.ecg-change-axis-graphic{min-width:0}
+#ecg-change-axis-svg{display:block;width:100%;max-height:250px}
+.ecg-change-axis-readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:6px}
+.ecg-change-axis-readouts div{padding:8px;border:1px solid #e2dbd2;border-radius:5px;background:#f8f5ef}
+.ecg-change-axis-readouts strong,.ecg-change-axis-readouts span{display:block}
+.ecg-change-axis-readouts strong{margin-bottom:4px;color:#657278;font-size:10px}
+.ecg-change-axis-readouts span{color:#334950;font-size:10px;font-weight:700}
+@media(max-width:900px){.ecg-change-axis-panel{grid-template-columns:1fr}}
+
+[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]

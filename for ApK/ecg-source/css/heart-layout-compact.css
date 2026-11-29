@@ -1,0 +1,122 @@
+/* Integrated pediatric conduction layout: readable sequence, no clipped inner viewport. */
+.ecg-lab{
+  align-items:start;
+  grid-template-columns:minmax(0,1.55fr) minmax(350px,.95fr);
+}
+.heart-stage{align-self:start;min-width:0}
+#ecg-heart{height:clamp(310px,38vh,360px);min-height:300px}
+.sequence-panel{
+  align-self:start;
+  min-width:0;
+  max-height:none;
+  min-height:0;
+  overflow:visible;
+  overscroll-behavior:auto;
+  scrollbar-gutter:auto;
+  padding:19px 20px;
+}
+.pediatric-inline{margin:8px 0 12px;padding:11px 12px}
+.pediatric-inline>label{margin-bottom:7px}
+.pediatric-inline select{min-height:39px;padding:8px 10px}
+.pediatric-reference-grid{gap:7px;margin-top:9px}
+.pediatric-reference-item{padding:8px 9px}
+.pediatric-reference-item span{font-size:8px}
+.pediatric-reference-item strong{font-size:13px}
+.pediatric-reference-item small{font-size:9px;line-height:1.4;margin-top:3px}
+.pediatric-reference-note{font-size:9px;line-height:1.5;margin:7px 0 0}
+.phase-list-heading{margin:11px 0 5px}
+#phase-list{margin-top:8px}
+.sequence-panel #phase-list .phase-row{
+  min-height:58px;
+  padding:10px 10px;
+  gap:12px;
+}
+.sequence-panel .phase-row strong{font-size:13.5px;line-height:1.35}
+.sequence-panel .phase-row small{font-size:10px;margin-top:4px;line-height:1.4}
+.sequence-panel .phase-row .phase-number{font-size:10px}
+.sequence-panel .phase-row.live{
+  background:#e2e9df;
+  box-shadow:inset 4px 0 var(--signal),0 0 0 1px color-mix(in srgb,var(--signal) 18%,transparent);
+}
+.sequence-panel .phase-row.live strong,
+.sequence-panel .phase-row.live .phase-number{color:#34473a}
+.sequence-panel .phase-row.selected:not(.live){
+  background:#f7f1e7;
+  box-shadow:inset 3px 0 #a7825b;
+}
+.sequence-panel .anatomy-note{margin:12px 0 0;padding-top:12px;font-size:9.5px;line-height:1.55}
+#phase-explanation:empty{display:none}
+#phase-explanation{margin-top:20px}
+.ecg-lab>.transport{grid-column:1/-1;align-self:start}
+.ecg-page #ecg-speed{min-width:82px}
+.ped-study-source{display:none!important}
+.ped-source-footer{display:none!important}
+.ped-study-panel a,.ped-case-item a,.clinical-pattern-detail a{display:none!important}
+.ecg-footer details a[href^="https://"]{display:none!important}
+@media(max-width:950px){
+  .ecg-lab{grid-template-columns:minmax(0,1.2fr) minmax(320px,1fr)}
+  .sequence-panel{padding:16px 15px}
+  #ecg-heart{height:310px;min-height:290px}
+  .sequence-panel #phase-list .phase-row{min-height:56px;padding:9px 8px}
+  .sequence-panel .phase-row strong{font-size:13px}
+  .sequence-panel .phase-row small{font-size:9.5px}
+}
+@media(max-width:720px){
+  .ecg-lab{align-items:stretch;grid-template-columns:minmax(0,1fr)!important}
+  .sequence-panel{max-height:none;overflow:visible;align-self:stretch;padding:18px 18px}
+  #ecg-heart{height:320px;min-height:285px}
+  .sequence-panel #phase-list .phase-row{min-height:58px;padding:11px 9px}
+  .sequence-panel .phase-row strong{font-size:14px}
+  .sequence-panel .phase-row small{font-size:10.5px}
+  .pediatric-reference-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pediatric-reference-item{padding:9px}
+  .pediatric-reference-item strong{font-size:13px}
+  .pediatric-reference-item small{font-size:9.5px}
+  .ecg-lab>.heart-stage,.ecg-lab>.sequence-panel,.ecg-lab>.transport{grid-column:1;min-width:0;width:auto}
+  .ecg-lab>.transport{grid-row:auto}
+}
+
+/* Age profile lives with the controls it updates, not in the conduction-stage list. */
+.ecg-controls .age-profile-control{
+  margin:14px 0 20px;
+  padding:14px;
+  border:1px solid #d6cdbf;
+  background:#f8f6ef;
+}
+.age-profile-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.age-profile-status{font:8px var(--mono);letter-spacing:.2px;color:#45664c;background:#e5ece2;padding:5px 7px;white-space:nowrap}
+.age-profile-control>label{display:block;margin:0 0 7px;font-size:11px;line-height:1.45;color:#625b50}
+.age-profile-control select{width:100%;min-height:42px}
+.age-profile-help{margin:9px 0 10px;font-size:10px;line-height:1.6;color:#776f63}
+.age-profile-control .pediatric-reference-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
+.age-profile-control .pediatric-reference-item{padding:8px;min-width:0}
+.age-profile-control .pediatric-reference-item strong{font-size:12px}
+.age-profile-control .pediatric-reference-item small{font-size:8.5px;line-height:1.4}
+.age-profile-control .pediatric-reference-note{margin:9px 0 0;padding-top:8px;border-top:1px solid #e3ddd2;font-size:9px;line-height:1.55}
+@media(max-width:720px){
+  .ecg-controls .age-profile-control{padding:13px;margin:12px 0 17px}
+  .age-profile-control .pediatric-reference-item{padding:9px}
+  .age-profile-control .pediatric-reference-item small{font-size:9px}
+}
+
+
+/* Make the selected teaching model explicit beside its controls. */
+.ecg-example-note{
+  margin:9px 0 10px;
+  padding:9px 11px;
+  border-left:2px solid #a7825b;
+  background:#ebe7dd;
+  color:#6d6253;
+  font-size:10px;
+  line-height:1.6;
+}
+.sequence-panel .phase-row.no-rest{
+  background:#eeeae2;
+  border-style:dashed;
+  opacity:.88;
+}
+.sequence-panel .phase-row.no-rest small{color:#8a6e5c}
+#phase-explanation{white-space:normal}
+@media(max-width:720px){.ecg-example-note{font-size:10px;line-height:1.65}}
+
+[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]

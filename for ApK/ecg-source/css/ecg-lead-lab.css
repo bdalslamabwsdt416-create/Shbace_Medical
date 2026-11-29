@@ -1,0 +1,104 @@
+/* ECG foundation lab — additive styles; existing ECG and auscultation layouts remain untouched. */
+.ecg-foundation-lab{margin:30px 0 10px;border-top:1px solid #d8d0c5;padding-top:28px}
+.ecg-foundation-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:20px}
+.ecg-foundation-heading h2{margin:5px 0 8px;font:600 clamp(22px,3vw,30px)/1.2 Georgia,serif;color:#27353a}
+.ecg-foundation-heading p{max-width:780px;margin:0;color:#68757b;line-height:1.6;font-size:13px}
+.ecg-foundation-badge{white-space:nowrap;border:1px solid #d4c3b9;padding:8px 11px;border-radius:4px;color:#7a3948;font-size:10px;letter-spacing:.08em}
+.ecg-foundation-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);gap:16px;align-items:stretch}
+.ecg-foundation-card{min-width:0;border:1px solid #d9d2c8;border-radius:8px;background:#fffdfa;overflow:hidden}
+.ecg-foundation-card-head{padding:17px 18px 12px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.ecg-foundation-card-head h3{margin:0;color:#28373d;font:600 18px Georgia,serif}
+.ecg-foundation-card-head p{margin:5px 0 0;color:#778187;font-size:11px;line-height:1.45}
+.ecg-thorax-viewport{position:relative;height:440px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#34464d 0,#17282e 65%,#101b20 100%);border-top:1px solid #e0d9d0;border-bottom:1px solid #e0d9d0}
+#ecg-thorax-view{position:absolute;inset:0;width:100%;height:100%}
+#ecg-thorax-view canvas{display:block;width:100%;height:100%}
+#ecg-thorax-points{position:absolute;inset:0;pointer-events:none;z-index:3}
+#ecg-thorax-points .body-marker{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;display:flex;align-items:center;justify-content:center;min-width:32px;height:32px;padding:0 5px;border-radius:50%;border:1px solid #e7e5d9;background:#152b32e8;color:#f5eee5;font:700 10px/1 Arial,sans-serif;box-shadow:0 2px 10px #0007;cursor:pointer;transition:transform .16s,background .16s,border-color .16s;z-index:4}
+#ecg-thorax-points .body-marker:hover,#ecg-thorax-points .body-marker:focus-visible{transform:translate(-50%,-50%) scale(1.16);outline:2px solid #f1dfc4;outline-offset:2px}
+#ecg-thorax-points .body-marker.active,#ecg-thorax-points .body-marker.electrode-focused{background:#146f82;border:2px solid #a4eced;box-shadow:0 0 0 4px #58d8df35,0 2px 12px #0008}
+#ecg-thorax-points .body-marker.pole-positive{background:#8b314b;border-color:#ffc3ce;box-shadow:0 0 0 4px #e87d943c}
+#ecg-thorax-points .body-marker.pole-reference{background:#315e78;border-color:#a8d9ef;box-shadow:0 0 0 3px #82d1f02b}
+.ecg-thorax-loading{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:22px;background:#14262de8;color:#f2e8dc;text-align:center}
+.ecg-thorax-loading[hidden]{display:none}
+.ecg-thorax-loading strong{font:600 18px Georgia,serif}
+.ecg-thorax-loading span{font-size:12px;color:#c0ced0}
+.ecg-thorax-loading progress{width:min(260px,80%);height:7px;accent-color:#75c7c8}
+#ecg-thorax-error{max-width:340px;color:#f0b9a9;font-size:11px}
+.ecg-thorax-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:11px 15px;background:#f7f3ec}
+.ecg-thorax-toolbar label{display:flex;align-items:center;gap:7px;color:#59666b;font-size:11px}
+.ecg-thorax-toolbar input[type=range]{width:80px;accent-color:#7f3a4b}
+.ecg-thorax-toolbar input[type=checkbox]{accent-color:#7f3a4b}
+.ecg-thorax-toolbar button{border:1px solid #cfc5b9;background:#fffdfa;color:#435158;border-radius:4px;padding:7px 10px;font-size:11px;cursor:pointer}
+.ecg-thorax-status{padding:8px 15px;color:#778187;font-size:10px;background:#f7f3ec;border-top:1px solid #e4ddd2}
+.ecg-electrode-detail{padding:13px 16px 10px;border-top:1px solid #e5ddd2}
+.ecg-electrode-detail strong{display:block;color:#293941;font-size:13px;margin-bottom:4px}
+.ecg-electrode-detail p{margin:0;color:#6c777d;font-size:11px;line-height:1.5}
+.ecg-electrode-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 15px 15px}
+.ecg-electrode-chip{border:1px solid #d3c9bd;border-radius:20px;background:#fff;color:#526067;padding:6px 10px;font-size:10px;cursor:pointer}
+.ecg-electrode-chip.active{background:#263d45;border-color:#263d45;color:#fff}
+.ecg-lead-legend{display:flex;flex-wrap:wrap;gap:12px;padding:0 16px 14px;color:#7a8387;font-size:10px}
+.ecg-lead-legend span:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:#8b314b;vertical-align:-1px}
+.ecg-lead-legend span:nth-child(2):before{background:#315e78}.ecg-lead-legend span:nth-child(3):before{background:#146f82}
+.ecg-lead-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:0 15px 14px}
+.ecg-lead-choice{min-height:48px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;border:1px solid #d9d1c7;border-radius:5px;background:#fff;color:#44535a;cursor:pointer}
+.ecg-lead-choice strong{font-size:13px}
+.ecg-lead-choice span{font-size:8px;color:#899398}
+.ecg-lead-choice.active{border-color:#7b3548;background:#f4e8e8;box-shadow:inset 0 -2px #8e3e51;color:#702d40}
+.ecg-lead-detail{margin:0 15px 15px;padding:13px;border-radius:6px;background:#f5f1ea;display:grid;grid-template-columns:125px minmax(0,1fr);gap:12px;align-items:center}
+#ecg-territory-map svg{display:block;width:100%;max-height:150px}
+.ecg-lead-detail h4{margin:0 0 5px;color:#263a42;font:600 16px Georgia,serif}
+.ecg-lead-detail .lead-detail-type{color:#986071;font-size:10px;text-transform:uppercase;letter-spacing:.06em}
+.ecg-lead-detail p{margin:6px 0 0;color:#5d6a70;font-size:11px;line-height:1.5}
+.ecg-lead-poles{font-weight:600;color:#364a52!important}
+.ecg-territory-note{margin:0 15px 15px;color:#83898c;font-size:10px;line-height:1.5}
+.ecg-recording-section,.ecg-hr-section{margin-top:18px}
+.ecg-lab-controls{display:flex;flex-wrap:wrap;gap:14px;align-items:end;padding:0 17px 14px}
+.ecg-lab-controls label{display:flex;flex-direction:column;gap:6px;color:#627076;font-size:10px}
+.ecg-lab-controls select{min-width:150px;min-height:38px;border:1px solid #cec5ba;border-radius:4px;background:#fff;color:#35454c;padding:7px 9px;font-size:12px}
+.ecg-paper-frame{overflow-x:auto;padding:0 12px 10px;background:#fff}
+#ecg-paper-lab{display:block;width:100%;min-width:680px;height:auto;max-height:235px}
+.ecg-paper-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 14px}
+.ecg-paper-meta p{margin:0;padding:9px 10px;border-radius:4px;background:#f5f1eb;color:#5d6a70;font-size:10px;line-height:1.45}
+#ecg-paper-summary{padding:0 16px 15px;margin:0;color:#7b8589;font-size:10px;line-height:1.5}
+.hr-method-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:0 15px 14px}
+.hr-method-grid button{border:1px solid #d8d0c6;border-radius:5px;min-height:42px;padding:8px 5px;background:#fff;color:#58656b;font-size:10px;cursor:pointer}
+.hr-method-grid button.active{background:#283f47;color:#fff;border-color:#283f47}
+.hr-learning-body{padding:0 16px 16px}
+.hr-method-tag{display:inline-block;margin-bottom:7px;color:#965b6b;font-size:9px;letter-spacing:.09em;font-weight:700}
+.hr-learning-body h4{margin:0 0 7px;color:#273a42;font:600 19px Georgia,serif}
+.hr-learning-body p{margin:6px 0;color:#657178;font-size:11px;line-height:1.55}
+.hr-practice-strip-wrap{overflow-x:auto;margin:12px 0 8px;border:1px solid #ead8d5;background:#fff}
+#hr-practice-strip{display:block;min-width:680px;width:100%;height:auto}
+.hr-ruler-control{margin:10px 0;padding:10px;border-radius:5px;background:#f5f1eb}
+.hr-ruler-control[hidden],#hr-seconds-control[hidden]{display:none}
+#hr-ruler-visual{display:block;width:100%;height:auto}
+.hr-ruler-control input[type=range]{width:100%;accent-color:#80384a}
+#hr-ruler-distance-note{margin:2px 0 0!important}
+.hr-inline-options{display:flex;gap:6px;margin:8px 0}
+.hr-inline-options button{border:1px solid #d4cbc0;background:#fff;border-radius:4px;padding:6px 11px;color:#5e6a70;font-size:10px;cursor:pointer}
+.hr-inline-options button.active{background:#283f47;color:#fff;border-color:#283f47}
+.hr-answer-row{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:13px}
+.hr-answer-row label{display:flex;flex-direction:column;gap:5px;color:#68757b;font-size:10px}
+.hr-answer-row input{width:130px;min-height:40px;border:1px solid #cbc2b8;border-radius:4px;padding:7px 10px;font-size:14px}
+.hr-answer-row button{min-height:40px;border:0;border-radius:4px;padding:8px 14px;background:#723548;color:#fff;font-size:11px;cursor:pointer}
+.hr-answer-row button.secondary{background:#e9e2da;color:#46545a}
+#hr-method-solution[hidden]{display:none}
+.hr-feedback{margin-top:9px!important;font-size:11px;font-weight:600}
+.hr-feedback.correct{color:#276b58}
+.hr-feedback.incorrect{color:#9a4a42}
+#hr-method-formula{margin-top:8px;padding:9px 11px;border-left:3px solid #9a5363;background:#f7eeee;color:#643247;font-weight:700;font-size:12px}
+#hr-method-formula:empty{display:none}
+.ecg-foundation-disclaimer{margin:15px 0 0;color:#868e91;font-size:10px;line-height:1.6}
+.ecg-foundation-disclaimer a{color:#744053;text-decoration:underline}
+@media(max-width:900px){.ecg-foundation-grid{grid-template-columns:1fr}.ecg-thorax-viewport{height:400px}}
+@media(max-width:600px){.ecg-foundation-heading{display:block}.ecg-foundation-badge{display:inline-block;margin-top:12px}.ecg-thorax-viewport{height:365px}.ecg-lead-detail{grid-template-columns:95px minmax(0,1fr);gap:8px}.ecg-lead-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hr-method-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ecg-paper-meta{grid-template-columns:1fr}.ecg-lab-controls select{min-width:130px}}
+.ecg-thorax-view-label{position:absolute;top:12px;left:14px;z-index:4;padding:6px 9px;border:1px solid #b5cbd0;border-radius:3px;background:#142930cf;color:#e4eff0;font-size:9px;letter-spacing:.12em;pointer-events:none}.ecg-thorax-loading button{border:1px solid #a9c7c9;background:#28464d;color:#fff;border-radius:4px;padding:8px 12px;font-size:11px;cursor:pointer}.ecg-foundation-card .model-tag{flex:none}@media(max-width:600px){.ecg-thorax-view-label{top:8px;left:8px}}.ecg-electrode-placement-note{margin:0 15px 12px;color:#85878a;font-size:10px;line-height:1.55}
+.ecg-foundation-card-head .model-tag{white-space:nowrap;letter-spacing:.07em}
+
+
+
+/* Keep the V6 label readable without moving its anatomical electrode coordinate. */
+#ecg-thorax-points .body-marker[data-title="V6"]{z-index:5}
+#ecg-thorax-points .body-marker[data-title="V6"]::before{content:"";position:absolute;right:calc(100% + 1px);top:50%;width:20px;border-top:1px solid rgba(241,213,177,.9);transform:translateY(-50%);pointer-events:none}
+
+[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]
