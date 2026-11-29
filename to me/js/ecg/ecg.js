@@ -608,7 +608,7 @@ function applyContentScope(scope){
   const note=$('#ecg-course-scope-note');
   if(note)note.textContent=scope==='college'
     ?'The ECG workspace now focuses on the university lecture while keeping essential tools and paediatric reference support available.'
-    :'All Medara ECG lessons, extended topics and practice banks are available in this view.';
+    :'All SHBACE ECG lessons, extended topics and practice banks are available in this view.';
   restoreQuizSession();
   renderQuiz();
 }

@@ -48,6 +48,7 @@ on:
     paths:
       - 'android/**'
       - 'for ApK/native/**'
+      - 'for ApK/android-content/ecg/**'
       - 'to me/**'
       - 'index.html'
       - 'css/**'

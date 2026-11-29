@@ -258,7 +258,7 @@ export function initRhythmLearning({onOpenMechanism=()=>{}}={}){
   const drillHeading=el('div','rhythm-learning-heading');
   drillHeading.append(
    el('h2','','ECG interpretation drills from faculty handouts'),
-   el('p','','These are source-based rhythm-strip exercises, not additional patient cases. The source statement is summarized separately below; the guided interpretation is Medara explanation, not a verbatim quotation. Each card keeps its own source and page attribution.')
+   el('p','','These are source-based rhythm-strip exercises, not additional patient cases. The source statement is summarized separately below; the guided interpretation is educational commentary, not a verbatim quotation. Each card keeps its own source and page attribution.')
   );
   cases.append(drillHeading);
   COLLEGE_ECG_DRILLS.forEach((item,index)=>{
@@ -281,7 +281,7 @@ export function initRhythmLearning({onOpenMechanism=()=>{}}={}){
     body.append(el('h4','','What the source handout states'),
                 el('p','rhythm-case-source-note',item.sourceSummary));
    }
-   body.append(el('h4','','Guided interpretation — Medara explanation'),
+   body.append(el('h4','','Guided interpretation'),
                el('p','',item.interpretation),
                el('h4','','Pattern / diagnosis'),
                el('p','',item.diagnosis));
