@@ -358,6 +358,3 @@ function init() {
   renderPacemaker(pacemakerRoot);renderAtlas();renderCases();
 }
 export function initClinicalExpansion(){try{init();}catch(error){console.error('SHBACE ECG clinical expansion initialisation failed:',error);}}
-
-
-[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]

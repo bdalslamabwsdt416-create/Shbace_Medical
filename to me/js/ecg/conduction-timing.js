@@ -7,5 +7,3 @@ export function conductionStage(t,input){const s=timing(input),w=conductionWindo
 export function conductionStageTime(i,input){const s=timing(input),w=conductionWindows(input),restTime=w.hasRest?(w.rest[0]+w.rest[1])/2:s.rr-.001;return [0,s.pEnd*.5,(w.av[0]+w.av[1])/2,(w.his[0]+w.his[1])/2,(w.bundle[0]+w.bundle[1])/2,(w.bundle[1]+s.qrsEnd)/2,(s.qrsEnd+Math.min(s.tEnd,s.rr))/2,restTime][i];}
 export const STAGE_KEYS=['sa','atrial','av','his','bundle','purkinje','recovery','rest'];
 export function pathwayProgress(kind,t,input,branchDelay=0){const w=conductionWindows(input),range=w[kind];if(!range)return -1;const duration=range[1]-range[0],a=range[0]+branchDelay*duration,b=range[1];if(kind==='recovery'){const elapsed=((t-a)%w.rr+w.rr)%w.rr,visibleDuration=Math.max(.001,b-a);return elapsed<=visibleDuration?elapsed/visibleDuration:-1;}return (t-a)/(b-a);}
-
-[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]
