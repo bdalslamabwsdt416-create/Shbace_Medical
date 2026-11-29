@@ -524,7 +524,17 @@
     if (typeof window.renderAppDemo === 'function' && !window.__SHBACE_ECG_RENDER_HOOK__) {
       renderOriginal = window.renderAppDemo;
       window.renderAppDemo = function () {
-        if (persistentRoot) getPortal().appendChild(persistentRoot);
+        var enteringOrStayingInEcg = isEcgPage();
+        if (persistentRoot) {
+          getPortal().appendChild(persistentRoot);
+          if (!enteringOrStayingInEcg) {
+            window.__shbEcgActive = false;
+            if (runtimeReady) {
+              var knowledge = persistentRoot.querySelector('[data-tab="knowledge"]');
+              if (knowledge) knowledge.click();
+            }
+          }
+        }
         var result = renderOriginal.apply(this, arguments);
         if (isEcgPage()) placePersistentRoot();
         return result;
