@@ -92,7 +92,7 @@
       '.shb-ecg-library .shb-ecg-progress{width:100%;height:7px;display:block;overflow:hidden;border:0;border-radius:99px;background:#142f49;accent-color:#36b7df}',
       '.shb-ecg-library .shb-ecg-progress::-webkit-progress-bar{background:#142f49;border-radius:99px}',
       '.shb-ecg-library .shb-ecg-progress::-webkit-progress-value{background:linear-gradient(90deg,#217edb,#3bc3e6);border-radius:99px}',
-      '.shb-ecg-library .shb-ecg-primary{width:100%;min-height:48px;margin-top:9px;padding:12px 16px;border:1px solid rgba(85,195,239,.35);border-radius:13px;background:linear-gradient(105deg,#1678d7,#1b9dc8);color:#fff;font:800 14px/1.3 inherit;cursor:pointer;box-shadow:0 8px 24px rgba(21,133,205,.19)}',
+      '.shb-ecg-library .shb-ecg-primary{width:100%;min-height:48px;margin-top:9px;padding:12px 16px;border:1px solid rgba(85,195,239,.35);border-radius:13px;background:linear-gradient(105deg,#1678d7,#1b9dc8);color:#fff;font-family:inherit;font-size:14px;line-height:1.3;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(21,133,205,.19)}',
       '.shb-ecg-library .shb-ecg-primary:disabled{opacity:.62;cursor:default}',
       '.shb-ecg-library .shb-ecg-gate-note{display:block;margin-top:12px;color:#87a9c8;font-size:10px;line-height:1.55}',
       '.shb-ecg-library .shb-ecg-home{padding:7px 0 17px}',
@@ -344,9 +344,9 @@
     if (button) button.click();
   }
   function activateInterpretationTab(id) {
-    activateTab('interpretation');
     var button = persistentRoot.querySelector('[data-interpretation-tab="' + id + '"]');
     if (button) button.click();
+    activateTab('interpretation');
   }
   function hideTemplate() {
     var host = persistentRoot.querySelector('#shbEcgTemplateHost');
@@ -362,6 +362,7 @@
     if (!item) return;
     if (!isInstalled()) { refreshPackageUI(); notify('Download the complete ECG package first.'); return; }
     backStack.push('home');
+    stage = id === 'interpretation' ? 'interpretation-list' : 'detail';
     selectedCategory = id;
     selectedSubcategory = '';
     persistentRoot.querySelector('#shbEcgHome').hidden = true;
@@ -379,12 +380,16 @@
         persistentRoot.querySelector('#shbEcgTemplateHost').hidden = false;
         activateTab(id);
       }
-    }).catch(function () {});
+    }).catch(function () {
+      persistentRoot.querySelector('#shbEcgCategoryDetail').hidden = false;
+      persistentRoot.querySelector('#shbEcgTemplateHost').hidden = false;
+    });
   }
   function openInterpretationSubcategory(id) {
     var item = INTERPRETATION.find(function (entry) { return entry.id === id; });
     if (!item) return;
     backStack.push('interpretation-list');
+    stage = 'detail';
     selectedSubcategory = id;
     persistentRoot.querySelector('#shbEcgInterpretationList').hidden = true;
     persistentRoot.querySelector('#shbEcgCategoryDetail').hidden = false;
@@ -393,7 +398,10 @@
     ensureRuntime().then(function () {
       persistentRoot.querySelector('#shbEcgTemplateHost').hidden = false;
       activateInterpretationTab(id);
-    }).catch(function () {});
+    }).catch(function () {
+      persistentRoot.querySelector('#shbEcgCategoryDetail').hidden = false;
+      persistentRoot.querySelector('#shbEcgTemplateHost').hidden = false;
+    });
   }
 
   function showHome() {
@@ -453,7 +461,7 @@
     style.textContent = [
       '.phone .shb-ecg-drawer{margin:5px 0 5px;padding:0 2px}',
       '.phone .shb-ecg-drawer-row{display:flex;align-items:center;gap:7px;padding:4px 6px;border:1px solid rgba(56,189,248,.25);border-radius:13px;background:linear-gradient(110deg,rgba(47,139,255,.13),rgba(56,189,248,.045))}',
-      '.phone .shb-ecg-drawer-open{flex:1;min-width:0;min-height:43px;display:flex;align-items:center;gap:10px;padding:8px 7px;border:0;background:transparent;color:#e7f4ff;text-align:left;font:700 13.5px inherit;cursor:pointer}',
+      '.phone .shb-ecg-drawer-open{flex:1;min-width:0;min-height:43px;display:flex;align-items:center;gap:10px;padding:8px 7px;border:0;background:transparent;color:#e7f4ff;text-align:left;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer}',
       '.phone .shb-ecg-drawer-open svg{width:20px;height:20px;flex:none;stroke:#62c6ff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}',
       '.phone .shb-ecg-download{width:34px;height:34px;flex:none;display:grid;place-items:center;border:1px solid rgba(56,189,248,.2);border-radius:10px;background:rgba(44,139,210,.1);color:#8fd8ff;cursor:pointer}',
       '.phone .shb-ecg-download svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}',
@@ -539,11 +547,11 @@
   createRoot();
 
   document.addEventListener('click', onClick, true);
-  document.addEventListener('shbace-ecg-pack-progress', function (event) {
+  window.addEventListener('shbace-ecg-pack-progress', function (event) {
     refreshPackageUI(event && event.detail);
     refreshDrawerButton();
   });
-  document.addEventListener('shbace-ecg-pack-result', function (event) {
+  window.addEventListener('shbace-ecg-pack-result', function (event) {
     var detail = event && event.detail || {};
     if (detail.status === 'installed') {
       notify('The complete ECG package is installed and ready offline.');
