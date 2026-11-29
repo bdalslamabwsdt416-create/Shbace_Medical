@@ -959,5 +959,3 @@ import { evaluatePaediatricECGPatterns } from './paediatric-ecg-expert-engine.js
   syncCalibrationPreset();   updateLive();
   window.ShbacePaediatricECGInterpreter={analyse,getData,validateInput,rateComparison,courseHRForAge};
 })();
-
-[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]

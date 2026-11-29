@@ -29,5 +29,3 @@ export function stageTime(index,input){const s=timing(input);return [0,.045,(.09
 export function interval(key,input){const s=timing(input);return {p:[0,s.pEnd],pr:[0,s.prS],qrs:[s.prS,s.qrsEnd],st:[s.qrsEnd,s.tStart],t:[s.tStart,s.tEnd],qt:[s.prS,s.tEnd],rr:[s.prS+s.qrsS*.34,s.prS+s.qrsS*.34+s.rr]}[key];}
 export function axisLabel(degrees){return degrees>=-30&&degrees<=90?'Normal frontal axis':degrees< -30&&degrees>=-90?'Left axis deviation':degrees>90?'Right axis deviation':'Extreme axis deviation';}
 export const PRESETS={normal:{...DEFAULTS},av:{...DEFAULTS,pr:280},brady:{...DEFAULTS,rate:48},tachy:{...DEFAULTS,rate:100},wide:{...DEFAULTS,qrs:150}};
-
-[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]
