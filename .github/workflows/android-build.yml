@@ -121,6 +121,10 @@ jobs:
           set -euo pipefail
           node --check "to me/js/56-android-ecg-library.js"
           grep -Fq "shbace-ecg-theme.css" "to me/js/56-android-ecg-library.js"
+          ECG_THEME="to me/js/ecg/shbace-ecg-theme.css"
+          for selector in ".knowledge-pediatric-heading" ".clinical-pattern-detail" ".ped-study-tables" ".glossary-field" ".ecg-course-map-table"; do
+            grep -Fq "$selector" "$ECG_THEME" || { echo "SHBACE ECG theme is missing selector: $selector"; exit 1; }
+          done
           for file in "to me"/js/ecg/*.js; do
             node --input-type=module --check < "$file"
             built="to me/www/${file#to me/}"
