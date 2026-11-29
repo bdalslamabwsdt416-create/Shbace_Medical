@@ -8,7 +8,7 @@ const phasePulse=(time,start,end)=>{const duration=end-start;if(duration<=0||tim
 const SA=[-.43,.27,.015],AV=[-.18,-.015,.07],HIS=[-.10,-.13,.10];
 export class ECGHeart{
  constructor(container,onSelect){
-  this.container=container;this.onSelect=onSelect;this.nodes=[];this.paths=[];this.materials=[];this.disposed=false;this.renderedOnce=false;
+  this.container=container;this.onSelect=onSelect;this.nodes=[];this.paths=[];this.materials=[];this.disposed=false;this.renderedOnce=false;this.active=true;
   const glowCanvas=document.createElement('canvas');glowCanvas.width=glowCanvas.height=64;const ctx=glowCanvas.getContext('2d'),gradient=ctx.createRadialGradient(32,32,0,32,32,32);gradient.addColorStop(0,'rgba(255,255,255,1)');gradient.addColorStop(.25,'rgba(255,255,255,.7)');gradient.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=gradient;ctx.fillRect(0,0,64,64);this.glowTexture=new THREE.CanvasTexture(glowCanvas);
   this.scene=new THREE.Scene();this.camera=new THREE.PerspectiveCamera(37,1,.05,40);this.camera.position.set(.35,.25,6.1);
   this.renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});this.renderer.setPixelRatio(Math.min(devicePixelRatio,2));this.renderer.setClearColor(0,0);this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.renderer.toneMapping=THREE.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.1;container.append(this.renderer.domElement);
@@ -17,6 +17,7 @@ export class ECGHeart{
   this.anatomy=new THREE.Group();this.anatomy.scale.setScalar(2.6);this.scene.add(this.anatomy);
   this.labelLayer=document.createElement('div');this.labelLayer.className='heart-labels';container.append(this.labelLayer);
   this.observer=new ResizeObserver(()=>this.resize());this.observer.observe(container);this.resize();
+  this.visibilityObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>this.setActive(Boolean(entries[0]?.isIntersecting)),{threshold:.01}):null;this.visibilityObserver?.observe(container);
   this.lost=e=>{e.preventDefault();this.onError?.('The 3D view was interrupted. Reload this page to retry. The ECG controls remain available.');};this.renderer.domElement.addEventListener('webglcontextlost',this.lost);
  }
  async load(){
@@ -51,7 +52,8 @@ export class ECGHeart{
  setGhost(ghost){for(const {material,part} of this.materials){material.transparent=ghost;material.opacity=ghost?(part==='coronary'?.20:.30):1;material.depthWrite=!ghost;material.needsUpdate=true;}}
  setView(view){this.camera.position.set(view==='side'?6:0,.15,view==='back'?-6.5:view==='side'?1:6.5);this.controls.target.set(0,-.10,0);this.controls.update();}
  resize(){const w=this.container.clientWidth,h=this.container.clientHeight;if(!w||!h)return;this.camera.aspect=w/h;this.camera.updateProjectionMatrix();this.renderer.setSize(w,h);}
- update(time,settings){if(!this.ready||this.disposed)return;const s=timing(settings),w=conductionWindows(settings),clock=((time%s.rr)+s.rr)%s.rr;this.controls.update();
+ setActive(active){this.active=Boolean(active);if(this.active)this.resize();}
+ update(time,settings){if(!this.ready||this.disposed||!this.active)return;const s=timing(settings),w=conductionWindows(settings),clock=((time%s.rr)+s.rr)%s.rr;this.controls.update();
   const atrialGlow=phasePulse(clock,0,s.pEnd);
   const ventricularProgress=pathwayProgress('purkinje',clock,settings);
   const recoveryProgress=pathwayProgress('recovery',clock,settings);
@@ -69,5 +71,5 @@ export class ECGHeart{
   this.anatomy.updateMatrixWorld(true);for(const n of this.nodes){const [a,b]=w[n.kind],active=time>=a&&time<b;n.mesh.scale.setScalar(active?1.2:1);n.halo.material.opacity=active?.35:.07;n.halo.scale.setScalar(active?.12:.095);if(n.kind==='av')n.el.textContent=active?'AV nodal delay':'AV node';const v=n.mesh.getWorldPosition(new THREE.Vector3()).project(this.camera);const left=(v.x*.5+.5)*this.container.clientWidth+n.offset[0],top=(-v.y*.5+.5)*this.container.clientHeight+n.offset[1];n.el.style.left=Math.max(6,Math.min(this.container.clientWidth-n.el.offsetWidth-6,left))+'px';n.el.style.top=Math.max(6,Math.min(this.container.clientHeight-35,top))+'px';n.el.classList.toggle('active',active);}
   this.renderer.render(this.scene,this.camera);this.renderedOnce=true;
  }
- dispose(){this.disposed=true;this.observer.disconnect();this.controls.dispose();this.scene.traverse(o=>{o.geometry?.dispose();if(o.material)o.material.dispose();});this.glowTexture.dispose();this.renderer.dispose();this.renderer.domElement.remove();this.labelLayer.remove();}
+ dispose(){this.disposed=true;this.active=false;this.observer.disconnect();this.visibilityObserver?.disconnect();this.controls.dispose();this.scene.traverse(o=>{o.geometry?.dispose();if(o.material)o.material.dispose();});this.glowTexture.dispose();this.renderer.dispose();this.renderer.domElement.remove();this.labelLayer.remove();}
 }

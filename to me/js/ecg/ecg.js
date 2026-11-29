@@ -1,4 +1,4 @@
-﻿import {initECGFoundationLab} from './ecg-education-lab.js?v=ecg-ui-copy-repair-1';
+﻿import {initECGFoundationLab} from './ecg-education-lab.js?v=shb-lead-lab-2';
 import {initECGChangesLab} from './ecg-changes-lab.js?v=ecg-sweep-lead-sync-2';
 import {initRhythms} from './rhythm-ui.js?v=ecg-ui-copy-repair-1';
 import {initClinicalExpansion} from './ecg-clinical-expansion.js?v=ecg-case-library-clarified-1';
@@ -630,7 +630,7 @@ async function initHeart(){
   if(heart||heartLoading)return;
   heartLoading=true;
   try{
-    const {ECGHeart}=await import('./ecg-heart.js?v=reading-4');
+    const {ECGHeart}=await import('./ecg-heart.js?v=shb-active-heart-2');
     heart=new ECGHeart($('#ecg-heart'),seekPhase);
     heart.onError=message=>{$('#heart-loading').hidden=false;$('#heart-loading').textContent=message;};
     $('#heart-loading').hidden=false;$('#heart-loading').textContent='Preparing 3D heart anatomy…';

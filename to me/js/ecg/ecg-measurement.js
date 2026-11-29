@@ -1468,21 +1468,38 @@ if (root) {
   const paperZoomStage=root.querySelector('.measurement-paper-zoom-stage');
   const paperResetButton=$('#measurement-paper-reset');
   const paperExpandButton=$('#measurement-paper-expand');
+  const paperActions=measurementPaper.querySelector('.measurement-paper-actions');
+  const zoomControls=document.createElement('div');
+  zoomControls.className='measurement-paper-zoom-controls';
+  zoomControls.hidden=true;
+  zoomControls.innerHTML='<button type="button" data-paper-zoom="out" aria-label="Zoom out ECG paper">−</button><span aria-live="polite">100%</span><button type="button" data-paper-zoom="in" aria-label="Zoom in ECG paper">+</button>';
+  if(paperActions)paperActions.insertBefore(zoomControls,paperResetButton);
+  const zoomReadout=zoomControls.querySelector('span');
+  zoomControls.addEventListener('click',event=>{
+    const button=event.target.closest('[data-paper-zoom]');
+    if(!button)return;
+    setPaperZoom(paperZoom*(button.dataset.paperZoom==='in'?1.25:1/1.25));
+  });
   let paperZoom=1;
   let pinchStartDistance=0;
   let pinchStartZoom=1;
   let touchPanStart=null;
   let mousePanStart=null;
 
+  function paperPoint(clientX,clientY){
+    const rect=paperViewport.getBoundingClientRect();
+    if(measurementPaper.classList.contains('measurement-paper-rotated-landscape'))return{x:clientY-rect.top,y:rect.right-clientX};
+    return{x:clientX-rect.left,y:clientY-rect.top};
+  }
   function setPaperZoom(requestedZoom,clientX=null,clientY=null){
     const previousZoom=paperZoom;
     const nextZoom=Math.min(4,Math.max(1,requestedZoom));
     if(Math.abs(nextZoom-previousZoom)<0.002)return;
     let anchorX=null,anchorY=null;
     if(clientX!==null&&clientY!==null){
-      const rect=paperViewport.getBoundingClientRect();
-      anchorX=(paperViewport.scrollLeft+clientX-rect.left)/previousZoom;
-      anchorY=(paperViewport.scrollTop+clientY-rect.top)/previousZoom;
+      const point=paperPoint(clientX,clientY);
+      anchorX=(paperViewport.scrollLeft+point.x)/previousZoom;
+      anchorY=(paperViewport.scrollTop+point.y)/previousZoom;
     }
     const basePaperWidth=parseFloat(getComputedStyle(svg).width)/previousZoom;
     paperZoom=nextZoom;
@@ -1493,10 +1510,11 @@ if (root) {
     }
     paperResetButton.hidden=paperZoom<=1.005;
     paperViewport.classList.toggle('measurement-strip-zoomed',paperZoom>1.005);
+    zoomReadout.textContent=Math.round(paperZoom*100)+'%';
     if(anchorX!==null&&anchorY!==null){
-      const rect=paperViewport.getBoundingClientRect();
-      paperViewport.scrollLeft=Math.max(0,anchorX*paperZoom-(clientX-rect.left));
-      paperViewport.scrollTop=Math.max(0,anchorY*paperZoom-(clientY-rect.top));
+      const point=paperPoint(clientX,clientY);
+      paperViewport.scrollLeft=Math.max(0,anchorX*paperZoom-point.x);
+      paperViewport.scrollTop=Math.max(0,anchorY*paperZoom-point.y);
     }
   }
   function touchDistance(touches){
@@ -1532,8 +1550,14 @@ if (root) {
     }
     if(event.touches.length===1&&touchPanStart&&paperZoom>1.005){
       const touch=event.touches[0];
-      paperViewport.scrollLeft=touchPanStart.left-(touch.clientX-touchPanStart.x);
-      paperViewport.scrollTop=touchPanStart.top-(touch.clientY-touchPanStart.y);
+      const dx=touch.clientX-touchPanStart.x,dy=touch.clientY-touchPanStart.y;
+      if(measurementPaper.classList.contains('measurement-paper-rotated-landscape')){
+        paperViewport.scrollLeft=touchPanStart.left-dy;
+        paperViewport.scrollTop=touchPanStart.top+dx;
+      }else{
+        paperViewport.scrollLeft=touchPanStart.left-dx;
+        paperViewport.scrollTop=touchPanStart.top-dy;
+      }
       event.preventDefault();
     }
   },{passive:false});
@@ -1564,8 +1588,14 @@ if (root) {
   });
   paperViewport.addEventListener('pointermove',event=>{
     if(!mousePanStart||event.pointerId!==mousePanStart.pointerId)return;
-    paperViewport.scrollLeft=mousePanStart.left-(event.clientX-mousePanStart.x);
-    paperViewport.scrollTop=mousePanStart.top-(event.clientY-mousePanStart.y);
+    const dx=event.clientX-mousePanStart.x,dy=event.clientY-mousePanStart.y;
+    if(measurementPaper.classList.contains('measurement-paper-rotated-landscape')){
+      paperViewport.scrollLeft=mousePanStart.left-dy;
+      paperViewport.scrollTop=mousePanStart.top+dx;
+    }else{
+      paperViewport.scrollLeft=mousePanStart.left-dx;
+      paperViewport.scrollTop=mousePanStart.top-dy;
+    }
     event.preventDefault();
   });
   const finishMousePan=event=>{
@@ -1590,6 +1620,8 @@ if (root) {
   }
   async function enterPaperOnlyMode(){
     paperImmersiveActive=true;
+    setPaperZoom(1);
+    zoomControls.hidden=false;
     measurementPaper.classList.add('measurement-paper-immersive');
     document.body.classList.add('measurement-paper-immersive-body');
     paperExpandButton.setAttribute('aria-pressed','true');
@@ -1605,6 +1637,9 @@ if (root) {
   }
   async function exitPaperOnlyMode(){
     paperImmersiveActive=false;
+    zoomControls.hidden=true;
+    setPaperZoom(1);
+    paperViewport.scrollTo({left:0,top:0,behavior:'auto'});
     measurementPaper.classList.remove('measurement-paper-immersive','measurement-paper-rotated-landscape');
     document.body.classList.remove('measurement-paper-immersive-body');
     paperExpandButton.setAttribute('aria-pressed','false');
@@ -1627,6 +1662,9 @@ if (root) {
   document.addEventListener('fullscreenchange',()=>{
     if(paperImmersiveActive&&!document.fullscreenElement){
       paperImmersiveActive=false;
+      zoomControls.hidden=true;
+      setPaperZoom(1);
+      paperViewport.scrollTo({left:0,top:0,behavior:'auto'});
       measurementPaper.classList.remove('measurement-paper-immersive','measurement-paper-rotated-landscape');
       document.body.classList.remove('measurement-paper-immersive-body');
       paperExpandButton.setAttribute('aria-pressed','false');

@@ -125,6 +125,26 @@
       '.shb-ecg-library .shb-ecg-top-gap{height:5px}',
       '@media(min-width:560px){.shb-ecg-library .shb-ecg-category-list{grid-template-columns:repeat(2,minmax(0,1fr))}}'
     ].join('');
+    style.textContent += [
+      '.shb-ecg-library{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important}',
+      '.shb-ecg-library .shb-ecg-resume{width:100%;min-height:48px;margin:0 0 14px;padding:12px 16px;border:1px solid rgba(85,195,239,.4);border-radius:14px;background:linear-gradient(105deg,#1678d7,#1b9dc8);color:#fff;font:650 15px/1.3 Inter,system-ui,sans-serif}',
+      '.shb-ecg-library .shb-ecg-number{display:none!important}',
+      '.shb-ecg-library .shb-ecg-home h1{font-size:22px;font-weight:750;letter-spacing:-.025em}',
+      '.shb-ecg-library .shb-ecg-category,.shb-ecg-library .shb-ecg-subcategory{border-radius:16px!important;padding:16px!important}',
+      '.shb-ecg-library .shb-ecg-category-copy b,.shb-ecg-library .shb-ecg-subcategory b{font-size:16px!important;font-weight:650!important}',
+      '.shb-ecg-library .shb-ecg-category-copy small,.shb-ecg-library .shb-ecg-subcategory small{font-size:13px!important;line-height:1.5!important}',
+      '.shb-ecg-library .shb-ecg-view-heading h2{font-size:18px!important;font-weight:700!important}',
+      '.shb-ecg-library .shb-ecg-view-heading p{font-size:13px!important;line-height:1.5!important}',
+      ':is(.phone.light,body.light) .shb-ecg-library{color:#1d2b3a!important;background:#f5f7fa!important;--ecg-line:#d6e0e9}',
+      ':is(.phone.light,body.light) .shb-ecg-library .shb-ecg-home h1,:is(.phone.light,body.light) .shb-ecg-library .shb-ecg-view-heading h2{color:#1d2b3a!important}',
+      ':is(.phone.light,body.light) .shb-ecg-library .shb-ecg-home-intro,:is(.phone.light,body.light) .shb-ecg-library .shb-ecg-view-heading p{color:#52677d!important}',
+      ':is(.phone.light,body.light) .shb-ecg-library :is(.shb-ecg-category,.shb-ecg-subcategory){background:linear-gradient(145deg,#fff,#f0f5f9)!important;border-color:#d6e0e9!important;color:#1d2b3a!important;box-shadow:0 8px 20px rgba(29,54,78,.07)!important}',
+      ':is(.phone.light,body.light) .shb-ecg-library :is(.shb-ecg-category-copy b,.shb-ecg-subcategory b){color:#1d2b3a!important}',
+      ':is(.phone.light,body.light) .shb-ecg-library :is(.shb-ecg-category-copy small,.shb-ecg-subcategory small){color:#52677d!important}',
+      ':is(.phone.light,body.light) .shb-ecg-library .shb-ecg-category-icon{background:#e8f0f7!important;border-color:#d2dfeb!important;color:#176cb4!important}',
+      ':is(.phone.light,body.light) .shb-ecg-library .shb-ecg-package-chip{color:#176cb4!important;background:#e8f0f7!important;border-color:#d6e0e9!important}',
+      ':is(.phone.light,body.light) .shb-ecg-library .shb-ecg-resume{color:#fff!important;background:linear-gradient(105deg,#176cb4,#247ea9)!important}'
+    ].join('');
     document.head.appendChild(style);
   }
 
@@ -191,6 +211,7 @@
         '<span class="shb-ecg-package-chip"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg> Complete ECG package installed · Offline ready</span>',
         '<h1>Electrocardiography</h1>',
         '<p class="shb-ecg-home-intro">Choose a section to begin. Each section opens its original learning tools and interactive content.</p>',
+        '<button class="shb-ecg-resume" id="shbEcgResume" type="button" hidden>Continue learning</button>',
         '<div class="shb-ecg-category-list" id="shbEcgCategoryList"></div>',
       '</section>',
       '<section id="shbEcgInterpretationList" hidden>',
@@ -238,6 +259,44 @@
     }).join('');
   }
 
+  function readResumeRecord() {
+    try { return JSON.parse(localStorage.getItem('shbace.ecg.resume.v1') || 'null'); }
+    catch (_) { return null; }
+  }
+  function saveResumeRecord(category, subcategory) {
+    try { localStorage.setItem('shbace.ecg.resume.v1', JSON.stringify({category:category,subcategory:subcategory || ''})); }
+    catch (_) {}
+  }
+  function resumeLearning() {
+    var record = readResumeRecord();
+    if (!record || !record.category) return;
+    if (record.category === 'interpretation' && record.subcategory) {
+      openCategory('interpretation');
+      ensureRuntime().then(function () {
+        openInterpretationSubcategory(record.subcategory);
+        setTimeout(function () { if (window.__shbEcgResumeStudy) window.__shbEcgResumeStudy(); }, 260);
+      }).catch(function () {});
+      return;
+    }
+    openCategory(record.category);
+    ensureRuntime().then(function () {
+      setTimeout(function () { if (window.__shbEcgResumeStudy) window.__shbEcgResumeStudy(); }, 220);
+    }).catch(function () {});
+  }
+  function refreshResume() {
+    if (!persistentRoot) return;
+    var button = persistentRoot.querySelector('#shbEcgResume');
+    if (!button) return;
+    var record = readResumeRecord();
+    var item = record && record.category === 'interpretation' && record.subcategory
+      ? INTERPRETATION.find(function (entry) { return entry.id === record.subcategory; })
+      : null;
+    if (!item) item = CATEGORIES.find(function (entry) { return entry.id === (record && record.category); });
+    button.hidden = !getState().installed || !item;
+    if (item) button.textContent = 'Continue · ' + item.title;
+    button.onclick = resumeLearning;
+  }
+
   function refreshPackageUI(detail) {
     if (!persistentRoot) return;
     var s = getState();
@@ -248,7 +307,8 @@
     var button = persistentRoot.querySelector('#shbEcgPackageDownload');
     if (s.installed) {
       gate.hidden = true;
-      home.hidden = false;
+      home.hidden = stage !== 'home';
+      refreshResume();
       return;
     }
     gate.hidden = false;
@@ -333,12 +393,14 @@
       original.appendChild(document.importNode(main, true));
       host.appendChild(original);
       window.__shbEcgActive = true;
-      await loadScriptModule('js/ecg/ecg.js?v=ecg-runtime-tailfix-1');
+      await loadScriptModule('js/ecg/shbace-ecg-ui.js?v=shbace-design-system-2');
+      await loadScriptModule('js/ecg/ecg.js?v=shbace-design-study-2');
       await loadScriptModule('js/ecg/cardiac-electrophysiology.js');
-      await loadScriptModule('js/ecg/ecg-measurement.js');
+      await loadScriptModule('js/ecg/ecg-measurement.js?v=shb-paper-fit-zoom-2');
       await loadScriptModule('js/ecg/ecg-clinical-skills.js');
       await loadScriptModule('js/ecg/ecg-pediatric-interpreter.js');
       await loadScriptModule('js/ecg/ecg-pediatric-paper-guide.js');
+      await loadScriptModule('js/ecg/shbace-ecg-study.js?v=study-tools-progress-1');
       runtimeReady = true;
       status.textContent = 'Original ECG learning engine is ready';
       return true;
@@ -381,6 +443,8 @@
     backStack.push('home');
     stage = id === 'interpretation' ? 'interpretation-list' : 'detail';
     selectedCategory = id;
+    saveResumeRecord(id, '');
+    refreshResume();
     selectedSubcategory = '';
     persistentRoot.querySelector('#shbEcgHome').hidden = true;
     persistentRoot.querySelector('#shbEcgInterpretationList').hidden = true;
@@ -408,6 +472,8 @@
     backStack.push('interpretation-list');
     stage = 'detail';
     selectedSubcategory = id;
+    saveResumeRecord('interpretation', id);
+    refreshResume();
     persistentRoot.querySelector('#shbEcgInterpretationList').hidden = true;
     persistentRoot.querySelector('#shbEcgCategoryDetail').hidden = false;
     persistentRoot.querySelector('#shbEcgDetailTitle').textContent = item.title;

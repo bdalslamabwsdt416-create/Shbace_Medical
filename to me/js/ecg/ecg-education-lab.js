@@ -184,7 +184,7 @@ export function initECGFoundationLab(options={}) {
     loadingEl.hidden=false;
     $('#ecg-thorax-status').textContent='Downloading the shared 3D thorax model…';
     try {
-      const {ThoraxScene}=await import('./scene.js?v=lead-lab-3');
+      const {ThoraxScene}=await import('./scene.js?v=shb-lead-lab-performance-2');
       thorax=new ThoraxScene($('#ecg-thorax-view'),$('#ecg-thorax-points'),{
         onPoint:id=>renderElectrode(id),
         onView:view=>{$('#ecg-thorax-view-label').textContent=view==='back'?'BACK VIEW':'FRONT VIEW';},
