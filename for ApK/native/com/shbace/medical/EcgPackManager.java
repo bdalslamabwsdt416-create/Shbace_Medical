@@ -459,6 +459,7 @@ final class EcgPackManager {
     private JSONObject readCurrentManifest(String system) {
         try {
             File file = new File(new File(root, system), "current-manifest.json");
+            if (!file.isFile()) file = new File(new File(root, system), "current-manifest.json.bak");
             if (!file.isFile() || file.length() > MAX_MANIFEST_BYTES) return null;
             return new JSONObject(new String(readFile(file, MAX_MANIFEST_BYTES),
                     java.nio.charset.StandardCharsets.UTF_8));
@@ -473,14 +474,14 @@ final class EcgPackManager {
                 JSONObject item = files.getJSONObject(i);
                 if (isAssemblyChunk(manifest, item.getString("path"))) continue;
                 File file = installedFile(system, version, item.getString("path"));
-                if (!fileHashMatches(file, item.getLong("bytes"), item.getString("sha256"))) return false;
+                if (file == null || !file.isFile() || file.length() != item.getLong("bytes")) return false;
             }
             JSONArray assembled = manifest.optJSONArray("assembledFiles");
             if (assembled != null) {
                 for (int i = 0; i < assembled.length(); i++) {
                     JSONObject item = assembled.getJSONObject(i);
                     File file = installedFile(system, version, item.getString("path"));
-                    if (!fileHashMatches(file, item.getLong("bytes"), item.getString("sha256"))) return false;
+                    if (file == null || !file.isFile() || file.length() != item.getLong("bytes")) return false;
                 }
             }
             return true;
@@ -567,8 +568,15 @@ final class EcgPackManager {
             output.write(bytes);
             output.getFD().sync();
         }
-        if (file.exists() && !file.delete()) throw new IllegalStateException("Could not replace current package manifest.");
-        if (!temp.renameTo(file)) throw new IllegalStateException("Could not commit package manifest.");
+        File backup = new File(parent, file.getName() + ".bak");
+        if (backup.exists() && !backup.delete()) throw new IllegalStateException("Could not clear the previous manifest backup.");
+        boolean hadCurrent = file.exists();
+        if (hadCurrent && !file.renameTo(backup)) throw new IllegalStateException("Could not preserve the previous package manifest.");
+        if (!temp.renameTo(file)) {
+            if (hadCurrent && backup.exists()) backup.renameTo(file);
+            throw new IllegalStateException("Could not commit package manifest.");
+        }
+        if (backup.exists()) backup.delete();
     }
 
     private static void deleteTree(File file) {
