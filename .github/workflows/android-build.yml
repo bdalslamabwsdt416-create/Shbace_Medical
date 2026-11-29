@@ -186,7 +186,7 @@ jobs:
           retention-days: 90
 
       - name: Prepare Release signing key
-        if: success() && (github.ref == 'refs/heads/work/android-enhancements-20261111' || github.ref == 'refs/heads/work/android-v1.3-planner-navigation-20261111' || github.ref == 'refs/heads/work/android-notifications-fix-20261111' || github.ref == 'refs/heads/work/android-qtools-persistence-20261112' || github.ref == 'refs/heads/android/unified-to-me-20261117' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/integrate/for-apk-main-20261119' || github.ref == 'refs/heads/android/universal-remote-control-1.3.7' || github.ref == 'refs/heads/android/settings-layout-1.3.8' || github.ref == 'refs/heads/android/apk-update-checker-1.3.9' || (github.event_name == 'pull_request' && (github.head_ref == 'android-ota-engine-upgrade' || github.head_ref == 'fix/android-apk-updater-1.3.11')))
+        if: success() && (github.ref == 'refs/heads/work/android-enhancements-20261111' || github.ref == 'refs/heads/work/android-v1.3-planner-navigation-20261111' || github.ref == 'refs/heads/work/android-notifications-fix-20261111' || github.ref == 'refs/heads/work/android-qtools-persistence-20261112' || github.ref == 'refs/heads/android/unified-to-me-20261117' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/integrate/for-apk-main-20261119' || github.ref == 'refs/heads/android/universal-remote-control-1.3.7' || github.ref == 'refs/heads/android/settings-layout-20261111' || github.ref == 'refs/heads/android/apk-update-checker-20261119' || (github.event_name == 'pull_request' && (github.head_ref == 'android-ota-engine-upgrade' || github.head_ref == 'fix/android-apk-updater-1.3.11')))
         id: release-signing
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -215,7 +215,7 @@ jobs:
           echo "ready=true" >> "$GITHUB_OUTPUT"
 
       - name: Build signed Release APK
-        if: success() && steps.release-signing.outputs.ready == 'true' && (github.ref == 'refs/heads/work/android-enhancements-20261111' || github.ref == 'refs/heads/work/android-v1.3-planner-navigation-20261111' || github.ref == 'refs/heads/work/android-notifications-fix-20261111' || github.ref == 'refs/heads/work/android-qtools-persistence-20261112' || github.ref == 'refs/heads/android/unified-to-me-20261117' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/integrate/for-apk-main-20261119' || github.ref == 'refs/heads/android/universal-remote-control-1.3.7' || github.ref == 'refs/heads/android/settings-layout-1.3.8' || github.ref == 'refs/heads/android/apk-update-checker-1.3.9' || (github.event_name == 'pull_request' && (github.head_ref == 'android-ota-engine-upgrade' || github.head_ref == 'fix/android-apk-updater-1.3.11')))
+        if: success() && steps.release-signing.outputs.ready == 'true' && (github.ref == 'refs/heads/work/android-enhancements-20261111' || github.ref == 'refs/heads/work/android-v1.3-planner-navigation-20261111' || github.ref == 'refs/heads/work/android-notifications-fix-20261111' || github.ref == 'refs/heads/work/android-qtools-persistence-20261112' || github.ref == 'refs/heads/android/unified-to-me-20261117' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/integrate/for-apk-main-20261119' || github.ref == 'refs/heads/android/universal-remote-control-1.3.7' || github.ref == 'refs/heads/android/settings-layout-20261111' || github.ref == 'refs/heads/android/apk-update-checker-20261119' || (github.event_name == 'pull_request' && (github.head_ref == 'android-ota-engine-upgrade' || github.head_ref == 'fix/android-apk-updater-1.3.11')))
         working-directory: android
         run: |
           chmod +x gradlew
@@ -237,7 +237,7 @@ jobs:
           grep -Fq "certificate SHA-256 digest: 8412e14418309829ca3d2432643672508ff5d6e9f00b727a3ce9654745a53337" <<< "$SIGNATURE_INFO" || { echo "Release signing certificate changed; refusing to publish an incompatible update"; exit 1; }
 
       - name: Upload signed Release APK candidate
-        if: success() && steps.release-signing.outputs.ready == 'true' && (github.ref == 'refs/heads/android/unified-to-me-20261117' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/integrate/for-apk-main-20261119' || github.ref == 'refs/heads/android/universal-remote-control-1.3.7' || github.ref == 'refs/heads/android/settings-layout-1.3.8' || github.ref == 'refs/heads/android/apk-update-checker-1.3.9' || (github.event_name == 'pull_request' && (github.head_ref == 'android-ota-engine-upgrade' || github.head_ref == 'fix/android-apk-updater-1.3.11')))
+        if: success() && steps.release-signing.outputs.ready == 'true' && (github.ref == 'refs/heads/android/unified-to-me-20261117' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/integrate/for-apk-main-20261119' || github.ref == 'refs/heads/android/universal-remote-control-20261117' || github.ref == 'refs/heads/android/settings-layout-20261111' || github.ref == 'refs/heads/android/apk-update-checker-20261119' || (github.event_name == 'pull_request' && (github.head_ref == 'android-ota-engine-upgrade' || github.head_ref == 'fix/android-apk-updater-1.3.11')))
         uses: actions/upload-artifact@v4
         with:
           name: SHBACE-Medical-Android-v1.3.13-release-candidate
@@ -255,7 +255,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          VERSION_NAME="$(sed -n 's/^[[:space:]]*versionName[[:space:]]*"\([^"]*\)".*/\1/p' app/build.gradle | head -n 1)"
+          VERSION_NAME="$(sed -n 's/^[[:space:]]*versionName[[:space:]]*"\\([^"]*\\)".*/\\1/p' app/build.gradle | head -n 1)"
           TAG="android-v${VERSION_NAME}"
           APK="app/build/outputs/apk/release/app-release.apk"
           test -s "$APK"
@@ -263,10 +263,10 @@ jobs:
           # A one-time, explicitly marked main-branch commit may replace only the
           # specifically authorized Android release. All ordinary pushes remain frozen.
           if gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" >/dev/null 2>&1; then
-            if { [[ "$VERSION_NAME" == "1.3.11" && "${COMMIT_MESSAGE:-}" == *"[republish-android-v1.3.11]"* ]]; } ||
-               { [[ "$VERSION_NAME" == "1.3.12" && "${COMMIT_MESSAGE:-}" == *"[republish-android-v1.3.12]"* ]]; }; then
+            if { [[ "${VERSION_NAME}" == "1.3.11" && "${COMMIT_MESSAGE:-}" == *"[republish-android-v1.3.11]"* ]]; } ||
+               { [[ "${VERSION_NAME}" == "1.3.12" && "${COMMIT_MESSAGE:-}" == *"[republish-android-v1.3.12]"* ]]; }; then
               echo "::notice::Replacing ${TAG} with the explicitly authorized corrected signed APK."
-              gh release delete "$TAG" --yes --cleanup-tag
+              gh release delete "${TAG}" --yes --cleanup-tag
             else
               echo "::notice::Stable release ${TAG} already exists. Keeping its published APK/checksum unchanged."
               echo "A signed validation candidate is available in this workflow's Actions artifacts."
@@ -274,20 +274,20 @@ jobs:
             fi
           fi
 
-          RELEASE_JSON="$(gh api --method POST "repos/${GITHUB_REPOSITORY}/releases" \
-            -f tag_name="$TAG" \
-            -f target_commitish="$GITHUB_SHA" \
-            -f name="SHBACE Medical Android v${VERSION_NAME}" \
-            -f body="Signed Android APK release for SHBACE Medical v${VERSION_NAME}. Install this as an update over the existing app; keep the same package ID and signing certificate." \
-            -F draft=false \
-            -F prerelease=false \
+          RELEASE_JSON="$(gh api --method POST "repos/${GITHUB_REPOSITORY}/releases" \\
+            -f tag_name="${TAG}" \\
+            -f target_commitish="${GITHUB_SHA}" \\
+            -f name="SHBACE Medical Android v${VERSION_NAME}" \\
+            -f body="Signed Android APK release for SHBACE Medical v${VERSION_NAME}. Install this as an update over the existing app; keep the same package ID and signing certificate." \\
+            -F draft=false \\
+            -F prerelease=false \\
             -f make_latest=true)"
           RELEASE_ID="$(printf '%s' "$RELEASE_JSON" | jq -r '.id')"
           test -n "$RELEASE_ID"
           test "$RELEASE_ID" != "null"
           sha256sum "$APK" > "$APK.sha256"
-          gh release upload "$TAG" "$APK#app-release.apk" "$APK.sha256#app-release.apk.sha256"
-          gh api --method PATCH "repos/${GITHUB_REPOSITORY}/releases/${RELEASE_ID}" \
+          gh release upload "${TAG}" "$APK#app-release.apk" "$APK.sha256#app-release.apk.sha256"
+          gh api --method PATCH "repos/${GITHUB_REPOSITORY}/releases/${RELEASE_ID}" \\
             -F draft=false -F prerelease=false -f make_latest=true >/dev/null
           echo "Published new stable release ${TAG} with a signed APK and SHA-256 checksum."
 
@@ -299,3 +299,4 @@ jobs:
 
 # Release build trigger: user confirmed Actions signing secrets are configured.
 
+# Trigger Android validation build for ECG UI fixes (no application source changes).
