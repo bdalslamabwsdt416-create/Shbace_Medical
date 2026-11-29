@@ -313,7 +313,8 @@
       await Promise.all([
         addStylesheet('shb-ecg-core-css','js/ecg/shbace-ecg-core.css?v=shbace-theme-core-2'),
         addStylesheet('shb-ecg-specialty-css','js/ecg/shbace-ecg-specialty.css?v=shbace-theme-specialty-2'),
-        addStylesheet('shb-ecg-native-theme','js/ecg/shbace-ecg-theme.css?v=shbace-native-theme-1')
+        addStylesheet('shb-ecg-native-theme','js/ecg/shbace-ecg-theme.css?v=shbace-native-theme-1'),
+        addStylesheet('shb-ecg-mobile-fixes','js/ecg/shbace-ecg-fixes.css?v=mobile-fixes-1')
       ]);
       await loadScriptModule('js/ecg/native-assets.js');
       if (!window.__shbEcgAssets || typeof window.__shbEcgPrepareAssets !== 'function') {
@@ -339,6 +340,7 @@
       await loadScriptModule('js/ecg/ecg-clinical-skills.js');
       await loadScriptModule('js/ecg/ecg-pediatric-interpreter.js');
       await loadScriptModule('js/ecg/ecg-pediatric-paper-guide.js');
+      await loadScriptModule('js/ecg/shbace-ecg-fixes.js?v=mobile-fixes-1');
       runtimeReady = true;
       status.textContent = 'Original ECG learning engine is ready';
       return true;
