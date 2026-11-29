@@ -216,9 +216,11 @@ function renderReferenceTable(age) {
     ['S', 'V4R'], ['S', 'V1'], ['S', 'V5'], ['S', 'V6'],
     ['Q', 'III'], ['Q', 'aVF'], ['Q', 'V5'], ['Q', 'V6']
   ];
-  const body = rows.map(([kind, lead]) => {
+  const body = rows.map(([kind, lead], index) => {
     const value = referenceRow(tableFor(kind), lead, age.qrsCol);
-    return '<tr><th>' + kind + ' in ' + lead + '</th><td>' + (value == null ? 'Not published' : value + ' mm') + '</td></tr>';
+    const groupStart = index === 0 || rows[index - 1][0] !== kind;
+    const heading = groupStart ? '<tr class="hv-reference-group"><th colspan="2">' + kind + '-wave limits</th></tr>' : '';
+    return heading + '<tr><th>' + kind + ' in ' + lead + '</th><td>' + (value == null ? 'Not published' : value + ' mm') + '</td></tr>';
   }).join('');
   $('#hypertrophy-reference-table').innerHTML =
     '<div class="hv-reference-caption">' + age.age + ' · ' + PEDIATRIC_QRS_COLUMNS[age.qrsCol] + ' reference column · 98th percentile ULN</div>' +

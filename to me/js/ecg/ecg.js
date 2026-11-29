@@ -1,6 +1,6 @@
-﻿import {initECGFoundationLab} from './ecg-education-lab.js?v=shb-lead-lab-2';
-import {initECGChangesLab} from './ecg-changes-lab.js?v=ecg-sweep-lead-sync-2';
-import {initRhythms} from './rhythm-ui.js?v=ecg-ui-copy-repair-1';
+﻿import {initECGFoundationLab} from './ecg-education-lab.js?v=shb-lead-lab-3';
+import {initECGChangesLab} from './ecg-changes-lab.js?v=ecg-sweep-lead-sync-3';
+import {initRhythms} from './rhythm-ui.js?v=ecg-ui-copy-repair-2';
 import {initClinicalExpansion} from './ecg-clinical-expansion.js?v=ecg-case-library-clarified-1';
 import {DEFAULTS,normalize,timing,voltage,interval} from './ecg-model.js?v=course-bazett-model-1';
 import {conductionStage as stageAt,conductionStageTime as stageTime,conductionWindows,CONDUCTION_COLORS,STAGE_KEYS} from './conduction-timing.js?v=live-follow-4';
@@ -8,7 +8,7 @@ import {PHASES,PARTS,QUESTIONS} from './ecg-content.js?v=ecg-audit-clinical-3';
 import {renderECGGlossary} from './ecg-glossary.js?v=ecg-glossary-theme-2';
 import {PEDIATRIC_SOURCE,PEDIATRIC_AGES,PEDIATRIC_PR_COLUMNS,PEDIATRIC_PR_ROWS,PEDIATRIC_QRS_COLUMNS,PEDIATRIC_QRS,PEDIATRIC_R_VOLTAGES,PEDIATRIC_S_VOLTAGES,PEDIATRIC_Q_VOLTAGES,PEDIATRIC_PATTERNS,PEDIATRIC_CASES,PEDIATRIC_QUESTIONS,PEDIATRIC_READING_STEPS} from './pediatric-ecg-data.js?v=ecg-ui-copy-repair-1';
 import {PEDIATRIC_COURSE_SOURCE,PEDIATRIC_COURSE_HR,PEDIATRIC_APLS_HR_REFERENCE,PEDIATRIC_APLS_SOURCE,PEDIATRIC_COURSE_ECG_RULES,PEDIATRIC_REFERENCE_HIERARCHY} from './pediatric-course-reference.js?v=course-2026-2';
-import {initECGAxisHypertrophyLearning} from './ecg-axis-hypertrophy.js?v=ecg-ui-copy-repair-1';
+import {initECGAxisHypertrophyLearning} from './ecg-axis-hypertrophy.js?v=ecg-ui-copy-repair-2';
 import {getContentScope,setContentScope,isContentVisible,contentTierOf,applyContentVisibility} from './ecg-content-scope.js?v=unified-content-scope-1';
 
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];

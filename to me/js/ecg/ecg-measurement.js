@@ -275,12 +275,13 @@ if (root) {
 
   function createField(field){
     if(field.type==='calculated'){
-      return '<div class="measurement-derived-output" id="'+field.id+'" data-derived-output="'+field.id+'" role="status" aria-live="polite"><span>'+field.label+'</span><strong data-derived-value>Enter the measurement above</strong><small data-derived-formula></small></div>';
+      return '<div class="measurement-derived-output" id="'+field.id+'" data-derived-output="'+field.id+'" role="status" aria-live="polite"><span>'+field.label+'</span><strong data-derived-value></strong><small data-derived-formula></small></div>';
     }
     if(field.type==='select'){
       return '<label for="'+field.id+'">'+field.label+'<select id="'+field.id+'"><option value="" selected disabled>Select an answer</option>'+field.options.map(option=>'<option value="'+option.value+'">'+option.label+'</option>').join('')+'</select></label>';
     }
-    return '<label for="'+field.id+'">'+field.label+'<input id="'+field.id+'" type="number" min="'+(field.min??'-9999')+'" step="'+(field.step||'0.1')+'" inputmode="decimal" placeholder="'+(field.placeholder||'Enter your value')+'"></label>';
+    const unit=/square/i.test(field.placeholder||'')?'small squares':'';
+    return '<label class="measurement-entry-row" for="'+field.id+'"><span class="measurement-entry-label">'+field.label+'</span><span class="measurement-entry-control"><input id="'+field.id+'" type="number" min="'+(field.min??'-9999')+'" step="'+(field.step||'0.1')+'" inputmode="decimal" placeholder="0">'+(unit?'<small>'+unit+'</small>':'')+'</span></label>';
   }
 
   function numberField(id,label,placeholder,step='1',tolerance=.1,min='-9999'){
@@ -620,8 +621,8 @@ if (root) {
       const valueNode=output.querySelector('[data-derived-value]');
       const formulaNode=output.querySelector('[data-derived-formula]');
       if(sourceValues.some(value=>value===null||!Number.isFinite(value))){
-        valueNode.textContent='Enter the measurement above';
-        formulaNode.textContent='The conversion will appear here automatically.';
+        valueNode.textContent='';
+        formulaNode.textContent='';
         output.classList.remove('has-derived-value');
         continue;
       }
@@ -1145,8 +1146,8 @@ if (root) {
     return parts.join(' ');
   }
   function gridDefs(width,height){
-    return '<defs><pattern id="measure-small-grid" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M 4 0 L 0 0 0 4" fill="none" stroke="#f0d9d6" stroke-width=".55"/></pattern><pattern id="measure-large-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#dcb8b3" stroke-width=".9"/></pattern></defs>'+
-      '<rect x="0" y="0" width="'+width+'" height="'+height+'" fill="#fffaf8"/>'+
+    return '<defs><pattern id="measure-small-grid" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M 4 0 L 0 0 0 4" fill="none" stroke="var(--ecg-paper-grid-small,rgba(198,103,126,.18))" stroke-width=".4"/></pattern><pattern id="measure-large-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--ecg-paper-grid-major,rgba(174,76,100,.30))" stroke-width=".8"/></pattern></defs>'+
+      '<rect x="0" y="0" width="'+width+'" height="'+height+'" fill="var(--ecg-paper-fill,#fffaf7)"/>'+
       '<rect x="0" y="0" width="'+width+'" height="'+height+'" fill="url(#measure-small-grid)"/>'+
       '<rect x="0" y="0" width="'+width+'" height="'+height+'" fill="url(#measure-large-grid)"/>';
   }
@@ -1468,18 +1469,6 @@ if (root) {
   const paperZoomStage=root.querySelector('.measurement-paper-zoom-stage');
   const paperResetButton=$('#measurement-paper-reset');
   const paperExpandButton=$('#measurement-paper-expand');
-  const paperActions=measurementPaper.querySelector('.measurement-paper-actions');
-  const zoomControls=document.createElement('div');
-  zoomControls.className='measurement-paper-zoom-controls';
-  zoomControls.hidden=true;
-  zoomControls.innerHTML='<button type="button" data-paper-zoom="out" aria-label="Zoom out ECG paper">−</button><span aria-live="polite">100%</span><button type="button" data-paper-zoom="in" aria-label="Zoom in ECG paper">+</button>';
-  if(paperActions)paperActions.insertBefore(zoomControls,paperResetButton);
-  const zoomReadout=zoomControls.querySelector('span');
-  zoomControls.addEventListener('click',event=>{
-    const button=event.target.closest('[data-paper-zoom]');
-    if(!button)return;
-    setPaperZoom(paperZoom*(button.dataset.paperZoom==='in'?1.25:1/1.25));
-  });
   let paperZoom=1;
   let pinchStartDistance=0;
   let pinchStartZoom=1;
@@ -1510,7 +1499,6 @@ if (root) {
     }
     paperResetButton.hidden=paperZoom<=1.005;
     paperViewport.classList.toggle('measurement-strip-zoomed',paperZoom>1.005);
-    zoomReadout.textContent=Math.round(paperZoom*100)+'%';
     if(anchorX!==null&&anchorY!==null){
       const point=paperPoint(clientX,clientY);
       paperViewport.scrollLeft=Math.max(0,anchorX*paperZoom-point.x);
@@ -1621,7 +1609,7 @@ if (root) {
   async function enterPaperOnlyMode(){
     paperImmersiveActive=true;
     setPaperZoom(1);
-    zoomControls.hidden=false;
+    paperResetButton.hidden=false;
     measurementPaper.classList.add('measurement-paper-immersive');
     document.body.classList.add('measurement-paper-immersive-body');
     paperExpandButton.setAttribute('aria-pressed','true');
@@ -1637,7 +1625,7 @@ if (root) {
   }
   async function exitPaperOnlyMode(){
     paperImmersiveActive=false;
-    zoomControls.hidden=true;
+    paperResetButton.hidden=true;
     setPaperZoom(1);
     paperViewport.scrollTo({left:0,top:0,behavior:'auto'});
     measurementPaper.classList.remove('measurement-paper-immersive','measurement-paper-rotated-landscape');
@@ -1662,7 +1650,7 @@ if (root) {
   document.addEventListener('fullscreenchange',()=>{
     if(paperImmersiveActive&&!document.fullscreenElement){
       paperImmersiveActive=false;
-      zoomControls.hidden=true;
+      paperResetButton.hidden=true;
       setPaperZoom(1);
       paperViewport.scrollTo({left:0,top:0,behavior:'auto'});
       measurementPaper.classList.remove('measurement-paper-immersive','measurement-paper-rotated-landscape');

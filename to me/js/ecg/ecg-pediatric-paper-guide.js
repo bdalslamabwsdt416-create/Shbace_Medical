@@ -198,8 +198,8 @@
 
     function smallGridDefs(id) {
       return '<defs>' +
-        '<pattern id="' + id + '-small" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M5 0H0V5" fill="none" stroke="#efdfe0" stroke-width=".65"/></pattern>' +
-        '<pattern id="' + id + '-large" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#e4c6c9" stroke-width="1"/></pattern>' +
+        '<pattern id="' + id + '-small" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M5 0H0V5" fill="none" stroke="var(--ecg-paper-grid-small,rgba(198,103,126,.18))" stroke-width=".4"/></pattern>' +
+        '<pattern id="' + id + '-large" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="var(--ecg-paper-grid-major,rgba(174,76,100,.30))" stroke-width=".8"/></pattern>' +
         '</defs>';
     }
 
@@ -215,7 +215,7 @@
 
     function renderSheet() {
       let content = smallGridDefs('pedi-sheet') +
-        '<rect width="1000" height="315" fill="#fffdfb"/>' +
+        '<rect width="1000" height="315" fill="var(--ecg-paper-fill,#fffaf7)"/>' +
         '<rect width="1000" height="315" fill="url(#pedi-sheet-small)"/>' +
         '<rect width="1000" height="315" fill="url(#pedi-sheet-large)"/>';
       Object.keys(leadSlots).forEach(name => {

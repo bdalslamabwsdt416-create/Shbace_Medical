@@ -113,60 +113,6 @@ function foldSources(root) {
     details.append(summary, source);
   });
 }
-function mountHeartPractice(root) {
-  const stage = $('.heart-stage', root);
-  if (!stage || stage.dataset.shbStudyHeart) return;
-  stage.dataset.shbStudyHeart = '1';
-  const header = $('.stage-top', stage);
-  if (!header) return;
-  const tools = document.createElement('div');
-  tools.className = 'shb-heart-tools';
-  const quiz = document.createElement('button');
-  quiz.type = 'button';
-  quiz.className = 'shb-heart-quiz';
-  quiz.textContent = 'Find the AV node';
-  const expand = document.createElement('button');
-  expand.type = 'button';
-  expand.className = 'shb-heart-expand';
-  expand.textContent = 'Full screen';
-  expand.setAttribute('aria-pressed', 'false');
-  const status = document.createElement('span');
-  status.className = 'shb-heart-quiz-status';
-  status.setAttribute('aria-live', 'polite');
-  tools.append(quiz, expand, status);
-  header.append(tools);
-  let active = false;
-  quiz.addEventListener('click', () => {
-    active = true;
-    status.textContent = 'Tap the AV node label on the heart.';
-    quiz.textContent = 'Quiz active';
-  });
-  stage.addEventListener('click', event => {
-    const node = event.target.closest('.heart-node');
-    if (!active || !node) return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    const label = ((node.getAttribute('aria-label') || '') + ' ' + node.textContent).toLowerCase();
-    if (label.includes('av node') || label.includes('av nodal')) {
-      active = false;
-      status.textContent = 'Correct — the AV node delays conduction before the ventricles activate.';
-      quiz.textContent = 'Try again';
-    } else {
-      status.textContent = 'Not that structure. Try another labelled node.';
-    }
-  }, true);
-  const setFullscreen = on => {
-    stage.classList.toggle('shb-heart-fullscreen', on);
-    document.body.classList.toggle('shb-heart-fullscreen-open', on);
-    expand.setAttribute('aria-pressed', String(on));
-    expand.textContent = on ? 'Exit full screen' : 'Full screen';
-    if (on) stage.scrollTop = 0;
-  };
-  expand.addEventListener('click', () => setFullscreen(!stage.classList.contains('shb-heart-fullscreen')));
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && stage.classList.contains('shb-heart-fullscreen')) setFullscreen(false);
-  });
-}
 function mountElectrodeGame(root) {
   const view = $('#ecg-thorax-view', root);
   if (!view || $('.shb-electrode-game', root)) return;
@@ -244,7 +190,6 @@ function mountTraceComparison() {} function prepare(root) {
     makeProgress(panel, details, read);
   });
   foldSources(root);
-  mountHeartPractice(root);
   mountElectrodeGame(root);
   mountTraceComparison(root);
 }

@@ -1,6 +1,6 @@
 ﻿import {PEDIATRIC_AGES} from './pediatric-ecg-data.js?v=ecg-ui-copy-repair-1';
 import {PEDIATRIC_COURSE_HR} from './pediatric-course-reference.js?v=course-2026-2';
-import {voltage} from './ecg-model.js?v=integrated-5';
+import {voltage,timing} from './ecg-model.js?v=integrated-5';
 
 const $ = (selector, root=document) => root.querySelector(selector);
 const LEAD_INFO = {
@@ -49,7 +49,7 @@ export function initECGFoundationLab(options={}) {
 
   const leadGrid=$('#ecg-lead-grid');
   const electrodeChips=$('#ecg-electrode-chips');
-  leadGrid.innerHTML=Object.keys(LEAD_INFO).map(name=>'<button type="button" class="ecg-lead-choice" data-ecg-lead="'+name+'" aria-pressed="'+(name==='II')+'"><strong>'+name+'</strong><span>'+(name.length===1?'Limb lead':'')+'</span></button>').join('');
+  leadGrid.innerHTML=Object.keys(LEAD_INFO).map(name=>'<button type="button" class="ecg-lead-choice" data-ecg-lead="'+name+'" aria-pressed="'+(name==='II')+'">'+name+'</button>').join('');
   electrodeChips.innerHTML=ELECTRODES.map(e=>'<button type="button" class="ecg-electrode-chip" data-electrode="'+e.id+'" aria-pressed="'+(e.id==='v1')+'">'+e.code+'</button>').join('');
   $('#hr-method-grid').innerHTML=[
     ['countoff','Count-off'],['rr','R–R distance'],['seconds','6 / 10 seconds'],['ruler','ECG ruler']
@@ -113,7 +113,7 @@ export function initECGFoundationLab(options={}) {
       shapes+='<path d="'+d+'" fill="'+colour+'" opacity="'+opacity+'" stroke="#f4e6db" stroke-width="2"/>';
     });
     const rightActive=region==='septal';
-    return '<svg viewBox="0 0 240 210" role="img" aria-label="Schematic heart showing the selected ECG territory"><path d="M120 184 C108 174 66 141 52 108 C34 65 61 35 94 43 C109 46 117 59 121 70 C132 44 154 34 176 44 C207 58 203 94 185 124 C169 151 143 175 120 184Z" fill="#29343a" stroke="#d7c7b7" stroke-width="3"/>'+shapes+'<path d="M120 70 C117 95 124 132 132 158" fill="none" stroke="#f0e3d5" stroke-width="2" stroke-dasharray="4 4"/><text x="36" y="25" fill="#9daab0" font-size="10">RIGHT</text><text x="166" y="25" fill="#9daab0" font-size="10">LEFT</text><text x="120" y="204" text-anchor="middle" fill="#e7d9cb" font-size="10">'+(label[region]||'Regional view')+'</text></svg>';
+    return '<svg class="ecg-territory-heart" viewBox="0 0 240 210" role="img" aria-label="Schematic heart showing the selected ECG territory"><path class="ecg-territory-base" d="M120 184 C108 174 66 141 52 108 C34 65 61 35 94 43 C109 46 117 59 121 70 C132 44 154 34 176 44 C207 58 203 94 185 124 C169 151 143 175 120 184Z" fill="#29343a" stroke="#d7c7b7" stroke-width="3"/>'+shapes+'<path d="M120 70 C117 95 124 132 132 158" fill="none" stroke="#f0e3d5" stroke-width="2" stroke-dasharray="4 4"/><text class="territory-orientation" x="120" y="18" text-anchor="middle" font-size="10">ANTERIOR</text><text class="territory-orientation" x="36" y="32" font-size="10">RIGHT</text><text class="territory-orientation" x="166" y="32" font-size="10">LEFT</text><text class="territory-selection" x="120" y="204" text-anchor="middle" font-size="10">'+(label[region]||'Regional view')+'</text></svg>';
   }
   function renderLead() {
     const info=LEAD_INFO[activeLead];
@@ -124,7 +124,7 @@ export function initECGFoundationLab(options={}) {
     $('#ecg-selected-lead').textContent='Lead '+activeLead;
     $('#ecg-lead-type').textContent=info.type;
     $('#ecg-lead-direction').textContent=info.angle;
-    $('#ecg-lead-pole').textContent='Positive: '+info.positive+' · Negative/reference: '+info.negative;
+    $('#ecg-lead-pole').innerHTML='<strong>Positive / reference</strong><span>'+info.positive+' · '+info.negative+'</span>';
     $('#ecg-lead-area').textContent=info.area;
     $('#ecg-lead-explanation').textContent=info.note;
     let sourceDetails=$('#ecg-lead-sources');
@@ -184,7 +184,7 @@ export function initECGFoundationLab(options={}) {
     loadingEl.hidden=false;
     $('#ecg-thorax-status').textContent='Downloading the shared 3D thorax model…';
     try {
-      const {ThoraxScene}=await import('./scene.js?v=shb-lead-lab-performance-2');
+      const {ThoraxScene}=await import('./scene.js?v=shb-lead-lab-performance-3');
       thorax=new ThoraxScene($('#ecg-thorax-view'),$('#ecg-thorax-points'),{
         onPoint:id=>renderElectrode(id),
         onView:view=>{$('#ecg-thorax-view-label').textContent=view==='back'?'BACK VIEW':'FRONT VIEW';},
@@ -205,7 +205,6 @@ export function initECGFoundationLab(options={}) {
           loadingEl.hidden=false;
           $('#ecg-thorax-status').textContent='3D anatomy could not be loaded. The lead map and ECG exercises remain available.';
           $('#ecg-thorax-error').textContent=error?.message||'Anatomy unavailable';
-          $('#ecg-thorax-retry').hidden=false;
         }
       },{points:ELECTRODES.map(p=>({...p})),selected:'__no_selected_stethoscope_point__',distance:7.5,centerY:.05});
       thorax.setSystem('heart');
@@ -214,14 +213,8 @@ export function initECGFoundationLab(options={}) {
       loadingEl.hidden=false;
       $('#ecg-thorax-status').textContent='3D anatomy could not be initialised. The other learning tools remain available.';
       $('#ecg-thorax-error').textContent=error?.message||'Anatomy unavailable';
-      $('#ecg-thorax-retry').hidden=false;
     } finally {loading=false;}
   }
-  $('#ecg-thorax-retry').addEventListener('click',()=>{
-    if(thorax){thorax.dispose();thorax=null;}
-    $('#ecg-thorax-error').textContent='';$('#ecg-thorax-retry').hidden=true;createThorax();
-  });
-
   function drawPaper() {
     const speed=paperSpeed,gain=calibration,settings={...getSettings()};
     const limbLeadAngles={I:0,II:60,III:120,aVR:-150,aVL:-30,aVF:90};
@@ -239,8 +232,16 @@ export function initECGFoundationLab(options={}) {
       const y=Math.max(8,Math.min(215,baseline-voltage(t,waveformSettings,leadAngle)*gain*10));
       d+=(i?' L':'M')+x.toFixed(2)+' '+y.toFixed(2);
     }
-    const pulseWidth=speed*2,pulseHeight=gain*10;
-    $('#ecg-paper-lab').innerHTML='<defs><pattern id="ecg-lab-small" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e5a9b0" stroke-width=".65"/></pattern><pattern id="ecg-lab-large" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="url(#ecg-lab-small)"/><path d="M50 0H0V50" fill="none" stroke="#cb7e89" stroke-width="1.15"/></pattern></defs><rect width="1220" height="225" fill="#fffaf7"/><rect width="1220" height="225" fill="url(#ecg-lab-large)"/><path d="M20 '+baseline+' h15 v-'+pulseHeight+' h'+pulseWidth+' v'+pulseHeight+' h18" fill="none" stroke="#263d48" stroke-width="2"/><text x="36" y="'+(baseline-pulseHeight-8)+'" font-size="12" fill="#263d48">1 mV</text><path d="'+d+'" fill="none" stroke="#147e92" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/><text x="1150" y="20" text-anchor="end" font-size="11" fill="#68757b">LEAD '+activeLead+' · SYNTHETIC TEACHING TRACE</text>';
+    const pulseWidth=speed*2,pulseHeight=gain*10,phase=timing(waveformSettings);
+    const waveMarks=[
+      ['P',Math.min(.045,phase.pEnd*.55)],
+      ['QRS',phase.prS+phase.qrsS*.34],
+      ['T',phase.tStart+phase.tDuration*.5]
+    ].map(([label,t])=>{
+      const x=startX+t*scale,y=Math.max(18,baseline-voltage(t,waveformSettings,leadAngle)*gain*10-12);
+      return '<text class="ecg-wave-label" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="middle">'+label+'</text>';
+    }).join('');
+    $('#ecg-paper-lab').innerHTML='<defs><pattern id="ecg-lab-small" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="var(--ecg-paper-grid-small,#e5a9b0)" stroke-opacity=".18" stroke-width=".4"/></pattern><pattern id="ecg-lab-large" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="url(#ecg-lab-small)"/><path d="M50 0H0V50" fill="none" stroke="var(--ecg-paper-grid-major,#cb7e89)" stroke-opacity=".34" stroke-width=".8"/></pattern></defs><rect width="1220" height="225" fill="var(--ecg-paper-fill,#fffaf7)"/><rect width="1220" height="225" fill="url(#ecg-lab-large)"/><path d="M20 '+baseline+' h15 v-'+pulseHeight+' h'+pulseWidth+' v'+pulseHeight+' h18" fill="none" stroke="var(--ecg-paper-label,#e2edf5)" stroke-width="2"/><text x="36" y="'+(baseline-pulseHeight-8)+'" font-size="12" fill="var(--ecg-paper-label,#e2edf5)">1 mV</text><path d="'+d+'" fill="none" stroke="var(--ecg-paper-wave,#73e4d3)" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>'+waveMarks+'<text x="1150" y="20" text-anchor="end" font-size="11" fill="var(--ecg-paper-label,#e2edf5)">LEAD '+activeLead+' · SYNTHETIC TEACHING TRACE</text>';
     $('#ecg-paper-speed-note').textContent='Paper speed '+speed+' mm/s: 1 small square = '+(1000/speed)+' ms; 1 large square = '+(5000/speed)+' ms.';
     $('#ecg-paper-gain-note').textContent='Calibration '+gain+' mm/mV: 1 mV = '+gain+' mm vertically ('+(gain===10?'standard':'half-standard')+' calibration).';
     $('#ecg-paper-summary').textContent=(isPrecordial?'Precordial view: this teaching model uses a simplified V1–V6 R-wave progression.':'Limb-lead view: each selected lead presents a different projection of the model’s ventricular electrical activity.')+' This waveform is synthetic, not a clinically recorded 12-lead ECG. Paper speed changes horizontal timing; gain changes vertical amplitude. The calibration pulse represents 1 mV.';
@@ -448,7 +449,7 @@ export function initECGFoundationLab(options={}) {
         panel.hidden=false;
       }
     }else{
-      $('#hr-method-feedback').textContent='Not quite. Re-check the grid measurement or count, then try again.';
+      $('#hr-method-feedback').textContent='Not quite. Recheck the grid measurement or count against the ECG paper.';
       $('#hr-method-feedback').className='hr-feedback incorrect';
       const panel=$('#hr-rate-category-question');if(panel)panel.hidden=true;
     }

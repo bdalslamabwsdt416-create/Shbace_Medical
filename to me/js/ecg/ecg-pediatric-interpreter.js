@@ -213,6 +213,47 @@ import { evaluatePaediatricECGPatterns } from './paediatric-ecg-expert-engine.js
       <p class="pedi-source-line">ECG framework: rhythm, rate, axis, intervals, morphology and ST–T pattern, interpreted against age-specific pediatric references. See the linked reference tables and original guidance before using any numerical threshold.</p>
     </section>`;
 
+  // Keep essential inputs in view and fold the remaining existing controls without changing their values or IDs.
+  const pediForm=root.querySelector('#pedi-ecg-form');
+  if(pediForm&&!pediForm.querySelector('.pedi-more-findings')){
+    const directCards=Array.from(pediForm.children).filter(node=>node.matches?.('.pedi-card'));
+    const more=document.createElement('details');
+    more.className='pedi-more-findings';
+    const summary=document.createElement('summary');
+    summary.innerHTML='<span>More findings</span><span class="pedi-more-findings-count">0 filled</span>';
+    const moreBody=document.createElement('div');
+    moreBody.className='pedi-more-findings-body';
+    more.append(summary,moreBody);
+    pediForm.insertBefore(more,directCards[2]||null);
+    const essentials=new Set(['pedi-age-unit','pedi-age','pedi-activity','pedi-state','pedi-pulse','pedi-calibration-preset','pedi-speed','pedi-gain','pedi-regularity-choice','pedi-rr-squares','pedi-six-sec-count']);
+    for(const card of directCards.slice(0,2)){
+      for(const field of Array.from(card.querySelectorAll('.pedi-field'))){
+        if(field.closest('details'))continue;
+        const controls=Array.from(field.querySelectorAll('input,select,textarea'));
+        if(!controls.some(control=>essentials.has(control.id)))moreBody.append(field);
+      }
+      for(const disclosure of Array.from(card.querySelectorAll('details.pedi-inline-details,details.pedi-rhythm-extra'))){
+        if(!disclosure.closest('.pedi-more-findings'))moreBody.append(disclosure);
+      }
+    }
+    for(const card of directCards.slice(2))moreBody.append(card);
+    const countNode=summary.querySelector('.pedi-more-findings-count');
+    const updateMoreCount=()=>{
+      const filled=Array.from(moreBody.querySelectorAll('input,select,textarea')).filter(control=>{
+        if(!control.dataset.pediTouched||control.disabled||control.type==='hidden')return false;
+        if(control.type==='checkbox'||control.type==='radio')return control.checked;
+        const value=String(control.value||'').trim().toLowerCase();
+        return value!==''&&!['unknown','uncertain','not-assessed','not assessed','na','n/a'].includes(value);
+      }).length;
+      countNode.textContent=filled+' filled';
+    };
+    const markMoreField=event=>{if(moreBody.contains(event.target))event.target.dataset.pediTouched='true';updateMoreCount();};
+    pediForm.addEventListener('input',markMoreField);
+    pediForm.addEventListener('change',markMoreField);
+    pediForm.addEventListener('reset',()=>setTimeout(updateMoreCount,0));
+    updateMoreCount();
+  }
+
   // All sections remain on one continuous page; optional detail groups are collapsed by default.
 
   function getData() {

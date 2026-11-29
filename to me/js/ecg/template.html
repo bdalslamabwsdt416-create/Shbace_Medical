@@ -272,7 +272,7 @@
       <div class="ecg-thorax-loading" id="ecg-thorax-loading" role="status">
         <strong>Preparing the shared 3D thorax</strong><span id="ecg-thorax-status">The anatomical model loads only when this laboratory is opened.</span>
         <progress id="ecg-thorax-progress" max="100" value="0" aria-label="3D anatomy loading progress"></progress>
-        <span id="ecg-thorax-error"></span><button type="button" id="ecg-thorax-retry" hidden>Retry 3D anatomy</button>
+        <span id="ecg-thorax-error"></span>
       </div>
       <span class="ecg-thorax-view-label" id="ecg-thorax-view-label">FRONT VIEW</span>
     </div>
@@ -514,7 +514,7 @@
         <div class="measurement-card-head">
           <div class="measurement-paper-heading"><strong>ECG TEACHING TRACING</strong><span id="measurement-view-label">COUNT THE GRID YOURSELF</span></div>
           <div class="measurement-paper-actions">
-            <button type="button" id="measurement-paper-reset" class="measurement-paper-reset" hidden>Reset zoom</button>
+            <button type="button" id="measurement-paper-reset" class="measurement-paper-reset" hidden>Reset</button>
             <button type="button" id="measurement-paper-expand" class="measurement-paper-expand" aria-pressed="false" aria-label="Show only the ECG paper in landscape full screen">Expand ECG paper</button>
           </div>
         </div>
@@ -677,10 +677,10 @@
 <div class="rhythm-layout"><section class="rhythm-visual" aria-label="3D heart and synchronised ECG">
 <div class="rhythm-top"><span>ELECTRICAL ACTIVITY</span><label><input type="checkbox" id="rhythm-ghost"> See through</label></div>
 <div id="rhythm-heart" aria-label="Rotatable 3D heart with electrical activation"><div id="rhythm-loading" role="status">Loading heart anatomy</div></div>
-<div class="rhythm-view"><span>Drag to rotate</span><div role="group" aria-label="Rhythm heart view"><button data-rhythm-view="front">Front</button><button data-rhythm-view="back">Back</button><button data-rhythm-view="av" id="rhythm-av-view" hidden>AV node</button></div></div>
+<div class="rhythm-view"><span class="rhythm-drag-hint">Drag to rotate</span><div class="rhythm-view-buttons" role="group" aria-label="Rhythm heart and playback controls"><button type="button" data-rhythm-view="front">Front</button><button type="button" data-rhythm-view="back">Back</button><button type="button" data-rhythm-view="side">Side</button><button type="button" id="rhythm-play" class="solid-button">Pause</button><button type="button" id="rhythm-step" class="outline-button">Next phase</button><button type="button" id="rhythm-restart" class="outline-button">Restart</button></div></div>
 <div class="rhythm-legend"><span>Atrial activation</span><span>Ventricular activation</span><span class="recovery-legend">Ventricular recovery</span><span id="accessory-legend">Accessory pathway</span></div>
-<div class="rhythm-trace"><div class="rhythm-trace-title"><span>LEAD II · SCHEMATIC</span><span>Same timeline as the heart</span></div><canvas id="rhythm-strip" role="img" aria-label="Synchronised ECG"></canvas></div><div class="rhythm-live"><span id="rhythm-stage"></span><span id="rhythm-time"></span></div>
-</section><div class="rhythm-transport"><button id="rhythm-play" class="solid-button">Pause</button><button id="rhythm-step" class="outline-button">Next phase</button><button id="rhythm-restart" class="outline-button">Restart</button><label>Speed<select id="rhythm-speed"><option value=".15">0.15أ—</option><option value=".25" selected>0.25أ—</option><option value=".35">0.35أ—</option><option value=".5">0.5أ—</option><option value="1">1أ—</option></select></label><label class="rhythm-scrub">Explore<input id="rhythm-scrub" type="range" min="0" max="999" value="0" aria-label="Explore the rhythm timeline"></label></div><aside class="rhythm-info"><p id="rhythm-tag" class="rhythm-tag"></p><h2 id="rhythm-name"></h2><div class="rhythm-rate"><span id="rhythm-rate-label"></span><strong id="rhythm-rate"></strong></div><h3>WHAT HAPPENS</h3><p id="rhythm-mechanism"></p><h3>ON THE ECG</h3><p id="rhythm-ecg-note"></p><p id="rhythm-watch" class="rhythm-watch"></p><p id="rhythm-node-note" class="rhythm-node-note" hidden></p></aside></div>
+<div class="rhythm-trace"><div class="rhythm-trace-title"><span>LEAD II · SCHEMATIC</span><span>Same timeline as the heart</span></div><svg id="rhythm-strip" role="img" aria-label="Synchronised ECG"></svg></div><div class="rhythm-live"><span id="rhythm-stage"></span><span id="rhythm-time"></span></div>
+</section><div class="rhythm-transport"><label>Speed<select id="rhythm-speed"><option value=".15">0.15أ—</option><option value=".25" selected>0.25أ—</option><option value=".35">0.35أ—</option><option value=".5">0.5أ—</option><option value="1">1أ—</option></select></label><label class="rhythm-scrub">Explore<input id="rhythm-scrub" type="range" min="0" max="999" value="0" aria-label="Explore the rhythm timeline"></label></div><aside class="rhythm-info"><p id="rhythm-tag" class="rhythm-tag"></p><h2 id="rhythm-name"></h2><div class="rhythm-rate"><span id="rhythm-rate-label"></span><strong id="rhythm-rate"></strong></div><h3>WHAT HAPPENS</h3><p id="rhythm-mechanism"></p><h3>ON THE ECG</h3><p id="rhythm-ecg-note"></p><p id="rhythm-watch" class="rhythm-watch"></p><p id="rhythm-node-note" class="rhythm-node-note" hidden></p></aside></div>
 
 <p class="rhythm-footnote">Surface light shows electrical activation, not contraction or blood flow. Pathways and wavefronts are schematic; rates are teaching examples. The AV nodal loop is enlarged for visibility.</p><div id="pediatric-rhythm-context" class="pediatric-rhythm-context"><strong>Pediatric interpretation note</strong><p>In children, interpret rate and rhythm using age, the clinical state, P-wave timing and beat-to-beat variability. SVT is often fixed and very rapid, while sinus tachycardia more often varies with the clinical state and retains normal P waves. Rate alone is not diagnostic.</p></div>
 </section>
