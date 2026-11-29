@@ -129,12 +129,26 @@
   }
 
   function addStylesheet(id, path) {
-    if (document.getElementById(id)) return;
-    var link = document.createElement('link');
-    link.id = id;
-    link.rel = 'stylesheet';
-    link.href = new URL(path, document.baseURI).href;
-    document.head.appendChild(link);
+    var existing = document.getElementById(id);
+    if (existing) {
+      if (existing.sheet) return Promise.resolve();
+      return new Promise(function (resolve) {
+        existing.addEventListener('load', resolve, {once:true});
+        existing.addEventListener('error', resolve, {once:true});
+      });
+    }
+    return new Promise(function (resolve) {
+      var link = document.createElement('link');
+      link.id = id;
+      link.rel = 'stylesheet';
+      link.href = new URL(path, document.baseURI).href;
+      link.addEventListener('load', resolve, {once:true});
+      link.addEventListener('error', function () {
+        console.warn('SHBACE ECG stylesheet could not load:', path);
+        resolve();
+      }, {once:true});
+      document.head.appendChild(link);
+    });
   }
   function getPortal() {
     if (portal) return portal;
@@ -296,8 +310,11 @@
       var host = persistentRoot.querySelector('#shbEcgTemplateHost');
       var status = persistentRoot.querySelector('#shbEcgDetailSubtitle');
       status.textContent = 'Loading the ECG learning engine…';
-      addStylesheet('shb-ecg-core-css','js/ecg/shbace-ecg-core.css');
-      addStylesheet('shb-ecg-specialty-css','js/ecg/shbace-ecg-specialty.css');
+      await Promise.all([
+        addStylesheet('shb-ecg-core-css','js/ecg/shbace-ecg-core.css?v=shbace-theme-core-2'),
+        addStylesheet('shb-ecg-specialty-css','js/ecg/shbace-ecg-specialty.css?v=shbace-theme-specialty-2'),
+        addStylesheet('shb-ecg-native-theme','js/ecg/shbace-ecg-theme.css?v=shbace-native-theme-1')
+      ]);
       await loadScriptModule('js/ecg/native-assets.js');
       if (!window.__shbEcgAssets || typeof window.__shbEcgPrepareAssets !== 'function') {
         throw new Error('The offline ECG asset adapter is unavailable.');
@@ -316,7 +333,7 @@
       original.appendChild(document.importNode(main, true));
       host.appendChild(original);
       window.__shbEcgActive = true;
-      await loadScriptModule('js/ecg/ecg.js');
+      await loadScriptModule('js/ecg/ecg.js?v=ecg-runtime-tailfix-1');
       await loadScriptModule('js/ecg/cardiac-electrophysiology.js');
       await loadScriptModule('js/ecg/ecg-measurement.js');
       await loadScriptModule('js/ecg/ecg-clinical-skills.js');
