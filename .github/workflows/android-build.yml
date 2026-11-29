@@ -26,6 +26,7 @@ on:
     paths:
       - 'android/**'
       - 'for ApK/native/**'
+      - 'for ApK/android-content/ecg/**'
       - 'to me/**'
       - 'api/**'
       - 'vercel.json'
@@ -112,6 +113,13 @@ jobs:
           npm --prefix "to me" run build:pwa
           node --check "for ApK/android-content/validate.mjs"
           node "for ApK/android-content/validate.mjs"
+
+      - name: Validate Android ECG source and offline package
+        run: |
+          node --check "to me/js/56-android-ecg-library.js"
+          for file in "to me"/js/ecg/*.js; do node --check "$file"; done
+          node --check "for ApK/android-content/ecg/validate.mjs"
+          node "for ApK/android-content/ecg/validate.mjs"
 
       - name: Run Android unit tests
         working-directory: android
