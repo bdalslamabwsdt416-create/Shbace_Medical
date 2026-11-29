@@ -667,7 +667,7 @@ setTab(['conduction','electrophysiology','leads','measurement','interpretation',
 playing=true;updatePlayback();
 let last=performance.now();
 function animate(now){
-  requestAnimationFrame(animate);const delta=Math.min((now-last)/1000,.1);last=now;
+  requestAnimationFrame(animate);const delta=Math.min((now-last)/1000,.1);last=now;if(window.__shbEcgActive!==true)return;
   if(document.hidden)return;
   const sharedHeartTab=tab==='conduction';
   if(playing&&sharedHeartTab)time=(time+delta*speed)%(2*timing(settings).rr);

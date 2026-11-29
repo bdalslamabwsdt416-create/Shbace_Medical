@@ -20,7 +20,7 @@ export class ECGHeart{
   this.lost=e=>{e.preventDefault();this.onError?.('The 3D view was interrupted. Reload this page to retry. The ECG controls remain available.');};this.renderer.domElement.addEventListener('webglcontextlost',this.lost);
  }
  async load(){
-  const [metaResponse,response]=await Promise.all([fetch('assets/models/valve-heart.json'),fetch('assets/models/valve-heart.bin')]);if(!metaResponse.ok||!response.ok)throw Error('Heart asset unavailable');const meta=await metaResponse.json(),bytes=await response.arrayBuffer();if(bytes.byteLength!==meta.bytes)throw Error('Incomplete heart asset');if(!Array.isArray(meta.meshes)||meta.meshes.length===0)throw Error('Heart asset contains no anatomical meshes');if(this.disposed)return;
+  const [metaResponse,response]=await Promise.all([(window.__shbEcgFetch||fetch)('assets/models/valve-heart.json'),(window.__shbEcgFetch||fetch)('assets/models/valve-heart.bin')]);if(!metaResponse.ok||!response.ok)throw Error('Heart asset unavailable');const meta=await metaResponse.json(),bytes=await response.arrayBuffer();if(bytes.byteLength!==meta.bytes)throw Error('Incomplete heart asset');if(!Array.isArray(meta.meshes)||meta.meshes.length===0)throw Error('Heart asset contains no anatomical meshes');if(this.disposed)return;
   const colors={heart:0x874752,leftAtrium:0x9b5d66,rightAtrium:0x9b5d66,coronary:0xc6a6a0,anatomicalAorta:0xa7656c,pulmonary:0x58778e};
   for(const part of meta.meshes){
    const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.BufferAttribute(new Float32Array(bytes,part.positionOffset,part.positionCount),3));geometry.setIndex(new THREE.BufferAttribute(new Uint32Array(bytes,part.indexOffset,part.indexCount),1));geometry.computeVertexNormals();

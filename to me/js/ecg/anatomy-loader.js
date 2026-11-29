@@ -1,5 +1,5 @@
 // A bounded download keeps the audio lesson usable even when a request stalls.
-export async function loadAnatomy({base='assets/models/thorax',signal,onProgress=()=>{},timeoutMs=30000,maxDurationMs=180000,fetcher=fetch}={}) {
+export async function loadAnatomy({base='assets/models/thorax',signal,onProgress=()=>{},timeoutMs=30000,maxDurationMs=180000,fetcher=(window.__shbEcgFetch||fetch)}={}) {
  const controller=new AbortController();let timedOut=false,timer,deadline;
  const expire=()=>{timedOut=true;controller.abort();};
  const touch=()=>{if(controller.signal.aborted)return;clearTimeout(timer);timer=setTimeout(expire,timeoutMs);};

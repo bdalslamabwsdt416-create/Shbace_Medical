@@ -363,7 +363,7 @@ export const COLLEGE_RHYTHM_CASES = [
   {
     id:"case-83", page:83, title:"Post-operative irregular tachyarrhythmia",
     patient:"13-year-old boy · one day after atrial septal defect repair · BP 90/56",
-    image:"assets/ecg-cases/college-case-83.jpg",
+    image:window.__shbEcgAssetUrl("assets/ecg-cases/college-case-83.jpg"),
     prompt:"Identify the rhythm and describe the atrial-to-ventricular relationship.",
     interpretation:"The strip appears to show organised repetitive flutter activity with variable ventricular conduction: an atrial flutter pattern with variable AV block. The R–R intervals vary because the AV node conducts a different proportion of atrial impulses.",
     diagnosis:"Atrial flutter with variable AV conduction (provisional visual interpretation of the supplied course figure).",
@@ -375,7 +375,7 @@ export const COLLEGE_RHYTHM_CASES = [
   {
     id:"case-84", page:84, title:"Recurrent SVT with a sinus-rhythm ECG",
     patient:"3-year-old boy · three SVT episodes in one month · HR 240/min during episodes · stable · terminated with IV adenosine",
-    image:"assets/ecg-cases/college-case-84.jpg",
+    image:window.__shbEcgAssetUrl("assets/ecg-cases/college-case-84.jpg"),
     prompt:"The ECG was recorded after the tachycardia stopped. Identify the resting ECG pattern and the likely substrate for recurrent SVT.",
     interpretation:"The resting tracing appears to show the classic pre-excitation combination: a short PR interval for age, a slurred initial QRS upstroke (delta wave), and a widened QRS.",
     diagnosis:"Wolff–Parkinson–White (WPW) pattern; with documented recurrent symptomatic SVT, this is clinically consistent with WPW syndrome.",
@@ -388,7 +388,7 @@ export const COLLEGE_RHYTHM_CASES = [
   {
     id:"case-85", page:85, title:"An infant with poor feeding and a rapid rhythm",
     patient:"14-month-old girl · restlessness, frequent crying, lethargy and refusal to feed",
-    image:"assets/ecg-cases/college-case-85.jpg",
+    image:window.__shbEcgAssetUrl("assets/ecg-cases/college-case-85.jpg"),
     prompt:"Interpret the rhythm strip, then decide which bedside findings determine the immediate pathway.",
     interpretation:"The supplied strip shows a very rapid, regular tachycardia with narrow-appearing QRS complexes, compatible with SVT. The clinical symptoms are concerning and require immediate perfusion assessment.",
     diagnosis:"Probable supraventricular tachycardia (SVT), with possible cardiopulmonary compromise that must be assessed immediately.",
@@ -401,7 +401,7 @@ export const COLLEGE_RHYTHM_CASES = [
   {
     id:"case-86", page:86, title:"Chest pain and dyspnoea in a child with CTD",
     patient:"10-year-old boy · known CTD (abbreviation not expanded in the lecture) · acute chest pain and shortness of breath",
-    image:"assets/ecg-cases/college-case-86.jpg",
+    image:window.__shbEcgAssetUrl("assets/ecg-cases/college-case-86.jpg"),
     prompt:"Describe the most conspicuous ECG voltage/morphology finding before assigning a diagnosis.",
     interpretation:"The scan appears to show prominent precordial QRS voltage, with deep anterior S forces and tall left-precordial R forces. This raises a possible left-ventricular-hypertrophy pattern; the small/low-resolution image is not sufficient to confirm formal pediatric voltage criteria or a strain pattern.",
     diagnosis:"Possible left ventricular hypertrophy (LVH) voltage pattern — provisional, not a definitive diagnosis from this scan.",
@@ -419,7 +419,7 @@ export const COLLEGE_RHYTHM_CASES = [
 export const COLLEGE_ECG_DRILLS = [
   {
     id:"drill-pac", title:"Premature atrial contraction (PAC)", group:"Ectopic beats",
-    image:"assets/ecg-cases/drill-pac.jpg",
+    image:window.__shbEcgAssetUrl("assets/ecg-cases/drill-pac.jpg"),
     source:"University of Tripoli · ECG 5th Year 2026 · PDF p.70",
     sourceSummary:"The 2026 slide says the abnormal P waves appear earlier than expected and that the narrow QRS complexes following PACs resemble the normal QRS complexes.",
     sourceType:"Printed explanation and ECG figure",
@@ -435,7 +435,7 @@ export const COLLEGE_ECG_DRILLS = [
   },
   {
     id:"drill-pvc", title:"Premature ventricular contraction (PVC)", group:"Ectopic beats",
-    image:"assets/ecg-cases/drill-pvc.jpg",
+    image:window.__shbEcgAssetUrl("assets/ecg-cases/drill-pvc.jpg"),
     source:"University of Tripoli · ECG 5th Year 2026 · PDF p.71",
     sourceSummary:"The 2026 slide says the abnormal QRS complexes appear earlier than expected and that premature QRS complexes are wide and very different from normal QRS complexes.",
     sourceType:"Printed explanation and ECG figure",
@@ -451,7 +451,7 @@ export const COLLEGE_ECG_DRILLS = [
   },
   {
     id:"drill-sinus-tachy", title:"Sinus tachycardia", group:"Sinus rhythms",
-    image:"assets/ecg-cases/drill-sinus-tachycardia.jpg",
+    image:window.__shbEcgAssetUrl("assets/ecg-cases/drill-sinus-tachycardia.jpg"),
     source:"Ola M Doggah · Paediatrics ECG · PDF p.6",
     sourceSummary:"The handout labels the rhythm sinus and regular, and records normal P waves, QRS complexes, ST segment and T waves. It also lists physiological, pathological and pharmacological causes.",
     sourceType:"Printed rhythm description and ECG figure",
@@ -467,7 +467,7 @@ export const COLLEGE_ECG_DRILLS = [
   },
   {
     id:"drill-af", title:"Atrial fibrillation (AF)", group:"Atrial tachyarrhythmias",
-    image:"assets/ecg-cases/drill-af.jpg",
+    image:window.__shbEcgAssetUrl("assets/ecg-cases/drill-af.jpg"),
     source:"Ola M Doggah · Paediatrics ECG · PDF p.7",
     sourceSummary:"The handout describes an irregular rhythm with P waves replaced by fibrillation waves; it records normal QRS, ST segment and T-wave appearance.",
     sourceType:"Printed rhythm description and ECG figure",
@@ -483,7 +483,7 @@ export const COLLEGE_ECG_DRILLS = [
   },
   {
     id:"drill-vt", title:"Ventricular tachycardia (VT)", group:"Ventricular tachyarrhythmias",
-    image:"assets/ecg-cases/drill-vt.jpg",
+    image:window.__shbEcgAssetUrl("assets/ecg-cases/drill-vt.jpg"),
     source:"Ola M Doggah · Paediatrics ECG · PDF p.8",
     sourceSummary:"The handout labels ventricular tachycardia and describes a regular rhythm at about 200/min, absent P waves and wide, bizarre QRS complexes.",
     sourceType:"Printed rhythm description and ECG figure",
@@ -499,7 +499,7 @@ export const COLLEGE_ECG_DRILLS = [
   },
   {
     id:"drill-sinus-brady", title:"Sinus bradycardia", group:"Sinus rhythms",
-    image:"assets/ecg-cases/drill-sinus-bradycardia.jpg",
+    image:window.__shbEcgAssetUrl("assets/ecg-cases/drill-sinus-bradycardia.jpg"),
     source:"Ola M Doggah · Paediatrics ECG · PDF p.9",
     sourceSummary:"The handout describes sinus rhythm, regular, HR 50/min, with normal P waves, QRS complexes and T waves.",
     sourceType:"Printed rhythm description and ECG figure",
@@ -515,7 +515,7 @@ export const COLLEGE_ECG_DRILLS = [
   },
   {
     id:"drill-av1", title:"First-degree AV block", group:"AV conduction",
-    image:"assets/ecg-cases/drill-av-block-1st.jpg",
+    image:window.__shbEcgAssetUrl("assets/ecg-cases/drill-av-block-1st.jpg"),
     source:"Ola M Doggah · Paediatrics ECG · PDF p.9",
     sourceSummary:"The handout describes sinus rhythm, HR 75/min, normal P waves, a fixed prolonged PR interval and normal QRS complexes.",
     sourceType:"Printed rhythm description and ECG figure",
@@ -531,7 +531,7 @@ export const COLLEGE_ECG_DRILLS = [
   },
   {
     id:"drill-mobitz1", title:"Second-degree AV block · Mobitz I (Wenckebach)", group:"AV conduction",
-    image:"assets/ecg-cases/drill-av-block-mobitz1.jpg",
+    image:window.__shbEcgAssetUrl("assets/ecg-cases/drill-av-block-mobitz1.jpg"),
     source:"Ola M Doggah · Paediatrics ECG · PDF p.10",
     sourceSummary:"The handout describes an irregular rhythm with normal P waves, progressive PR prolongation, a skipped beat and repetition of the cycle; QRS is described as normal.",
     sourceType:"Printed rhythm description and ECG figure",
@@ -547,7 +547,7 @@ export const COLLEGE_ECG_DRILLS = [
   },
   {
     id:"drill-mobitz2", title:"Second-degree AV block · Mobitz II", group:"AV conduction",
-    image:"assets/ecg-cases/drill-av-block-mobitz2.jpg",
+    image:window.__shbEcgAssetUrl("assets/ecg-cases/drill-av-block-mobitz2.jpg"),
     source:"Ola M Doggah · Paediatrics ECG · PDF p.10",
     sourceSummary:"The handout describes an irregular rhythm with normal P waves, a constant PR interval on conducted beats and a skipped beat; QRS is described as normal.",
     sourceType:"Printed rhythm description and ECG figure",
@@ -563,7 +563,7 @@ export const COLLEGE_ECG_DRILLS = [
   },
   {
     id:"drill-complete-av", title:"Third-degree (complete) AV block", group:"AV conduction",
-    image:"assets/ecg-cases/drill-av-block-complete.jpg",
+    image:window.__shbEcgAssetUrl("assets/ecg-cases/drill-av-block-complete.jpg"),
     source:"Ola M Doggah · Paediatrics ECG · PDF p.10",
     sourceSummary:"The handout records HR 40/min, normal P waves, variable PR intervals, no relationship between P and QRS, AV dissociation and normal QRS complexes.",
     sourceType:"Printed rhythm description and ECG figure",
@@ -579,7 +579,7 @@ export const COLLEGE_ECG_DRILLS = [
   },
   {
     id:"drill-vf", title:"Ventricular fibrillation (VF)", group:"Ventricular tachyarrhythmias",
-    image:"assets/ecg-cases/drill-vf.jpg",
+    image:window.__shbEcgAssetUrl("assets/ecg-cases/drill-vf.jpg"),
     source:"Dr Abdulrahman Eljaaki · Pediatric ECG 2021 · PDF p.8",
     sourceSummary:"The source places the tracing under the heading Ventricular fibrillation; it provides no accompanying written interpretation of the strip.",
     sourceType:"Figure label only; interpretation is supplied by Medara",
@@ -595,7 +595,7 @@ export const COLLEGE_ECG_DRILLS = [
   },
   {
     id:"drill-torsades", title:"Torsades de pointes", group:"Ventricular tachyarrhythmias",
-    image:"assets/ecg-cases/drill-torsades.jpg",
+    image:window.__shbEcgAssetUrl("assets/ecg-cases/drill-torsades.jpg"),
     source:"Dr Abdulrahman Eljaaki · Pediatric ECG 2021 · PDF p.9",
     sourceSummary:"The source labels the tracing Torsades de pointes ECG; it provides no accompanying written interpretation of the strip.",
     sourceType:"Figure label only; interpretation is supplied by Medara",
