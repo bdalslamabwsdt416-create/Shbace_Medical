@@ -1,0 +1,828 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Medara — Electrocardiography</title><meta name="theme-color" content="#681c2c"><link rel="icon" href="assets/brand/medara-app-icon.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="site-clean.css?v=mobile-2"><link rel="stylesheet" href="ecg.css?v=unified-content-scope-1"><link rel="stylesheet" href="rhythm.css?v=course-rhythm-3"><script type="importmap">{"imports":{"three":"./vendor/build/three.module.js","three/addons/":"./vendor/examples/jsm/"}}</script><link rel="stylesheet" href="subjects.css?v=1"><link rel="stylesheet" href="pediatric-integration.css?v=ecg-mobile-reference-1"><link rel="stylesheet" href="heart-reading-fixes.css?v=3"><link rel="stylesheet" href="heart-layout-compact.css?v=6"><link rel="stylesheet" href="ecg-lead-lab.css?v=lead-layout-2"><link rel="stylesheet" href="ecg-measurement.css?v=hr-age-classification-1"><link rel="stylesheet" href="ecg-changes-lab.css?v=ecg-sweep-lead-sync-2"><link rel="stylesheet" href="cardiac-electrophysiology.css?v=phase2-sixth-tab-1"><link rel="stylesheet" href="ecg-glossary.css?v=knowledge-core-1"><link rel="stylesheet" href="ecg-axis-hypertrophy.css?v=axis-hypertrophy-1"><meta name="description" content="Study electrocardiography: cardiac electrical activity, conduction, ECG intervals, 12-lead interpretation and clinical cases."><link rel="canonical" href="https://medaralearning.com/ecg.html"><link rel="stylesheet" href="ecg-clinical-expansion.css?v=clinical-expansion-1"><link rel="stylesheet" href="ecg-clinical-skills.css?v=paediatric-rhythm-pathways-1"><link rel="stylesheet" href="ecg-organization.css?v=ecg-mobile-case-stack-1"><link rel="stylesheet" href="ecg-pediatric-interpreter.css?v=paediatric-single-page-8"><link rel="stylesheet" href="ecg-pediatric-paper-guide.css?v=visual-measurement-guide-6"></head>
+<body class="ecg-page"><header class="topbar clean-topbar"><a class="brand" href="./" aria-label="Medara home"><img class="brand-symbol" src="assets/brand/medara-symbol.svg" alt="" width="56" height="42"><img class="brand-wordmark" src="assets/brand/medara-wordmark.svg" alt="Medara" width="119" height="33"></a><nav class="module-nav" aria-label="Main navigation"><a href="./">Home</a><a href="auscultation.html">Auscultation</a><a href="ecg.html?tab=knowledge&amp;v=electrocardiography-1" aria-current="page">Electrocardiography</a></nav></header>
+<main class="ecg-main"><div class="ecg-heading"><div><p class="ecg-kicker">CARDIOLOGY</p><h1>Electrocardiography</h1><p class="ecg-subtitle">Understand cardiac electrical activity, conduction and ECG interpretation</p></div><a class="ecg-quiz-link" href="ecg-quiz.html?v=slots-4">ECG practice quiz</a></div>
+<div class="ecg-tabs" role="tablist" aria-label="Electrocardiography sections">
+<button role="tab" id="tab-knowledge" aria-controls="panel-knowledge" aria-selected="true" data-tab="knowledge" tabindex="0">ECG Knowledge &amp; Review</button>
+<button role="tab" id="tab-electrophysiology" aria-controls="panel-electrophysiology" aria-selected="false" data-tab="electrophysiology" tabindex="-1">Cardiac Electrophysiology</button>
+<button role="tab" id="tab-conduction" aria-controls="panel-conduction" aria-selected="false" data-tab="conduction" tabindex="-1">Cardiac Conduction &amp; ECG Intervals</button>
+<button role="tab" id="tab-leads" aria-controls="panel-leads" aria-selected="false" data-tab="leads" tabindex="-1">12-Lead ECG</button>
+<button role="tab" id="tab-measurement" aria-controls="panel-measurement" aria-selected="false" data-tab="measurement" tabindex="-1">ECG Measurement Lab</button>
+<button role="tab" id="tab-interpretation" aria-controls="panel-interpretation" aria-selected="false" data-tab="interpretation" tabindex="-1">ECG Interpretation</button>
+</div>
+
+<section id="panel-conduction" role="tabpanel" aria-labelledby="tab-conduction" hidden>
+<div class="ecg-lab"><section class="heart-stage" aria-label="3D cardiac conduction model"><div class="stage-top"><span>THE ELECTRICAL HEART</span><label><input id="ghost" type="checkbox"> See through</label></div><div id="ecg-heart" aria-label="Rotatable anatomical heart"><div id="heart-loading" role="status">Loading heart anatomy</div></div><div class="heart-caption"><span>Drag to rotate · scroll to zoom</span><div role="group" aria-label="Heart view"><button data-heart-view="front">Front</button><button data-heart-view="back">Back</button><button data-heart-view="side">Side</button></div></div><div class="conduction-legend" aria-label="Conduction colours"><span style="--signal:#8ef05d">Sinus</span><span style="--signal:#45e3d5">Atria</span><span style="--signal:#ff526f">AV node</span><span style="--signal:#ff9b38">His</span><span style="--signal:#ffe35e">Branches</span><span style="--signal:#d879ff">Purkinje</span><span style="--signal:#b8a27a">ST plateau</span><span style="--signal:#d9b6ff">Repolarisation</span></div><div class="heart-live-ecg"><span>LEAD II · SYNCHRONISED</span><svg id="heart-ecg" role="img" aria-label="Live ECG strip beside the heart animation"></svg><p class="trace-key">P: atria · QRS: ventricles · ST: plateau · T: recovery<br>Surface glow marks a broad tissue phase, not contraction or blood flow</p></div><div class="stage-bottom"><span class="phase-light"></span><span id="live-stage">Sinus node</span><span id="cycle-time">0 ms</span></div></section>
+<aside class="sequence-panel">
+<div class="section-title"><span>01 / LEARN THE PATHWAY</span><button id="follow" class="text-control">Follow live</button></div>
+
+<div class="section-title phase-list-heading"><span>THE CONDUCTION SEQUENCE</span><span>8 stages</span></div>
+<div id="phase-list"></div>
+
+<p class="anatomy-note">Anatomical heart surface with schematic conduction pathways. The highlighted network is a teaching overlay, not a patient-specific electrophysiology map.</p>
+</aside>
+<div class="transport"><button id="ecg-play" class="solid-button">Pause animation</button><button id="ecg-back" class="outline-button">Previous phase</button><button id="ecg-step" class="outline-button">Next phase</button><label>Speed <select id="ecg-speed"><option value=".05">0.05أ— · very slow</option><option value=".1">0.1أ— · slow</option><option value=".25" selected>0.25أ—</option><option value=".5">0.5أ—</option><option value="1">1أ—</option></select></label><div class="cycle-scrub"><label for="ecg-scrub">Explore the cycle</label><input id="ecg-scrub" type="range" min="0" max="1000" value="0" aria-label="Position in cardiac cycle"></div></div></div>
+<section class="ecg-paper"><div class="section-title"><span>02 / WHAT THE ECG RECORDS</span><span>Lead II · schematic</span></div><div class="interval-tabs" aria-label="Select an ECG component" role="group" id="interval-tabs"></div><svg id="ecg-trace" role="img" aria-label="ECG waveform synchronized with the heart"></svg><div class="paper-footer"><span>Grid step: 40 ms / 0.1 mV · enlarged teaching view</span><span>Click the trace or an interval</span></div></section>
+<div class="ecg-explain-grid"><article class="ecg-explanation"><span class="ecg-kicker" id="explanation-label">PR INTERVAL</span><h2 id="ecg-explanation-title"></h2><p id="ecg-explanation-meaning"></p><div class="explanation-columns"><div><h3>How to read it</h3><p id="ecg-measure"></p></div><div><h3>What changes</h3><p id="ecg-change"></p></div></div><div id="phase-explanation"></div><div id="pediatric-lesson-callout" class="pediatric-lesson-callout"></div></article>
+<aside class="ecg-controls"><div class="section-title"><span>03 / CHANGE THE BEAT</span><button id="reset-ecg" class="text-control">Reset</button></div><div id="pediatric-controls" class="pediatric-inline age-profile-control">
+<div class="age-profile-heading"><span class="learning-overline">PEDIATRIC AGE PROFILE</span><span class="age-profile-status">Linked to ECG settings</span></div>
+<label for="pediatric-age">Patient age · load age-adjusted baseline</label>
+<select id="pediatric-age">
+<option value="newborn">Newborn (0–1 month)</option><option value="oneToThreeMonths">1–3 months</option><option value="sixmonths">6 months</option><option value="oneyear">1 year</option><option value="twoyears">2 years</option><option value="fouryears">4 years</option><option value="sixyears">6 years</option><option value="tenyears">10 years</option><option value="fourteen">14+ years · PR/QRS use 12–16 y table</option>
+</select>
+<p class="age-profile-help">Changing age loads that age group’s baseline into the live ECG and resets the example to age-adjusted Normal. Heart rate, PR and QRS duration remain editable; QTc is a separate Bazett setting, matching the course method.</p>
+<div id="pediatric-reference-grid" class="pediatric-reference-grid"></div>
+<p id="pediatric-reference-note" class="pediatric-reference-note"></p>
+</div><label class="preset-label" for="ecg-preset">Teaching example</label><select id="ecg-preset"><option value="normal">Normal sinus rhythm</option><option value="av">First-degree AV block</option><option value="brady">Sinus bradycardia</option><option value="tachy">Faster sinus rhythm</option><option value="wide">Wide QRS · schematic</option></select>
+<p id="ecg-example-note" class="ecg-example-note" role="status">Age-adjusted normal baseline for the selected patient age.</p>
+<div class="parameter"><label for="heart-rate">Heart rate</label><output id="heart-rate-value"></output><input id="heart-rate" data-setting="rate" type="range" min="40" max="220" step="1" value="72"></div><div class="parameter"><label for="pr-time">PR interval </label><output id="pr-time-value"></output><input id="pr-time" data-setting="pr" type="range" min="40" max="320" step="1" value="160"></div><div class="parameter"><label for="qrs-time">QRS duration</label><output id="qrs-time-value"></output><input id="qrs-time" data-setting="qrs" type="range" min="30" max="160" step="5" value="90"></div><div class="parameter"><label for="qtc-time">QTc · Bazett</label><output id="qtc-time-value"></output><input id="qtc-time" data-setting="qtc" type="range" min="300" max="500" step="5" value="410"></div><div id="interval-readout" class="interval-readout"></div><p id="parameter-note" class="control-note">The ECG trace is synthetic. At fast rates, T-wave recovery can overlap the next P wave; PR is not silently shortened. Compare model values with the age/rate reference above.</p></aside></div>
+
+
+</section>
+<section id="panel-electrophysiology" role="tabpanel" aria-labelledby="tab-electrophysiology" hidden>
+<!-- PHASE 2: CARDIAC ELECTROPHYSIOLOGY -->
+<section id="cardiac-electrophysiology" class="cell-ap-lab" aria-labelledby="cell-ap-heading">
+  <header class="cell-ap-header">
+    <div>
+      <p class="ecg-kicker">01 / CARDIAC ELECTROPHYSIOLOGY</p>
+      <h2 id="cell-ap-heading">Inside the Cardiac Cell</h2>
+      <p>Learn how cardiac cells create electrical signals, how ions move across the cell membrane, how neighbouring cells pass the signal on, and how electrical activation is linked to the ECG and contraction.</p>
+    </div>
+    <span class="cell-ap-level">CELLULAR LEVEL</span>
+  </header>
+  <section class="cell-ap-primer cell-ap-primer-map" aria-labelledby="cell-ap-primer-heading">
+    <div class="cell-ap-primer-heading">
+      <span class="cell-ap-overline">START HERE / THE BIG PICTURE</span>
+      <h3 id="cell-ap-primer-heading">How does the heart's electrical activity become one ECG trace?</h3>
+      <p>Every heartbeat follows a connected sequence: individual heart cells become electrically active, the signal spreads through heart tissue, and electrodes on the body record the combined activity. This page explains what happens inside the cells and how those events contribute to the heartbeat.</p>
+    </div>
+    <div class="cell-ap-primer-journey" aria-label="The journey from cardiac cell to ECG">
+      <article><span>01 / ONE CELL</span><strong>Electrical activity begins</strong><p>A cardiac cell changes its electrical state when the right channels open and ions move across its membrane.</p></article>
+      <b aria-hidden="true">→</b>
+      <article><span>02 / HEART TISSUE</span><strong>The signal spreads</strong><p>Connected cells pass activation to their neighbours. Specialised conducting tissue helps the signal reach the atria and ventricles in an organised sequence.</p></article>
+      <b aria-hidden="true">→</b>
+      <article><span>03 / BODY SURFACE</span><strong>The ECG records the result</strong><p>Electrodes detect changing voltage differences produced by the heart's combined electrical activity. The tracing is not a recording of one cell.</p></article>
+    </div>
+    <div class="cell-ap-foundation-note cell-ap-foundation-note-map">
+      <strong>Keep these three levels separate</strong>
+      <span><b>Cell level</b> — what happens across one cell membrane.</span>
+      <span><b>Tissue level</b> — how activation spreads through connected heart muscle.</span>
+      <span><b>Surface level</b> — how the combined activity appears on the ECG.</span>
+    </div>
+    <div class="cell-ap-cell-types cell-ap-cell-types-map">
+      <article><span>WORKING MUSCLE CELLS</span><strong>Atrial and ventricular myocardium</strong><p>Receive the electrical signal and generate the force that pumps blood. Atrial and ventricular activation occur at different stages of the heartbeat.</p></article>
+      <article><span>THE PACEMAKER AND GATEWAY</span><strong>SA node and AV node</strong><p>The SA node normally starts each heartbeat. The AV node slows the signal briefly before it travels into the ventricular conducting system.</p></article>
+      <article><span>RAPID DISTRIBUTION</span><strong>His–Purkinje system</strong><p>Distributes the signal rapidly through the ventricles so that ventricular muscle can activate in a coordinated way.</p></article>
+    </div>
+    <div class="cell-ap-primer-contraction">
+      <span class="cell-ap-overline">ELECTRICAL ACTIVITY → MECHANICAL ACTION</span>
+      <strong>Why does the electrical signal matter?</strong>
+      <p>Electrical activation triggers changes in calcium inside cardiac muscle cells. Calcium allows the contractile proteins to generate force; when calcium is removed from the cell fluid, the muscle relaxes. The ECG records the electrical events that lead into this process — it does not directly measure the strength of contraction or blood flow.</p>
+    </div>
+    <div class="cell-ap-primer-footer">
+      <p><strong>How to use this section:</strong> start with the overview, then open the modules below to study the mechanisms in detail. Use the ECG Glossary for precise definitions whenever a term is unfamiliar.</p>
+      <button type="button" id="cell-ap-open-knowledge" class="cell-ap-primer-glossary-link">Open ECG Glossary in Knowledge Core <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+
+  <details name="cell-ap-learning" class="cell-ap-module" open><summary><span>MODULE 01</span><strong>Action potentials: fast response and slow response</strong><em>Open lesson</em></summary>
+  <section class="cell-ap-action" aria-labelledby="cell-ap-model-title">
+    <div class="cell-ap-section-heading">
+      <div>
+        <span class="cell-ap-overline">01 / ACTION POTENTIAL</span>
+        <h3 id="cell-ap-model-title">Fast-response action potential</h3>
+        <p id="cell-ap-model-subtitle">Working atrial and ventricular myocytes, and Purkinje fibres</p>
+      </div>
+      <div class="cell-ap-mode-switch" role="group" aria-label="Choose action potential type">
+        <button type="button" data-cell-ap-mode="fast" aria-pressed="true">Fast response</button>
+        <button type="button" data-cell-ap-mode="slow" aria-pressed="false">Slow response</button>
+      </div>
+    </div>
+
+    <p id="cell-ap-model-note" class="cell-ap-model-note"></p>
+
+    <div class="cell-ap-graph-layout">
+      <div class="cell-ap-graph-card">
+        <div class="cell-ap-graph-top"><strong>Membrane potential over time</strong><span>Interactive schematic</span></div>
+        <svg id="cell-ap-graph" viewBox="0 0 620 255" role="img" aria-label="Cardiac action potential graph. Select a phase to highlight its position on the curve."></svg>
+        <div id="cell-ap-phase-tabs" class="cell-ap-phase-tabs" role="group" aria-label="Select action potential phase"></div>
+      </div>
+
+      <article id="cell-ap-phase-detail" class="cell-ap-phase-detail" aria-live="polite">
+        <span class="cell-ap-small-label">SELECTED PHASE</span>
+        <h4 id="cell-ap-phase-name">Rapid depolarization</h4>
+        <strong id="cell-ap-phase-range"></strong>
+        <h5>What happens across the membrane?</h5>
+        <p id="cell-ap-phase-trigger"></p>
+        <h5>Main ion currents</h5>
+        <p id="cell-ap-phase-channels"></p>
+        <h5>Why does it matter?</h5>
+        <p id="cell-ap-phase-meaning"></p>
+        <h5>Connection to the surface ECG</h5>
+        <p id="cell-ap-phase-ecg"></p>
+      </article>
+    </div>
+  </section>
+  </details>
+
+  <details name="cell-ap-learning" class="cell-ap-module"><summary><span>MODULE 02</span><strong>Ion channels and refractory periods</strong><em>Open lesson</em></summary>
+  <div class="cell-ap-two-column">
+    <section class="cell-ap-card" aria-labelledby="cell-ap-channels-heading">
+      <span class="cell-ap-overline">02 / ION CHANNELS</span>
+      <h3 id="cell-ap-channels-heading">Which ions move, and why?</h3>
+      <p class="cell-ap-intro">Select a channel group to see its role in the currently selected cell type.</p>
+      <div id="cell-ap-channel-tabs" class="cell-ap-choice-list" role="group" aria-label="Select an ion channel group"></div>
+      <div id="cell-ap-channel-detail" class="cell-ap-reading" aria-live="polite"></div>
+    </section>
+
+    <section class="cell-ap-card" aria-labelledby="cell-ap-refractory-heading">
+      <span class="cell-ap-overline">03 / REFRACTORY PERIODS</span>
+      <h3 id="cell-ap-refractory-heading">When can the cell fire again?</h3>
+      <p class="cell-ap-intro">These periods are shown for a fast-response ventricular myocyte. Their timing differs between cardiac tissues.</p>
+      <div class="cell-ap-refrac-chart" aria-label="Schematic refractory periods across the ventricular action potential">
+        <div class="cell-ap-refrac-bar">
+          <span data-period="absolute">Absolute refractory</span>
+          <span data-period="relative">Relative refractory</span>
+        </div>
+        <div class="cell-ap-effective-band"><span data-period="effective">Effective refractory period</span><small>Overlaps the absolute period and extends into early phase 3</small></div>
+      </div>
+      <div id="cell-ap-refractory-tabs" class="cell-ap-choice-list cell-ap-choice-list-compact" role="group" aria-label="Select a refractory period"></div>
+      <div id="cell-ap-refractory-detail" class="cell-ap-reading" aria-live="polite"></div>
+      <p class="cell-ap-caution">Absolute and effective refractory periods overlap but are not identical terms. Do not assume the ventricular phase boundaries apply unchanged to SA- or AV-node cells.</p>
+    </section>
+  </div>
+  </details>
+
+  <details name="cell-ap-learning" class="cell-ap-module"><summary><span>MODULE 03</span><strong>Automaticity, autonomic control and cell-to-cell spread</strong><em>Open lesson</em></summary>
+  <div class="cell-ap-two-column cell-ap-extra-grid">
+    <section class="cell-ap-card" aria-labelledby="cell-ap-automaticity-heading">
+      <span class="cell-ap-overline">PACEMAKER REGULATION</span>
+      <h3 id="cell-ap-automaticity-heading">Why can the SA node fire without an external trigger?</h3>
+      <p class="cell-ap-intro">Pacemaker cells do not remain at one stable resting voltage. During phase 4, their membrane potential slowly moves toward threshold until another action potential begins.</p>
+      <ol class="cell-ap-step-list">
+        <li><strong>After repolarization:</strong> HCN channels open and produce the funny current (If), a mixed inward current carried mainly by Na⁺.</li>
+        <li><strong>During late phase 4:</strong> reduced outward K⁺ current and T-type Ca²⁺ entry help the membrane reach threshold.</li>
+        <li><strong>At threshold:</strong> L-type Ca²⁺ channels produce the phase-0 upstroke.</li>
+        <li><strong>During phase 3:</strong> outward K⁺ current repolarizes the cell and the cycle can begin again.</li>
+      </ol>
+      <p class="cell-ap-key-takeaway">The slope of phase 4 helps determine how quickly the next pacemaker action potential occurs.</p>
+    </section>
+    <section class="cell-ap-card" aria-labelledby="cell-ap-autonomic-heading">
+      <span class="cell-ap-overline">AUTONOMIC CONTROL</span>
+      <h3 id="cell-ap-autonomic-heading">How does the nervous system change the heart rate?</h3>
+      <p class="cell-ap-intro">Select a control pathway to see how it changes pacemaker activity and AV-node conduction.</p>
+      <div id="cell-ap-autonomic-tabs" class="cell-ap-choice-list" role="group" aria-label="Select autonomic influence">
+        <button type="button" data-cell-ap-autonomic="baseline" aria-pressed="true">Baseline</button>
+        <button type="button" data-cell-ap-autonomic="sympathetic" aria-pressed="false">Sympathetic (&beta;1)</button>
+        <button type="button" data-cell-ap-autonomic="parasympathetic" aria-pressed="false">Parasympathetic (M2)</button>
+      </div>
+      <div id="cell-ap-autonomic-detail" class="cell-ap-reading" aria-live="polite"></div>
+    </section>
+    <section class="cell-ap-card" aria-labelledby="cell-ap-gap-heading">
+      <span class="cell-ap-overline">CELL-TO-CELL PROPAGATION</span>
+      <h3 id="cell-ap-gap-heading">How does one cardiac cell activate the next?</h3>
+      <p>Cardiac muscle cells connect at intercalated discs. Gap junction channels, formed by connexin proteins, provide low-resistance pathways for ionic current to pass directly between neighbouring cells.</p>
+      <div class="cell-ap-flow"><span>Activated cell</span><b>&rarr;</b><span>Gap junction current</span><b>&rarr;</b><span>Neighbouring cell reaches threshold</span></div>
+      <p class="cell-ap-caution">Gap junctions explain electrical coupling at the cellular level. The anatomical route through the SA node, AV node, His bundle, bundle branches and Purkinje network is taught in Conduction &amp; Intervals.</p>
+    </section>
+  </div>
+  </details>
+  <details name="cell-ap-learning" class="cell-ap-module"><summary><span>MODULE 04</span><strong>From the cellular action potential to the surface ECG</strong><em>Open lesson</em></summary>
+  <section class="cell-ap-card cell-ap-ecg-link" aria-labelledby="cell-ap-ecg-heading">
+    <div class="cell-ap-section-heading">
+      <div>
+        <span class="cell-ap-overline">04 / FROM CELL TO ECG</span>
+        <h3 id="cell-ap-ecg-heading">How do action potentials create the ECG?</h3>
+      </div>
+      <span class="cell-ap-level">SURFACE RECORDING</span>
+    </div>
+    <div class="cell-ap-ecg-map">
+      <article><strong>P wave</strong><span>Atrial depolarization</span><p>The summed activation of right and left atrial myocardium after the SA-node impulse. Atrial repolarization is usually hidden within the larger QRS complex.</p></article>
+      <article><strong>PR interval</strong><span>Atrial-to-ventricular conduction time</span><p>Measured from the start of the P wave to the start of the QRS complex. It includes atrial activation and conduction through the AV junction and His–Purkinje system; it is not a direct measurement of AV-node delay alone.</p></article>
+      <article><strong>QRS complex</strong><span>Ventricular depolarization</span><p>The summed ventricular depolarization. Phase 0 is the rapid upstroke of a fast-response ventricular cell, but the QRS is the combined surface signal from many cells, not one cell action potential.</p></article>
+      <article><strong>ST segment</strong><span>Ventricular plateau</span><p>Most ventricular cells are in a similar depolarized state, with the plateau phase prominent. Because there is relatively little net voltage difference across the ventricular surface, the ST segment is normally close to baseline.</p></article>
+      <article><strong>T wave</strong><span>Ventricular repolarization</span><p>The summed recovery of ventricular myocardium. It corresponds mainly to phase 3, but different regions repolarize at different times; the T wave is not a direct trace of one cell.</p></article>
+      <article><strong>QT interval</strong><span>Ventricular electrical duration</span><p>From the beginning of ventricular depolarization to the end of ventricular repolarization; it includes the QRS complex, ST segment, and T wave.</p></article>
+    </div>
+    <p class="cell-ap-caution">Important: the surface ECG is the summed voltage pattern from many cells and regions. It is not a direct recording of one cell's transmembrane action potential. The phase-to-wave links above are physiological relationships, not one-to-one waveforms.</p>
+  </section>
+  </details>
+
+  <details name="cell-ap-learning" class="cell-ap-module"><summary><span>MODULE 05</span><strong>Excitation–contraction coupling</strong><em>Open lesson</em></summary>
+  <section class="cell-ap-card cell-ap-coupling" aria-labelledby="cell-ap-coupling-heading">
+    <div class="cell-ap-section-heading">
+      <div>
+        <span class="cell-ap-overline">05 / EXCITATION–CONTRACTION COUPLING</span>
+        <h3 id="cell-ap-coupling-heading">How does electrical activation produce contraction?</h3>
+        <p class="cell-ap-intro">Move through the sequence from the action potential to contraction, then calcium removal and relaxation.</p>
+      </div>
+      <span id="cell-ap-coupling-counter" class="cell-ap-level">Step 1 of 5</span>
+    </div>
+    <div class="cell-ap-coupling-track" role="group" aria-label="Excitation-contraction coupling steps">
+      <button type="button" data-cell-ap-coupling-step="0" aria-current="step">1 <span>Action potential</span></button>
+      <button type="button" data-cell-ap-coupling-step="1" aria-current="false">2 <span>Ca²⁺ entry</span></button>
+      <button type="button" data-cell-ap-coupling-step="2" aria-current="false">3 <span>SR release</span></button>
+      <button type="button" data-cell-ap-coupling-step="3" aria-current="false">4 <span>Cross-bridges</span></button>
+      <button type="button" data-cell-ap-coupling-step="4" aria-current="false">5 <span>Relaxation</span></button>
+    </div>
+    <article class="cell-ap-coupling-detail" aria-live="polite">
+      <span id="cell-ap-coupling-site" class="cell-ap-small-label">Sarcolemma and T-tubules</span>
+      <h4 id="cell-ap-coupling-title">1. The action potential reaches the cell membrane</h4>
+      <p id="cell-ap-coupling-text"></p>
+      <strong id="cell-ap-coupling-key" class="cell-ap-key-takeaway"></strong>
+    </article>
+    <div class="cell-ap-coupling-actions">
+      <button type="button" id="cell-ap-coupling-prev" class="cell-ap-nav-button" disabled>Previous step</button>
+      <button type="button" id="cell-ap-coupling-next" class="cell-ap-nav-button">Next step</button>
+    </div>
+    <p class="cell-ap-caution">The ECG records electrical activity. It does not directly display myocardial contraction, force, valve movement, or blood flow.</p>
+  </section>
+  </details>
+
+  <details name="cell-ap-learning" class="cell-ap-module"><summary><span>MODULE 06</span><strong>When electrical recovery becomes unstable</strong><em>Open lesson</em></summary>
+  <section class="cell-ap-card cell-ap-triggered" aria-labelledby="cell-ap-triggered-heading">
+    <span class="cell-ap-overline">AFTERDEPOLARIZATIONS AND TRIGGERED ACTIVITY</span>
+    <h3 id="cell-ap-triggered-heading">How can an abnormal membrane event trigger an extra beat?</h3>
+    <div class="cell-ap-trigger-grid">
+      <article><strong>Early afterdepolarization (EAD)</strong><p>A secondary depolarization that interrupts phase 2 or phase 3 before repolarization is complete. It is favoured by a prolonged action potential; a prolonged ventricular action potential is often reflected by a longer QT interval on the ECG. An EAD can trigger an additional action potential and may contribute to torsades de pointes in susceptible settings.</p><span>Think: an extra rise before the cell has fully repolarized.</span></article>
+      <article><strong>Delayed afterdepolarization (DAD)</strong><p>A secondary depolarization that occurs after the cell has repolarized, during phase 4. Intracellular calcium overload and spontaneous SR calcium release can activate an inward Na⁺/Ca²⁺ exchange current; if threshold is reached, a triggered beat follows.</p><span>Think: an extra rise after repolarization is complete.</span></article>
+    </div>
+    <p class="cell-ap-caution">EADs and DADs are cellular triggers, not ECG diagnoses by themselves. Their clinical expression depends on the tissue and the wider electrophysiological setting. The resulting rhythm disorders are studied in Rhythms.</p>
+  </section>
+  </details>
+
+  <footer class="cell-ap-sources">
+    <span>LEARNING REFERENCES</span>
+    <a href="https://www.ncbi.nlm.nih.gov/sites/books/NBK572070/" target="_blank" rel="noopener">Cardiac Muscle Physiology · NCBI Bookshelf</a>
+    <a href="https://www.ncbi.nlm.nih.gov/sites/books/NBK537194/" target="_blank" rel="noopener">Cardiac Repolarization and Pacemaker Action Potentials · NCBI Bookshelf</a>
+    <a href="https://www.ncbi.nlm.nih.gov/books/NBK54085/" target="_blank" rel="noopener">Cardiac Excitation–Contraction Coupling · NCBI Bookshelf</a>
+    <a href="https://www.ncbi.nlm.nih.gov/books/NBK597441/" target="_blank" rel="noopener">Neural Regulation of Cardiac Rhythm — NCBI Bookshelf</a>
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6082301/" target="_blank" rel="noopener">The Intercalated Disc and Cardiac Electrical Coupling — PMC</a>
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3164530/" target="_blank" rel="noopener">Overview of Basic Mechanisms of Cardiac Arrhythmia — PMC</a>
+    <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity" target="_blank" rel="noopener">Cardiac Muscle and Electrical Activity · OpenStax</a>
+  </footer>
+</section>
+</section>
+<section id="panel-leads" role="tabpanel" aria-labelledby="tab-leads" hidden>
+<section class="ecg-foundation-lab" aria-label="12-lead ECG and recording foundation laboratory">
+<div class="ecg-foundation-heading">
+  <div><p class="ecg-kicker">03 / ECG FOUNDATIONS LAB</p><h2>From chest anatomy to the ECG paper</h2><p>Explore the shared 3D thorax, place the ten electrodes, select each of the twelve leads, then change recording speed and calibration before practising heart-rate calculation.</p></div>
+  <span class="ecg-foundation-badge">INTERACTIVE TEACHING LAB</span>
+</div>
+
+<div class="ecg-foundation-grid">
+  <article class="ecg-foundation-card">
+    <div class="ecg-foundation-card-head"><div><h3>Thorax & heart model</h3><p>Interactive anatomy with selectable ECG electrode positions</p></div><span class="model-tag">INTERACTIVE ANATOMY</span></div>
+    <div class="ecg-thorax-viewport">
+      <div id="ecg-thorax-view" aria-label="Rotatable three-dimensional thorax with heart and ECG electrode markers"></div>
+      <div id="ecg-thorax-points" aria-label="Selectable ECG electrode positions"></div>
+      <div class="ecg-thorax-loading" id="ecg-thorax-loading" role="status">
+        <strong>Preparing the shared 3D thorax</strong><span id="ecg-thorax-status">The anatomical model loads only when this laboratory is opened.</span>
+        <progress id="ecg-thorax-progress" max="100" value="0" aria-label="3D anatomy loading progress"></progress>
+        <span id="ecg-thorax-error"></span><button type="button" id="ecg-thorax-retry" hidden>Retry 3D anatomy</button>
+      </div>
+      <span class="ecg-thorax-view-label" id="ecg-thorax-view-label">FRONT VIEW</span>
+    </div>
+    <div class="ecg-thorax-toolbar">
+      <label><input type="checkbox" id="ecg-anatomy-xray" checked> Show internal anatomy</label>
+      <label>Bones <input type="range" id="ecg-anatomy-bones" min="0" max="60" value="14"></label>
+      <button type="button" id="ecg-anatomy-reset">Reset front view</button>
+    </div>
+    <div class="ecg-electrode-detail" aria-live="polite"><strong id="ecg-electrode-name">V1 · V1</strong><p id="ecg-electrode-position">4th intercostal space, right sternal border</p></div>
+    <div class="ecg-electrode-chips" id="ecg-electrode-chips" aria-label="Select one of the ten ECG electrodes"></div>
+    <p class="ecg-electrode-placement-note">The four limb-electrode markers are displayed on the torso as schematic equivalents in this teaching view. Standard 12-lead ECG electrodes are placed on the limbs; torso placement is a modified configuration and should be identified as such.</p>
+    <div class="ecg-lead-legend"><span>Positive pole / exploring electrode</span><span>Reference electrode</span><span>Selected electrode</span></div>
+  </article>
+
+  <article class="ecg-foundation-card">
+    <div class="ecg-foundation-card-head"><div><h3>The 12 ECG leads</h3><p>Six limb leads and six precordial leads — ten electrodes create twelve views</p></div><span class="model-tag">12 LEADS / 10 ELECTRODES</span></div>
+    <div class="ecg-lead-grid" id="ecg-lead-grid" role="group" aria-label="Select an ECG lead"></div>
+    <div class="ecg-lead-detail">
+      <div id="ecg-territory-map"></div>
+      <div>
+        <span class="lead-detail-type" id="ecg-lead-type">Bipolar limb lead</span>
+        <h4 id="ecg-selected-lead">Lead II</h4>
+        <p><strong>Direction:</strong> <span id="ecg-lead-direction">+60°</span></p>
+        <p class="ecg-lead-poles" id="ecg-lead-pole">Positive: LL · Negative/reference: RA</p>
+        <p><strong>Lead view:</strong> <span id="ecg-territory-title">Inferior view</span></p>
+        <p><strong>College anatomical relation:</strong> <span id="ecg-lead-area">Inferior surface</span></p>
+        <p id="ecg-lead-explanation"></p>
+      </div>
+    </div>
+    <p class="ecg-territory-note">Territory colours are a teaching map, not a claim that one lead records one isolated anatomical wall. Standard lead interpretation uses neighbouring leads, morphology and clinical context. The course's broad regions are shown here as a learning aid.</p>
+  </article>
+</div>
+
+<section id="ecg-axis-explorer" class="ecg-change-axis-panel ecg-axis-explorer" aria-label="Interactive mean QRS axis visualiser" data-content-tier="college">
+    <div class="ecg-change-axis-controls">
+      <span class="learning-overline">12-LEAD FOUNDATION / FRONTAL-PLANE VECTOR</span>
+      <h3>Mean QRS axis</h3>
+      <p>Explore the mean ventricular vector. Change its angle and observe the projected polarity in Leads I, II and aVF.</p>
+      <label for="ecg-change-axis-angle">Vector angle</label>
+      <input id="ecg-change-axis-angle" type="range" min="-180" max="180" step="5" value="60">
+      <output id="ecg-change-axis-value">+60°</output>
+      <p id="ecg-change-axis-quadrant" class="ecg-change-axis-quadrant">Quadrant I</p>
+<p id="ecg-change-axis-classification" class="ecg-change-axis-quadrant">Normal adult QRS axis (−30° to +90° to +90ط¢°)</p>
+      <p class="ecg-change-axis-note">The vector display teaches frontal-plane polarity. The age selector below applies the separate paediatric reference range to the selected mean QRS axis.</p>
+      <div class="ecg-pediatric-axis-profile" data-content-tier="shared">
+        <label for="ecg-axis-age">Patient age group</label>
+        <select id="ecg-axis-age" aria-label="Select patient age group for QRS axis interpretation"></select>
+        <p id="ecg-axis-age-range">Published RCH age-specific reference range</p>
+        <p id="ecg-axis-age-explanation" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="ecg-change-axis-graphic">
+      <svg id="ecg-change-axis-svg" viewBox="0 0 320 240" role="img" aria-label="Frontal plane limb lead axes and mean QRS vector">
+        <circle cx="160" cy="118" r="88" fill="#faf7f2" stroke="#ded5cb" stroke-width="1.2"/>
+        <line x1="36" y1="118" x2="284" y2="118" stroke="#b6a9a0" stroke-width="1.5"/>
+        <line x1="160" y1="14" x2="160" y2="222" stroke="#b6a9a0" stroke-width="1.5"/>
+        <line x1="91" y1="158" x2="229" y2="78" stroke="#9c8c83" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <line x1="160" y1="118" x2="252" y2="118" stroke="#8e4658" stroke-width="2"/>
+        <line x1="160" y1="118" x2="206" y2="198" stroke="#8e4658" stroke-width="2"/>
+        <line x1="160" y1="118" x2="160" y2="206" stroke="#8e4658" stroke-width="2"/>
+        <text x="286" y="111" font-size="11" fill="#7d3f50" text-anchor="end">I · 0°</text>
+        <text x="222" y="193" font-size="11" fill="#7d3f50">II · +60°</text>
+        <text x="78" y="220" font-size="11" fill="#7d3f50">aVF · +90°</text>
+        <text x="160" y="10" font-size="10" fill="#7c8589" text-anchor="middle">−90°</text>
+        
+        <line id="ecg-change-axis-vector" x1="160" y1="118" x2="199" y2="185" stroke="#147e92" stroke-width="4" stroke-linecap="round"/>
+        <circle id="ecg-change-axis-tip" cx="199" cy="185" r="5.5" fill="#147e92"/>
+        <circle cx="160" cy="118" r="3" fill="#34474e"/>
+      </svg>
+      <div class="ecg-change-axis-readouts">
+        <div><strong>Lead I</strong><span id="ecg-change-axis-i">Positive</span></div>
+        <div><strong>Lead II</strong><span id="ecg-change-axis-ii">Positive</span></div>
+        <div><strong>aVF</strong><span id="ecg-change-axis-avf">Positive</span></div>
+      </div>
+    </div>
+  </section>
+<section id="ecg-axis-learning" class="ecg-axis-learning" aria-label="QRS axis method and clinical practice" data-content-tier="college">
+  <article class="ecg-axis-method">
+    <span class="learning-overline">HOW TO CALCULATE THE FRONTAL AXIS</span>
+    <h4>Use the limb leads systematically</h4>
+    <ol>
+      <li>Inspect the net QRS polarity in Lead I and aVF to identify the electrical quadrant.</li>
+      <li>If Lead I is positive and aVF is negative, inspect Lead II to help distinguish a mildly leftward axis from the adult left-axis quadrant.</li>
+      <li>For a more precise estimate, find the most isoelectric limb lead; the mean QRS axis lies approximately perpendicular to it. Confirm the direction using the neighbouring lead.</li>
+      <li>Classify the measured angle against the patient's age-specific range. A rightward neonatal axis may be physiological.</li>
+    </ol>
+    <p class="hv-source-note">The University lecture teaches normal axis, RAD, LAD and extreme axis (slides 39–44). The numeric age bands shown here are a separately labelled RCH supplement; do not apply adult limits to infants.</p>
+  </article>
+  <article class="ecg-axis-practice" data-content-tier="shared">
+    <div class="ecg-axis-practice-head"><div><span class="learning-overline">CHECK YOUR INTERPRETATION</span><h4>Age-adjusted axis cases</h4></div><button type="button" id="ecg-axis-case-next">New case</button></div>
+    <p id="ecg-axis-case-prompt"></p>
+    <div id="ecg-axis-case-options" role="group" aria-label="Choose the axis classification"></div>
+    <p id="ecg-axis-case-feedback" class="ecg-axis-case-feedback" role="status" aria-live="polite"></p>
+  </article>
+</section>
+<section class="ecg-foundation-card ecg-recording-section" data-content-tier="shared">
+  <div class="ecg-foundation-card-head"><div><h3>ECG recording & paper calibration</h3><p>Change the recording settings and observe the selected synthetic lead</p></div><span class="model-tag">LIVE PAPER MODEL</span></div>
+  <div class="ecg-lab-controls">
+    <label>Paper speed
+      <select id="ecg-paper-speed"><option value="25" selected>25 mm/s · standard</option><option value="50">50 mm/s · faster paper</option></select>
+    </label>
+    <label>Calibration / gain
+      <select id="ecg-paper-gain"><option value="10" selected>10 mm/mV · standard</option><option value="5">5 mm/mV · half-standard</option></select>
+    </label>
+  </div>
+  <div class="ecg-paper-frame"><svg id="ecg-paper-lab" viewBox="0 0 1220 225" role="img" aria-label="Selected synthetic ECG lead waveform on ECG paper, recalculated when lead, speed or gain changes"></svg></div>
+  <div class="ecg-paper-meta"><p id="ecg-paper-speed-note">Paper speed 25 mm/s: 1 small square = 40 ms; 1 large square = 200 ms.</p><p id="ecg-paper-gain-note">Calibration 10 mm/mV: 1 mV = 10 mm vertically (standard calibration).</p></div>
+  <p id="ecg-paper-summary">The trace stretches horizontally when speed increases and changes vertically when gain changes.</p>
+</section>
+
+
+<section class="ecg-foundation-card ecg-hr-primer" data-content-tier="college">
+  <div class="ecg-foundation-card-head"><div><h3>Heart rate: quick reading principles</h3><p>Use the rhythm regularity to choose an appropriate calculation method.</p></div><span class="model-tag">FOUNDATION</span></div>
+  <div class="ecg-hr-primer-grid">
+    <article><strong>Regular rhythm</strong><p>Measure the R–R interval. At 25 mm/s, use 300 ÷ large squares or 1500 ÷ small squares.</p></article>
+    <article><strong>Irregular rhythm</strong><p>Count QRS complexes across a 6-second strip and multiply by 10. Longer strips can improve the estimate when variability is marked.</p></article>
+  </div>
+  <p class="ecg-hr-primer-note">These are the core principles. The four detailed methods, worked examples and interactive practice are in ECG Measurement Lab.</p>
+  <button type="button" class="ecg-primer-link" data-tab-jump="measurement">Open heart-rate methods and practice</button>
+</section>
+<p class="ecg-foundation-disclaimer">Educational model only. The waveform is synthetic and the territory map is schematic; this is not a clinical 12-lead ECG generator or a diagnostic device. Compare a child's measured heart rate with the awake/sleeping age bands in the <a href="#knowledge-pediatric-ecg" data-knowledge-jump="pediatric">Pediatric ECG reference &amp; practice</a> and assess the clinical context.</p>
+</section>
+</section>
+<section id="panel-measurement" role="tabpanel" aria-labelledby="tab-measurement" hidden>
+  <section class="ecg-foundation-card ecg-hr-section" data-content-tier="college">
+  <div class="ecg-foundation-card-head"><div><h3>Calculate heart rate — four methods</h3><p>Practise on an unsolved ECG paper. Use New for a different randomized tracing, then calculate the rate yourself.</p></div><div class="hr-practice-head-actions"><span class="model-tag">ACTIVE RECALL</span><button type="button" id="hr-method-new" class="hr-new-button">New</button></div></div>
+  <div class="hr-method-grid" id="hr-method-grid" role="group" aria-label="Choose a heart-rate calculation method"></div>
+  <div class="hr-learning-body">
+    <span class="hr-method-tag" id="hr-method-tag">REGULAR RHYTHM</span>
+    <h4 id="hr-method-title">Count-off method</h4>
+    <p id="hr-method-description"></p>
+    <p id="hr-method-measurement"></p>
+    <p id="hr-case-meta" class="hr-case-meta" aria-live="polite">Adult · Exercise 01</p>
+    <div id="hr-seconds-control" class="hr-inline-options" hidden><button type="button" data-window-seconds="6" class="active" aria-pressed="true">6-second strip</button><button type="button" data-window-seconds="10" aria-pressed="false">10-second strip</button></div>
+    <div class="hr-practice-strip-wrap"><svg id="hr-practice-strip" viewBox="0 0 1220 190" role="img" aria-label="Unsolved ECG paper tracing for independent heart-rate calculation"></svg></div>
+    <p id="hr-strip-note">Use the ECG grid to measure the tracing yourself. The paper does not display the answer or interval count.</p>
+    <div id="hr-ruler-control" class="hr-ruler-control" hidden>
+      <strong>ECG ruler reference</strong>
+      <div id="hr-ruler-visual"></div>
+      <p id="hr-ruler-distance-note">Align the ruler with consecutive R peaks and read the distance from the grid.</p>
+    </div>
+    <div class="hr-answer-row">
+      <label for="hr-method-answer">Your heart rate (bpm)<input id="hr-method-answer" type="number" min="20" max="300" inputmode="numeric" placeholder="Enter bpm"></label>
+      <button type="button" id="hr-method-check">Check answer</button>
+      <button type="button" id="hr-method-solution" class="secondary" hidden>Show worked solution</button>
+    </div>
+    <p class="hr-feedback" id="hr-method-feedback" role="status"></p>
+    <div id="hr-method-formula" aria-live="polite"></div>
+  </div>
+</section>
+<div class="ecg-measurement-lab" data-content-tier="shared">
+    <header class="measurement-heading">
+      <div>
+        <p class="ecg-kicker">PRACTICAL ECG SKILLS</p>
+        <h2>ECG Measurement Lab</h2>
+        <p>Read the ECG strip, count the grid squares yourself, convert them into time or voltage, and calculate the heart rate when asked. Enter your numbers and let the programme check your working.</p>
+      </div>
+      <span id="measurement-phase-tag" class="measurement-phase-tag">MANUAL CALCULATION PRACTICE</span>
+    </header>
+    <div class="measurement-steps" aria-label="How to use this practice">
+      <article><strong>01 / IDENTIFY</strong><span>Find the two landmarks or the baseline and peak named in the task.</span></article>
+      <article><strong>02 / MEASURE & COUNT</strong><span>Count the small squares or measure the vertical displacement on the ECG paper.</span></article>
+      <article><strong>03 / SEE CONVERSION & REVIEW</strong><span>The app shows the calculated ms, bpm or mV beneath your measurement. Review the full worked solution at the end.</span></article>
+    </div>
+    <section class="measurement-challenge-selector" aria-labelledby="measurement-challenge-heading" data-content-tier="supplementary">
+      <div class="measurement-challenge-heading">
+        <div><p class="ecg-kicker">CLINICAL CASE BANK</p><h3 id="measurement-challenge-heading">Choose your challenge type</h3><p>Choose a focused bank or mix normal and abnormal clinical ECG cases. The diagnosis stays hidden until you submit your interpretation.</p></div>
+        <label for="measurement-age-group">Patient age group
+          <select id="measurement-age-group"><option value="adult" selected>Adult</option><option value="paediatric">Paediatric</option></select>
+          <small class="measurement-bank-count">Adult bank: 19 cases · Paediatric bank: 24 cases</small>
+        </label>
+      </div>
+      <div class="measurement-mode-cards" role="group" aria-label="Challenge type">
+        <article class="measurement-mode-card">
+          <button type="button" class="measurement-mode-select" data-challenge-mode="skills" aria-pressed="true"><strong>Measurement drills</strong><span>Practise individual measurements and calculations</span></button>
+          <button type="button" id="measurement-new" class="measurement-mode-new" data-start-challenge="skills">New Challenge</button>
+        </article>
+        <article class="measurement-mode-card">
+          <button type="button" class="measurement-mode-select" data-challenge-mode="normal" aria-pressed="false"><strong>Normal challenges</strong><span>Learn normal patterns and normal variants</span></button>
+          <button type="button" id="measurement-new-normal" class="measurement-mode-new" data-start-challenge="normal">New Challenge</button>
+        </article>
+        <article class="measurement-mode-card">
+          <button type="button" class="measurement-mode-select" data-challenge-mode="abnormal" aria-pressed="false"><strong>Abnormal challenges</strong><span>Work through disease-linked ECG patterns</span></button>
+          <button type="button" id="measurement-new-abnormal" class="measurement-mode-new" data-start-challenge="abnormal">New Challenge</button>
+        </article>
+        <article class="measurement-mode-card">
+          <button type="button" class="measurement-mode-select" data-challenge-mode="mixed" aria-pressed="false"><strong>Mixed challenges</strong><span>Decide for yourself whether each ECG is normal or abnormal</span></button>
+          <button type="button" id="measurement-new-mixed" class="measurement-mode-new" data-start-challenge="mixed">New Challenge</button>
+        </article>
+      </div>
+      <p id="measurement-challenge-status" class="measurement-challenge-status" aria-live="polite">Individual measurement drills selected.</p>
+    </section>
+    <div class="measurement-toolbar measurement-toolbar-full">
+      <label for="measurement-task">Practice task
+        <select id="measurement-task">
+          <optgroup label="Waveforms and intervals" data-content-tier="college">
+            <option value="p-duration">P-wave duration</option>
+            <option value="pr-interval" selected>PR interval</option>
+            <option value="qrs-duration">QRS duration</option>
+            <option value="qt-interval">QT interval</option>
+            <option value="rr-interval">RR interval and heart rate</option>
+            <option value="p-amplitude">P-wave amplitude</option>
+            <option value="t-amplitude">T-wave amplitude</option>
+            <option value="r-amplitude">R-wave amplitude</option>
+            <option value="q-depth">Q-wave depth</option>
+            <option value="s-depth">S-wave depth</option>
+            <option value="st-deviation">ST-segment deviation</option>
+          </optgroup>
+          <optgroup label="Heart-rate calculation methods" data-content-tier="college">
+            <option value="rate-300">300 method (large squares)</option>
+            <option value="rate-1500">1500 method (small squares)</option>
+            <option value="rate-6sec">6-second method (irregular rhythm)</option>
+          </optgroup>
+          <optgroup label="12-lead measurements" data-content-tier="college">
+            <option value="axis">Mean QRS axis</option>
+            <option value="progression">R-wave progression (V1–V6)</option>
+            <option value="rs-ratio">R/S ratio</option>
+          </optgroup>
+          <optgroup label="Advanced and integrated calculations" data-content-tier="shared">
+            <option value="qt-correction" data-content-tier="college">QTc — Bazett (Fridericia optional)</option>
+            <option value="integrated" data-content-tier="supplementary">Complete 12-lead calculation case</option>
+          </optgroup>
+          <option value="clinical-case" data-content-tier="supplementary" hidden>Clinical case challenge</option>
+        </select>
+      </label>
+      <label for="measurement-lead"><span id="measurement-lead-label">Lead for measurement</span>
+        <select id="measurement-lead">
+          <option value="II" selected>II</option>
+          <option value="V5">V5</option>
+        </select>
+      </label>
+      <label for="measurement-view">ECG display
+        <select id="measurement-view">
+          <option value="single" selected>Selected lead / rhythm strip</option>
+          <option value="12lead">12-lead overview</option>
+        </select>
+      </label>
+      <label for="measurement-speed">Paper speed
+        <select id="measurement-speed"><option value="25" selected>25 mm/s</option><option value="50">50 mm/s</option></select>
+      </label>
+      <label for="measurement-gain">Calibration / gain
+        <select id="measurement-gain"><option value="10" selected>10 mm/mV</option><option value="5">5 mm/mV</option></select>
+      </label>
+      <p id="measurement-lead-note" class="measurement-lead-note">Selected lead: II</p>
+    </div>
+    <div class="measurement-workspace">
+      <section class="measurement-strip-card" aria-label="Interactive ECG measurement strip">
+        <div class="measurement-card-head">
+          <div class="measurement-paper-heading"><strong>ECG TEACHING TRACING</strong><span id="measurement-view-label">COUNT THE GRID YOURSELF</span></div>
+          <div class="measurement-paper-actions">
+            <button type="button" id="measurement-paper-reset" class="measurement-paper-reset" hidden>Reset zoom</button>
+            <button type="button" id="measurement-paper-expand" class="measurement-paper-expand" aria-pressed="false" aria-label="Show only the ECG paper in landscape full screen">Expand ECG paper</button>
+          </div>
+        </div>
+        <div class="measurement-strip-scroll">
+          <div class="measurement-paper-zoom-stage">
+            <svg id="measurement-svg" viewBox="0 0 1000 240" role="img" aria-label="Synthetic ECG strip for manual measurement and calculation practice"></svg>
+          </div>
+        </div>
+        <div class="measurement-strip-note"><span id="measurement-speed-note">25 mm/s · 1 small square = 40 ms</span><span id="measurement-gain-note">10 mm/mV · 10 mm = 1 mV</span><span>Each small ECG square is 1 mm; five small squares make one large square.</span></div>
+      </section>
+      <aside class="measurement-task-card">
+        <p id="measurement-task-stage" class="ecg-kicker measurement-task-stage">STAGE 1 / MEASUREMENTS &amp; CALCULATIONS</p>
+        <h3 id="measurement-task-title">PR interval</h3>
+        <p id="measurement-task-instruction"></p>
+        <div class="measurement-calculation-panel">
+          <p id="measurement-calculation-instruction" class="measurement-calculation-instruction">Count the ECG grid yourself. Count the small squares on the ECG grid, then calculate the value using the calibration shown above.</p>
+          <div id="measurement-calculation-fields" class="measurement-calculation-fields"></div>
+        </div>
+        <section id="measurement-interpretation-panel" class="measurement-interpretation-panel" hidden aria-label="ECG interpretation stage">
+          <p class="ecg-kicker">STAGE 2 / ECG INTERPRETATION</p>
+          <h4>Interpret the tracing</h4>
+          <p id="measurement-interpretation-instruction">Use the measurements and the ECG pattern to select the most likely interpretation.</p>
+          <details id="measurement-systematic-checklist" class="measurement-systematic-checklist">
+            <summary>14-point systematic ECG review checklist</summary>
+            <p>Use this sequence to review the tracing before choosing the diagnosis. The checklist guides your reading and is not scored separately.</p>
+            <ol>
+              <li><label><input type="checkbox"> Confirm patient age, clinical indication and comparison with a previous ECG.</label></li>
+              <li><label><input type="checkbox"> Check technical quality, lead placement, paper speed, gain and artefact.</label></li>
+              <li><label><input type="checkbox"> Calculate ventricular rate; calculate atrial rate separately if needed.</label></li>
+              <li><label><input type="checkbox"> Assess rhythm regularity, pauses, ectopy and AV dissociation.</label></li>
+              <li><label><input type="checkbox"> Assess P-wave presence, morphology, axis and relationship to QRS.</label></li>
+              <li><label><input type="checkbox"> Assess PR interval and AV conduction, including dropped beats and pre-excitation.</label></li>
+              <li><label><input type="checkbox"> Assess QRS duration, morphology, voltage and bundle-branch patterns.</label></li>
+              <li><label><input type="checkbox"> Determine the frontal QRS axis using age-appropriate limits.</label></li>
+              <li><label><input type="checkbox"> Inspect pathological Q waves and R-wave progression across V1–V6.</label></li>
+              <li><label><input type="checkbox"> Assess ST elevation/depression, distribution and reciprocal changes.</label></li>
+              <li><label><input type="checkbox"> Assess T-wave polarity, symmetry and morphology.</label></li>
+              <li><label><input type="checkbox"> Look for U waves, especially with bradycardia or suspected electrolyte disturbance.</label></li>
+              <li><label><input type="checkbox"> Measure QT and assess QTc using an appropriate method; consider wide QRS and rhythm variability.</label></li>
+              <li><label><input type="checkbox"> Integrate the findings with history, examination, age and clinical urgency.</label></li>
+            </ol>
+          </details>
+          <div id="measurement-interpretation-fields" class="measurement-calculation-fields"></div>
+        </section>
+        <p id="measurement-measurement-summary" class="measurement-measurement-summary" hidden></p>
+        <div class="measurement-result"><span>YOUR CHECKED RESULT</span><strong id="measurement-distance">Enter your calculation first</strong></div>
+        <div class="measurement-actions">
+          <button type="button" id="measurement-check">Check my calculation</button>
+          <button type="button" id="measurement-continue-interpretation" hidden>Continue to interpretation</button>
+          <button type="button" id="measurement-back-to-measurements" hidden>Back to measurements</button>
+          <button type="button" id="measurement-submit-interpretation" hidden>Submit interpretation</button>
+          <button type="button" id="measurement-show-answer" hidden>Show worked solution</button>
+          <button type="button" id="measurement-next" hidden>Next challenge</button>
+        </div>
+        <p id="measurement-feedback" role="status" aria-live="polite"></p>
+        <div id="measurement-solution" hidden></div>
+        <p id="measurement-stats" class="measurement-stats">Challenges checked: 0 · Accurate: 0</p>
+      </aside>
+    </div>
+    <div class="measurement-calibration-note">
+      <p><strong>Time calculation:</strong> interval (ms) = horizontal small squares × time per square. At 25 mm/s, one small square is 40 ms; at 50 mm/s, it is 20 ms. The calculated value appears beneath the square-count field; do not enter it twice.</p>
+      <p><strong>Heart-rate calculation:</strong> for a regular rhythm, heart rate (bpm) = 60,000 &divide; RR interval (ms). Use the RR value you calculated.</p>
+      <p><strong>Voltage calculation:</strong> amplitude (mV) = vertical height (mm) &divide; gain (mm/mV). At 10 mm/mV, 10 mm = 1 mV.</p>
+    </div>
+    <p class="measurement-clinical-note"><strong>Clinical measurement note:</strong> routine interval reporting should consider the earliest waveform onset and latest offset across time-aligned leads when available. For QT, choose a lead with a clearly visible T-wave end (often II or V5) and use a consistent method when comparing serial ECGs. This lab uses selected-lead drills to teach manual measurement; the 12-lead view is provided for lead comparison.</p>
+    <p class="measurement-disclaimer">The ECGs are synthetic educational examples, not patient recordings or diagnostic tracings. The morphology is simplified and does not reproduce every normal variant. Adult and paediatric reference limits differ; paediatric interpretation must use age-appropriate references.</p>
+  </div>
+</section>
+
+<section id="panel-interpretation" role="tabpanel" aria-labelledby="tab-interpretation" hidden>
+  <header class="interpretation-heading">
+    <p class="ecg-kicker">ELECTROCARDIOGRAPHY / ECG INTERPRETATION</p>
+    <h2>Interpret the complete ECG</h2>
+    <p>Move from waveform changes and rhythm recognition to clinical cases, pacing patterns and age-specific paediatric interpretation.</p>
+  </header>
+  <nav class="interpretation-tabs" role="tablist" aria-label="ECG interpretation topics">
+<button type="button" id="interpretation-tab-changes" class="interpretation-tab" role="tab" aria-controls="panel-changes" aria-selected="false" tabindex="-1" data-interpretation-tab="changes">ECG Changes</button>
+<button type="button" id="interpretation-tab-rhythm" class="interpretation-tab" role="tab" aria-controls="panel-rhythms" aria-selected="true" tabindex="0" data-interpretation-tab="rhythm">Rhythm Library</button>
+<button type="button" id="interpretation-tab-paediatric" class="interpretation-tab" role="tab" aria-controls="panel-paediatric" aria-selected="false" tabindex="-1" data-interpretation-tab="paediatric">Paediatric ECG Interpreter</button>
+
+<button type="button" id="interpretation-tab-cases" class="interpretation-tab" role="tab" aria-controls="panel-interpretation-cases" aria-selected="false" tabindex="-1" data-interpretation-tab="cases">Clinical Cases</button>
+<button type="button" id="interpretation-tab-pacemaker" class="interpretation-tab" role="tab" aria-controls="panel-interpretation-pacemaker" aria-selected="false" tabindex="-1" data-interpretation-tab="pacemaker" data-content-tier="supplementary">Pacemaker ECG</button>
+</nav>
+  <section id="panel-changes" class="interpretation-subpanel" role="tabpanel" aria-labelledby="interpretation-tab-changes" data-content-tier="college" hidden>
+<div class="ecg-changes-lab">
+  <header class="ecg-changes-heading">
+    <div><p class="ecg-changes-kicker">ELECTROCARDIOGRAPHY / ELECTRICAL CHANGES</p><h2>ECG Changes Lab</h2><p>Connect the physiology to the waveform. Choose a component, compare a normal reference with a teaching pattern, then answer a short interpretation question.</p></div>
+    <span class="ecg-changes-status" id="ecg-change-active-lead">Lead II · synced with 12-lead ECG</span>
+  </header>
+    <nav id="ecg-change-part-list" class="ecg-change-part-list" aria-label="Choose an ECG component"></nav>
+  <div class="ecg-changes-controls">
+    <label>Selected lead
+      <select id="ecg-change-lead" aria-label="Choose the lead for the ECG changes comparison"></select>
+    </label>
+    <label>Teaching pattern
+      <select id="ecg-change-pattern" aria-label="Choose a waveform change"></select>
+    </label>
+    <label id="ecg-change-level-wrap" hidden>Pattern prominence
+      <input id="ecg-change-level" type="range" min="1" max="3" step="1" value="1" aria-label="Teaching pattern prominence">
+      <output id="ecg-change-level-value">Mild</output>
+    </label>
+    <button type="button" id="ecg-change-play" class="primary" aria-pressed="false">Play sweep</button>
+    <button type="button" id="ecg-change-reset">Reset example</button>
+  </div>
+  
+  <div id="ecg-changes-traces" class="ecg-changes-traces">
+    <article class="ecg-change-trace-card"><div class="ecg-change-trace-head"><span>REFERENCE</span><span>Normal model</span></div><svg id="ecg-change-normal" role="img" aria-label="Normal reference synthetic ECG strip"></svg></article>
+    <article class="ecg-change-trace-card"><div class="ecg-change-trace-head"><span>COMPARE</span><span id="ecg-change-pattern-title">Selected teaching pattern</span></div><svg id="ecg-change-abnormal" role="img" aria-label="Altered synthetic ECG strip for the selected teaching pattern"></svg></article>
+    <p class="ecg-changes-trace-note">Both strips use the same selected lead, patient-model settings and paper scale. The comparison changes only the selected teaching feature and its linked model parameters. It is a synthetic demonstration, not a recorded ECG.</p>
+  </div>
+  <div class="ecg-changes-teaching-grid">
+    <article class="ecg-change-explanation">
+      <span class="learning-overline">FROM PHYSIOLOGY TO ECG</span>
+      <h3>Why does the waveform change?</h3>
+      <p id="ecg-change-mechanism"></p>
+      <div class="ecg-change-detail-row">
+        <div class="ecg-change-detail"><strong>WHAT CHANGES ON THE TRACE</strong><p id="ecg-change-effect"></p></div>
+        <div class="ecg-change-detail"><strong>HOW TO INTERPRET IT</strong><p id="ecg-change-meaning"></p></div>
+      </div>
+      <p class="ecg-change-context-note" id="ecg-change-context-note"></p>
+      <details id="ecg-change-sources" class="ecg-change-source-details"><summary>Source &amp; references</summary><p id="ecg-change-source-text"></p></details>
+    </article>
+    <article class="ecg-change-quiz">
+      <span class="learning-overline">CHECK YOUR UNDERSTANDING</span>
+      <h3>Quick interpretation</h3>
+      <p id="ecg-change-question"></p>
+      <div id="ecg-change-options" role="group" aria-label="Answer options"></div>
+      <p id="ecg-change-feedback" class="ecg-change-feedback" role="status"></p>
+      <div id="ecg-change-explain" class="ecg-change-explain" hidden></div>
+    </article>
+  </div>
+  <p class="ecg-foundation-disclaimer">Teaching model only. The traces are synthetic and simplify complex cardiac electrophysiology. They do not reproduce all 12 leads simultaneously, establish a diagnosis, or replace age-specific references and clinical assessment. Hyperkalaemia ECG changes are variable and do not reliably grade serum potassium.</p>
+</div>
+<section id="hypertrophy-assessment-lab" class="hypertrophy-assessment-lab" aria-labelledby="hypertrophy-assessment-title">
+  <header class="hv-section-head">
+    <div>
+      <span class="learning-overline">PAEDIATRIC ECG / CHAMBER ASSESSMENT</span>
+      <h3 id="hypertrophy-assessment-title">Ventricular hypertrophy — multi-feature assessment</h3>
+      <p>Assess axis, age-adjusted voltages, R/S relationships, Q waves and repolarisation together. The lecture's descriptive clues are shown separately from the RCH reference tables.</p>
+    </div>
+  </header>
+  <div class="hv-study-grid">
+    <article class="hv-study-card"><strong>Right ventricular hypertrophy (RVH)</strong><p>Think rightward axis for age, tall R in V4R/V1, deep S in V5/V6, increased right-precordial R/S ratio, qR in V1, and age-dependent T-wave clues. Use the whole ECG.</p></article>
+    <article class="hv-study-card"><strong>Left ventricular hypertrophy (LVH)</strong><p>Think leftward axis for age, tall R in V5/V6, deep S in V4R/V1, reduced right-precordial R/S ratio, lateral repolarisation changes in I/aVL, and abnormal lateral Q waves.</p></article>
+    <article class="hv-study-card"><strong>Biventricular features</strong><p>Consider this when age-adjusted voltage features support both ventricles or there are large equiphasic QRS complexes across limb and mid-precordial leads. Do not infer it from one measurement.</p></article>
+  </div>
+  <p class="hv-source-note"><strong>University lecture — slide 81:</strong> RVH clues include right axis deviation, tall R, and Q/T-wave changes in V1; LVH clues include left axis deviation, tall R, and Q/T-wave changes in V6. The slide's printed numeric R-wave threshold is unclear, so it is not used as a numerical diagnostic cut-off. <strong>RCH supplement:</strong> adds age-specific voltage, R/S, Q-wave and T-axis criteria. All reference values remain supplementary to the course.</p>
+  <div class="hv-reference-control">
+    <label for="hypertrophy-reference-age">Look up age-specific voltage limits</label>
+    <select id="hypertrophy-reference-age" aria-label="Choose age for ventricular voltage reference values"></select>
+  </div>
+  <div id="hypertrophy-reference-table" aria-live="polite"></div>
+  <section class="hv-case-workspace" aria-labelledby="hypertrophy-case-title">
+    <div class="hv-section-head">
+      <div><span class="learning-overline">CASE-BASED INTERPRETATION / 5 CASES</span><h3 id="hypertrophy-case-title">Assess the ECG pattern</h3><p>Compare each measured value with the upper reference limit for that child's age, then decide whether the combined findings support a ventricular pattern.</p></div>
+      <button type="button" id="hypertrophy-case-next" class="hv-next-case">New case</button>
+    </div>
+    <div id="hypertrophy-case-display" aria-live="polite"></div>
+    <div id="hypertrophy-case-options" class="hv-case-options" role="group" aria-label="Choose the most likely ECG pattern"></div>
+    <div id="hypertrophy-case-feedback" class="hv-case-feedback" role="status" aria-live="polite"></div>
+  </section>
+  <p class="hv-source-note"><strong>Interpretation safeguard:</strong> mildly elevated precordial voltages are common in healthy children. Voltage tables describe population reference limits, not definitive diagnostic cut-offs. Confirm calibration (10 mm/mV), lead placement and age; integrate multiple ECG features with symptoms, examination and echocardiography when clinically indicated. <a href="https://www.rch.org.au/clinicalguide/guideline_index/Basic_paediatric_ECG_interpretation/" target="_blank" rel="noopener">Royal Children's Hospital Melbourne — Basic paediatric ECG interpretation (age-specific QRS axis, voltage and hypertrophy patterns)</a></p>
+</section>
+</section>
+  <section id="panel-rhythms" class="interpretation-subpanel" role="tabpanel" aria-labelledby="interpretation-tab-rhythm" hidden>
+<div class="rhythm-layout"><section class="rhythm-visual" aria-label="3D heart and synchronised ECG">
+<div class="rhythm-top"><span>ELECTRICAL ACTIVITY</span><label><input type="checkbox" id="rhythm-ghost"> See through</label></div>
+<div id="rhythm-heart" aria-label="Rotatable 3D heart with electrical activation"><div id="rhythm-loading" role="status">Loading heart anatomy</div></div>
+<div class="rhythm-view"><span>Drag to rotate</span><div role="group" aria-label="Rhythm heart view"><button data-rhythm-view="front">Front</button><button data-rhythm-view="back">Back</button><button data-rhythm-view="av" id="rhythm-av-view" hidden>AV node</button></div></div>
+<div class="rhythm-legend"><span>Atrial activation</span><span>Ventricular activation</span><span class="recovery-legend">Ventricular recovery</span><span id="accessory-legend">Accessory pathway</span></div>
+<div class="rhythm-trace"><div class="rhythm-trace-title"><span>LEAD II · SCHEMATIC</span><span>Same timeline as the heart</span></div><canvas id="rhythm-strip" role="img" aria-label="Synchronised ECG"></canvas></div><div class="rhythm-live"><span id="rhythm-stage"></span><span id="rhythm-time"></span></div>
+</section><div class="rhythm-transport"><button id="rhythm-play" class="solid-button">Pause</button><button id="rhythm-step" class="outline-button">Next phase</button><button id="rhythm-restart" class="outline-button">Restart</button><label>Speed<select id="rhythm-speed"><option value=".15">0.15أ—</option><option value=".25" selected>0.25أ—</option><option value=".35">0.35أ—</option><option value=".5">0.5أ—</option><option value="1">1أ—</option></select></label><label class="rhythm-scrub">Explore<input id="rhythm-scrub" type="range" min="0" max="999" value="0" aria-label="Explore the rhythm timeline"></label></div><aside class="rhythm-info"><p id="rhythm-tag" class="rhythm-tag"></p><h2 id="rhythm-name"></h2><div class="rhythm-rate"><span id="rhythm-rate-label"></span><strong id="rhythm-rate"></strong></div><h3>WHAT HAPPENS</h3><p id="rhythm-mechanism"></p><h3>ON THE ECG</h3><p id="rhythm-ecg-note"></p><p id="rhythm-watch" class="rhythm-watch"></p><p id="rhythm-node-note" class="rhythm-node-note" hidden></p></aside></div>
+
+<p class="rhythm-footnote">Surface light shows electrical activation, not contraction or blood flow. Pathways and wavefronts are schematic; rates are teaching examples. The AV nodal loop is enlarged for visibility.</p><div id="pediatric-rhythm-context" class="pediatric-rhythm-context"><strong>Pediatric interpretation note</strong><p>In children, interpret rate and rhythm using age, the clinical state, P-wave timing and beat-to-beat variability. SVT is often fixed and very rapid, while sinus tachycardia more often varies with the clinical state and retains normal P waves. Rate alone is not diagnostic.</p></div>
+</section>
+  <section id="panel-paediatric" class="interpretation-subpanel" role="tabpanel" aria-labelledby="interpretation-tab-paediatric" data-content-tier="shared" hidden><div id="paediatric-ecg-interpreter-root"></div></section>
+  <div id="panel-interpretation-cases" class="interpretation-subpanel interpretation-cases-panel" role="tabpanel" aria-labelledby="interpretation-tab-cases" hidden>
+    <header class="interpretation-case-heading"><h2>Clinical Case Library</h2><p>University course rhythm cases and five original Medara-generated 12-lead practice cases are collected here. Pediatric ECG reference cases and applied teaching are in ECG Knowledge &amp; Review.</p></header>
+    <section class="interpretation-case-group" data-content-tier="college"><h3>University course cases</h3><div id="clinical-cases-course"></div></section>
+    <section class="interpretation-case-group" data-content-tier="supplementary"><h3>Medara 12-lead practice cases</h3><div id="clinical-cases-12lead"></div></section>
+    
+    <section class="interpretation-case-group interpretation-measurement-cases" data-content-tier="supplementary">
+      <h3>Measurement-based ECG challenges</h3>
+      <p>Adult and paediatric cases with a two-stage workflow: measure the ECG first, then submit the clinical interpretation. All 43 adult and paediatric cases remain connected to the measurement engine so their calculations and answer checking stay intact.</p>
+      <button type="button" class="ecg-primer-link" data-tab-jump="measurement">Open measurement-based clinical challenges</button>
+    </section>
+  </div>
+  <section id="panel-interpretation-pacemaker" class="interpretation-subpanel" role="tabpanel" aria-labelledby="interpretation-tab-pacemaker" data-content-tier="supplementary" hidden></section>
+
+</section>
+<section id="panel-knowledge" role="tabpanel" aria-labelledby="tab-knowledge">
+  <div class="knowledge-core-wrap">
+    <header class="knowledge-core-heading">
+      <div>
+        <p class="ecg-kicker">CARDIOLOGY / REFERENCE &amp; ACTIVE RECALL</p>
+        <h2>ECG Knowledge &amp; Review</h2>
+        <p>Build the language of ECG interpretation first. Open a topic, study each term, then use the questions below to check your understanding.</p>
+      </div>
+      <span id="knowledge-glossary-count" class="knowledge-core-count">Loading terms</span>
+    </header>
+    <section class="ecg-course-map" aria-labelledby="ecg-course-map-title">
+      <div class="ecg-course-map-head">
+        <div>
+          <p class="ecg-kicker">UNIVERSITY OF TRIPOLI / ECG 5TH YEAR 2026</p>
+          <h3 id="ecg-course-map-title">University Course Map</h3>
+          <p>Find each part of the college lecture inside Medara. Coverage refers to topic presence; it does not mean every clinical skill has been mastered.</p>
+        </div>
+        <label class="ecg-course-scope-control" for="ecg-course-scope">Content view
+          <select id="ecg-course-scope">
+            <option value="college">College syllabus focus</option>
+            <option value="all">All Medara content</option>
+          </select>
+        </label>
+      </div>
+      <p id="ecg-course-scope-note" class="ecg-course-scope-note" aria-live="polite">The full Medara library is available. Select the college syllabus to focus the glossary, active-recall questions and rhythm topics that have a direct 2026 lecture source.</p>
+      <details class="ecg-course-map-details">
+        <summary>View the 2026 lecture mapped to Medara sections</summary>
+        <div class="ecg-course-map-table-wrap">
+          <table class="ecg-course-map-table">
+            <thead><tr><th>PDF pages</th><th>Lecture content</th><th>Medara location</th><th>Coverage</th><th></th></tr></thead>
+            <tbody>
+              <tr><td>4, 9</td><td>ECG definition and indications</td><td>Knowledge &amp; Review</td><td><span class="course-coverage covered">Covered</span></td><td><button type="button" data-course-map-open data-course-tab="knowledge" data-course-target="glossary-foundations">Open</button></td></tr>
+              <tr><td>10–11</td><td>Normal electrical activity and conduction sequence</td><td>Cardiac Conduction</td><td><span class="course-coverage covered">Covered</span></td><td><button type="button" data-course-map-open data-course-tab="conduction" data-course-target="phase-list">Open</button></td></tr>
+              <tr><td>13–23</td><td>12 leads, electrodes, placement and technical setup</td><td>12-Lead ECG</td><td><span class="course-coverage covered">Covered · placement &amp; calibration</span></td><td><button type="button" data-course-map-open data-course-tab="leads" data-course-target="ecg-electrode-chips">Open</button></td></tr>
+              <tr><td>27–38</td><td>Systematic reading, rate calculation and rhythm</td><td>Measurement Lab / Interpretation</td><td><span class="course-coverage covered">Covered</span></td><td><button type="button" data-course-map-open data-course-tab="measurement" data-course-target="hr-method-grid">Open</button></td></tr>
+              <tr><td>39–44</td><td>Frontal QRS axis: normal, RAD, LAD and extreme</td><td>12-Lead ECG / Pediatric reference</td><td><span class="course-coverage covered">Covered · age-adjusted interpretation &amp; practice</span></td><td><button type="button" data-course-map-open data-course-tab="leads" data-course-target="ecg-axis-explorer">Open</button></td></tr>
+              <tr><td>45–51</td><td>P, PR, QRS, ST, T and QT intervals</td><td>Conduction / ECG Changes / Measurement</td><td><span class="course-coverage covered">Covered</span></td><td><button type="button" data-course-map-open data-course-tab="conduction" data-course-part="p" data-course-target="interval-tabs">Open</button></td></tr>
+              <tr><td>54–68</td><td>Rate, P/PR/QRS/ST/QT/T/U and electrolyte abnormalities</td><td>ECG Changes / Knowledge</td><td><span class="course-coverage covered">Covered</span></td><td><button type="button" data-course-map-open data-course-tab="interpretation" data-course-subtab="changes" data-course-part="t" data-course-target="ecg-change-part-list">Open</button></td></tr>
+              <tr><td>69–79</td><td>SVT, PAC, PVC, AF/flutter, VT, AV blocks and BBB</td><td>Rhythm Library</td><td><span class="course-coverage covered">Covered</span></td><td><button type="button" data-course-map-open data-course-tab="interpretation" data-course-subtab="rhythm" data-course-target="rhythm-library-list">Open</button></td></tr>
+              <tr><td>80–81</td><td>Ventricular hypertrophy</td><td>ECG Changes / Pediatric reference</td><td><span class="course-coverage covered">Covered · age-adjusted multi-feature cases</span></td><td><button type="button" data-course-map-open data-course-tab="interpretation" data-course-subtab="changes" data-course-part="hypertrophy" data-course-target="hypertrophy-assessment-lab">Open</button></td></tr>
+              <tr><td>83–86</td><td>Original college clinical ECG cases</td><td>Clinical Cases</td><td><span class="course-coverage covered">Covered · original figures</span></td><td><button type="button" data-course-map-open data-course-tab="interpretation" data-course-subtab="cases" data-course-target="clinical-cases-course">Open</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ecg-course-map-footnote">Primary mapping source: ECG 5th Year 2026, Dr Salima Sasi Jdour. Supplemental references remain separate from the lecture. Synthetic ECG models are teaching aids and are not clinical 12-lead recordings.</p>
+      </details>
+    </section>
+    <section class="knowledge-glossary-block" aria-label="ECG glossary">
+      <div class="knowledge-glossary-tools">
+        <label for="knowledge-glossary-search">Find a term</label>
+        <input id="knowledge-glossary-search" type="search" placeholder="Search ECG terms, waves, intervals...">
+        
+      </div>
+      <div id="knowledge-glossary-sections" class="glossary-sections" aria-label="ECG glossary sections"></div>
+      <p class="glossary-disclaimer">Educational reference only. ECG findings in children must be interpreted using age-appropriate reference ranges and considered alongside heart rate, lead placement, calibration and clinical context.</p>
+    </section>
+      <section id="knowledge-pediatric-ecg" class="knowledge-pediatric-section" aria-labelledby="knowledge-pediatric-title" data-content-tier="shared">
+    <header class="knowledge-pediatric-heading"><p class="ecg-kicker">PEDIATRIC ECG / REFERENCE &amp; APPLICATION</p><h2 id="knowledge-pediatric-title">Pediatric ECG Reference &amp; Clinical Practice</h2><p>Age-specific reference values, a systematic reading sequence, ECG pattern recognition, pediatric clinical cases and normal variants are collected here. The live age profile remains in Cardiac Conduction &amp; ECG Intervals and continues to control the ECG model.</p></header>
+  <section id="pediatric-study-panel" class="pediatric-study-panel">
+  <div class="ped-study-heading"><div><p class="ecg-kicker">PRACTICAL APPLICATION</p><h2>Read the child’s ECG in clinical context</h2><p>Use age-specific reference values, follow a repeatable reading sequence, and connect ECG patterns to pediatric presentations. This material stays within the same Electrocardiography workspace.</p></div><span class="ped-study-source">AGE-SPECIFIC LEARNING</span></div>
+  <div class="ped-study-columns">
+    <article class="ped-study-card"><span class="learning-overline">SYSTEMATIC INTERPRETATION</span><h3>Eight steps to read a pediatric ECG</h3><ol id="pediatric-reading-list" class="ped-reading-list"></ol></article>
+    <article class="ped-study-card ped-pattern-card"><span class="learning-overline">CLINICAL CORRELATION</span><h3>Recognise the pattern</h3><label for="clinical-pattern-select">Select an ECG finding</label><select id="clinical-pattern-select"></select><div id="clinical-pattern-detail" class="clinical-pattern-detail"></div></article>
+  </div>
+  <div class="ped-study-card ped-calculation-card"><div><span class="learning-overline">MANUAL QT MEASUREMENT</span><h3>QTc calculator · Bazett</h3><p>Manual calculator, separate from the live ECG simulator. Enter a measured QT and its preceding RR interval; the calculator does not automatically read or change the synthetic waveform.</p></div><div class="ped-qtc-inputs"><label>QT (ms)<input id="pediatric-qt" type="number" min="100" max="800" value="330"></label><label>RR (seconds)<input id="pediatric-rr" type="number" min="0.2" max="3" step="0.01" value="0.60"></label><output id="pediatric-qtc-output">QTc (Bazett): 426 ms</output><small>Use age, heart rate, measurement method and clinical context when interpreting QTc. This calculator is a learning aid, not a diagnostic cut-off. Suspected long QT requires senior/cardiology assessment.</small></div></div>
+  <div class="ped-study-tables"><details data-content-tier="college" open><summary>College heart-rate reference — awake / sleeping ranges</summary><div class="ped-table-scroll"><table id="pediatric-hr-table"></table></div><p class="ped-source-note">Primary course source: ECG 5th Year 2026, slide 35. These are age-group ranges, not mean values. Compare awake readings with the awake column and sleeping readings with the sleeping column. Slide 35 names the groups but does not print exact age boundaries; the age-profile mapping shown beside each group is Medara's operational mapping, not a new published cutoff. The slide labels this table APLS; the identical awake/sleep values appear in the PALS 2015 quick-reference, so the attribution is recorded as a source discrepancy.</p></details><details data-content-tier="supplementary"><summary>APLS 6th edition — separate age-point heart-rate table</summary><div class="ped-table-scroll"><table id="pediatric-apls-hr-table"></table></div><p class="ped-source-note">Supplementary APLS 6th edition (2017), reproduced by NSW Health. This is a separate age-point reference and is not merged with the lecture's awake/sleep table.</p></details><details data-content-tier="supplementary"><summary>RCH selected-age heart-rate means — simulation reference</summary><div class="ped-table-scroll"><table id="pediatric-rch-hr-table"></table></div><p class="ped-source-note">Supplementary Royal Children's Hospital Melbourne reference. The mean is used only as the initial illustrative ECG model rate; it is not a clinical observation and does not replace the college's awake/sleep ranges.</p></details><details data-content-tier="college"><summary>College lecture ECG values — general limits</summary><div class="ped-table-scroll"><table id="pediatric-course-rules-table"></table></div><p class="ped-source-note">Primary course values, with slide numbers and notes. Where the lecture gives a general rule but no age-specific pediatric data, the RCH tables below are shown separately as supplemental values. Internal inconsistencies in the lecture are identified, not silently corrected.</p></details><details data-content-tier="supplementary"><summary>RCH supplement · QRS axis reference by age</summary><div class="ped-table-scroll"><table id="pediatric-axis-table"></table></div><p class="ped-source-note">The axis age bands differ from the heart-rate and PR age bands. For newborns the axis reference is 1 week–1 month, not the full 0–1 month HR group.</p></details><details data-content-tier="supplementary"><summary>RCH supplement · PR interval by age and heart-rate band</summary><div class="ped-table-scroll"><table id="pediatric-pr-table"></table></div><p class="ped-source-note">Values are mean (upper limit), converted from seconds to milliseconds. Blank source cells remain blank; no interpolation is performed.</p></details><details data-content-tier="supplementary"><summary>RCH supplement · QRS duration by age</summary><div class="ped-table-scroll"><table id="pediatric-qrs-table"></table></div><p class="ped-source-note">Upper limits are the published reference 98th percentile values.</p></details><details data-content-tier="supplementary"><summary>RCH supplement · R-wave voltage by lead and age</summary><div class="ped-table-scroll"><table id="pediatric-r-voltage-table"></table></div><p class="ped-source-note">Each cell is mean (98th percentile upper limit), mm at 10 mm/mV. A dash means the source table has no value for that cell.</p></details><details data-content-tier="supplementary"><summary>RCH supplement · S-wave voltage by lead and age</summary><div class="ped-table-scroll"><table id="pediatric-s-voltage-table"></table></div><p class="ped-source-note">Each cell is mean (98th percentile upper limit), mm at 10 mm/mV.</p></details><details data-content-tier="supplementary"><summary>RCH supplement · Q-wave voltage by lead and age</summary><div class="ped-table-scroll"><table id="pediatric-q-voltage-table"></table></div><p class="ped-source-note">Each cell is mean (98th percentile upper limit), mm at 10 mm/mV.</p></details></div>
+  <div class="ped-study-columns ped-case-columns"><article class="ped-study-card"><span class="learning-overline">GUIDELINE-DERIVED DRILLS</span><h3>Clinical cases</h3><div id="pediatric-case-list" class="ped-case-list"></div></article><article class="ped-study-card"><span class="learning-overline">NORMAL VARIANTS & SAFETY</span><h3>Do not overcall the ECG</h3><ul class="ped-safety-list"><li>Right axis can be normal in neonates and young infants; compare with the correct age band.</li><li>Juvenile right-precordial T-wave inversion may be normal. T waves in V5 and V6 should be upright.</li><li>Mildly increased precordial voltages are a frequent normal variant. Ventricular hypertrophy assessment uses axis, voltages, Q waves, R/S ratios and T-wave axis together.</li><li>A normal ECG does not rule out cardiac disease. Exertional syncope/chest pain, palpitations with syncope, poor exercise tolerance, concerning family history or abnormal examination require senior review.</li></ul><p class="ped-source-note">This is an educational aid, not a diagnostic medical device. Consult the original guideline and local pediatric cardiology guidance.</p></article></div>
+  <div class="ped-source-footer"><span>Educational reference values and pattern descriptions are provided for study; interpret every ECG with the child’s age and clinical presentation.</span></div>
+</section>
+  </section>
+    <details id="knowledge-assessment" class="knowledge-core-assessment">
+      <summary><span>Test your understanding</span><small>Glossary-based core questions · Pediatric application · Worked explanations</small></summary>
+      <div class="knowledge-core-assessment-body">
+        <div class="quiz-mode-switch" role="group" aria-label="Quiz topic"><button type="button" data-quiz-mode="core" aria-pressed="true">Core ECG</button><button type="button" data-quiz-mode="pediatric" aria-pressed="false">Pediatric ECG</button></div>
+        <div class="practice-layout">
+          <div>
+            <p class="ecg-kicker">ACTIVE RECALL</p>
+            <h3 id="quiz-heading">Read the signal</h3>
+            <p id="quiz-description">Questions on timing, conduction and the ECG</p>
+            <div id="quiz-progress-ecg"></div>
+          </div>
+          <article class="ecg-question">
+            <span id="question-count" class="ecg-kicker"></span>
+            <h4 id="question-text"></h4>
+            <div id="question-options"></div>
+            <p id="question-feedback" role="status"></p>
+            <div id="question-review" class="question-review"></div>
+            <div class="question-actions"><button id="question-explore" class="outline-button" hidden>Explore this on the ECG</button><button id="question-next" class="solid-button" hidden>Next question</button></div>
+          </article>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+<footer class="ecg-footer"><span>Educational illustration · not a clinical ECG generator</span><details><summary>Model information</summary><p>BodyParts3D heart surfaces (4.3) © DBCLS, CC BY-SA 2.1 Japan. Original Medara teaching pathways and synthetic waveforms. The conduction network is schematic, not segmented from the anatomical dataset. No physical contraction or patient-specific electrophysiology is simulated.</p><a href="credits.html">Asset credits</a></details></footer>
+</main><script type="module" src="ecg.js?v=ecg-ui-copy-audit-1"></script><script type="module" src="cardiac-electrophysiology.js?v=phase2-sixth-tab-1"></script><script type="module" src="ecg-measurement.js?v=ecg-ui-copy-repair-4"></script><script type="module" src="ecg-clinical-skills.js?v=paediatric-rhythm-pathways-2"></script><script type="module" src="ecg-pediatric-interpreter.js?v=paediatric-single-page-21"></script><script src="ecg-pediatric-paper-guide.js?v=paediatric-single-page-2"></script></body></html>
+
+
+
+
+
+
+
+
+
+[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]
