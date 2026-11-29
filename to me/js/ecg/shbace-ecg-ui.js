@@ -324,6 +324,10 @@ body.shb-heart-fullscreen-open{overflow:hidden!important}
 :is(.phone.light,body.light) #shbEcgOriginalRoot .ecg-main .rhythm-labels button{color:#f4dfbf!important;background:#1b2b31!important}
 :is(.phone.light,body.light) #shbEcgOriginalRoot .ecg-main .rhythm-detail-note{color:#edf4fa!important;background:#17252be8!important}
 
+
+/* Keep removed presentation-only labels hidden even when an old saved mode restores visibility. */
+#shbEcgOriginalRoot .ecg-main :is(.measurement-stats,.measurement-phase-tag,#ecg-course-scope-note,#ecg-change-active-lead){display:none!important}
+
 `;
 
 function fitPaper(card) {
