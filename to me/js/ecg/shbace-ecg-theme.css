@@ -1,0 +1,195 @@
+/* SHBACE ECG theme layer. Loaded after legacy Medara component styles.
+   Clinical trace paper and evidence colours remain unchanged for interpretation. */
+.shb-ecg-root {
+  --paper:#081727;
+  --sheet:#0d2035;
+  --ink:#e7f2ff;
+  --muted:#9bb4cc;
+  --line:rgba(95,157,207,.25);
+  --accent:#248bea;
+  --stage:#081a2b;
+  --ecg-shb-bg:#081727;
+  --ecg-shb-surface:#0d2035;
+  --ecg-shb-raised:#122b44;
+  --ecg-shb-border:rgba(95,157,207,.28);
+  --ecg-shb-text:#e6f2ff;
+  --ecg-shb-muted:#9bb4cc;
+  --ecg-shb-blue:#248bea;
+  --ecg-shb-cyan:#30b5d8;
+  color:#e7f2ff!important;
+  color-scheme:dark;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;
+}
+.shb-ecg-root .ecg-main {
+  color:#e7f2ff!important;
+  font-family:inherit!important;
+}
+.shb-ecg-root :is(h1,h2,h3,h4,h5,.ecg-changes-heading h2,.cell-ap-header h2,.cell-ap-section-heading h3) {
+  color:#eaf4ff!important;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;
+  letter-spacing:-.02em;
+}
+.shb-ecg-root :is(.ecg-kicker,.learning-overline,.learning-overline,.cell-ap-overline,.cell-ap-small-label,.ecg-advanced-kicker,.ecx-overline,.glossary-kicker,.pedi-overline,.pedi-step-kicker,.rhythm-eyebrow) {
+  color:#63c5f3!important;
+}
+.shb-ecg-root :is(.ecg-subtitle,.ecg-heading-note,.ecg-changes-heading p,.cell-ap-header p:not(.ecg-kicker),.cell-ap-intro,.cell-ap-section-heading p,.cell-ap-phase-detail p,.cell-ap-reading p,.rhythm-detail-note,.rhythm-footnote,.glossary-intro,.glossary-disclaimer,.ecg-advanced-intro,.ecg-advanced-source,.ped-source-note,.ped-source-footer,.pedi-source-line,.pedi-inline-note) {
+  color:#a6bfd7!important;
+}
+
+/* Main cards, information panels and nested learning surfaces */
+.shb-ecg-root :is(
+  .ecg-foundation-card,.ecg-foundation-badge,.ecg-foundation-lab,.ecg-foundation-grid,
+  .ecg-paper,.ecg-paper-frame,.ecg-controls,.sequence-panel,.ecg-question,.ecg-explanation,
+  .explanation-card,.lesson-card,.learn-panel,.pathway-lesson,.knowledge-core-wrap,
+  .knowledge-core-assessment,.knowledge-core-assessment-body,.glossary-section,.glossary-term,
+  .axis-wheel-wrap,.axis-intro,.lead-card,.lead-detail-type,.ecg-electrode-detail,
+  .measurement-workspace,.measurement-task-card,.measurement-calculation-panel,
+  .measurement-calculation-instruction,.measurement-result,.measurement-interpretation-panel,
+  .measurement-clinical-note,.measurement-baseline,.measurement-stats,.measurement-steps,
+  .measurement-systematic-checklist,.measurement-derived-output,.measurement-challenge-selector,
+  .measurement-challenge-status,.measurement-mode-card,.measurement-card-head,
+  .rhythm-layout,.rhythm-info,.rhythm-library-detail,.rhythm-library-item,
+  .rhythm-detail-summary,.rhythm-mechanism-card,.rhythm-case-card,.rhythm-study-panel,
+  .rhythm-study-cases,.rhythm-study-integrated,.rhythm-interpretation-block,
+  .ecg-advanced-module,.ecg-advanced-body,.ecg-advanced-result,.ecg-advanced-vignette,
+  .ecg-advanced-mini-card,.ecx-clinical-atlas,.ecx-atlas-detail,.ecx-case-library,
+  .ecx-case-display,.ecx-case-content,.ecx-pacemaker-panel,.ecx-case-vignette,
+  .ecx-case-warning,.hv-study-card,.hv-case-workspace,.hv-table-wrap,
+  .glossary-hero,.glossary-section,.glossary-term-body,.glossary-guide,
+  .cell-ap-action,.cell-ap-card,.cell-ap-module,.cell-ap-primer,.cell-ap-primer-journey article,
+  .cell-ap-foundation-note,.cell-ap-primer-contraction,.cell-ap-graph-card,
+  .cell-ap-phase-detail,.cell-ap-reading,.cell-ap-coupling-detail,.cell-ap-refrac-chart,
+  .cell-ap-electrical-language-grid,.cell-ap-functional-effects,.cell-ap-properties,
+  .cell-ap-homeostasis,.cell-ap-key-takeaway,.cell-ap-caution,
+  .ped-study-card,.ped-case-item,.ped-pattern-card,.ped-calculation-card,
+  .pedi-card,.pedi-card-featured,.pedi-diagnosis-card,.pedi-differential,
+  .pedi-result,.pedi-report-section,.pedi-report-details,.pedi-optional-card,
+  .pedi-inline-details,.pedi-alert-list,.pedi-ecg-redflags,.pedi-evidence-grade,
+  .pediatric-study-panel,.pediatric-reference-item,.pediatric-lesson-callout
+) {
+  background:linear-gradient(145deg,rgba(15,39,63,.98),rgba(8,25,42,.98))!important;
+  color:#e7f2ff!important;
+  border-color:rgba(91,160,211,.28)!important;
+  border-radius:13px;
+  box-shadow:0 10px 26px rgba(0,0,0,.18);
+}
+.shb-ecg-root :is(.ecg-explain-grid,.ecg-advanced-grid,.ecx-atlas-grid,.hv-study-grid,.ped-study-columns,.ped-case-columns) {
+  color:#e7f2ff!important;
+}
+.shb-ecg-root :is(
+  .ecg-foundation-card-head,.ecg-changes-controls,.ecg-changes-traces,
+  .ecg-change-axis-panel,.ecg-change-explanation,.ecg-change-quiz,.ecg-change-detail,
+  .ecg-change-context-note,.ecg-change-explain,.cell-ap-model-note,
+  .cell-ap-absent-phases,.cell-ap-level,.cell-ap-coupling-track,
+  .rhythm-field,.rhythm-field-grid,.rhythm-filter,.rhythm-transport,
+  .ecg-course-map,.ecg-course-map-details,.ecg-course-map-head,
+  .ecg-adaptive-card,.ecg-adaptive-findings,.ecg-adaptive-status,
+  .ecx-atlas-fact,.ecx-case-task,.ecx-case-options,.ecx-atlas-quiz,
+  .ecx-reference-link,.ecx-pacer-facts,.ecx-pacer-action,
+  .pedi-field,.pedi-check,.pedi-coreplus-card,.pedi-coreplus-step,
+  .pedi-metric,.pedi-progress,.pedi-evidence-grade,.pedi-custom-calibration,
+  .pedi-inline-input,.pedi-validation-feedback,.pedi-report-block,
+  .ped-study-heading,.ped-study-source,.ped-table-scroll,
+  .measurement-calculation-fields,.measurement-calculation-panel,
+  .measurement-column-separator,.measurement-toolbar,.measurement-measurement-summary
+) {
+  background:rgba(17,46,73,.72)!important;
+  color:#dcecff!important;
+  border-color:rgba(91,160,211,.24)!important;
+}
+.shb-ecg-root :is(.ecg-foundation-card h3,.ecg-foundation-card h4,.ecg-explanation h2,.ecg-change-explanation h3,.ecg-change-quiz h3,.cell-ap-card h3,.cell-ap-section-heading h3,.cell-ap-phase-detail h4,.glossary-section-heading,.glossary-term-title,.rhythm-library-item-title,.rhythm-case-header,.ecx-section-heading,.ecx-case-top,.pedi-card-heading,.ped-study-card h3,.ped-case-item h4) {
+  color:#edf6ff!important;
+}
+.shb-ecg-root :is(.ecg-foundation-card p,.ecg-foundation-disclaimer,.ecg-change-explanation p,.ecg-change-quiz p,.ecg-change-detail p,.ecg-change-trace-note,.cell-ap-model-note,.cell-ap-absent-phases,.cell-ap-phase-detail h5,.cell-ap-reading p,.rhythm-case-caution,.rhythm-case-safety-note,.rhythm-case-source,.rhythm-source-line,.rhythm-study-panel p,.ecg-advanced-body p,.ecx-case-content p,.ecx-atlas-detail p,.pedi-field small,.ped-case-item p,.ped-safety-list li,.pedi-result p) {
+  color:#a9c1d8!important;
+}
+
+/* Replace the inherited wine/cream interaction language with SHBACE blue. */
+.shb-ecg-root :is(button,.button,.text-button,.primary-button,.outline-button,.solid-button,.text-control,.ecg-advanced-button,.ecg-change-part,.ecg-change-answer,.cell-ap-mode-switch button,.cell-ap-phase-tabs button,.cell-ap-choice-list button,.rhythm-library-item,.rhythm-study-tab,.ecx-atlas-tab,.ecx-case-button,.ecx-pacemaker-tab,.ecx-pacer-choice,.pedi-primary-button,.pedi-secondary-button,.pedi-mode-switch button,.pedi-guide-methods button,.measurement-mode-select,.measurement-mode-new,.hr-new-button) {
+  border-color:rgba(69,158,220,.38)!important;
+  border-radius:10px!important;
+  font-family:inherit!important;
+  color:#e5f3ff!important;
+  background:linear-gradient(145deg,#12395d,#0b2744)!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.14);
+}
+.shb-ecg-root :is(button[aria-pressed="true"],button.active,button.selected,.ecg-change-part[aria-pressed="true"],.cell-ap-mode-switch button[aria-pressed="true"],.cell-ap-phase-tabs button[aria-pressed="true"],.cell-ap-choice-list button[aria-pressed="true"],.rhythm-study-tab[aria-selected="true"],.ecx-atlas-tab[aria-selected="true"],.ecx-pacemaker-tab[aria-selected="true"],.pedi-mode-switch button[aria-pressed="true"]) {
+  border-color:#35b7e7!important;
+  color:#fff!important;
+  background:linear-gradient(135deg,#167bd5,#168eae)!important;
+  box-shadow:0 0 0 1px rgba(53,183,231,.12),0 7px 20px rgba(16,128,200,.2)!important;
+}
+.shb-ecg-root :is(button:disabled,.measurement-mode-new:disabled) {
+  opacity:.55;
+}
+.shb-ecg-root :is(input,select,textarea) {
+  color:#e7f2ff!important;
+  background:#091d30!important;
+  border:1px solid rgba(95,165,214,.42)!important;
+  border-radius:9px!important;
+  accent-color:#32afe4;
+}
+.shb-ecg-root :is(input,select,textarea)::placeholder {color:#7f9bb5!important}
+.shb-ecg-root :is(input,select,textarea):focus {
+  outline:2px solid rgba(51,183,231,.65)!important;
+  outline-offset:2px;
+}
+.shb-ecg-root :is(.ecg-changes-heading h2,.cell-ap-header h2,.ecg-axis-explorer h2) {
+  font-size:clamp(21px,3vw,29px)!important;
+  font-weight:800!important;
+}
+.shb-ecg-root :is(.ecg-changes-kicker,.cell-ap-overline,.learning-overline,.glossary-kicker,.ecx-overline,.pedi-step-kicker) {
+  letter-spacing:.12em!important;
+  font-weight:800!important;
+}
+.shb-ecg-root :is(.ecg-change-part,.ecg-change-detail,.ecg-change-readouts div,.cell-ap-primer-journey article,.cell-ap-phase-detail,.rhythm-library-item,.rhythm-case-card,.ecx-case-display,.pedi-card,.ped-case-item) {
+  border-radius:12px!important;
+}
+
+/* Detailed rhythm, glossary and clinical-case surfaces */
+.shb-ecg-root :is(.rhythm-library-item-meta,.rhythm-detail-category,.rhythm-tag,.rhythm-rate,.rhythm-case-number,.rhythm-source-pill,.glossary-meta,.glossary-section-count,.glossary-section-number,.ecg-change-status,.ecg-change-axis-readouts div,.ecx-atlas-fact,.pedi-badge,.pedi-badge-accent) {
+  color:#a8dfff!important;
+  background:rgba(35,129,191,.13)!important;
+  border-color:rgba(76,171,225,.28)!important;
+}
+.shb-ecg-root :is(.rhythm-case-answer.correct,.ecg-change-answer.correct,.ecx-answer.correct,.pedi-badge-good,.pedi-result-status.good) {
+  color:#baf2d6!important;
+  background:rgba(39,139,95,.18)!important;
+  border-color:rgba(67,183,130,.42)!important;
+}
+.shb-ecg-root :is(.rhythm-case-answer.wrong,.ecg-change-answer.wrong,.ecx-answer.wrong,.pedi-badge-danger,.pedi-result-status.warning) {
+  color:#ffd0d4!important;
+  background:rgba(160,57,73,.18)!important;
+  border-color:rgba(220,100,116,.42)!important;
+}
+
+/* Keep ECG paper, tracing images and measurement guides legible as clinical paper. */
+.shb-ecg-root :is(.ecg-change-trace-card,.measurement-strip-card,.measurement-paper-immersive,.measurement-paper-rotated-landscape,.pedi-guide-sheet,.pedi-guide-strip,.pedi-guide-strip-block,.pedi-guide-sheet-wrap,.ecx-case-figure,.rhythm-case-figure) {
+  background:#fff!important;
+  color:#27333a!important;
+  border-color:#d3dce5!important;
+}
+.shb-ecg-root .ecg-change-trace-head {
+  background:#102b45!important;
+  color:#e7f2ff!important;
+  border-color:rgba(95,157,207,.28)!important;
+}
+.shb-ecg-root .ecg-change-trace-head span:last-child {color:#9fc4e1!important}
+.shb-ecg-root :is(.cell-ap-axis-label,.cell-ap-axis-title,.cell-ap-threshold-label) {fill:#a9c2da!important}
+.shb-ecg-root :is(.ecg-footer,.ecg-footer details,.glossary-footer,.pedi-source-footer,.paper-footer,.ecg-explain-grid,.transport,.phase-row) {
+  border-color:rgba(95,157,207,.24)!important;
+  color:#9bb4cc!important;
+}
+.shb-ecg-root a {color:#67c5f3!important}
+.shb-ecg-root :is(.ecg-quiz-link,.pedi-reference-link,.ecx-reference-link) {
+  color:#8bd9ff!important;
+  border-color:rgba(69,158,220,.35)!important;
+}
+@media(max-width:620px) {
+  .shb-ecg-root :is(.cell-ap-action,.cell-ap-card,.cell-ap-phase-detail,.ecg-change-explanation,.ecg-change-quiz,.ped-study-card) {
+    padding:13px!important;
+  }
+  .shb-ecg-root :is(.ecg-changes-controls,.ecg-changes-traces) {
+    padding:11px!important;
+  }
+}
