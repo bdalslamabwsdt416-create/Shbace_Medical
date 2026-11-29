@@ -100,5 +100,3 @@
 /* Keep the V6 label readable without moving its anatomical electrode coordinate. */
 #ecg-thorax-points .body-marker[data-title="V6"]{z-index:5}
 #ecg-thorax-points .body-marker[data-title="V6"]::before{content:"";position:absolute;right:calc(100% + 1px);top:50%;width:20px;border-top:1px solid rgba(241,213,177,.9);transform:translateY(-50%);pointer-events:none}
-
-[executed on device: DESKTOP-E32SKJN (5d77b24e-94b3-44fd-90f2-80b739e5f4d3)]
