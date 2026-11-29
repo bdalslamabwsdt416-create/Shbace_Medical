@@ -1,4 +1,4 @@
-import { ECG_GLOSSARY_GROUPS } from './ecg-glossary-data.js?v=learning-structure-3';
+import { ECG_GLOSSARY_GROUPS } from './ecg-glossary-data.js?v=ecg-glossary-tailfix-4';
 import {contentTierOf,isContentVisible} from './ecg-content-scope.js?v=unified-content-scope-1';
 
 const $ = (selector, root=document) => root.querySelector(selector);
