@@ -104,14 +104,12 @@ final class EcgPackManager {
             state.put("error", lastErrors.containsKey(system) ? lastErrors.get(system) : "");
             if (manifest != null) {
                 state.put("version", manifest.optString("version", ""));
-                state.put("uniqueSoundCount", manifest.optInt("uniqueSoundCount", 0));
-                state.put("audioFileCount", manifest.optInt("audioFileCount", 0));
                 state.put("fileCount", manifest.optInt("fileCount", 0));
                 state.put("packageBytes", manifest.optLong("totalBytes", 0L));
             }
             return state.toString();
         } catch (Throwable error) {
-            Log.w(TAG, "Could not read auscultation state for " + system, error);
+            Log.w(TAG, "Could not read ECG package state.", error);
             return "{\"system\":\"" + system + "\",\"installed\":false,\"downloading\":false}";
         }
     }
@@ -153,7 +151,7 @@ final class EcgPackManager {
             }
             return Base64.encodeToString(bytes, Base64.NO_WRAP);
         } catch (Throwable error) {
-            Log.w(TAG, "Could not read auscultation chunk: " + relativePath, error);
+            Log.w(TAG, "Could not read ECG package chunk: " + relativePath, error);
             return "";
         }
     }
@@ -475,7 +473,7 @@ final class EcgPackManager {
                 JSONObject item = files.getJSONObject(i);
                 if (isAssemblyChunk(manifest, item.getString("path"))) continue;
                 File file = installedFile(system, version, item.getString("path"));
-                if (file == null || !file.isFile() || file.length() != item.getLong("bytes")) return false;
+                if (!fileHashMatches(file, item.getLong("bytes"), item.getString("sha256"))) return false;
             }
             JSONArray assembled = manifest.optJSONArray("assembledFiles");
             if (assembled != null) {
@@ -490,7 +488,7 @@ final class EcgPackManager {
     }
 
     private File installedFile(String system, String version, String relativePath) throws Exception {
-        if (!version.matches("[A-Fa-f0-9]{64}") || !validPath(relativePath)) return null;
+        if (!version.matches("[A-Za-z0-9._-]{1,64}") || !validPath(relativePath)) return null;
         return safeChild(new File(new File(new File(root, system), "versions"), version), relativePath);
     }
 
