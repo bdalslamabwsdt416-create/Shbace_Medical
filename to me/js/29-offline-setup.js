@@ -870,9 +870,11 @@ async function boot(){
  var st=await dbGet('meta',STAGED_KEY).catch(function(){return null});
  if(st&&st.ready){
   if(hasRec&&rec.version!==st.version&&(await stagingIntact(st))){
-   setState('ready');
-   await applyStagedNow();
-   if(!bootGateReleased)releaseBootGate();
+   setState('update-ready',{pct:100});
+   registerSW();
+   releaseBootGate();
+   /* Do not reload over the startup splash. Finish the normal app-entry transition first. */
+   window.addEventListener('shb-app-entered',function(){applyStagedNow().catch(noop)},{once:true});
    return;
   }
   await dbPut('meta',STAGED_KEY,null).catch(noop);
