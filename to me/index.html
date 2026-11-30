@@ -427,7 +427,7 @@
   }
   return Promise.all([
    (window.caches?caches.open('shbace-data-v1-1').catch(function(){return null}):Promise.resolve(null)),
-   (window.caches?caches.open('shbace-chrome-offline-v1.3.10.38').catch(function(){return null}):Promise.resolve(null))
+   (window.caches?caches.open('shbace-chrome-offline-v1.3.10.37').catch(function(){return null}):Promise.resolve(null))
   ]).then(function(stores){
    var cache=stores[0];packageCache=stores[1];
    function packagedText(url){

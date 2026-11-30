@@ -259,7 +259,7 @@
     host.dataset.shbMounting = 'true';
     var shadow = host.shadowRoot || host.attachShadow({ mode: 'open' });
     var base = new URL('js/auscultation/' + system + '/', document.baseURI);
-    var cssFiles = ['styles.css', 'lung.css?v=3', 'teaching.css?v=4', 'library-pro.css?v=9',
+    var cssFiles = ['styles.css', 'lung.css?v=3', 'teaching.css?v=6', 'library-pro.css?v=9',
       system === 'heart' ? 'heart-only.css' : 'lung-only.css'];
     var links = cssFiles.map(function (file) {
       return '<link rel="stylesheet" href="' + new URL(file, base).href + '">';
