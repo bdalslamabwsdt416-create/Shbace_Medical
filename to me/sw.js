@@ -11,7 +11,7 @@
 
    Keep this cache name identical to js/29-offline-setup.js. Never rotate it for a routine release:
    doing so would discard the verified offline package already stored on students' devices. */
-const CACHE_NAME = 'shbace-chrome-offline-v1.3.10.37';
+const CACHE_NAME = 'shbace-chrome-offline-v1.3.10.38';
 const SCOPE = self.registration.scope;
 const INDEX_URL = new URL('index.html', SCOPE).href;
 const NET_TIMEOUT = 8000;      /* runtime fetch of a file that is not cached yet */

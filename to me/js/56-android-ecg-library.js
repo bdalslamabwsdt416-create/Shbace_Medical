@@ -440,7 +440,7 @@
       original.appendChild(document.importNode(main, true));
       host.appendChild(original);
       window.__shbEcgActive = true;
-      await loadScriptModule('js/ecg/shbace-ecg-ui.js?v=shbace-design-system-10');
+      await loadScriptModule('js/ecg/shbace-ecg-ui.js?v=shbace-design-system-11');
       await loadScriptModule('js/ecg/ecg.js?v=shbace-design-study-4');
       await loadScriptModule('js/ecg/cardiac-electrophysiology.js');
       await loadScriptModule('js/ecg/ecg-measurement.js?v=shb-paper-pointer-4');

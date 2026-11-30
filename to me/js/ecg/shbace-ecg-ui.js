@@ -756,6 +756,115 @@ const NOFRAME = `
   margin-left:0!important;margin-right:0!important;
   width:100%!important;max-width:100%!important;box-sizing:border-box!important;
 }
+
+/* ALL remaining window containers (frames only; buttons/inputs/tables/graphs untouched) */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main :is(
+  .cell-ap-action,.cell-ap-cell-types,.cell-ap-choice-list,.cell-ap-coupling-track,.cell-ap-effective-band,
+  .cell-ap-flow,.cell-ap-lab,.cell-ap-level,.cell-ap-module,.cell-ap-pathway,.cell-ap-primer-journey,
+  .cell-ap-primer-map,.cell-ap-trigger-grid,
+  .ecg-axis-learning,.ecg-axis-practice,.ecg-change-axis-panel,.ecg-change-axis-readouts,.ecg-change-quiz,
+  .ecg-changes-controls,.ecg-changes-status,.ecg-controls,.ecg-course-map,.ecg-explain-grid,
+  .ecg-foundation-card,.ecg-foundation-grid,.ecg-foundation-lab,.ecg-hr-primer,.ecg-hr-primer-grid,
+  .ecg-lab,.ecg-lab-controls,.ecg-advanced-controls,.ecg-pediatric-axis-profile,.ecg-question,
+  .ecg-report-block,.ecg-report-fields,.ecg-rhythm-form,.ecg-footer,
+  .hr-method-grid,.hr-rate-category-question,.hr-answer-row,
+  .hv-case-age,.hv-case-workspace,.hv-next-case,.hypertrophy-assessment-lab,
+  .interpretation-case-group,.interval-readout,
+  .knowledge-core-assessment,.knowledge-core-assessment-body,.knowledge-core-heading,.knowledge-core-wrap,
+  .measurement-baseline,.measurement-calculation-fields,.measurement-calculation-panel,.measurement-card-head,
+  .measurement-challenge-selector,.measurement-challenge-status,.measurement-derived-output,
+  .measurement-measurement-summary,.measurement-mode-card,.measurement-mode-cards,
+  .measurement-optional-extension,.measurement-result,.measurement-stats,.measurement-strip-note,
+  .measurement-systematic-checklist,.measurement-task-card,.measurement-toolbar,.measurement-workspace,
+  .measurement-actions,.measurement-heading,.measurement-challenge-heading,
+  .ped-study-heading,.pedi-actions,.pedi-calculation,.pedi-check,.pedi-coreplus-card,.pedi-coreplus-progress,
+  .pedi-coreplus-step,.pedi-custom-calibration,.pedi-evidence-grade,.pedi-field,.pedi-inline-details,
+  .pedi-metric,.pedi-optional-card,.pedi-paper-guide,.pedi-progress,.pedi-result,.pedi-result-footer,
+  .pedi-result-header,.pedi-rhythm-extra,.pedi-subheading,.pedi-guide-axis-lead,.pedi-guide-axis-practice,
+  .pedi-guide-sheet-label,.pediatric-inline,
+  .phase-row,.question-review-item,.question-review-list,
+  .rhythm-layout,.rhythm-transport,.sequence-panel
+){
+  background:none!important;background-image:none!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding-left:0!important;padding-right:0!important;
+  margin-left:0!important;margin-right:0!important;
+  box-sizing:border-box!important;
+}
+
+/* Soft hierarchy: hairlines between sections, gentle tint only on key notes (no frames) */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .glossary-section+.glossary-section{border-top:1px solid var(--shb-line,rgba(129,165,200,.22))!important;margin-top:14px!important;padding-top:14px!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .glossary-term+.glossary-term{border-top:1px solid var(--shb-line,rgba(129,165,200,.22))!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .glossary-field-definition{padding-bottom:14px!important;margin-bottom:16px!important;border-bottom:1px solid var(--shb-line,rgba(129,165,200,.22))!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .glossary-field h4{color:var(--shb-accent-text,#8fd3ff)!important;font-size:12px!important;letter-spacing:.04em!important;margin:0 0 6px!important}
+
+/* Key notes: very soft tinted strip, rounded, no border, no side line */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main :is(
+  .glossary-field-practical,.glossary-field-pediatric,.glossary-field-note,
+  .cell-ap-key-takeaway,.measurement-clinical-note,.pediatric-lesson-callout,
+  .ecg-example-note,.ecg-rhythm-note,.pedi-inline-note,.rhythm-node-note,.ecg-change-explain,
+  .measurement-result,.pedi-result,.ecg-axis-case-feedback,.hv-case-feedback,.pedi-validation-feedback
+){
+  background:rgba(49,134,213,.08)!important;
+  background:color-mix(in srgb,var(--shb-accent,#3186d5) 9%,transparent)!important;
+  border-radius:10px!important;padding:12px 14px!important;margin-top:8px!important;margin-bottom:12px!important;
+}
+/* Warnings: same idea, warmer tint */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main :is(.ecx-case-warning,.pedi-ecg-redflags,.pedi-alert-list,.cell-ap-caution){
+  background:rgba(189,69,80,.10)!important;
+  background:color-mix(in srgb,var(--shb-danger,#bd4550) 11%,transparent)!important;
+  border-radius:10px!important;padding:12px 14px!important;margin-top:8px!important;margin-bottom:12px!important;
+}
+
+/* Work cards (questions, cases, measurement tasks): thin top divider + breathing room */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main :is(
+  .ecg-question,.measurement-task-card,.measurement-mode-card,.hv-case-workspace,.ped-case-item,
+  .rhythm-case-card,.pedi-coreplus-card,.pedi-report-section,.cell-ap-module,.ecg-foundation-card
+){
+  border-top:1px solid var(--shb-line,rgba(129,165,200,.22))!important;
+  padding-top:16px!important;margin-top:18px!important;
+}
+
+/* Lead card rows: faint hairline between label/value rows */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .ecg-lead-detail>div:last-child p{padding:8px 0!important;margin:0!important;border-bottom:1px solid var(--shb-line,rgba(129,165,200,.22))!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .ecg-lead-detail>div:last-child p:last-child{border-bottom:0!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .ecg-territory-note{border-top:1px solid var(--shb-line,rgba(129,165,200,.22))!important;padding-top:10px!important;margin-top:14px!important}
+
+/* ===== Pass 2: missing text containers + calmer hierarchy ===== */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main :is(
+  .ecg-axis-method,.ecg-source-note,.ped-source-note,.pedi-source-note,.pedi-study-heading,
+  .pedi-reference-strip,.hr-learning-body,.measurement-disclaimer,.pedi-more-findings,.pedi-more-findings-body,
+  .ecg-foundation-card-head,.ecg-course-map-head
+){
+  background:none!important;background-image:none!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding-left:0!important;padding-right:0!important;
+  margin-left:0!important;margin-right:0!important;
+  width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+}
+/* Source notes: small muted text under a hairline (no side line) */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main :is(.ecg-source-note,.ped-source-note,.pedi-source-note,.hv-source-note){
+  color:var(--shb-muted)!important;font-size:13px!important;line-height:1.6!important;
+  border-top:1px solid var(--shb-line,rgba(129,165,200,.22))!important;padding-top:10px!important;margin-top:14px!important;
+}
+/* "More findings" accordion: a list row, not a box */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .pedi-more-findings{border-top:1px solid var(--shb-line,rgba(129,165,200,.22))!important;border-bottom:1px solid var(--shb-line,rgba(129,165,200,.22))!important;margin:16px 0!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .pedi-more-findings>summary{padding:13px 0!important;border-radius:0!important;background:none!important}
+/* Secondary notes: no tint (tint is kept for key notes + feedback only) */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main :is(.ecg-example-note,.ecg-rhythm-note,.pedi-inline-note,.rhythm-node-note,.ecg-change-explain){
+  background:none!important;padding:6px 0!important;margin:6px 0 10px!important;
+  color:var(--shb-muted)!important;font-size:.94em!important;
+}
+/* Results: hairlines top/bottom instead of a tinted box */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main :is(.measurement-result,.pedi-result){
+  background:none!important;border-radius:0!important;padding:12px 0!important;margin:10px 0!important;
+  border-top:1px solid var(--shb-line,rgba(129,165,200,.22))!important;border-bottom:1px solid var(--shb-line,rgba(129,165,200,.22))!important;
+}
+/* Wide screens: keep text lines readable */
+@media (min-width:820px){
+  #shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main :is(p,li){max-width:72ch}
+  #shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main :is(table,svg,figure) :is(p,li){max-width:none}
+}
 `;
 
 export function applyShbaceEcgUi() {

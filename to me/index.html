@@ -427,7 +427,7 @@
   }
   return Promise.all([
    (window.caches?caches.open('shbace-data-v1-1').catch(function(){return null}):Promise.resolve(null)),
-   (window.caches?caches.open('shbace-chrome-offline-v1.3.10.37').catch(function(){return null}):Promise.resolve(null))
+   (window.caches?caches.open('shbace-chrome-offline-v1.3.10.38').catch(function(){return null}):Promise.resolve(null))
   ]).then(function(stores){
    var cache=stores[0];packageCache=stores[1];
    function packagedText(url){
@@ -824,7 +824,7 @@
 <script id="shbace-analytics-api-config">window.SHBACE_ANALYTICS_API_BASE_URL="__SHBACE_ANALYTICS_API_BASE_URL__";</script>
 <script type="text/shb-deferred" id="usage-analytics-v1" data-src="js/54-usage-analytics.js"></script>
 <script type="text/shb-deferred" id="android-auscultation-library-v1" data-src="js/55-android-auscultation-library.js?v=auscultation-light-20261130-1"></script>
-<script type="text/shb-deferred" id="android-ecg-library-v1" data-src="js/56-android-ecg-library.js?v=ecg-light-20261130-2"></script>
+<script type="text/shb-deferred" id="android-ecg-library-v1" data-src="js/56-android-ecg-library.js?v=ecg-light-20261130-3"></script>
 <script id="shbace-pediatrics-inline-assets">
 window.__SHBACE_AJ_PORTRAIT_DATA__="__SHBACE_AJ_PORTRAIT_DATA__";
 window.__SHBACE_FACULTY_LOGO_DATA__="__SHBACE_FACULTY_LOGO_DATA__";
