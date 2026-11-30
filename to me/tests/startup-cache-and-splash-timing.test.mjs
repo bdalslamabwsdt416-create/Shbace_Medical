@@ -141,18 +141,22 @@ test("The build manifest covers the complete copied package and validates the bo
   assert.equal(pwa.version, "1.3.10-to-me.52");
 });
 
-test("Splash portal transition remains short and app rendering waits for all scripts", () => {
-  const match = portal.match(/shbPortalSplash[\s\S]*?T:\{out:(\d+),hold:(\d+),in:(\d+)\}/);
-  assert.ok(match, "Splash portal timing exists");
-  const total = Number(match[1]) + Number(match[2]) + Number(match[3]);
-  assert.ok(total <= 900, "portal phase budget should be under 0.9 seconds");
-  assert.ok(!portal.includes("T:{out:1150,hold:160,in:1550}"));
-
+test("Splash portal matches the onboarding-to-Home zoom timing and app rendering is prebuilt", () => {
+  const match = portal.match(/const rm=reduce\(\),T=rm\?\{out:160,hold:0,in:260\}:\(cfg\.T\|\|\{out:(\d+),hold:(\d+),in:(\d+)\}\),EZ=cfg\.ease\|\|EASE;/);
+  assert.ok(match, "shared portal default timing exists");
+  assert.deepEqual(match.slice(1).map(Number), [520, 60, 760]);
+  const splash = block(portal, "window.shbPortalSplash=function(overlay,finish){", "\n };");
+  assert.doesNotMatch(splash, /\bT\s*:/, "Splash does not override common durations");
+  assert.doesNotMatch(splash, /\bease\s*:/, "Splash uses common easing");
+  assert.ok(portal.includes("scale(.935)") && portal.includes("scale(1)"));
+  const launch = block(app, "function launchExperience(){", "/* The ONLY routing decision after the splash:");
+  const prebuild = launch.indexOf("if(!splashRouteDone&&(remaining<=SPLASH_PRE_MS||splashPreReady()))");
+  const transition = launch.indexOf("if(remaining<=0)");
+  assert.ok(prebuild >= 0 && transition > prebuild);
   const complete = block(app, "function completeSplashOnce(overlay,instant){", "function syncSplashOnForeground()");
   assert.ok(complete.includes("window.__shbBooted!==true"));
   assert.ok(app.includes("if(window.__shbBooted!==true){"));
 });
-
 
 test("Updater recovers from IndexedDB connections that are closing", () => {
   assert.ok(updater.includes("function isClosingDbError(e)"));
