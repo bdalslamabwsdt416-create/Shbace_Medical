@@ -34,14 +34,16 @@ test("pinch keeps its midpoint anchored and zoomed one-finger drags pan both axe
 });
 
 test("base zoom still permits page scrolling while custom gestures block browser takeover", () => {
-  assert.ok(css.includes(".measurement-strip-scroll{touch-action:pan-x pan-y"));
+  assert.ok(css.includes(".measurement-strip-scroll{touch-action:pan-y"), "one-finger vertical page scrolling remains available at 100%");
+  assert.ok(css.includes(".measurement-strip-scroll.measurement-strip-zoomed{touch-action:none!important"), "the zoomed paper owns both-axis gestures");
   assert.ok(css.includes("measurement-paper-pointer-gesture{touch-action:none!important"));
   assert.ok(!ui.includes("touch-action:pan-x pan-y pinch-zoom"));
   assert.ok(ui.includes("measurement-paper-pointer-gesture"));
 });
 
 test("only the requested installed/offline chip is removed; package actions remain", () => {
-  assert.ok(!library.includes("Complete ECG package installed · Offline ready"));
+  assert.ok(!library.includes("The complete ECG package is installed and ready offline."));
+  assert.ok(library.includes("lastDownloadPhase = 'installed'"), "installed package state is still retained");
   assert.ok(library.includes("startEcgPackDownload"));
   assert.ok(library.includes("refreshPackageUI"));
   assert.ok(library.includes("shb-paper-pointer-4"));
