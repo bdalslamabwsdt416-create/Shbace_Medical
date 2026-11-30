@@ -164,6 +164,10 @@ const appFeatures = readFileSync(
   new URL("../js/09-app-features-v6.js", import.meta.url),
   "utf8"
 );
+const motion = readFileSync(
+  new URL("../js/17-motion-v2.js", import.meta.url),
+  "utf8"
+);
 
 test("statistics tabs stay on one line and bring the active tab into view", () => {
   assert.match(appFeatures, /class="seg wide st-tabs"/);
@@ -185,4 +189,12 @@ test("quiz confirmation and start actions remain inside a sticky, non-fixed scro
   assert.match(lateCss, /\.phone \.app-scroll \.qcd-confirm\{position:sticky;bottom:0;/);
   assert.match(lateCss, /\.phone\.light \.app-scroll \.qcd-confirm\{background:#f4f7fb/);
   assert.match(lateCss, /\.app-scroll\{flex:1 1 auto;min-height:0;overflow-y:auto/);
+});
+
+test("question topics expand into the question page and collapse back, except with reduced motion", () => {
+  assert.match(appFeatures, /data-topic-spec="\$\{qs\.spec\}" data-topic-id="\$\{id\}"/);
+  assert.match(motion, /topicPending&&page==='questions'&&last==='topics'/);
+  assert.match(motion, /topicOrigin&&page==='topics'&&last==='questions'/);
+  assert.match(motion, /matchMedia\('\(prefers-reduced-motion: reduce\)'\)/);
+  assert.match(motion, /duration:420/);
 });

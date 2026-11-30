@@ -616,7 +616,7 @@ function topicIcon(sp,n,id){return topicIconMarkup(sp,n,id);}
 
 
 function topicCards(){const sp=REAL.spec[qs.spec]||{topics:[]};
- let lastSy=null;return sp.topics.map(([id,n,c,sy])=>{const l=QB.filter(q=>q.topic===id);const done=answeredCount(l);const p=pct(done,l.length);let hd='';if(sy&&sy!==lastSy){lastSy=sy;hd=`<div class="soon-h">${esc(sy)}</div>`}return hd+`<div class="card sc tpc" onclick="openTopic('${qs.spec}',${id})">${topicIcon(qs.spec,n,id)}<div class="tpc-tx"><h3>${esc(n)}</h3><div class="meta">${c} questions${done?` · ${done} answered`:''}</div><div class="bar"><span style="width:${p}%"></span></div></div><span class="chev">›</span></div>`}).join('')}
+ let lastSy=null;return sp.topics.map(([id,n,c,sy])=>{const l=QB.filter(q=>q.topic===id);const done=answeredCount(l);const p=pct(done,l.length);let hd='';if(sy&&sy!==lastSy){lastSy=sy;hd=`<div class="soon-h">${esc(sy)}</div>`}return hd+`<div class="card sc tpc" data-topic-spec="${qs.spec}" data-topic-id="${id}" onclick="openTopic('${qs.spec}',${id})">${topicIcon(qs.spec,n,id)}<div class="tpc-tx"><h3>${esc(n)}</h3><div class="meta">${c} questions${done?` · ${done} answered`:''}</div><div class="bar"><span style="width:${p}%"></span></div></div><span class="chev">›</span></div>`}).join('')}
 topicsView=function(){const sp=REAL.spec[qs.spec]||{q:0,topics:[]};
  return `${appHeader(SPEC_NAME[qs.spec]||'Topics')}<div class="rs"><h1>${SPEC_NAME[qs.spec]||'Topics'}</h1><p class="sub">${sp.topics.length} topics · ${sp.q} questions</p>
  <button type="button" class="btn primary block allq" onclick="openTopic('${qs.spec}',0)">All questions →</button><div id="topicList">${topicCards()}</div></div>`};
@@ -645,7 +645,7 @@ function gFields(x,n){const has=s=>n.some(w=>s.includes(w)),r=[];
 function gScore(x,n){let s=0;n.forEach(w=>{if(x.nq.includes(w))s+=4;if(x.no.includes(w))s+=3;if(x.nt.includes(w))s+=2;if(x.ne.includes(w))s+=1;if(x.ns.includes(w))s+=.5});return s}
 function gSnip(t,tok,len){len=len||170;t=String(t==null?'':t);const re=tokRe(tok);let p=-1;if(re){const m=new RegExp(re.source,'i').exec(t);if(m)p=m.index}
  const s=Math.max(0,p-50);return (s?'…':'')+t.slice(s,s+len)+(s+len<t.length?'…':'')}
-function topicRow(sid,id,n,c,sy){const l=QB.filter(q=>q.topic===id),d=answeredCount(l),p=pct(d,l.length);return `<div class="card sc tpc" role="button" tabindex="0" onclick="openTopic('${sid}',${id})">${topicIcon(sid,n,id)}<div class="tpc-tx"><div class="eyebrow">${esc(SPEC_NAME[sid]||sid)}</div><h3>${GQ_TOK?hl(n,GQ_TOK):esc(n)}</h3><div class="meta">${l.length} questions${d?` · ${d} answered`:''}</div><div class="bar"><span style="width:${p}%"></span></div></div><span class="chev">›</span></div>`}
+function topicRow(sid,id,n,c,sy){const l=QB.filter(q=>q.topic===id),d=answeredCount(l),p=pct(d,l.length);return `<div class="card sc tpc" role="button" tabindex="0" data-topic-spec="${sid}" data-topic-id="${id}" onclick="openTopic('${sid}',${id})">${topicIcon(sid,n,id)}<div class="tpc-tx"><div class="eyebrow">${esc(SPEC_NAME[sid]||sid)}</div><h3>${GQ_TOK?hl(n,GQ_TOK):esc(n)}</h3><div class="meta">${l.length} questions${d?` · ${d} answered`:''}</div><div class="bar"><span style="width:${p}%"></span></div></div><span class="chev">›</span></div>`}
 let GQ_TOK=null;
 function gCard(x,n,tok){const q=x.q,f=tok.length?gFields(x,n):[];
  let prev;
