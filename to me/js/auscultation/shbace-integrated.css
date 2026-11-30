@@ -369,8 +369,7 @@
 :host-context(.phone.light) .shb-ausc-layout :is(.library-shell,.library-workspace,.point-selector,.view-controls){background:transparent!important}
 :host-context(.phone.light) .shb-ausc-layout :is(.viewer-card,.library-viewer,.browser-card,.lung-sound-card,.lung-case-card){background:var(--sa-card)!important;border-color:#CBD6E3!important;box-shadow:0 5px 18px rgba(26,52,81,.08)!important}
 :host-context(.phone.light) .shb-ausc-layout .scene-wrap{
- background:linear-gradient(145deg,#DCE4EE 0%,#C9D5E4 100%)!important;
- color:#1D2B3A!important;
+ color:#E6F0FA!important;
 }
 :host-context(.phone.light) .shb-ausc-layout .loading{background:rgba(238,243,249,.96)!important;color:#1D2B3A!important}
 :host-context(.phone.light) .shb-ausc-layout .loading strong,
@@ -419,3 +418,30 @@
 :host-context(.phone.light) .shb-ausc-layout .speed-control select,
 :host-context(.phone.light) .shb-ausc-layout .search-box,
 :host-context(.phone.light) .shb-ausc-layout .search-box input{background:#F7F9FC!important;color:#1D2B3A!important;border-color:#CBD6E3!important}
+
+/* Keep the full light-mode library surface consistent, including transparent host edges. */
+:host-context(.phone.light){background:linear-gradient(145deg,#F4F7FB 0%,#E6EDF6 100%)!important}
+:host-context(.phone.light) .shb-ausc-runtime,
+:host-context(.phone.light) .shb-ausc-layout,
+:host-context(.phone.light) .shb-ausc-layout .library-shell{
+ background:linear-gradient(145deg,#F4F7FB 0%,#E6EDF6 100%)!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .scene-wrap{
+ background:radial-gradient(ellipse at 50% 43%,rgba(44,101,151,.45),rgba(7,24,48,.96) 76%)!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .wave-wrap{
+ background:var(--wave-bg)!important;border:1px solid #CBD6E3!important;
+ box-shadow:none!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .wave-wrap canvas{display:block;width:100%;height:100%;background:transparent!important}
+:host-context(.phone.light) .shb-ausc-layout .wave-wrap:has(#wave-placeholder:not([hidden])){
+ border-style:dotted!important;background:#EEF3F9!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .wave-placeholder{
+ color:#5B6B7E!important;font:14px/1.45 Inter,system-ui,sans-serif!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .wave-meta{
+ color:#52677D!important;font:13px/1.45 Inter,system-ui,sans-serif!important;letter-spacing:.02em;
+}
+:host-context(.phone.light) .shb-ausc-layout .sound-status{color:#1F5FA8!important;font:13px/1.45 Inter,system-ui,sans-serif!important}
+:host-context(.phone.light) .shb-ausc-layout .audio-type{color:#B45309!important}
