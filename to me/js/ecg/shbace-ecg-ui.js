@@ -104,13 +104,13 @@ ${ROOT} #ecg-heart.shb-mini{position:fixed!important;z-index:60;right:8px;bottom
 ${ROOT} #ecg-heart.shb-mini>:not(canvas){display:none!important}
 /* Light theme: calm neutral surfaces; buttons are solid so they differ from text. The 3D heart panel stays dark. */
 .phone.light ${ROOT}{color:#1d2b3a!important}
-.phone.light ${ROOT} :is(div,section,article,aside,details,header,footer,fieldset,label,ul,ol,table,tr,td,th):not(.heart-stage,.heart-stage *,.rhythm-heart-wrap *,.measurement-strip-scroll,.measurement-strip-scroll *){background:transparent!important;border-color:#dbe3ec!important;box-shadow:none!important}
+.phone.light ${ROOT} :is(div,section,article,aside,details,header,footer,fieldset,label,ul,ol,table,tr,td,th):not(.heart-stage,.heart-stage *,.rhythm-heart-wrap,.rhythm-heart-wrap *,.rhythm-visual,.rhythm-visual *,#ecg-thorax-view,#ecg-thorax-view *,#ecg-thorax-points,#ecg-thorax-points *,.ecg-thorax-viewport,.ecg-thorax-viewport *,#rhythm-heart,#rhythm-heart *, .measurement-strip-scroll,.measurement-strip-scroll *){background:transparent!important;border-color:#dbe3ec!important;box-shadow:none!important}
 .phone.light ${ROOT} :is(.ecg-foundation-card,.ecg-explanation,.ecg-controls,.sequence-panel,.cell-ap-module,.cell-ap-primer,.cell-ap-card,.pedi-card,.glossary-section,.ecg-course-map,.measurement-task-card,.measurement-challenge-selector,.rhythm-library-detail,.ecx-case-display,.hv-study-card,.ped-case-item,.ecg-lead-detail){background:#fff!important;border:1px solid #dbe3ec!important}
-.phone.light ${ROOT} :is(h1,h2,h3,h4,h5,p,li,span,small,strong,b,label,summary,td,th,dt,dd,em):not(.heart-stage *,.measurement-strip-scroll *,button *,.shb-intro>summary){color:#1d2b3a!important}
+.phone.light ${ROOT} :is(h1,h2,h3,h4,h5,p,li,span,small,strong,b,label,summary,td,th,dt,dd,em):not(.heart-stage *,.rhythm-visual *,.rhythm-heart-wrap *,#ecg-thorax-view *,#ecg-thorax-points *, .ecg-thorax-viewport *,#rhythm-heart *,.measurement-strip-scroll *,button *,.shb-intro>summary){color:#1d2b3a!important}
 .phone.light ${ROOT} a{color:#0b5cad!important}
-.phone.light ${ROOT} :is(button,[role=tab],.shb-intro>summary):not(.heart-stage *){background:#1565c0!important;color:#fff!important;border:1px solid #1565c0!important}
-.phone.light ${ROOT} :is(button,[role=tab]):not(.heart-stage *) *{color:#fff!important}
-.phone.light ${ROOT} :is(button[aria-pressed=true],button[aria-selected=true],button.active):not(.heart-stage *){background:#0a3d73!important;box-shadow:0 0 0 3px #8cc4f5!important}
+.phone.light ${ROOT} :is(button,[role=tab],.shb-intro>summary):not(.heart-stage *,.rhythm-visual *,.rhythm-heart-wrap *,#rhythm-heart *,#ecg-thorax-view *,#ecg-thorax-points *, .ecg-thorax-viewport *){background:#1565c0!important;color:#fff!important;border:1px solid #1565c0!important}
+.phone.light ${ROOT} :is(button,[role=tab]):not(.heart-stage *,.rhythm-visual *,.rhythm-heart-wrap *,#rhythm-heart *,#ecg-thorax-view *,#ecg-thorax-points *, .ecg-thorax-viewport *) *{color:#fff!important}
+.phone.light ${ROOT} :is(button[aria-pressed=true],button[aria-selected=true],button.active):not(.heart-stage *,.rhythm-visual *,.rhythm-heart-wrap *,#rhythm-heart *,#ecg-thorax-view *,#ecg-thorax-points *, .ecg-thorax-viewport *){background:#0a3d73!important;box-shadow:0 0 0 3px #8cc4f5!important}
 .phone.light ${ROOT} :is(input,select,textarea){background:#fff!important;color:#1d2b3a!important;border:1px solid #9fb3c8!important}
 .phone.light ${ROOT} .heart-stage{background:#0d2035!important}
 .phone.light ${ROOT} .heart-stage :is(span,p,b,small,label){color:#e7f2ff!important}
@@ -447,17 +447,6 @@ const OVERRIDES = `
 :is(.phone.light,body.light) #shbEcgOriginalRoot .ecg-main .ecg-thorax-viewport{background:linear-gradient(135deg,#dce4ee 0%,#c9d5e4 100%)!important;color:#26384a!important}
 #shbEcgOriginalRoot .ecg-main .ecg-thorax-view-label{top:12px;left:auto;right:12px;padding:5px 10px;border:1px solid rgba(220,234,244,.44);border-radius:999px;background:rgba(15,32,48,.48);color:#f1f7fc;font:600 11px/1.2 Inter,system-ui,sans-serif;letter-spacing:.06em;backdrop-filter:blur(8px)}
 :is(.phone.light,body.light) #shbEcgOriginalRoot .ecg-main .ecg-thorax-view-label{background:rgba(255,255,255,.58)!important;color:#26384a!important;border-color:rgba(54,77,101,.2)!important}
-#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker{box-sizing:border-box;min-width:0;width:auto;height:26px;padding:3px 7px;border-radius:999px;background:rgba(19,42,60,.68);font:600 12px/1 Inter,system-ui,sans-serif;backdrop-filter:blur(5px)}
-#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker::before{content:"";display:inline-block;flex:none;width:5px;height:5px;margin-inline-end:5px;border-radius:50%;background:currentColor}
-#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker:not([data-title="V6"])::after{content:"";position:absolute;left:calc(100% - 1px);top:50%;width:12px;border-top:1px solid currentColor;opacity:.66;pointer-events:none}
-#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker::after{content:none!important}
-#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker{z-index:3;font-size:12px!important}
-#shbEcgOriginalRoot .ecg-main .thorax-leaders{position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
-#shbEcgOriginalRoot .ecg-main .thorax-leader-line{stroke:rgba(217,232,241,.76);stroke-width:1}
-#shbEcgOriginalRoot .ecg-main .thorax-leader-dot{r:2.2;fill:#d9edff;stroke:#173149;stroke-width:1}
-:is(.phone.light,body.light) #shbEcgOriginalRoot .ecg-main .thorax-leader-line{stroke:rgba(37,60,82,.66)}
-:is(.phone.light,body.light) #shbEcgOriginalRoot .ecg-main .thorax-leader-dot{fill:#263f59;stroke:#edf3f8}
-:is(.phone.light,body.light) #shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker{background:rgba(248,251,254,.78)!important;color:#263d55!important;border-color:rgba(52,78,105,.5)!important}
 #shbEcgOriginalRoot .ecg-main .ecg-lead-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;padding:0 16px 16px!important}
 #shbEcgOriginalRoot .ecg-main .ecg-lead-choice{display:grid!important;place-items:center;min-width:0;min-height:48px!important;padding:7px!important;border-radius:12px!important;background:var(--shb-surface)!important;color:var(--shb-text)!important;font:650 15px/1.1 Inter,system-ui,sans-serif!important}
 #shbEcgOriginalRoot .ecg-main .ecg-lead-detail{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;margin:0 16px 16px!important;padding:16px!important;border:1px solid var(--shb-line)!important;border-radius:16px!important;background:var(--shb-surface)!important;color:var(--shb-text)!important}
@@ -480,10 +469,10 @@ const OVERRIDES = `
 #shbEcgOriginalRoot .ecg-main #ecg-paper-lab{display:block;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;max-height:none!important}
 #shbEcgOriginalRoot{--ecg-paper-grid-small:rgba(198,103,126,.18);--ecg-paper-grid-major:rgba(174,76,100,.30);--ecg-paper-fill:#fffaf7;--ecg-paper-wave:#147e92;--ecg-paper-label:#263d48}
 :is(.phone.light,body.light) #shbEcgOriginalRoot{--ecg-paper-grid-small:rgba(198,103,126,.18);--ecg-paper-grid-major:rgba(174,76,100,.30);--ecg-paper-fill:#fffaf7;--ecg-paper-wave:#147e92;--ecg-paper-label:#263d48}
-#shbEcgOriginalRoot .ecg-main .ecg-changes-traces{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important;width:100%;max-width:none;padding:12px 0!important;border:0!important;background:transparent!important}
+#shbEcgOriginalRoot .ecg-main .ecg-changes-traces{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important;width:100%;max-width:none;padding:14px 0!important;border:0!important;background:transparent!important}
 #shbEcgOriginalRoot .ecg-main .ecg-change-trace-card{min-width:0;border:0!important;border-radius:0!important;background:transparent!important;overflow:visible}
 #shbEcgOriginalRoot .ecg-main .ecg-change-trace-head{min-height:38px;padding:8px 12px;border:0!important;border-bottom:1px solid var(--shb-line)!important;border-radius:0!important;background:var(--shb-surface)!important;color:var(--shb-text)!important}
-#shbEcgOriginalRoot .ecg-main .ecg-change-trace-card svg{display:block;width:100%!important;height:170px!important;min-height:160px;max-width:100%}
+#shbEcgOriginalRoot .ecg-main .ecg-change-trace-card svg{display:block;width:100%!important;height:230px!important;min-height:210px;max-width:100%}
 #shbEcgOriginalRoot .ecg-main .ecg-change-delta{fill:none;stroke:#e47a43;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #shbEcgOriginalRoot .ecg-main .ecg-change-marker{stroke:#b45c2c;stroke-width:1.5;fill:none}
 #shbEcgOriginalRoot .ecg-main .ecg-change-marker-label{fill:#934b27;font:700 12px Inter,system-ui,sans-serif}
@@ -536,7 +525,8 @@ const OVERRIDES = `
  #shbEcgOriginalRoot .ecg-main .measurement-calculation-fields{grid-template-columns:minmax(0,1fr)!important}
  #shbEcgOriginalRoot .ecg-main .measurement-entry-row{grid-template-columns:minmax(0,1fr) minmax(130px,38%)!important}
  #shbEcgOriginalRoot .ecg-main .measurement-entry-control input{text-align:left}
- #shbEcgOriginalRoot .ecg-main .ecg-change-trace-card svg{height:170px!important}
+ #shbEcgOriginalRoot .ecg-main .ecg-changes-traces{grid-template-columns:minmax(0,1fr)!important}
+ #shbEcgOriginalRoot .ecg-main .ecg-change-trace-card svg{height:230px!important;min-height:210px!important}
  #shbEcgOriginalRoot .ecg-main .ecg-thorax-viewport{height:clamp(330px,90vw,430px)}
 }
 @media(max-width:430px){
@@ -627,6 +617,24 @@ const OVERRIDES = `
 /* Keep the four measurement-method choices as a balanced 2×2 control on phones. */
 @media(max-width:700px){#shbEcgOriginalRoot .ecg-main .measurement-mode-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
+
+/* Light-mode reference and drill surfaces. The 3D heart/thorax/rhythm viewports are intentionally excluded. */
+.phone.light ${ROOT} .ecg-main :is(.rhythm-layout,.rhythm-info,.rhythm-top,.rhythm-transport,.rhythm-trace,.rhythm-live,.rhythm-tag,.rhythm-rate,.rhythm-watch,.rhythm-node-note,.measurement-mode-card,.measurement-mode-select,.measurement-mode-new,.measurement-card-head,.measurement-task-card,.measurement-calculation-panel,.measurement-calculation-instruction,.measurement-calculation-fields,.measurement-interpretation-panel,.measurement-systematic-checklist,.measurement-measurement-summary,.measurement-result,.measurement-stats,.measurement-clinical-note,.measurement-calibration-note,.measurement-time-help,.measurement-disclaimer,.hr-method-grid,.hr-learning-body,.hr-ruler-control,.hr-answer-row,.hr-feedback,.hr-practice-strip-wrap,.ped-study-tables,.ped-table-scroll,.ped-source-note,.knowledge-pediatric-heading,.clinical-pattern-detail,.glossary-field,.ecg-course-map-table){
+ background:#F7F9FC!important;color:#1D2B3A!important;border-color:#CBD6E3!important;box-shadow:0 2px 8px rgba(20,45,75,.06)!important;
+}
+.phone.light ${ROOT} .ecg-main :is(.measurement-mode-card,.measurement-mode-select,.measurement-mode-new){background:#EDF3F9!important;color:#1D2B3A!important;border:1px solid #CBD6E3!important;box-shadow:none!important}
+.phone.light ${ROOT} .ecg-main .measurement-strip-note,.phone.light ${ROOT} .ecg-main .measurement-strip-note *{background:#EEF3F9!important;color:#465B70!important;border-color:#CBD6E3!important}
+.phone.light ${ROOT} .ecg-main :is(.ped-table-scroll table,.ped-study-tables table,.ecg-course-map-table,#hypertrophy-reference-table table,.hv-table-wrap table){background:#F8FAFC!important;color:#1D2B3A!important;border-color:#CBD6E3!important}
+.phone.light ${ROOT} .ecg-main :is(.ped-table-scroll th,.ped-study-tables th,.ecg-course-map-table th,#hypertrophy-reference-table th,.hv-table-wrap th){background:#E8EEF4!important;color:#20384F!important;border-color:#CBD6E3!important}
+.phone.light ${ROOT} .ecg-main :is(.ped-table-scroll td,.ped-study-tables td,.ecg-course-map-table td,#hypertrophy-reference-table td,.hv-table-wrap td){background:#F8FAFC!important;color:#253B50!important;border-color:#D6E0E8!important}
+.phone.light ${ROOT} .ecg-main :is(.ped-source-note,.ped-study-tables .ped-source-note,.ecg-course-map-table caption){color:#52677D!important}
+.phone.light ${ROOT} .ecg-main :is(.rhythm-info,.rhythm-tag,.rhythm-rate,.rhythm-watch,.rhythm-node-note){color:#20384F!important}
+.phone.light ${ROOT} .ecg-main .rhythm-visual,
+.phone.light ${ROOT} .ecg-main .rhythm-visual :is(#rhythm-heart,.rhythm-labels,.rhythm-labels button),
+.phone.light ${ROOT} .ecg-main :is(.heart-stage,#ecg-thorax-view,#rhythm-heart){color:#E6F0FA!important}
+.phone.light ${ROOT} .ecg-main :is(.ecg-foundation-card-head,.hr-learning-body,.measurement-card-head,.measurement-task-card,.measurement-calculation-panel,.measurement-result,.rhythm-info,.rhythm-transport){color:#1D2B3A!important}
+.phone.light ${ROOT} .ecg-main :is(.ped-table-scroll,.ped-study-tables,.hv-table-wrap,#hypertrophy-reference-table){max-width:100%;min-width:0}
+.phone.light ${ROOT} .ecg-main :is(.ecg-course-map-table,.ped-study-tables table,.ped-table-scroll table,#hypertrophy-reference-table table,.hv-table-wrap table) :is(th,td){word-break:normal!important;overflow-wrap:normal!important;hyphens:none!important}
 
 /* Final phone overrides: prevent later base/compact rules from shrinking the ECG traces or reintroducing vertical gutters. */
 @media(max-width:700px){

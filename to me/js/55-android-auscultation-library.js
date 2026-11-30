@@ -265,7 +265,7 @@
       return '<link rel="stylesheet" href="' + new URL(file, base).href + '">';
     }).join('');
     shadow.innerHTML = links + '<link rel="stylesheet" href="' +
-      new URL('../shbace-integrated.css?v=4', base).href + '"><div class="shb-ausc-runtime shb-ausc-layout medara-library"><div class="shb-ausc-template-loading">Opening auscultation library…</div></div>';
+      new URL('../shbace-integrated.css?v=5', base).href + '"><div class="shb-ausc-runtime shb-ausc-layout medara-library"><div class="shb-ausc-template-loading">Opening auscultation library…</div></div>';
     var root = shadow.querySelector('.shb-ausc-runtime');
     fetch(new URL('index.html', base), { cache: 'no-store' }).then(function (response) {
       if (!response.ok) throw new Error('Auscultation interface template is unavailable.');
@@ -296,7 +296,7 @@
       if (callout && controls) controls.insertAdjacentElement('afterend', callout);
       return ensureAuscultationAdapter(system);
     }).then(function () {
-      return import(new URL('auscultation-pro.js?v=shbace-integrated-5', base).href);
+      return import(new URL('auscultation-pro.js?v=shbace-integrated-6', base).href);
     }).then(function (runtime) {
       if (!host.isConnected) return;
       var dispose = runtime.mountAuscultation(root, system);

@@ -171,7 +171,6 @@ export function initECGChangesLab(options={}){
      points.push({x,y,difference});
      if(difference>maxDifference){maxDifference=difference;maxPoint={x,y};}
    }
-   const path=points.map((point,i)=>(i?'L':'M')+point.x.toFixed(2)+' '+point.y.toFixed(2)).join(' ');
    const cutoff=Math.max(.025,maxDifference*.32);let delta='',segmentOpen=false;
    points.forEach(point=>{
      if(point.difference>=cutoff){delta+=(segmentOpen?' L':'M')+point.x.toFixed(2)+' '+point.y.toFixed(2);segmentOpen=true;}
@@ -188,15 +187,17 @@ export function initECGChangesLab(options={}){
      const annotationBody='<line class="ecg-change-marker" x1="'+labelX+'" y1="'+(labelY+4)+'" x2="'+maxPoint.x.toFixed(2)+'" y2="'+(maxPoint.y-4).toFixed(2)+'" marker-end="url(#change-arrow)"/><text class="ecg-change-marker-label" x="'+labelX+'" y="'+labelY+'" text-anchor="middle">'+labelText+'</text>';
      annotation='<g class="ecg-change-annotation">'+annotationBody+'</g><g transform="translate('+sweepWidth.toFixed(2)+' 0)"><g class="ecg-change-annotation">'+annotationBody+'</g></g>';
    }
+   // Both copies move beneath the same stationary cursor, as in the first SHBACE version.
+   const trace='<g class="ecg-change-paper-track">'+wave+highlight+annotation+'<g transform="translate('+sweepWidth+' 0)">'+wave+highlight+annotation+'</g></g>';
    const cursorX=left+sweepWidth*.62;
    const cursor='<line class="ecg-change-sweep" x1="'+cursorX.toFixed(2)+'" y1="28" x2="'+cursorX.toFixed(2)+'" y2="'+(height-12)+'"/>';
    svg.style.setProperty('--ecg-change-sweep-duration',(rr*visibleBeats)+'s');
    svg.style.setProperty('--ecg-change-scroll-offset',(-sweepWidth).toFixed(2)+'px');
    svg.innerHTML=grid+header+'<g class="ecg-change-paper-track">'+trace+highlight+annotation+'</g>'+cursor;
    svg.setAttribute('viewBox','0 0 '+width+' '+height);
-   svg.setAttribute('preserveAspectRatio','none');
    svg.setAttribute('aria-label',pattern.id==='normal'?'Normal reference ECG on Lead '+lead:pattern.label+' pattern on Lead '+lead+', with the changed waveform segment highlighted.');
  }
+
  function renderParts(){
    partsRoot.innerHTML=PARTS.map(p=>'<button type="button" class="ecg-change-part" data-change-part="'+p.id+'" aria-pressed="'+(p.id===activePart)+'"><strong>'+p.label+'</strong><span>'+p.sub+'</span></button>').join('');
  }
@@ -263,7 +264,7 @@ export function initECGChangesLab(options={}){
    levelWrap.hidden=!hasLevel;
    levelInput.value=String(level);
    $('#ecg-change-level-value').textContent=hasLevel?(p.multi==='hyperK'?['Early-like','More changes','Marked conduction effect'][level-1]:p.multi==='hypoK'?['Subtle','More visible','Prominent'][level-1]:['Mild','Moderate','Pronounced'][level-1]):'';
-   const graphLead=displayLeadForPattern(lead,p);$('#ecg-change-active-lead').textContent=graphLead===lead?'Lead '+lead+' · synced with 12-lead ECG':'Graph: Lead '+graphLead+' · selected lead: '+lead;
+   $('#ecg-change-active-lead').textContent='Lead '+lead+' · synced with 12-lead ECG';
    leadSelect.value=lead;
    const quiz=$('#ecg-change-question');
    quiz.textContent=p.question||'Which ECG feature is being demonstrated?';

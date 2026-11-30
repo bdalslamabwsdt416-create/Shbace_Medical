@@ -155,7 +155,7 @@ function toggleDrawer(f){
  if(!ph)return;
  let d=document.getElementById('drawer');
  if(!d){
-  ph.insertAdjacentHTML('beforeend',`<div id="drawerBk" class="drawer-bk" onclick="toggleDrawer(false)"></div><aside id="drawer" class="drawer"><div class="brand-small" style="margin:0 6px 8px"><b style="font-size:17px">Shbace <span style="color:var(--mint)">Medical</span></b></div>${drawerAuscultationMarkup()}${drawerGroups().map(([g,a])=>`<div class="dl">${drawerText(g)}</div>${a.map(([n,p,ic])=>`<button class="di" ${p?'data-shb-drawer-route="'+drawerText(p)+'"':''} ${p?'':'onclick="toggleDrawer(false)"'}>${drawerIcon(ic)}${drawerText(n)}</button>`).join('')}`).join('')}</aside>`);
+  ph.insertAdjacentHTML('beforeend',`<div id="drawerBk" class="drawer-bk" onclick="toggleDrawer(false)"></div><aside id="drawer" class="drawer"><div class="brand-small drawer-brand" style="margin:0 6px 8px"><b style="font-size:17px">Shbace <span style="color:var(--mint)">Medical</span></b></div>${drawerAuscultationMarkup()}${drawerGroups().map(([g,a])=>`<div class="dl">${drawerText(g)}</div>${a.map(([n,p,ic])=>`<button class="di" ${p?'data-shb-drawer-route="'+drawerText(p)+'"':''} ${p?'':'onclick="toggleDrawer(false)"'}>${drawerIcon(ic)}${drawerText(n)}</button>`).join('')}`).join('')}</aside>`);
   d=document.getElementById('drawer');
  }
  /* Run on every open/close, not only initial creation: recover stale drawers too. */

@@ -110,7 +110,7 @@ function specialtiesHtml(){
  }).join('')+'</div>'
 }
 function examCard(e,s,t){
- var m=calc(e,s),status=m.past?'Date passed':m.today?'Exam today':s.remaining===0?'Complete':m.constrained?'Not enough study days':m.unrealistic?'High daily target':t.count>m.target?'Ahead':t.count===m.target?'On track':'Behind',
+ var m=calc(e,s),status=!e.date?'No date set':m.past?'Date passed':m.today?'Exam today':s.remaining===0?'Complete':m.constrained?'Not enough study days':m.unrealistic?'High daily target':t.count>m.target?'Ahead':t.count===m.target?'On track':'Behind',
  cls=status==='Ahead'||status==='On track'||status==='Complete'?'good':status==='Behind'||status==='High daily target'||status==='Not enough study days'?'warn':'neutral',
  target=!e.date||m.past||m.today?'—':String(m.target),days=!e.date||m.past?'—':m.today?'Today':String(m.days),
  sentence=e.date&&!m.past&&!m.today&&s.remaining>0?'<p class="eg-sentence">Answer about '+m.target+' questions each day to finish the currently unanswered bank before this exam date.</p>':
@@ -301,14 +301,9 @@ try{
  var appPlugin=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
  if(appPlugin&&typeof appPlugin.addListener==='function')appPlugin.addListener('backButton',function(){window.navBack()});
 }catch(_){}
-try{
- var t=localStorage.getItem('shbace_onboarding_v3_grade');
- if(!Number(t))localStorage.setItem('shbace_onboarding_v3_grade','5');
- if(!selectedGrade)selectedGrade=Number(localStorage.getItem('shbace_onboarding_v3_grade'))||5;
- /* Keep the original onboarding screens and routeAfterSplash() intact.
-    Truncating screenTitles made the hologram screen appear to be the final page,
-    which hid its shared background and removed the remaining navigation steps. */
-}catch(e){console.warn('v1.3 onboarding grade initialization failed',e)}
+/* Keep the original onboarding screens and routeAfterSplash() intact.
+   Truncating screenTitles made the hologram screen appear to be the final page,
+   which hid its shared background and removed the remaining navigation steps. */
 function startup(){
  saveSnapshot();scheduleReminder();midnight();removeBadges();removeOldPlanner();settingsPatch();
  if(appPage==='examgoal'&&mode==='app')renderAppDemo()

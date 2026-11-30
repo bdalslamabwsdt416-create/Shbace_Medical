@@ -83,6 +83,9 @@ window.__shbHubResume=function(){try{if(typeof window.qzResume==='function')wind
   '.hub37-strip{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:8px 0 12px;padding:9px 12px;border-radius:13px;border:1px solid rgba(95,169,225,.24);background:rgba(10,32,60,.7);font-size:11.5px;color:#cfe3f7}'+
   '.hub37-strip button{background:none;border:0;color:#35d8ff;font:inherit;font-weight:800;padding:4px 2px;cursor:pointer}'+
   '.hub37-strip b{color:#fff}'+
+  '.phone.light .hub37-strip{background:#edf3f9;border-color:#cbd7e4;color:#3e5269}'+
+  '.phone.light .hub37-strip b{color:#263b53}'+
+  '.phone.light .hub37-strip button{color:#1f5fa8}'+
   '.hub37-next{margin:12px 0}';
   (document.head||document.documentElement).appendChild(st);
 })();

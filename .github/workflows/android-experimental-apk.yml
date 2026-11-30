@@ -1,0 +1,148 @@
+name: SHBACE Medical Experimental Android APK
+
+on:
+  push:
+    branches:
+      - fix/android-startup-flow-20261130
+    paths:
+      - 'to me/**'
+      - 'android/**'
+      - 'package.json'
+      - 'capacitor.config.json'
+      - '.github/workflows/android-experimental-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shbace-android-experimental-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-experimental-debug-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout target branch
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: |
+          npm install --no-audit --no-fund
+          npm --prefix "to me" install --no-audit --no-fund
+
+      - name: Validate edited Question Bank behavior
+        run: |
+          set -euo pipefail
+          node --test --test-name-pattern="question topics expand into the question page and collapse back|answer feedback is revealed within its scroll container|Question Bank all-filter labels omit totals" "to me/tests/android-startup-flow.test.mjs"
+
+      - name: Build and validate unified web package
+        run: |
+          set -euo pipefail
+          for file in "to me"/js/*.js; do
+            node --check "$file"
+          done
+          node --check "to me/scripts/build-pwa.mjs"
+          npm --prefix "to me" run check:bank
+          npm --prefix "to me" run build:pwa
+          node --check "for ApK/android-content/validate.mjs"
+          node "for ApK/android-content/validate.mjs"
+
+      - name: Validate ECG runtime sources
+        run: |
+          set -euo pipefail
+          node --check "to me/js/56-android-ecg-library.js"
+          grep -Fq "shbace-ecg-theme.css" "to me/js/56-android-ecg-library.js"
+          ECG_THEME="to me/js/ecg/shbace-ecg-theme.css"
+          for selector in ".knowledge-pediatric-heading" ".clinical-pattern-detail" ".ped-study-tables" ".glossary-field" ".ecg-course-map-table"; do
+            grep -Fq "$selector" "$ECG_THEME"
+          done
+          for file in "to me"/js/ecg/*.js; do
+            node --input-type=module --check < "$file"
+            built="to me/www/${file#to me/}"
+            test -s "$built"
+            cmp -s "$file" "$built"
+            node --input-type=module --check < "$built"
+          done
+          for file in "to me"/js/ecg/*.css; do
+            built="to me/www/${file#to me/}"
+            test -s "$built"
+            cmp -s "$file" "$built"
+          done
+          ECG_TEMPLATE="to me/js/ecg/template.html"
+          test -s "to me/www/js/ecg/template.html"
+          cmp -s "$ECG_TEMPLATE" "to me/www/js/ecg/template.html"
+          grep -Fq "hypertrophy-assessment-lab" "$ECG_TEMPLATE"
+          grep -Fq "Pattern prominence" "$ECG_TEMPLATE"
+          grep -Fq "LVH / RVH voltage patterns" "to me/js/ecg/ecg-changes-lab.js"
+          grep -Fq "morphology:'lvh'" "to me/js/ecg/ecg-changes-lab.js"
+          grep -Fq "morphology:'rvh'" "to me/js/ecg/ecg-changes-lab.js"
+          grep -Fq "'Mild','Moderate','Pronounced'" "to me/js/ecg/ecg-changes-lab.js"
+          grep -Fq "height:230px!important" "to me/js/ecg/shbace-ecg-ui.js"
+
+      - name: Run Android unit tests
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon --stacktrace :app:testDebugUnitTest
+
+      - name: Build experimental Debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon --stacktrace :app:assembleDebug
+
+      - name: Verify APK and ECG asset parity
+        run: |
+          set -euo pipefail
+          APK="android/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          for file in "to me"/js/ecg/*.js; do
+            relative="${file#to me/}"
+            unzip -p "$APK" "assets/public/$relative" > "$RUNNER_TEMP/ecg-runtime.js"
+            cmp -s "$file" "$RUNNER_TEMP/ecg-runtime.js"
+          done
+          for file in "to me"/js/ecg/*.css; do
+            relative="${file#to me/}"
+            unzip -p "$APK" "assets/public/$relative" > "$RUNNER_TEMP/ecg-runtime.css"
+            cmp -s "$file" "$RUNNER_TEMP/ecg-runtime.css"
+          done
+          unzip -p "$APK" assets/public/js/ecg/template.html > "$RUNNER_TEMP/ecg-template.html"
+          cmp -s "to me/js/ecg/template.html" "$RUNNER_TEMP/ecg-template.html"
+          grep -Fq "Pattern prominence" "$RUNNER_TEMP/ecg-template.html"
+          unzip -p "$APK" assets/public/js/ecg/ecg-changes-lab.js > "$RUNNER_TEMP/ecg-changes.js"
+          grep -Fq "LVH / RVH voltage patterns" "$RUNNER_TEMP/ecg-changes.js"
+          grep -Fq "morphology:'lvh'" "$RUNNER_TEMP/ecg-changes.js"
+          grep -Fq "morphology:'rvh'" "$RUNNER_TEMP/ecg-changes.js"
+          grep -Fq "'Mild','Moderate','Pronounced'" "$RUNNER_TEMP/ecg-changes.js"
+          unzip -p "$APK" assets/public/js/ecg/shbace-ecg-ui.js > "$RUNNER_TEMP/ecg-ui.js"
+          grep -Fq "height:230px!important" "$RUNNER_TEMP/ecg-ui.js"
+          echo "Experimental APK verified: ECG template, LVH/RVH, severity slider and paper sizing match source."
+
+      - name: Upload experimental Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SHBACE-Medical-Android-v1.3.13-debug-experimental
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30

@@ -59,13 +59,13 @@
 /* v4: full-screen portrait (9:16) startup splash, every launch, 7 seconds */
 #startupSplash{position:fixed;inset:0;width:100vw;height:100dvh;z-index:100000;overflow:hidden;padding:0;margin:0;background:#030b16;transition:opacity .48s ease,visibility .48s ease}
 #startupSplash.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
-#startupSplash .splash-backdrop{position:absolute;inset:-30px;background-image:var(--splash-bg);background-size:cover;background-position:center;filter:blur(22px) brightness(.55) saturate(1.15)}
+#startupSplash .splash-backdrop{position:absolute;inset:-30px;background-image:var(--splash-bg);background-size:cover;background-position:center;filter:none!important}
 #startupSplash .splash-poster{position:absolute;left:0;top:0;width:100%;height:100%;display:block;object-fit:contain;object-position:center;border:0;border-radius:0;animation:splashFade .6s ease both;
  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
 /* phones close to 9:16: cover the whole screen edge to edge (head, flag, dome and text stay inside the safe crop) */
 @media(min-aspect-ratio:13/25) and (max-aspect-ratio:5/8){#startupSplash .splash-poster{object-fit:cover;object-position:50% 50%;-webkit-mask-image:none;mask-image:none}}
 /* tall narrow phones (taller than 13:25): fit the width so no text is clipped; top/bottom blend into the matching deep-navy sky */
-@media(max-aspect-ratio:13/25){#startupSplash .splash-backdrop{filter:blur(30px) brightness(.22) saturate(1.2)}#startupSplash .splash-poster{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%)}}
+@media(max-aspect-ratio:13/25){#startupSplash .splash-backdrop{filter:none!important}#startupSplash .splash-poster{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%)}}
 /* wide screens (tablet / desktop): portrait poster centered, sides blend into blurred sky of the same image */
 @media(min-aspect-ratio:5/8){#startupSplash .splash-poster{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}}
 #startupSplash .splash-wide{display:none;position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;border:0;animation:splashFade .6s ease both}

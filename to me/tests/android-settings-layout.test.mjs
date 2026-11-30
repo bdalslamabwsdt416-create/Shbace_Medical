@@ -55,7 +55,10 @@ test("remote content uses monotonic version policy and verified last-known-good 
   assert.match(manager, /previous-manifest\.json/);
   assert.match(manager, /packageFilesPresent\(target, true\)/);
   assert.match(manager, /RemoteContentPolicy\.validateCandidate/);
-  assert.match(manager, /cleanupOldVersions\(version, previous == null \? "" : installedContentVersion\)/);
+  assert.match(manager, /activatePendingManifest\(\)/);
+  assert.match(manager, /pending-manifest\.json/);
+  assert.match(manager, /writeAtomic\(new File\(root, "pending-manifest\.json"\)/);
+  assert.match(manager, /cleanupOldVersions\(installedContentVersion,\s*lastKnownGood == null \? "" : lastKnownGood\.optString\("version", ""\)\)/);
   assert.match(native, /startRemoteContentRollback\(\)/);
   assert.match(remote, /data-shb-remote-rollback/);
   assert.match(remote, /result\.status === 'rolled-back'/);

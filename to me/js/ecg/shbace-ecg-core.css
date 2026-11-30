@@ -914,6 +914,7 @@
    Once magnified,.shb-ecg-root keep both axes inside the paper viewport. */
 .measurement-strip-scroll{overscroll-behavior:auto}
 .shb-ecg-root .measurement-strip-scroll.measurement-strip-zoomed{overscroll-behavior:contain}
+.shb-ecg-root .measurement-strip-scroll.measurement-paper-pointer-gesture{touch-action:none!important;overscroll-behavior:contain!important}
 
 .shb-ecg-root /* Separate bank selection from its explicit launch action. */
 .measurement-mode-card{display:flex;flex-direction:column;gap:7px;min-width:0}

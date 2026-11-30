@@ -1,6 +1,6 @@
-﻿import {initECGFoundationLab} from './ecg-education-lab.js?v=shb-lead-lab-3';
-import {initECGChangesLab} from './ecg-changes-lab.js?v=ecg-sweep-lead-sync-3';
-import {initRhythms} from './rhythm-ui.js?v=ecg-fix-1';
+﻿import {initECGFoundationLab} from './ecg-education-lab.js?v=shb-lead-lab-4';
+import {initECGChangesLab} from './ecg-changes-lab.js?v=ecg-sweep-lead-sync-4';
+import {initRhythms} from './rhythm-ui.js?v=ecg-ui-copy-repair-3';
 import {initClinicalExpansion} from './ecg-clinical-expansion.js?v=ecg-case-library-clarified-1';
 import {DEFAULTS,normalize,timing,voltage,interval} from './ecg-model.js?v=course-bazett-model-1';
 import {conductionStage as stageAt,conductionStageTime as stageTime,conductionWindows,CONDUCTION_COLORS,STAGE_KEYS} from './conduction-timing.js?v=live-follow-4';
@@ -429,8 +429,13 @@ function setTab(id){
   }
   if(id==='conduction'){
     if(!heart&&!heartLoading)initHeart();
-    drawTrace();requestAnimationFrame(()=>heart?.resize());
-  }
+    heart?.setActive(true);
+    drawTrace();
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      heart?.setActive(true);heart?.resize();heart?.update(time,settings);
+      if(heart?.renderedOnce)$('#heart-loading').hidden=true;
+    }));
+  }else heart?.setActive(false);
 }
 all('[data-tab]').forEach((b,i)=>{
   b.onclick=()=>setTab(b.dataset.tab);
@@ -630,21 +635,29 @@ async function initHeart(){
   if(heart||heartLoading)return;
   heartLoading=true;
   try{
-    const {ECGHeart}=await import('./ecg-heart.js?v=shb-active-heart-2');
+    const {ECGHeart}=await import('./ecg-heart.js?v=shb-active-heart-3');
     heart=new ECGHeart($('#ecg-heart'),seekPhase);
     heart.onError=message=>{$('#heart-loading').hidden=false;$('#heart-loading').textContent=message;};
     $('#heart-loading').hidden=false;$('#heart-loading').textContent='Preparing 3D heart anatomy…';
     await heart.load();heart.setGhost($('#ghost').checked);
-    await new Promise((resolve,reject)=>{
-      let frames=0;
-      const verify=()=>{
-        if(heart?.renderedOnce&&heart.renderer.domElement.width>0){resolve();return;}
-        if(++frames>120){reject(new Error('The 3D heart did not render after the anatomy loaded.'));return;}
+    await new Promise(resolve=>requestAnimationFrame(()=>{
+      const visible=tab==='conduction';
+      heart?.setActive(visible);
+      if(visible){heart?.resize();heart?.update(time,settings);}
+      resolve();
+    }));
+    if(tab==='conduction'){
+      await new Promise((resolve,reject)=>{
+        let frames=0;
+        const verify=()=>{
+          if(tab!=='conduction'){resolve(false);return;}
+          if(heart?.renderedOnce&&heart.renderer.domElement.width>0){resolve(true);return;}
+          if(++frames>120){reject(new Error('The 3D heart did not render after the anatomy loaded.'));return;}
+          requestAnimationFrame(verify);
+        };
         requestAnimationFrame(verify);
-      };
-      requestAnimationFrame(verify);
-    });
-    $('#heart-loading').hidden=true;
+      }).then(rendered=>{if(rendered)$('#heart-loading').hidden=true;});
+    }
   }catch(error){
     $('#heart-loading').textContent='The 3D heart could not load. Reload to retry; the ECG and learning controls still work.';
     console.error(error);
