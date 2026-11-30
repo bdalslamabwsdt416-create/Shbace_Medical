@@ -20,9 +20,14 @@ jobs:
         with:
           node-version: 20
       - run: npm ci
-      - run: npm run test:unit
-      - run: npm run check:bank
-      - run: npm run build:pwa
+      - name: Run unit tests
+        run: npm run test:unit
+      - name: Validate question bank (run even if unit tests fail)
+        if: always()
+        run: npm run check:bank
+      - name: Build PWA (run even if an earlier validation fails)
+        if: always()
+        run: npm run build:pwa
 
   analytics-rate-limit-integration:
     runs-on: ubuntu-latest
