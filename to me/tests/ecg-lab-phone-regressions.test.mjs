@@ -11,6 +11,7 @@ const rhythmUi = read("js/ecg/rhythm-ui.js");
 const ecg = read("js/ecg/ecg.js");
 const ui = read("js/ecg/shbace-ecg-ui.js");
 const specialty = read("js/ecg/shbace-ecg-specialty.css");
+const scene = read("js/ecg/scene.js");
 
 test("rhythm renderer imports ventricularTiming and reloads with a new module URL", () => {
   assert.match(rhythmUi, /import\s+\{[^}]*ventricularTiming[^}]*\}\s+from\s+'\.\/rhythm-model\.js\?v=ecg-audit-rhythms-3'/);
@@ -36,6 +37,15 @@ test("phone ECG changes render three visible beats with an exactly repeated swee
   assert.match(ui, /\.ecg-change-trace-card svg\{display:block!important;width:100%!important;height:240px!important;min-height:240px!important/);
   assert.match(changes, /font-size="13"/);
   assert.match(changes, /font-size="12"/);
+});
+
+test("ECG thorax leads are positioned around the anatomy with visible leader lines", () => {
+  assert.match(scene, /this\.leaderLayer=document\.createElementNS/);
+  assert.match(scene, /row\.line\.setAttribute\(\x27x2\x27,row\.x\)/);
+  assert.match(ui, /\.thorax-leaders\{position:absolute/);
+  assert.match(ui, /\.thorax-leader-line\{stroke:/);
+  assert.match(changes, /const graphLead=displayLeadForPattern\(lead,p\)/);
+  assert.match(changes, /Graph: Lead /);
 });
 
 test("pediatric reference rows stack fully on phones", () => {
