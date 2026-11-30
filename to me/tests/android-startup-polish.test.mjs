@@ -101,3 +101,5 @@ test("Home is rendered beneath the Splash before the portal begins", () => {
   const modeUi = block(app, "function setModeUI(){", "function appHeader(");
   assert.ok(modeUi.includes("if(mode==='app')renderAppDemo()"));
 });
+
+// Covers the Android startup fixes without altering medical content or student data.
