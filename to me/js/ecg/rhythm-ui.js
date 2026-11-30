@@ -1,4 +1,4 @@
-﻿import {RHYTHMS,TIMELINES,rhythmState,rhythmVoltage,PHASE_STOPS} from './rhythm-model.js?v=ecg-audit-rhythms-3';
+﻿import {RHYTHMS,TIMELINES,rhythmState,rhythmVoltage,PHASE_STOPS,ventricularTiming} from './rhythm-model.js?v=ecg-audit-rhythms-3';
 import {initRhythmLearning} from './rhythm-learning.js?v=ecg-ui-copy-repair-1';
 const $=s=>document.querySelector(s);
 export function initRhythms(){
