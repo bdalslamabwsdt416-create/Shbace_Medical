@@ -177,3 +177,12 @@ test("exam planner uses a neutral status when no date is configured", () => {
   assert.match(androidV13, /status==='Ahead'\|\|status==='On track'\|\|status==='Complete'\?'good'/);
   assert.match(androidV13, /'Not enough study days'\?'warn':'neutral'/);
 });
+
+test("quiz confirmation and start actions remain inside a sticky, non-fixed scroll footer", () => {
+  assert.match(appFeatures, /class="qcd-confirm"/);
+  assert.match(appFeatures, /id="qcd-apply" class="btn qcd-apply" onclick="qcApplyDraft\(\)"/);
+  assert.match(appFeatures, /id="qcd-start" class="btn primary block" onclick="qzStart\(\)"/);
+  assert.match(lateCss, /\.phone \.app-scroll \.qcd-confirm\{position:sticky;bottom:0;/);
+  assert.match(lateCss, /\.phone\.light \.app-scroll \.qcd-confirm\{background:#f4f7fb/);
+  assert.match(lateCss, /\.app-scroll\{flex:1 1 auto;min-height:0;overflow-y:auto/);
+});

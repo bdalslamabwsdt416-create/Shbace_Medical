@@ -2646,3 +2646,7 @@ body.eb-bank-mode .qcard.nl-clean .qacts .qa{direction:ltr}
 .phone .st-tabs{display:flex!important;flex-wrap:nowrap!important;max-width:100%;overflow-x:auto!important;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .phone .st-tabs::-webkit-scrollbar{display:none}
 .phone .st-tabs>button{flex:0 0 auto!important;min-width:max-content;white-space:nowrap!important;overflow-wrap:normal}
+
+/* Keep the quiz action reachable above the app navigation while its page scrolls. */
+.phone .app-scroll .qcd-confirm{position:sticky;bottom:0;z-index:4;margin-top:12px;padding:12px 0 max(10px,env(safe-area-inset-bottom));background:#09172a;border-top:1px solid rgba(120,157,195,.28);box-shadow:0 -10px 20px rgba(3,11,31,.18)}
+.phone.light .app-scroll .qcd-confirm{background:#f4f7fb;border-color:#cbd7e4;box-shadow:0 -10px 20px rgba(33,64,98,.08)}
