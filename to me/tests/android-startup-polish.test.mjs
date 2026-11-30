@@ -42,7 +42,7 @@ test("Grade is never preselected for unfinished onboarding; completed users keep
   const route = block(app, "function routeAfterSplash(){", "function restartFirstRun()");
   assert.match(route, /const complete=onboardingDone\(\)/);
   assert.match(route, /if\(complete\)\{try\{const g=Number\(localStorage\.getItem\(OB_GRADE_KEY\)\)/);
-  assert.match(route, /else\{try\{localStorage\.removeItem\(OB_GRADE_KEY\)\}catch\(e\)\}\s*selectedGrade=null/);
+  assert.match(route, /else\{try\{localStorage\.removeItem\(OB_GRADE_KEY\)\}catch\(e\)\{\}\s*selectedGrade=null/);
   assert.equal((route.match(/removeItem\(/g) || []).length, 1);
 });
 test("Splash portal uses the onboarding-to-Home timing, easing and visible zoom-out", () => {
