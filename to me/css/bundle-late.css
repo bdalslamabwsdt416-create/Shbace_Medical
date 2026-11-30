@@ -1424,6 +1424,7 @@ body.app-mode .phone-content>.screen:not(.intro):not(.cp-screen){padding-top:max
 .phone .screen.app-shell:has(>.app-nav){padding-bottom:0!important}
 .phone .screen.app-shell>.app-nav{margin-bottom:calc(var(--nav-gap) + var(--nav-sab))!important}
 html.shb-ime-open .phone .app-nav{display:none!important}
+html.shb-android-ime-open .phone .app-nav{display:none!important}
 
 /* ===== ob-frame-v24 ===== */
 /* v24 · Phase 2 — page-level details only (structure from v23 untouched; no colours, fonts, texts or animation changed).
