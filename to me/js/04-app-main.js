@@ -389,7 +389,7 @@ function launchExperience(){
   document.addEventListener('shb-scripts-ready',function(){if(window.__shbBooted===true)routeAfterSplash()},{once:true});
   return;
  }
- /* The startup splash is replayed for every app document load. Automatic update checks have their own seven-day clock. */
+ /* The splash plays once per app launch session; same-session reloads resume at the destination. */
  splashDeadline=(function(){const e=window.__spEcg;return Date.now()-((e&&e.t0!==null)?Math.max(0,performance.now()-e.t0):0)})()+SPLASH_DURATION_MS;      /* end of the 7 s hold (same clock as the ECG head); the transition starts here */
  splashFinalized=false;splashRouteDone=false;spBeats=0;
  startSplashHaptics();
