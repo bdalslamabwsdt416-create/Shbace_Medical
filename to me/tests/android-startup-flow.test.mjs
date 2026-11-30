@@ -11,11 +11,6 @@ const remoteManager = readFileSync(
   "utf8"
 );
 
-const remoteManager = readFileSync(
-  new URL("../../for%20ApK/native/com/shbace/medical/RemoteContentManager.java", import.meta.url),
-  "utf8"
-);
-
 function block(source, start, end) {
   const from = source.indexOf(start);
   assert.notEqual(from, -1, "missing source marker: " + start);
