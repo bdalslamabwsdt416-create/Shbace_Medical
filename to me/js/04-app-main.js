@@ -135,9 +135,12 @@ async function selectGrade(n){
  if(continueBtn)continueBtn.disabled=false;
  document.querySelectorAll('.grade-select').forEach(el=>el.disabled=false);
  stage.classList.remove('climbing');
+ scheduleHomeWarmup();
 }
 
-function enterAppDemo(){if(!onboardingDone()&&!(mode==='preview'&&slide===screenTitles.length-1))return; /* never mark complete before the last step */ markOnboardingDone();obReplay=false;try{if(selectedGrade)localStorage.setItem('shbace_onboarding_v3_grade',String(selectedGrade));}catch(e){} mode='app';appPage='subjects';setModeUI();renderAppDemo()}
+function enterAppDemo(){if(!onboardingDone()&&!(mode==='preview'&&slide===screenTitles.length-1))return; /* never mark complete before the last step */ markOnboardingDone();obReplay=false;try{if(selectedGrade)localStorage.setItem('shbace_onboarding_v3_grade',String(selectedGrade));}catch(e){} mode='app';appPage='subjects';
+ if(preparedHomeMarkup&&preparedHomeGrade===selectedGrade&&phoneContent){const view=document.getElementById('previewView');if(view)view.classList.toggle('hide',false);phoneContent.innerHTML=preparedHomeMarkup;preparedHomeMarkup='';preparedHomeGrade=null;return;}
+ setModeUI()}
 function setModeUI(){
  if(mode==='app'&&!onboardingDone())mode='preview';
  else if(mode==='preview'&&onboardingDone()&&!obReplay)mode='app';
@@ -176,6 +179,33 @@ function renderAppDemo(){
   appPage==='stats'?statsView():
   appPage==='search'?searchView():menuView();
  phoneContent.innerHTML='<div class="device-status"><span>9:41</span><span>● ● ● ▰</span></div><section class="screen" style="padding-top:11px;padding-bottom:10px">'+body+appNav()+'</section>';
+}
+
+let preparedHomeMarkup='',preparedHomeGrade=null,homeWarmupGeneration=0;
+function warmHomeForTransition(){
+ const grade=selectedGrade;
+ if(grade===null||!phoneContent||mode!=='preview')return false;
+ const previousMarkup=phoneContent.innerHTML,previousMode=mode,previousPage=appPage;
+ try{
+  mode='app';appPage='subjects';
+  if(typeof window.renderAppDemo==='function')window.renderAppDemo();
+  if(mode==='app'&&appPage==='subjects'&&selectedGrade===grade){
+   preparedHomeMarkup=phoneContent.innerHTML;preparedHomeGrade=grade;return true;
+  }
+ }catch(error){console.warn('Home prebuild was skipped:',error)}
+ finally{phoneContent.innerHTML=previousMarkup;mode=previousMode;appPage=previousPage}
+ return false;
+}
+function scheduleHomeWarmup(){
+ const generation=++homeWarmupGeneration,grade=selectedGrade;
+ preparedHomeMarkup='';preparedHomeGrade=null;
+ if(grade===null)return;
+ const run=function(){
+  if(generation!==homeWarmupGeneration||selectedGrade!==grade||mode!=='preview')return;
+  warmHomeForTransition();
+ };
+ if(typeof window.requestIdleCallback==='function')window.requestIdleCallback(run,{timeout:1200});
+ else setTimeout(run,180);
 }
 
 /* True while the start-up splash overlay is still in the DOM. Nothing behind it may be built, so the
@@ -362,7 +392,7 @@ window.addEventListener('focus',syncSplashOnForeground);
 /* The hand-off to Onboarding / Home starts only once the ECG head has really reached the right edge (published by the splash ECG). Safety: never waits longer than ~0.8 s. */
 function whenSplashEcgDone(fn){const e=window.__spEcg;if(!e||e.done||document.hidden){fn();return}let n=0;const w=()=>{if(splashFinalized)return;if(e.done||++n>50){fn();return}setTimeout(w,16)};w()}
 let splashLoadAt=0;window.addEventListener('load',()=>{splashLoadAt=performance.now()});
-const splashPreReady=()=>splashLoadAt>0&&performance.now()-splashLoadAt>700&&performance.now()-splashLoadAt<4000;   /* the page overrides (hologram, cards, backgrounds) are defined further down the file: drawing before 'load' produced the old plain first page */
+const splashPreReady=()=>splashLoadAt>0&&performance.now()-splashLoadAt>700;   /* wait for load plus a short paint window, then build Home under the splash even if the document loaded slowly */
 function launchExperience(){
  /* Warm up artwork while the seven-second splash is visible. */
  try{[IMG.iconBig,IMG.icon].forEach(src=>{if(!src)return;const im=new Image();im.src=src;im.decode&&im.decode().catch(()=>{})})}catch(e){}

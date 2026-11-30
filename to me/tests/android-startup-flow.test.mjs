@@ -125,3 +125,13 @@ test("startup splash uses the native background color and reveals poster, heart 
   assert.match(lateCss, /#startupSplash \.sp-frame,#startupSplash \.splash-backdrop\{animation:none!important\}/);
   assert.match(lateCss, /#startupSplash \.sp-ecg\{animation:none!important;clip-path:none!important;opacity:1!important\}/);
 });
+
+test("Home is prebuilt after grade selection and reused without a second render at transition time", () => {
+  assert.match(appMain, /function scheduleHomeWarmup\(\)/);
+  assert.match(appMain, /requestIdleCallback\(run,\{timeout:1200\}\)/);
+  assert.match(appMain, /scheduleHomeWarmup\(\);/);
+  assert.match(appMain, /preparedHomeMarkup&&preparedHomeGrade===selectedGrade/);
+  assert.doesNotMatch(appMain.match(/function enterAppDemo\(\)[\s\S]*?\nfunction setModeUI/)[0], /setModeUI\(\);renderAppDemo\(\)/);
+  assert.match(appMain, /splashPreReady=\(\)=>splashLoadAt>0&&performance\.now\(\)-splashLoadAt>700/);
+  assert.doesNotMatch(appMain, /performance\.now\(\)-splashLoadAt<4000/);
+});
