@@ -696,7 +696,6 @@
   window.addEventListener('shbace-ecg-pack-result', function (event) {
     var detail = event && event.detail || {};
     if (detail.status === 'installed') {
-      notify('The complete ECG package is installed and ready offline.');
       lastDownloadError = '';
       lastDownloadPhase = 'installed';
     } else if (detail.status === 'error') {
