@@ -32,7 +32,7 @@ import java.util.Locale;
  * Shbace Medical host activity.
  *
  * - Native splash (androidx SplashScreen) is an icon-less dark placeholder (see AppTheme.NoActionBarLaunch).
- *   It remains until the page reveals its complete web splash and calls ShbaceInsets.ready(), with an eight-second safety timeout.
+ *   It remains until the page reveals its complete web splash and calls ShbaceInsets.ready(), with a three-second safety timeout.
  * - Edge-to-edge: content draws behind transparent status/navigation bars. The REAL insets are
  *   handed to the page ONCE via window.ShbaceInsets.get() + the 'shbace-insets' event; the page pads
  *   itself. Native code never also pads the WebView for the system bars (no doubling).
@@ -49,10 +49,11 @@ import java.util.Locale;
 public class MainActivity extends BridgeActivity {
     private static final String TAG = "ShbaceInsets";
     private static final int APP_BG = Color.parseColor("#030B1F");
-    private static final long NATIVE_SPLASH_TIMEOUT_MS = 8000L;
+    private static final long NATIVE_SPLASH_MAX_WAIT_MS = 3000L;
 
     private volatile String insetsJson = "{\"top\":0,\"bottom\":0,\"left\":0,\"right\":0}";
     private volatile boolean webReady = false;
+    private volatile boolean imeOpen = false;
     private boolean imeWasVisible = false;
     private ShbaceNative nativeBridge;
 
@@ -61,6 +62,8 @@ public class MainActivity extends BridgeActivity {
         @JavascriptInterface public String get() { return insetsJson; }
         /** Releases the native splash after the web splash artwork has been revealed. */
         @JavascriptInterface public void ready() { webReady = true; }
+        /** Read the current Android on-screen keyboard visibility. */
+        @JavascriptInterface public boolean isImeVisible() { return imeOpen; }
     }
 
     @Override
@@ -70,7 +73,7 @@ public class MainActivity extends BridgeActivity {
         final long splashStartedAt = SystemClock.elapsedRealtime();
         SplashScreen splashScreen = SplashScreen.installSplashScreen(this);
         splashScreen.setKeepOnScreenCondition(() ->
-                !webReady && SystemClock.elapsedRealtime() - splashStartedAt < NATIVE_SPLASH_TIMEOUT_MS);
+                !webReady && SystemClock.elapsedRealtime() - splashStartedAt < NATIVE_SPLASH_MAX_WAIT_MS);
 
         super.onCreate(savedInstanceState);
 
@@ -132,6 +135,7 @@ public class MainActivity extends BridgeActivity {
             // Some keyboards bring the navigation bar back: hide it again once the keyboard closes.
             if (imeWasVisible && !imeVisible) decor.post(this::hideSystemBars);
             imeWasVisible = imeVisible;
+            imeOpen = imeVisible;
 
             // Keyboard open: the WebView ends at the top of the keyboard, which already covers the
             // navigation bar, so the page must not add the bottom inset a second time.
@@ -143,8 +147,10 @@ public class MainActivity extends BridgeActivity {
                     "{\"top\":%.2f,\"bottom\":%.2f,\"left\":%.2f,\"right\":%.2f}",
                     bars.top / d, imeVisible ? 0f : bars.bottom / d, bars.left / d, bars.right / d);
 
+            final boolean keyboardOpen = imeVisible;
             web.post(() -> {
-                web.evaluateJavascript("document.documentElement.classList.toggle('shb-ime-open', " + imeVisible + ");window.dispatchEvent(new Event('shbace-insets'))", null);
+                web.evaluateJavascript("window.dispatchEvent(new CustomEvent('shbace-ime',{detail:{open:" + keyboardOpen + "}}))", null);
+                web.evaluateJavascript("document.documentElement.classList.toggle('shb-ime-open', " + keyboardOpen + ");window.dispatchEvent(new Event('shbace-insets'))", null);
                 if (debuggable) logLayout(web, decor);
             });
             return ViewCompat.onApplyWindowInsets(v, insets); // not consumed
