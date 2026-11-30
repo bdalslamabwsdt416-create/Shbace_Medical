@@ -2055,6 +2055,8 @@ button.ped-collection-card:active{transform:scale(.99);border-color:rgba(88,214,
 .phone.light .ped-collection-card{background:linear-gradient(145deg,#f7fbff,#edf5fb);border-color:#c9ddeb;color:#193b54}
 .phone.light .ped-collection-copy>b{color:#1d3e59}
 .phone.light .ped-collection-copy small{color:#58738a}
+.phone.light .ped-collection-count{border-color:#bfd2e3!important;background:#e4eff8!important;color:#1f5f91!important}
+.phone.light .ped-collection-previous .ped-collection-count{border-color:#b8d9d2!important;background:#e5f3ef!important;color:#21685e!important}
 .phone.light .ped-collection-footnote{background:#f3f8fc;color:#5a7489;border-color:#d3e2ec}
 
 

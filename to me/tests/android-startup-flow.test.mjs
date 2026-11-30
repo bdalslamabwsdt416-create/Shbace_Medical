@@ -147,3 +147,15 @@ test("light drawer title and brand accent keep readable contrast without changin
   assert.match(lateCss, /\.phone\.light \.drawer \.drawer-brand b span\{color:#176286!important\}/);
   assert.doesNotMatch(lateCss, /\.phone:not\(\.light\) \.drawer \.drawer-brand/);
 });
+
+const studyHub = readFileSync(
+  new URL("../js/37-study-hub-linkage.js", import.meta.url),
+  "utf8"
+);
+
+test("light study hub strip and collection question counts use readable light surfaces", () => {
+  assert.match(studyHub, /\.phone\.light \.hub37-strip\{background:#edf3f9;border-color:#cbd7e4;color:#3e5269\}/);
+  assert.match(studyHub, /\.phone\.light \.hub37-strip button\{color:#1f5fa8\}/);
+  assert.match(lateCss, /\.phone\.light \.ped-collection-count\{border-color:#bfd2e3!important;background:#e4eff8!important;color:#1f5f91!important\}/);
+  assert.match(lateCss, /\.phone\.light \.ped-collection-previous \.ped-collection-count\{border-color:#b8d9d2!important;background:#e5f3ef!important;color:#21685e!important\}/);
+});
