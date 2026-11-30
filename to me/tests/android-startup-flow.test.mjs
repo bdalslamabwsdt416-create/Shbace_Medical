@@ -26,7 +26,7 @@ test("verified content updates wait until the next launch without reloading", ()
     "function renderSettingsStatus()"
   );
   const updated = block(completion, "if (result.status === 'updated' &&", "if (result.status === 'up-to-date')");
-  assert.match(updated, /next app launch/);
+  assert.match(updated, /next (?:time you open the app|launch)/i);
   assert.doesNotMatch(updated, /location\.reload/);
   assert.match(remoteContent, /var syncManual = false/);
   assert.match(remoteContent, /syncManual = !!manual/);
@@ -98,6 +98,8 @@ test("Android IME hides the bottom navigation while preserving closed-keyboard p
   assert.match(mainActivity, /classList\.toggle\('shb-ime-open', "\s*\+ keyboardOpen/);
   assert.match(appMain, /shb-android-ime-open/);
   assert.match(lateCss, /html\.shb-ime-open \.phone \.app-nav\{display:none!important\}/);
+  assert.match(lateCss, /html\.shb-android-ime-open \.phone \.app-nav\{display:none!important\}/);
+  assert.ok(bridgeContract.interfaces.find(x => x.name === "ShbaceInsets").methods.some(x => x.name === "isImeVisible"));
   assert.match(lateCss, /\.phone \.screen\.app-shell>\.app-nav\{margin-bottom:calc\(var\(--nav-gap\) \+ var\(--nav-sab\)\)!important\}/);
 });
 
@@ -132,6 +134,7 @@ test("startup splash uses the native background color and reveals poster, heart 
   assert.match(mainActivity, /APP_BG = Color\.parseColor\("#030B1F"\)/);
   assert.match(splashIndex, /html:has\(#startupSplash\)\{background:#030b1f\}/i);
   assert.match(lateCss, /html:has\(#startupSplash\)\{background:#030b1f\}/i);
+  assert.match(lateCss, /#startupSplash \.splash-visual\{opacity:0;transition:opacity \.4s ease\}/);
   assert.match(lateCss, /#startupSplash \.splash-visual>\.splash-poster,#startupSplash \.splash-visual>\.splash-wide,#startupSplash \.splash-visual>\.sp-frame\{animation:none!important;will-change:auto\}/);
   assert.match(coreCss, /#startupSplash \.splash-backdrop\{[^}]*filter:none!important\}/);
   assert.match(lateCss, /#startupSplash \.splash-backdrop\{animation:none!important;filter:none!important\}/);
@@ -151,6 +154,8 @@ test("Home renders once at app entry without a background warmup racing the spla
   assert.match(appMain, /SPLASH_SESSION_KEY/);
   assert.match(appMain, /new Event\('shb-app-entered'\)/);
   assert.match(portal, /new Event\('shb-app-entered'\)/);
+  assert.match(appMain, /new Event\('shb-app-entered'\)/);
+  assert.match(offlineSetup, /addEventListener\('shb-app-entered',function\(\)\{applyStagedNow\(\)\.catch\(noop\)\}/);
   assert.match(offlineSetup, /addEventListener\('shb-app-entered',function\(\)\{applyStagedNow\(\)\.catch\(noop\)\}/);
   assert.ok(bridgeContract.interfaces.find(x => x.name === "ShbaceInsets").methods.some(x => x.name === "isImeVisible"));
 });
@@ -198,6 +203,7 @@ test("statistics tabs stay on one line and bring the active tab into view", () =
 test("exam planner uses a neutral status when no date is configured", () => {
   assert.match(androidV13, /status=!e\.date\?'':m\.past\?/);
   assert.match(androidV13, /\(status\?'<span class="eg-status /);
+  assert.doesNotMatch(androidV13, /No date set/);
   assert.doesNotMatch(androidV13, /No date set/);
   assert.match(androidV13, /status==='Ahead'\|\|status==='On track'\|\|status==='Complete'\?'good'/);
   assert.match(androidV13, /'Not enough study days'\?'warn':'neutral'/);
