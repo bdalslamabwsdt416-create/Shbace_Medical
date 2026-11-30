@@ -57,7 +57,7 @@
    }
    /* the swap runs two painted frames AFTER the light reached its peak, so the heavy build never freezes a half-drawn bloom */
    t1=setTimeout(()=>{requestAnimationFrame(()=>requestAnimationFrame(emerge));setTimeout(emerge,120)},T.out+T.hold);
-  }catch(e){console.error(e);cleanup();try{cfg.swap&&!swapped&&cfg.swap()}catch(_){}return true}
+  }catch(e){console.error(e);try{if(cfg.swap&&!swapped){swapped=true;cfg.swap()}}catch(_){}cleanup();return true}
   setTimeout(()=>{if(!swapped){swapped=true;try{cfg.swap&&cfg.swap()}catch(e){}}cleanup()},T.out+T.hold+T.in+1500); /* safety */
   return true;
  }
