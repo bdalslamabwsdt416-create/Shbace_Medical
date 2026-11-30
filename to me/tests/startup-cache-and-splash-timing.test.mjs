@@ -141,16 +141,20 @@ test("The build manifest covers the complete copied package and validates the bo
   assert.equal(pwa.version, "1.3.10-to-me.52");
 });
 
-test("Splash portal transition remains short and app rendering waits for all scripts", () => {
-  const match = portal.match(/shbPortalSplash[\s\S]*?T:\{out:(\d+),hold:(\d+),in:(\d+)\}/);
-  assert.ok(match, "Splash portal timing exists");
-  const total = Number(match[1]) + Number(match[2]) + Number(match[3]);
-  assert.ok(total <= 900, "portal phase budget should be under 0.9 seconds");
-  assert.ok(!portal.includes("T:{out:1150,hold:160,in:1550}"));
+test("Splash portal matches the onboarding transition and builds its destination before zoom-out", () => {
+  const splashPortal = portal.slice(portal.indexOf("window.shbPortalSplash=function"));
+  assert.notEqual(splashPortal.indexOf("window.shbPortalSplash=function"), -1);
+  assert.ok(!splashPortal.includes("T:"), "Splash must use the shared portal timing");
+  assert.ok(!splashPortal.includes("ease:"), "Splash must use the shared portal easing");
+  assert.ok(portal.includes("cfg.T||{out:520,hold:60,in:760}"));
+  assert.ok(portal.includes("scale(.935)"), "destination zoom-out phase remains visible");
+  assert.ok(portal.includes("scale(1.07)"), "outgoing page keeps its zoom-in phase");
 
   const complete = block(app, "function completeSplashOnce(overlay,instant){", "function syncSplashOnForeground()");
   assert.ok(complete.includes("window.__shbBooted!==true"));
   assert.ok(app.includes("if(window.__shbBooted!==true){"));
+  assert.ok(complete.indexOf("routeAfterSplash()") < complete.indexOf("window.shbPortalSplash"),
+    "Home is rendered underneath the splash before the shared transition starts");
 });
 
 
