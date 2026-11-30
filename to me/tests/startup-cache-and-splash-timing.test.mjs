@@ -10,6 +10,7 @@ const portal = read("../js/25-shb-portal-js.js");
 const app = read("../js/04-app-main.js");
 const index = read("../index.html");
 const lateCss = read("../css/bundle-late.css");
+const coreCss = read("../css/bundle-core.css");
 const build = read("../scripts/build-pwa.mjs");
 const pkg = JSON.parse(read("../package.json"));
 const pwa = JSON.parse(read("../pwa-version.json"));
@@ -141,16 +142,35 @@ test("The build manifest covers the complete copied package and validates the bo
   assert.equal(pwa.version, "1.3.10-to-me.52");
 });
 
-test("Splash portal transition remains short and app rendering waits for all scripts", () => {
-  const match = portal.match(/shbPortalSplash[\s\S]*?T:\{out:(\d+),hold:(\d+),in:(\d+)\}/);
-  assert.ok(match, "Splash portal timing exists");
-  const total = Number(match[1]) + Number(match[2]) + Number(match[3]);
-  assert.ok(total <= 900, "portal phase budget should be under 0.9 seconds");
-  assert.ok(!portal.includes("T:{out:1150,hold:160,in:1550}"));
+test("Splash holds for seven seconds separately, then uses the same portal as Onboarding to Home", () => {
+  const defaults = portal.match(/const rm=reduce\(\),T=rm\?\{out:(\d+),hold:(\d+),in:(\d+)\}:\(cfg\.T\|\|\{out:(\d+),hold:(\d+),in:(\d+)\}\),EZ=cfg\.ease\|\|EASE;/);
+  assert.ok(defaults, "shared portal timing defaults exist");
+  const timing = defaults.slice(4).map(Number);
+  assert.deepEqual(timing, [520, 60, 760]);
+  assert.equal(timing.reduce((sum, value) => sum + value, 0), 1340);
 
+  const splashPortal = block(portal, "window.shbPortalSplash=function(overlay,finish){", "\n };");
+  assert.ok(splashPortal.includes("return portal({out:overlay,holdDest:true,marksBusy:false,appEntry:"));
+  assert.ok(!splashPortal.includes("T:"), "Splash must inherit the shared portal timing");
+  assert.ok(!splashPortal.includes("ease:"), "Splash must inherit the shared portal easing");
+
+  assert.match(app, /const SPLASH_DURATION_MS=7000/);
+  assert.match(app, /SPLASH_FADE_MS=.*\?420:1340/);
+  assert.ok(app.includes("SPLASH_SESSION_KEY"));
+  assert.ok(app.includes("skipSplashAfterReload"));
   const complete = block(app, "function completeSplashOnce(overlay,instant){", "function syncSplashOnForeground()");
   assert.ok(complete.includes("window.__shbBooted!==true"));
+  assert.ok(complete.includes("The 7 s hold has already ended"));
   assert.ok(app.includes("if(window.__shbBooted!==true){"));
+
+  const startupCss = block(coreCss, "#startupSplash .splash-backdrop{", "/* wide screens");
+  assert.ok(startupCss.includes("filter:none"));
+  assert.ok(!startupCss.includes("filter:blur("), "startup backdrop must not be blurred");
+  assert.ok(updater.includes("window.addEventListener('shb-app-entered'"));
+  const boot = block(updater, "async function boot()", "function kick()");
+  assert.ok(boot.includes("releaseBootGate();"));
+  assert.ok(boot.includes("applyStagedNow().catch(noop)"));
+  assert.ok(!boot.includes("await applyStagedNow()"), "staged update must wait until the app-entry event");
 });
 
 
