@@ -89,6 +89,15 @@ jobs:
             test -s "$built"
             cmp -s "$file" "$built"
           done
+          ECG_TEMPLATE="to me/js/ecg/template.html"
+          test -s "to me/www/js/ecg/template.html"
+          cmp -s "$ECG_TEMPLATE" "to me/www/js/ecg/template.html"
+          grep -Fq "LVH / RVH voltage patterns" "$ECG_TEMPLATE"
+          grep -Fq "Pattern prominence" "$ECG_TEMPLATE"
+          grep -Fq "morphology:'lvh'" "to me/js/ecg/ecg-changes-lab.js"
+          grep -Fq "morphology:'rvh'" "to me/js/ecg/ecg-changes-lab.js"
+          grep -Fq "'Mild','Moderate','Pronounced'" "to me/js/ecg/ecg-changes-lab.js"
+          grep -Fq "height:230px!important" "to me/js/ecg/shbace-ecg-ui.js"
 
       - name: Run Android unit tests
         working-directory: android
@@ -117,7 +126,17 @@ jobs:
             unzip -p "$APK" "assets/public/$relative" > "$RUNNER_TEMP/ecg-runtime.css"
             cmp -s "$file" "$RUNNER_TEMP/ecg-runtime.css"
           done
-          echo "Experimental APK verified."
+          unzip -p "$APK" assets/public/js/ecg/template.html > "$RUNNER_TEMP/ecg-template.html"
+          cmp -s "to me/js/ecg/template.html" "$RUNNER_TEMP/ecg-template.html"
+          grep -Fq "LVH / RVH voltage patterns" "$RUNNER_TEMP/ecg-template.html"
+          grep -Fq "Pattern prominence" "$RUNNER_TEMP/ecg-template.html"
+          unzip -p "$APK" assets/public/js/ecg/ecg-changes-lab.js > "$RUNNER_TEMP/ecg-changes.js"
+          grep -Fq "morphology:'lvh'" "$RUNNER_TEMP/ecg-changes.js"
+          grep -Fq "morphology:'rvh'" "$RUNNER_TEMP/ecg-changes.js"
+          grep -Fq "'Mild','Moderate','Pronounced'" "$RUNNER_TEMP/ecg-changes.js"
+          unzip -p "$APK" assets/public/js/ecg/shbace-ecg-ui.js > "$RUNNER_TEMP/ecg-ui.js"
+          grep -Fq "height:230px!important" "$RUNNER_TEMP/ecg-ui.js"
+          echo "Experimental APK verified: ECG template, LVH/RVH, severity slider and paper sizing match source."
 
       - name: Upload experimental Debug APK
         uses: actions/upload-artifact@v4
