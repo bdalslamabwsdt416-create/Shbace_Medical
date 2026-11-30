@@ -184,7 +184,7 @@ export function initECGFoundationLab(options={}) {
     loadingEl.hidden=false;
     $('#ecg-thorax-status').textContent='Downloading the shared 3D thorax model…';
     try {
-      const {ThoraxScene}=await import('./scene.js?v=shb-lead-lab-performance-4');
+      const {ThoraxScene}=await import('./scene.js?v=shb-lead-lab-performance-5');
       thorax=new ThoraxScene($('#ecg-thorax-view'),$('#ecg-thorax-points'),{
         onPoint:id=>renderElectrode(id),
         onView:view=>{$('#ecg-thorax-view-label').textContent=view==='back'?'BACK VIEW':'FRONT VIEW';},
@@ -206,7 +206,7 @@ export function initECGFoundationLab(options={}) {
           $('#ecg-thorax-status').textContent='3D anatomy could not be loaded. The lead map and ECG exercises remain available.';
           $('#ecg-thorax-error').textContent=error?.message||'Anatomy unavailable';
         }
-      },{points:ELECTRODES.map(p=>({...p})),selected:'__no_selected_stethoscope_point__',distance:7.5,centerY:.05});
+      },{points:ELECTRODES.map(p=>({...p})),selected:'__no_selected_stethoscope_point__',distance:7.5,centerY:.05,labelsOnModel:true});
       thorax.setSystem('heart');
       thorax.load();
     } catch(error) {

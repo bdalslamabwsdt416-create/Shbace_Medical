@@ -440,10 +440,10 @@
       original.appendChild(document.importNode(main, true));
       host.appendChild(original);
       window.__shbEcgActive = true;
-      await loadScriptModule('js/ecg/shbace-ecg-ui.js?v=shbace-design-system-11');
-      await loadScriptModule('js/ecg/ecg.js?v=shbace-design-study-4');
+      await loadScriptModule('js/ecg/shbace-ecg-ui.js?v=shbace-design-system-12');
+      await loadScriptModule('js/ecg/ecg.js?v=shbace-design-study-5');
       await loadScriptModule('js/ecg/cardiac-electrophysiology.js');
-      await loadScriptModule('js/ecg/ecg-measurement.js?v=shb-paper-pointer-4');
+      await loadScriptModule('js/ecg/ecg-measurement.js?v=shb-paper-pointer-5');
       await loadScriptModule('js/ecg/ecg-clinical-skills.js');
       await loadScriptModule('js/ecg/ecg-pediatric-interpreter.js?v=pediatric-layout-1');
       await loadScriptModule('js/ecg/ecg-pediatric-paper-guide.js?v=visual-grid-theme-7');

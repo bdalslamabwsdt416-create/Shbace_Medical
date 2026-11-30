@@ -1484,7 +1484,7 @@ if (root) {
   }
   function setPaperZoom(requestedZoom,clientX=null,clientY=null){
     const previousZoom=paperZoom;
-    const nextZoom=Math.min(4,Math.max(1,requestedZoom));
+    const nextZoom=Math.min(4,Math.max(measurementPaper.classList.contains('measurement-paper-immersive')?.5:1,requestedZoom));
     if(Math.abs(nextZoom-previousZoom)<0.002)return;
     let anchorX=null,anchorY=null;
     if(clientX!==null&&clientY!==null){
@@ -1497,7 +1497,7 @@ if (root) {
     const basePaperWidth=(Number.isFinite(renderedWidth)?renderedWidth:paperZoomStage.getBoundingClientRect().width)/previousZoom;
     const basePaperHeight=(Number.isFinite(renderedHeight)?renderedHeight:svg.getBoundingClientRect().height)/previousZoom;
     paperZoom=nextZoom;
-    if(paperZoom>1.005){
+    if(Math.abs(paperZoom-1)>.005){
       paperZoomStage.style.width=String(Number((basePaperWidth*paperZoom).toFixed(2)))+'px';
       if(measurementPaper.classList.contains('measurement-paper-immersive')){
         svg.style.setProperty('--ecg-paper-w',String(Number((basePaperWidth*paperZoom).toFixed(2)))+'px');
@@ -1508,7 +1508,7 @@ if (root) {
       svg.style.removeProperty('--ecg-paper-w');
       svg.style.removeProperty('--ecg-paper-h');
     }
-    paperResetButton.hidden=paperZoom<=1.005;
+    paperResetButton.hidden=Math.abs(paperZoom-1)<=.005;
     paperViewport.classList.toggle('measurement-strip-zoomed',paperZoom>1.005);
     if(anchorX!==null&&anchorY!==null){
       const point=paperPoint(clientX,clientY);
@@ -1516,6 +1516,7 @@ if (root) {
       paperViewport.scrollTop=Math.max(0,anchorY*paperZoom-point.y);
     }
   }
+  function canPanPaper(){return paperZoom>1.005||paperViewport.scrollWidth>paperViewport.clientWidth+1||paperViewport.scrollHeight>paperViewport.clientHeight+1;}
   function touchDistance(points){
     const dx=points[0].x-points[1].x;
     const dy=points[0].y-points[1].y;
@@ -1551,7 +1552,7 @@ if (root) {
     if(activeTouchPointers.size===1){
       pinchStartDistance=0;
       pinchStartZoom=paperZoom;
-      if(paperZoom>1.005){
+      if(canPanPaper()){
         beginTouchPan({x:event.clientX,y:event.clientY},event.pointerId);
         preventGestureDefault(event);
       }
@@ -1579,7 +1580,7 @@ if (root) {
       preventGestureDefault(event);
       return true;
     }
-    if(activeTouchPointers.size===1&&touchPanStart&&paperZoom>1.005){
+    if(activeTouchPointers.size===1&&touchPanStart){
       const dx=event.clientX-touchPanStart.x,dy=event.clientY-touchPanStart.y;
       if(measurementPaper.classList.contains('measurement-paper-rotated-landscape')){
         paperViewport.scrollLeft=touchPanStart.left-dy;
@@ -1605,7 +1606,7 @@ if (root) {
       pinchStartDistance=0;
       const [pointerId,point]=remaining[0];
       touchPanStart=null;
-      if(paperZoom>1.005)beginTouchPan(point,pointerId);
+      if(canPanPaper())beginTouchPan(point,pointerId);
       else paperViewport.classList.remove('measurement-paper-panning');
     }else if(remaining.length===0){
       pinchStartDistance=0;

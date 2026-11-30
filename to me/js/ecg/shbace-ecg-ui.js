@@ -865,6 +865,72 @@ const NOFRAME = `
   #shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main :is(p,li){max-width:72ch}
   #shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main :is(table,svg,figure) :is(p,li){max-width:none}
 }
+
+/* ===== Pass 3: feedback round 1 ===== */
+/* Page surface: no dark slab; the app background shows through (removes the hard edge) */
+#shbEcgOriginalRoot#shbEcgOriginalRoot{background:transparent!important}
+/* One side inset only: a nested section padding made some pages narrower than others */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main>section>section{padding-left:0!important;padding-right:0!important}
+/* Step numbers sit inside the text column, not in the page gutter */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main ol{padding-inline-start:30px!important;margin-inline-start:0!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main ol>li::marker{color:var(--shb-accent,#3186d5);font-weight:700}
+
+/* Lesson list: compact rows, hairline between, "Open lesson" reads as an action */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main :is(.cell-ap-module,.ecg-advanced-module){padding:0!important;margin:0!important;border-top:0!important;border-bottom:1px solid var(--shb-line,rgba(129,165,200,.22))!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main :is(.cell-ap-module,.ecg-advanced-module)>summary{display:flex!important;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:14px 0!important;cursor:pointer}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .cell-ap-module>summary>*:last-child:not(:first-child){flex:none;padding:4px 11px;border:1px solid var(--shb-line,rgba(129,165,200,.22));border-radius:999px;color:var(--shb-accent-text,#8fd3ff)!important;font-size:12px!important;font-weight:650;white-space:nowrap}
+
+/* Question labels inside lessons: clear sentence-case headings with a hairline above */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main :is(.cell-ap-phase-detail,.ecg-change-explanation,.cell-ap-reading) :is(h4,h5,dt){
+  font-size:17px!important;font-weight:650!important;letter-spacing:normal!important;line-height:1.35!important;
+  text-transform:lowercase!important;color:var(--shb-text-strong,#f4f8fc)!important;
+  margin:20px 0 6px!important;padding:16px 0 0!important;border-top:1px solid var(--shb-line,rgba(129,165,200,.22))!important;
+}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main :is(.cell-ap-phase-detail,.ecg-change-explanation,.cell-ap-reading) :is(h4,h5,dt)::first-letter{text-transform:uppercase}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main :is(.cell-ap-phase-detail,.ecg-change-explanation,.cell-ap-reading) :is(h4,h5,dt):first-child{margin-top:0!important;padding-top:0!important;border-top:0!important}
+
+/* ECG Changes part picker: these are buttons, restore their look (noframe stripped them) */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .ecg-change-part-list :is(button,.ecg-change-part){
+  display:grid!important;gap:3px;text-align:left;flex:1 1 calc(50% - 8px)!important;width:auto!important;min-width:0!important;
+  padding:12px 14px!important;margin:0!important;border:1px solid var(--shb-line,rgba(129,165,200,.28))!important;border-radius:14px!important;
+  background:var(--shb-surface,#12233a)!important;color:var(--shb-text,#e6f0fa)!important;box-shadow:none!important;
+}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .ecg-change-part-list :is(button,.ecg-change-part)[aria-pressed=true],
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .ecg-change-part-list :is(button,.ecg-change-part).active{background:var(--shb-accent-fill,#1668b8)!important;border-color:var(--shb-accent-fill,#1668b8)!important;color:#fff!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .ecg-change-part-list :is(button,.ecg-change-part) *{color:inherit!important}
+/* Same stripping risk for the 8 stage rows if they are buttons */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main button:is(.phase-row,.cell-ap-action){padding:11px 14px!important;border:1px solid var(--shb-line,rgba(129,165,200,.28))!important;border-radius:12px!important;background:var(--shb-surface,#12233a)!important;margin:0 0 8px!important}
+
+/* ECG paper card (not expanded): readable header, note on paper, sideways scroll instead of clipping */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .measurement-strip-card:not(.measurement-paper-immersive) .measurement-card-head{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .measurement-strip-card:not(.measurement-paper-immersive) .measurement-card-head :is(span,strong){color:#27333a!important;background:transparent!important;flex:1 1 150px;min-width:0}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .measurement-strip-card:not(.measurement-paper-immersive) .measurement-strip-scroll{overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .measurement-strip-card:not(.measurement-paper-immersive) :is(.measurement-strip-note,.measurement-strip-note *){background:transparent!important;color:#465b70!important;padding-left:12px!important;padding-right:12px!important}
+/* Expanded paper: panning and pinch are handled in JS (ecg-measurement.js), so the browser must not claim the gesture */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .measurement-paper-immersive .measurement-strip-scroll{touch-action:none!important}
+
+/* Measurement entry: compact rows, one hairline each, a line telling what to do */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main :is(.measurement-calculation-panel,.measurement-calculation-fields){height:auto!important;min-height:0!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .measurement-calculation-fields{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:min-content!important;align-content:start!important;gap:0!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .measurement-calculation-fields::before{content:"Enter the small squares you counted. The duration is calculated for you below.";grid-column:1/-1;padding:0 0 12px;color:var(--shb-muted,#b8ccdf);font-size:14px;line-height:1.5}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .measurement-entry-row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(120px,40%)!important;align-items:center!important;align-content:center!important;gap:10px!important;height:auto!important;min-height:0!important;padding:12px 0!important;margin:0!important;border:0!important;border-bottom:1px solid var(--shb-line,rgba(129,165,200,.22))!important;border-radius:0!important;background:none!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .measurement-entry-row>:empty{display:none!important}
+/* Calculated result: label + formula on the left, big value on the right */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .measurement-derived-output.has-derived-value{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;padding:14px 0!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .measurement-derived-output.has-derived-value>:nth-child(1){grid-column:1;grid-row:1;font-size:14px;color:var(--shb-muted,#b8ccdf)}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .measurement-derived-output.has-derived-value>:nth-child(2){grid-column:2;grid-row:1/3;font-size:26px;font-weight:700;text-align:right;white-space:nowrap;color:var(--shb-text-strong,#f4f8fc)}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .measurement-derived-output.has-derived-value>:nth-child(3){grid-column:1;grid-row:2;font-size:14px;color:var(--shb-muted,#b8ccdf)}
+/* No stacked or empty hairlines */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main :is(.measurement-result,.measurement-derived-output,.measurement-measurement-summary):empty{display:none!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .measurement-derived-output:has(+ .measurement-result){border-bottom:0!important}
+
+/* Thorax labels now sit on the model (scene.js labelsOnModel): compact pills, no inner dot */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker{display:inline-flex!important;align-items:center;justify-content:center;padding:3px 2px!important;text-align:center}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker::before{display:none!important}
+
+/* Expanded paper: dark surround (light header text was invisible on the white card); only the paper itself stays light */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .measurement-strip-card.measurement-paper-immersive{background:var(--shb-page,#0a1626)!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .measurement-paper-immersive :is(.measurement-strip-note,.measurement-strip-note *){background:transparent!important;color:var(--shb-muted,#c3d8ec)!important}
 `;
 
 export function applyShbaceEcgUi() {
