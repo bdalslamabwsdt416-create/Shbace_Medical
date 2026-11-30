@@ -656,8 +656,8 @@
 .shb-ecg-root .measurement-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 17px;border-bottom:1px solid #e5ded4}
 .shb-ecg-root .measurement-card-head strong{color:#473e37;font-size:12px}
 .shb-ecg-root .measurement-card-head span{color:#8c7c6a;font:9px var(--mono);letter-spacing:.6px;text-align:right}
-.shb-ecg-root .measurement-strip-scroll{max-width:100%;max-height:min(70vh,640px);overflow:auto;padding:12px 10px 8px;background:#fffaf8;touch-action:pan-x pan-y;overscroll-behavior:contain}
-.shb-ecg-root #measurement-svg{display:block;max-width:none;height:auto;user-select:none;touch-action:pan-x pan-y}
+.shb-ecg-root .measurement-strip-scroll{max-width:100%;max-height:min(70vh,640px);overflow:auto;padding:12px 10px 8px;background:#fffaf8;touch-action:pan-y;overscroll-behavior:contain}
+.shb-ecg-root #measurement-svg{display:block;max-width:none;height:auto;user-select:none;touch-action:pan-y}
 .shb-ecg-root .measurement-wave{fill:none;stroke:#343c38;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .shb-ecg-root .measurement-baseline{stroke:#957d73;stroke-width:1;stroke-dasharray:4 5;opacity:.75}
 .shb-ecg-root .measurement-column-separator{stroke:#c6b7aa;stroke-width:1;stroke-dasharray:3 3}
@@ -849,7 +849,7 @@
 .shb-ecg-root .measurement-paper-immersive .measurement-strip-scroll{
   flex:1 1 auto;min-height:0;max-height:none!important;width:100%;
   display:flex;align-items:center;justify-content:center;
-  overflow:auto;padding:8px;background:#fffaf8;touch-action:pan-x pan-y
+  overflow:auto;padding:8px;background:#fffaf8;touch-action:pan-y
 }
 .shb-ecg-root .measurement-paper-immersive #measurement-svg{
   display:block;width:100%!important;min-width:0!important;max-width:none!important;
@@ -875,7 +875,7 @@
 .shb-ecg-root .measurement-paper-rotated-landscape .measurement-strip-scroll{
   flex:1 1 auto;min-height:0;max-height:none!important;width:100%;
   display:flex;align-items:center;justify-content:center;overflow:auto;
-  padding:4px;background:#fffaf8;touch-action:pan-x pan-y
+  padding:4px;background:#fffaf8;touch-action:pan-y
 }
 .shb-ecg-root .measurement-paper-rotated-landscape #measurement-svg{
   display:block;width:100%!important;min-width:0!important;max-width:none!important;
@@ -890,7 +890,7 @@
 .shb-ecg-root .measurement-paper-reset:hover{background:#e9ddd2}
 .shb-ecg-root .measurement-paper-reset:focus-visible{outline:2px solid #9a6b50;outline-offset:3px}
 .shb-ecg-root .measurement-paper-reset[hidden]{display:none!important}
-.shb-ecg-root .measurement-strip-scroll{touch-action:pan-x pan-y}
+.shb-ecg-root .measurement-strip-scroll{touch-action:pan-y}
 .shb-ecg-root .measurement-paper-zoom-stage{display:block;width:auto;max-width:none;flex:0 0 auto}
 .shb-ecg-root .measurement-paper-immersive .measurement-paper-zoom-stage,.shb-ecg-root .measurement-paper-rotated-landscape .measurement-paper-zoom-stage{width:100%}
 .shb-ecg-root .measurement-strip-scroll.measurement-strip-zoomed{justify-content:flex-start!important;align-items:flex-start!important;overscroll-behavior:contain}
@@ -904,8 +904,8 @@
 }
 
 .shb-ecg-root /* Bidirectional ECG paper navigation: pinch to zoom; one finger/mouse drag to pan only while zoomed. */
-.measurement-strip-scroll{max-height:min(70vh,640px);touch-action:pan-x pan-y;overscroll-behavior:contain}
-.shb-ecg-root #measurement-svg{touch-action:pan-x pan-y}
+.measurement-strip-scroll{max-height:min(70vh,640px);touch-action:pan-y;overscroll-behavior:contain}
+.shb-ecg-root #measurement-svg{touch-action:pan-y}
 .shb-ecg-root .measurement-strip-scroll.measurement-strip-zoomed{touch-action:none!important;cursor:grab}
 .shb-ecg-root .measurement-strip-scroll.measurement-strip-zoomed.measurement-paper-panning{cursor:grabbing;user-select:none}
 .shb-ecg-root .measurement-paper-immersive .measurement-strip-scroll,.shb-ecg-root .measurement-paper-rotated-landscape .measurement-strip-scroll{max-height:none!important}
