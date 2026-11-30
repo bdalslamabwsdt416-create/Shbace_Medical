@@ -66,3 +66,16 @@ test("local dark/light preference remains owned by the existing settings store",
   assert.equal(remoteTheme.includes("classList.toggle('light'"), false,
     "remote appearance must not force the student's local theme mode");
 });
+
+
+test("theme changes apply in place without rebuilding the active screen", () => {
+  const setter = settings.match(/window\\.setSet=function\\(k,v\\)\\{([\\s\\S]*?)\\};/);
+  assert.ok(setter, "setSet handler exists");
+  assert.ok(setter[1].includes("if(k==='theme'){syncThemeControls();return}"),
+    "theme changes return before page renderers are called");
+  assert.ok(setter[1].includes("renderAppDemo()"), "non-theme settings keep their existing renderer");
+  assert.ok(settings.includes("function syncThemeControls()"));
+  assert.ok(settings.includes("button.classList.toggle('on',selected)"));
+  assert.ok(settings.includes("button.setAttribute('aria-pressed',String(selected))"));
+  assert.ok(settings.includes("ph.classList.toggle('light',SET.theme==='light')"));
+});

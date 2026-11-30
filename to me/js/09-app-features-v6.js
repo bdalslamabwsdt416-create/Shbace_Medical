@@ -1896,8 +1896,18 @@ const FZ={small:.92,medium:1,large:1.1};
 Object.keys(ENUM).forEach(k=>{if(!ENUM[k].includes(SET[k]))SET[k]={theme:'dark',font:'medium',doctor:'on',obFirst:'off',obLast:'off'}[k]});
 window.__SET=SET;   /* v47: lets the global onboarding router read the real, persisted switches */
 function persistSettings(){LS.set(SKEY,SET);try{localStorage.setItem('shbace_theme',SET.theme)}catch(e){}}
-function applySettings(){const ph=$('.phone');if(ph){ph.classList.toggle('light',SET.theme==='light');ph.classList.toggle('nodoc',SET.doctor==='off')}document.body.classList.toggle('nodoc',SET.doctor==='off');document.documentElement.style.setProperty('--fz',FZ[SET.font]||1)}
-window.setSet=function(k,v){if(!ENUM[k]||!ENUM[k].includes(v))return;SET[k]=v;persistSettings();applySettings();if(mode==='app')renderAppDemo();else if(mode==='preview')renderSlide()};
+function applySettings(){const ph=$('.phone');if(ph){ph.classList.toggle('light',SET.theme==='light');ph.classList.toggle('nodoc',SET.doctor==='off');ph.dataset.theme=SET.theme}document.body.classList.toggle('nodoc',SET.doctor==='off');document.documentElement.style.setProperty('--fz',FZ[SET.font]||1)}
+function syncThemeControls(){
+ document.querySelectorAll('.seg button').forEach(button=>{
+  const action=button.getAttribute('onclick')||'';
+  const option=action.includes("setSet('theme','dark')")?'dark':action.includes("setSet('theme','light')")?'light':null;
+  if(!option)return;
+  const selected=option===SET.theme;
+  button.classList.toggle('on',selected);
+  button.setAttribute('aria-pressed',String(selected));
+ });
+}
+window.setSet=function(k,v){if(!ENUM[k]||!ENUM[k].includes(v))return;SET[k]=v;persistSettings();applySettings();if(k==='theme'){syncThemeControls();return}if(mode==='app')renderAppDemo();else if(mode==='preview')renderSlide()};
 toggleTheme=function(){setSet('theme',SET.theme==='light'?'dark':'light')};
 const __ht=hdrTap;hdrTap=function(n){if(n==='Settings'){appPage='settings';renderAppDemo();return}__ht(n)};
 DR2.forEach(g=>g[1].forEach(it=>{if(it[0]==='Settings')it[1]='settings'}));

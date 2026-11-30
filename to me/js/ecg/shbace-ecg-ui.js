@@ -85,7 +85,8 @@ ${ROOT} .measurement-strip-card.measurement-paper-immersive{margin:0!important;b
 ${ROOT} .measurement-paper-immersive .measurement-card-head :is(span,strong){color:#e6f0fa!important;background:transparent!important}
 ${ROOT} .measurement-paper-immersive :is(.measurement-strip-note,.measurement-strip-note *){color:#405366!important;background:transparent!important}
 ${ROOT} .measurement-strip-card.measurement-paper-immersive.measurement-paper-rotated-landscape{inset:0 auto auto 100vw!important;width:100dvh!important;height:100vw!important;transform-origin:left top!important;transform:rotate(90deg)!important}
-${ROOT} .measurement-paper-immersive .measurement-strip-scroll{flex:1 1 0!important;min-height:0!important;overflow:auto!important;background:#fffaf8!important;display:block!important;touch-action:pan-x pan-y pinch-zoom!important}
+${ROOT} .measurement-paper-immersive .measurement-strip-scroll{flex:1 1 0!important;min-height:0!important;overflow:auto!important;background:#fffaf8!important;display:block!important;touch-action:pan-x pan-y!important}
+${ROOT} .measurement-paper-immersive .measurement-strip-scroll.measurement-paper-pointer-gesture,${ROOT} .measurement-paper-immersive .measurement-strip-scroll.measurement-strip-zoomed{touch-action:none!important}
 ${ROOT} .measurement-paper-immersive .measurement-paper-zoom-stage{width:max-content!important;height:max-content!important;min-width:100%!important;margin:0!important;transform:none!important;left:0!important}
 ${ROOT} .measurement-paper-immersive #measurement-svg{width:var(--ecg-paper-w)!important;min-width:var(--ecg-paper-w)!important;height:var(--ecg-paper-h)!important;max-width:none!important;max-height:none!important;transform:none!important}
 ${ROOT} .measurement-paper-immersive .measurement-strip-note{flex:none;margin:4px 0 0!important;padding:2px!important}
