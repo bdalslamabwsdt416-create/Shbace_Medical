@@ -171,6 +171,11 @@
           "purpose": "Return the current inset data as JSON."
         },
         {
+          "name": "isImeVisible",
+          "capability": "window-insets-state",
+          "purpose": "Read whether the Android on-screen keyboard is currently visible."
+        },
+        {
           "name": "ready",
           "capability": "startup-handshake",
           "purpose": "Acknowledge the WebView readiness handshake."

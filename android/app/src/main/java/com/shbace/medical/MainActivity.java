@@ -52,14 +52,17 @@ public class MainActivity extends BridgeActivity {
 
     private volatile String insetsJson = "{\"top\":0,\"bottom\":0,\"left\":0,\"right\":0}";
     private volatile boolean webReady = false;
+    private volatile boolean imeOpen = false;
     private boolean imeWasVisible = false;
     private ShbaceNative nativeBridge;
 
     /** Exposed to JS as window.ShbaceInsets */
     private final class InsetsBridge {
         @JavascriptInterface public String get() { return insetsJson; }
-        /** Kept for compatibility (no-op for the splash now: it is no longer held until this is called). */
+        /** Acknowledge that the web splash's complete visual layer is ready to show. */
         @JavascriptInterface public void ready() { webReady = true; }
+        /** Read the current Android on-screen keyboard visibility. */
+        @JavascriptInterface public boolean isImeVisible() { return imeOpen; }
     }
 
     @Override
@@ -128,6 +131,7 @@ public class MainActivity extends BridgeActivity {
             // Some keyboards bring the navigation bar back: hide it again once the keyboard closes.
             if (imeWasVisible && !imeVisible) decor.post(this::hideSystemBars);
             imeWasVisible = imeVisible;
+            imeOpen = imeVisible;
 
             // Keyboard open: the WebView ends at the top of the keyboard, which already covers the
             // navigation bar, so the page must not add the bottom inset a second time.
@@ -138,8 +142,10 @@ public class MainActivity extends BridgeActivity {
             insetsJson = String.format(Locale.US,
                     "{\"top\":%.2f,\"bottom\":%.2f,\"left\":%.2f,\"right\":%.2f}",
                     bars.top / d, imeVisible ? 0f : bars.bottom / d, bars.left / d, bars.right / d);
+            final boolean keyboardOpen = imeVisible;
 
             web.post(() -> {
+                web.evaluateJavascript("window.dispatchEvent(new CustomEvent('shbace-ime',{detail:{open:" + keyboardOpen + "}}))", null);
                 web.evaluateJavascript("window.dispatchEvent(new Event('shbace-insets'))", null);
                 if (debuggable) logLayout(web, decor);
             });

@@ -435,6 +435,15 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopHeartbe
 function applyAppMode(){document.body.classList.add('app-mode');}
 applyAppMode();
 
+/* Android-only: native insets report keyboard visibility; browsers and other platforms are untouched. */
+(function(){
+ const bridge=window.ShbaceInsets;
+ if(!bridge||typeof bridge.isImeVisible!=='function')return;
+ const apply=function(open){document.documentElement.classList.toggle('shb-android-ime-open',!!open)};
+ window.addEventListener('shbace-ime',function(event){apply(!!(event&&event.detail&&event.detail.open))});
+ try{apply(bridge.isImeVisible())}catch(e){apply(false)}
+})();
+
 /* ===================== v8 SWIPE-ONLY ONBOARDING ===================== */
 (function(){
 const FN=()=>[introScreen,quizDemo,smartReviewScreen,timedTestScreen,progressScreen,gradeScreen,finishScreen];
