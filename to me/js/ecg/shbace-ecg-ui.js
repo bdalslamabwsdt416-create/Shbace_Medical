@@ -132,14 +132,23 @@ ${ROOT} #ecg-heart.shb-mini>:not(canvas){display:none!important}
   border:0!important;border-radius:0!important;box-shadow:none!important;
 }
 
+/* Regular / Irregular primer choices stay compact and readable in both themes. */
+#shbEcgPersistentRoot ${ROOT} .ecg-main .ecg-hr-primer-grid article{
+  background:var(--shb-surface-raised)!important;
+  border:1px solid var(--shb-line)!important;
+  border-radius:10px!important;
+  box-shadow:none!important;
+}
+
 /* Mobile ECG content: use one full-width page surface, not nested cards. */
 @media (max-width:700px){
   #shbEcgPersistentRoot ${ROOT} .ecg-main{
     padding-left:12px!important;padding-right:12px!important;
   }
   #shbEcgPersistentRoot ${ROOT} .ecg-main :is(
-    .ecg-foundation-card,.ecg-hr-primer,.ecg-recording-section,
-    .ecg-explanation,.ecg-controls,.sequence-panel,.cell-ap-lab,.ecg-axis-learning
+    .ecg-foundation-lab,.ecg-foundation-card,.ecg-hr-primer,.ecg-recording-section,
+    .ecg-explanation,.ecg-controls,.sequence-panel,.cell-ap-lab,.ecg-axis-learning,
+    .knowledge-core-wrap
   ){
     border:0!important;background:transparent!important;box-shadow:none!important;
     border-radius:0!important;padding:0 0 16px!important;margin:0 0 18px!important;
@@ -149,6 +158,43 @@ ${ROOT} #ecg-heart.shb-mini>:not(canvas){display:none!important}
   #shbEcgPersistentRoot ${ROOT} .ecg-main :is(.ecg-foundation-card,.ecg-hr-primer) .ecg-foundation-card-head{
     background:transparent!important;border:0!important;box-shadow:none!important;
     border-radius:0!important;padding:0 0 10px!important;
+  }
+
+  /* Flatten only nested learning cards; keep navigation tiles and ECG drawing surfaces intact. */
+  #shbEcgPersistentRoot ${ROOT} .ecg-main :is(
+    .ecg-axis-method,.ecg-axis-practice,.ecg-pediatric-axis-profile,
+    .ecg-electrode-detail,.ecg-lead-detail,
+    .cell-ap-primer,.cell-ap-primer-journey article,.cell-ap-cell-types article,
+    .cell-ap-primer-contraction,.cell-ap-foundation-note,.cell-ap-module,
+    .cell-ap-action,.cell-ap-card,.cell-ap-phase-detail,.cell-ap-reading,
+    .cell-ap-key-takeaway,.cell-ap-coupling-detail,
+    .pediatric-inline,
+    .measurement-workspace,.measurement-task-card,.measurement-calculation-panel,
+    .measurement-interpretation-panel,.measurement-systematic-checklist,.measurement-result,
+    .knowledge-core-assessment,.knowledge-core-assessment-body,.ecg-course-map,
+    .ecg-question,.glossary-section,.glossary-term,.glossary-term-body,
+    .pediatric-study-panel,.ped-study-card,.ped-case-item,.clinical-pattern-detail,
+    .ecg-change-axis-panel,
+    .hv-study-card,.hv-reference-control,.hv-case-workspace,
+    .rhythm-info,.rhythm-library-detail,.rhythm-mechanism-card,
+    .rhythm-interpretation-block,.rhythm-case-card,
+    .ecg-advanced-mini-card,.ecg-report-block,.ecg-advanced-result,
+    .ecx-atlas-detail,.ecx-atlas-fact,.ecx-atlas-caution,.ecx-atlas-quiz,
+    .ecx-case-task,.ecx-pacer-detail,.ecx-pacer-facts,.ecx-pacer-action,.ecx-pacer-question,
+    .pedi-diagnosis-card,.pedi-differential,.pedi-report-section,
+    .pedi-report-details,.pedi-ecg-redflags,.pedi-metric,.pedi-coreplus-step,.pedi-inline-details
+  ){
+    background:transparent!important;border:0!important;border-radius:0!important;
+    box-shadow:none!important;padding:0 0 14px!important;margin:0 0 14px!important;
+    border-bottom:1px solid var(--shb-line,rgba(129,165,200,.22))!important;
+    box-sizing:border-box!important;
+  }
+  #shbEcgPersistentRoot ${ROOT} .ecg-main :is(
+    .cell-ap-module,.glossary-section,.glossary-term,.pedi-report-details,
+    .pedi-inline-details,.measurement-systematic-checklist
+  )>summary{
+    background:transparent!important;border:0!important;border-radius:0!important;
+    box-shadow:none!important;padding:0 0 10px!important;
   }
   /* Keep the Regular / Irregular inner choices as light, compact elements. */
   :is(.phone.light,body.light) #shbEcgPersistentRoot ${ROOT} .ecg-main .ecg-hr-primer-grid article{
