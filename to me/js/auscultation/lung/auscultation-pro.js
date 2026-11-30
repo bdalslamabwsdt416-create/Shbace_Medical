@@ -451,7 +451,7 @@ function drawWave(){
   const cursor=Math.max(0,Math.min(state.waveElapsed,duration));
   const start=Math.max(0,Math.min(Math.floor(cursor/span)*span,Math.max(0,duration-span)));
   const samplesPerPixel=Math.max(1,Math.ceil(sr*span/w));
-  ctx.lineWidth=1.8;ctx.lineCap='round';
+  ctx.lineWidth=2.2;ctx.lineCap='round';
   for(let x=0;x<w;x+=1.5){
    const t=start+span*x/w;
    if(t>=duration)continue;
