@@ -171,3 +171,9 @@ test("statistics tabs stay on one line and bring the active tab into view", () =
   assert.match(lateCss, /\.phone \.st-tabs\{[^}]*flex-wrap:nowrap!important[^}]*overflow-x:auto!important/);
   assert.match(lateCss, /\.phone \.st-tabs>button\{flex:0 0 auto!important[^}]*white-space:nowrap!important/);
 });
+
+test("exam planner uses a neutral status when no date is configured", () => {
+  assert.match(androidV13, /status=!e\.date\?'No date set':m\.past\?/);
+  assert.match(androidV13, /status==='Ahead'\|\|status==='On track'\|\|status==='Complete'\?'good'/);
+  assert.match(androidV13, /'Not enough study days'\?'warn':'neutral'/);
+});

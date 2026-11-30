@@ -110,7 +110,7 @@ function specialtiesHtml(){
  }).join('')+'</div>'
 }
 function examCard(e,s,t){
- var m=calc(e,s),status=m.past?'Date passed':m.today?'Exam today':s.remaining===0?'Complete':m.constrained?'Not enough study days':m.unrealistic?'High daily target':t.count>m.target?'Ahead':t.count===m.target?'On track':'Behind',
+ var m=calc(e,s),status=!e.date?'No date set':m.past?'Date passed':m.today?'Exam today':s.remaining===0?'Complete':m.constrained?'Not enough study days':m.unrealistic?'High daily target':t.count>m.target?'Ahead':t.count===m.target?'On track':'Behind',
  cls=status==='Ahead'||status==='On track'||status==='Complete'?'good':status==='Behind'||status==='High daily target'||status==='Not enough study days'?'warn':'neutral',
  target=!e.date||m.past||m.today?'—':String(m.target),days=!e.date||m.past?'—':m.today?'Today':String(m.days),
  sentence=e.date&&!m.past&&!m.today&&s.remaining>0?'<p class="eg-sentence">Answer about '+m.target+' questions each day to finish the currently unanswered bank before this exam date.</p>':
