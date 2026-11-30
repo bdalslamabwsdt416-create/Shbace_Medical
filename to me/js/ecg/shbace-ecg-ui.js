@@ -462,10 +462,10 @@ const OVERRIDES = `
 #shbEcgOriginalRoot .ecg-main #ecg-paper-lab{display:block;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;max-height:none!important}
 #shbEcgOriginalRoot{--ecg-paper-grid-small:rgba(198,103,126,.18);--ecg-paper-grid-major:rgba(174,76,100,.30);--ecg-paper-fill:#fffaf7;--ecg-paper-wave:#147e92;--ecg-paper-label:#263d48}
 :is(.phone.light,body.light) #shbEcgOriginalRoot{--ecg-paper-grid-small:rgba(198,103,126,.18);--ecg-paper-grid-major:rgba(174,76,100,.30);--ecg-paper-fill:#fffaf7;--ecg-paper-wave:#147e92;--ecg-paper-label:#263d48}
-#shbEcgOriginalRoot .ecg-main .ecg-changes-traces{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important;width:100%;max-width:none;padding:12px 0!important;border:0!important;background:transparent!important}
+#shbEcgOriginalRoot .ecg-main .ecg-changes-traces{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important;width:100%;max-width:none;padding:14px 0!important;border:0!important;background:transparent!important}
 #shbEcgOriginalRoot .ecg-main .ecg-change-trace-card{min-width:0;border:0!important;border-radius:0!important;background:transparent!important;overflow:visible}
 #shbEcgOriginalRoot .ecg-main .ecg-change-trace-head{min-height:38px;padding:8px 12px;border:0!important;border-bottom:1px solid var(--shb-line)!important;border-radius:0!important;background:var(--shb-surface)!important;color:var(--shb-text)!important}
-#shbEcgOriginalRoot .ecg-main .ecg-change-trace-card svg{display:block;width:100%!important;height:170px!important;min-height:160px;max-width:100%}
+#shbEcgOriginalRoot .ecg-main .ecg-change-trace-card svg{display:block;width:100%!important;height:230px!important;min-height:210px;max-width:100%}
 #shbEcgOriginalRoot .ecg-main .ecg-change-delta{fill:none;stroke:#e47a43;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #shbEcgOriginalRoot .ecg-main .ecg-change-marker{stroke:#b45c2c;stroke-width:1.5;fill:none}
 #shbEcgOriginalRoot .ecg-main .ecg-change-marker-label{fill:#934b27;font:700 12px Inter,system-ui,sans-serif}
@@ -518,7 +518,8 @@ const OVERRIDES = `
  #shbEcgOriginalRoot .ecg-main .measurement-calculation-fields{grid-template-columns:minmax(0,1fr)!important}
  #shbEcgOriginalRoot .ecg-main .measurement-entry-row{grid-template-columns:minmax(0,1fr) minmax(130px,38%)!important}
  #shbEcgOriginalRoot .ecg-main .measurement-entry-control input{text-align:left}
- #shbEcgOriginalRoot .ecg-main .ecg-change-trace-card svg{height:170px!important}
+ #shbEcgOriginalRoot .ecg-main .ecg-changes-traces{grid-template-columns:minmax(0,1fr)!important}
+ #shbEcgOriginalRoot .ecg-main .ecg-change-trace-card svg{height:230px!important;min-height:210px!important}
  #shbEcgOriginalRoot .ecg-main .ecg-thorax-viewport{height:clamp(330px,90vw,430px)}
 }
 @media(max-width:430px){
