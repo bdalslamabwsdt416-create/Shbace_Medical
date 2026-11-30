@@ -117,6 +117,45 @@ ${ROOT} #ecg-heart.shb-mini>:not(canvas){display:none!important}
 .phone.light .shb-ecg-library :is(.shb-ecg-category b,.shb-ecg-subcategory b,h1,h2){color:#14273c!important}
 .phone.light .shb-ecg-library :is(small,.shb-ecg-home-intro,.shb-ecg-view-heading p){color:#4a5d72!important}
 .phone.light .shb-ecg-library :is(.shb-ecg-number,.shb-ecg-package-chip){color:#0b5cad!important}
+
+/* Keep ECG route wrappers flat; scope these resets to the ECG route only. */
+#phoneContent .shb-ecg-route{
+  padding:0!important;background:transparent!important;border:0!important;
+  border-radius:0!important;box-shadow:none!important;
+}
+#phoneContent .shb-ecg-route>.shb-ecg-host{
+  padding:0!important;background:transparent!important;border:0!important;
+  border-radius:0!important;box-shadow:none!important;
+}
+#phoneContent .shb-ecg-route>.shb-ecg-host>#shbEcgPersistentRoot{
+  margin:0!important;padding:0!important;background:transparent!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+
+/* Mobile ECG content: use one full-width page surface, not nested cards. */
+@media (max-width:700px){
+  #shbEcgPersistentRoot ${ROOT} .ecg-main{
+    padding-left:12px!important;padding-right:12px!important;
+  }
+  #shbEcgPersistentRoot ${ROOT} .ecg-main :is(
+    .ecg-foundation-card,.ecg-hr-primer,.ecg-recording-section,
+    .ecg-explanation,.ecg-controls,.sequence-panel,.cell-ap-lab,.ecg-axis-learning
+  ){
+    border:0!important;background:transparent!important;box-shadow:none!important;
+    border-radius:0!important;padding:0 0 16px!important;margin:0 0 18px!important;
+    border-bottom:1px solid var(--shb-line,rgba(129,165,200,.22))!important;
+    box-sizing:border-box!important;
+  }
+  #shbEcgPersistentRoot ${ROOT} .ecg-main :is(.ecg-foundation-card,.ecg-hr-primer) .ecg-foundation-card-head{
+    background:transparent!important;border:0!important;box-shadow:none!important;
+    border-radius:0!important;padding:0 0 10px!important;
+  }
+  /* Keep the Regular / Irregular inner choices as light, compact elements. */
+  :is(.phone.light,body.light) #shbEcgPersistentRoot ${ROOT} .ecg-main .ecg-hr-primer-grid article{
+    background:#F8FAFC!important;border:1px solid #D6E0E9!important;
+    border-radius:10px!important;box-shadow:none!important;
+  }
+}
 `;
 
 // Size the expanded trace: long strips fill the height and scroll sideways; 12-lead pages fill the width.
