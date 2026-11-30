@@ -395,8 +395,10 @@ function launchExperience(){
 }
 /* The ONLY routing decision after the splash:  first run -> Onboarding;  already completed -> Home directly (no onboarding, no Completion). */
 function routeAfterSplash(){
- try{const g=Number(localStorage.getItem(OB_GRADE_KEY));if(g>=1&&g<=5)selectedGrade=g;}catch(e){}
- if(onboardingDone()){returningUser=true;appPage='subjects';
+ const complete=onboardingDone();
+ if(complete){try{const g=Number(localStorage.getItem(OB_GRADE_KEY));if(g>=1&&g<=5)selectedGrade=g;}catch(e){}}
+ else{try{localStorage.removeItem(OB_GRADE_KEY)}catch(e){}selectedGrade=null;}
+ if(complete){returningUser=true;appPage='subjects';
   const rv=[];if(obSetOn('obFirst'))rv.push(0);if(obSetOn('obLast'))rv.push(screenTitles.length-1);
   if(rv.length){obReplay=true;mode='preview';slide=rv[0]}else{obReplay=false;mode='app'}}
  else{obReplay=false;returningUser=false;mode='preview';slide=0;appPage='subjects';}
