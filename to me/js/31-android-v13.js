@@ -301,14 +301,9 @@ try{
  var appPlugin=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
  if(appPlugin&&typeof appPlugin.addListener==='function')appPlugin.addListener('backButton',function(){window.navBack()});
 }catch(_){}
-try{
- var t=localStorage.getItem('shbace_onboarding_v3_grade');
- if(!Number(t))localStorage.setItem('shbace_onboarding_v3_grade','5');
- if(!selectedGrade)selectedGrade=Number(localStorage.getItem('shbace_onboarding_v3_grade'))||5;
- /* Keep the original onboarding screens and routeAfterSplash() intact.
-    Truncating screenTitles made the hologram screen appear to be the final page,
-    which hid its shared background and removed the remaining navigation steps. */
-}catch(e){console.warn('v1.3 onboarding grade initialization failed',e)}
+/* Keep the original onboarding screens and routeAfterSplash() intact.
+   Truncating screenTitles made the hologram screen appear to be the final page,
+   which hid its shared background and removed the remaining navigation steps. */
 function startup(){
  saveSnapshot();scheduleReminder();midnight();removeBadges();removeOldPlanner();settingsPatch();
  if(appPage==='examgoal'&&mode==='app')renderAppDemo()

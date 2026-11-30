@@ -59,3 +59,21 @@ test("downloaded content stays staged for this session and activates on the next
   assert.match(rollback, /pending-manifest\.json/);
   assert.match(rollback, /writeAtomic\(currentFile, targetBytes\)/);
 });
+
+const appMain = readFileSync(
+  new URL("../js/04-app-main.js", import.meta.url),
+  "utf8"
+);
+const androidV13 = readFileSync(
+  new URL("../js/31-android-v13.js", import.meta.url),
+  "utf8"
+);
+
+test("unfinished onboarding starts without a saved grade while completed users keep theirs", () => {
+  const route = block(appMain, "function routeAfterSplash(){", "function restartFirstRun()");
+  assert.match(route, /const complete=onboardingDone\(\)/);
+  assert.match(route, /if\(complete\)\{try\{const g=Number\(localStorage\.getItem\(OB_GRADE_KEY\)\)/);
+  assert.match(route, /else\{selectedGrade=null;try\{localStorage\.removeItem\(OB_GRADE_KEY\)/);
+  assert.doesNotMatch(androidV13, /localStorage\.setItem\(['"]shbace_onboarding_v3_grade['"],['"]5['"]\)/);
+  assert.doesNotMatch(androidV13, /selectedGrade=.*\|\|5/);
+});
