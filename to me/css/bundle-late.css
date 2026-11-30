@@ -1739,12 +1739,11 @@ html button,html [role="button"],html [onclick],html a[href],html label[for],htm
 .phone.light .gr-ring b{color:#1c3f72}.phone.light .gr-track{stroke:#dbe6f3}
 
 /* ===== shb-v47-css ===== */
-/* v47 · splash: nothing is painted until poster + heart are decoded, then ONE layer fades in (no lone heart, no scale mismatch) */
-html:has(#startupSplash){background:#030b16}
-#startupSplash:not(.sp-ready)>*{opacity:0!important}
-#startupSplash>*{transition:opacity .4s ease}
-#startupSplash.sp-ready>*{opacity:1}
-#startupSplash .splash-poster{animation:none!important}
+/* v47 · poster, heart and ECG share one opacity transition after both images decode. */
+html:has(#startupSplash){background:#030b1f}
+#startupSplash .splash-visual{opacity:0;transition:opacity .4s ease}
+#startupSplash.sp-ready .splash-visual{opacity:1}
+#startupSplash .splash-visual>.splash-poster,#startupSplash .splash-visual>.splash-wide,#startupSplash .splash-visual>.sp-frame{animation:none!important}
 /* v47 · grade stage: never shrunk by flex / min-height; JS sizes it */
 #gradeStage.gx{min-height:0!important;flex:0 0 auto}
 
@@ -1754,7 +1753,7 @@ html:has(#startupSplash){background:#030b16}
   position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;
   overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
   padding:calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));
-  background:radial-gradient(ellipse at 50% -10%,rgba(41,117,220,.26),transparent 55%),#030b16;
+  background:radial-gradient(ellipse at 50% -10%,rgba(41,117,220,.26),transparent 55%),#030b1f;
   color:#e8f3ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
 }
 .shb-offline-card{

@@ -48,6 +48,7 @@ import java.util.Locale;
  */
 public class MainActivity extends BridgeActivity {
     private static final String TAG = "ShbaceInsets";
+    private static final long NATIVE_SPLASH_MAX_WAIT_MS = 3000L;
     private static final int APP_BG = Color.parseColor("#030B1F");
 
     private volatile String insetsJson = "{\"top\":0,\"bottom\":0,\"left\":0,\"right\":0}";
@@ -67,9 +68,12 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
-        // Must run before super.onCreate(): swaps Theme.SplashScreen for the post-splash theme.
-        // No keep-on-screen condition: the system splash ends at the first frame instead of waiting for the page.
-        SplashScreen.installSplashScreen(this);
+        // Hold the native launch surface until the web splash has revealed its complete foreground layer.
+        // A hard timeout prevents a failed WebView or image decode from stranding the user on the native splash.
+        final long splashStartedAt = android.os.SystemClock.uptimeMillis();
+        SplashScreen splashScreen = SplashScreen.installSplashScreen(this);
+        splashScreen.setKeepOnScreenCondition(() ->
+                !webReady && android.os.SystemClock.uptimeMillis() - splashStartedAt < NATIVE_SPLASH_MAX_WAIT_MS);
 
         super.onCreate(savedInstanceState);
 
