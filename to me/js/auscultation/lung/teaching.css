@@ -93,3 +93,28 @@
  .teaching-full .guide-grid{grid-template-columns:1fr}
  .spatial-level{max-width:290px}
 }
+
+/* ============================================================
+   SHBACE Auscultation: full-width text, no frames/boxes
+   ضعه بآخر الملفين:
+     to me/js/auscultation/heart/teaching.css
+     to me/js/auscultation/lung/teaching.css
+   ============================================================ */
+.teaching-card,.teaching-quick,.teaching-anatomy,.teaching-full,.teaching-context,
+.guide-section,.teaching-full .guide-section,.lesson-card,.learn-panel{
+  background:none!important;background-image:none!important;
+  border:0!important;border-left:0!important;border-top:0!important;border-bottom:0!important;
+  border-radius:0!important;box-shadow:none!important;
+  width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+}
+/* ONE side margin only (top card); inner parts have none so no double padding */
+.teaching-card{margin:14px 0!important;padding:0 16px!important}
+.teaching-quick,.teaching-anatomy,.teaching-full,.teaching-context,.guide-section{
+  padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important}
+.guide-section{padding-top:0!important;padding-bottom:14px!important}
+.teaching-quick{padding-top:4px!important;padding-bottom:4px!important}
+/* Fact grids: no lines, just spacing */
+.teaching-facts,.teaching-location-facts,.teaching-facts>div,.teaching-facts>div+div{
+  border:0!important;background:none!important;padding-left:0!important}
+.teaching-facts>div{padding:8px 8px 8px 0!important}
+/* Keep buttons clearly as buttons (not touched):  .teaching-anatomy>button */

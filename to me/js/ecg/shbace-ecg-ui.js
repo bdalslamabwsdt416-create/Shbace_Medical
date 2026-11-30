@@ -688,6 +688,76 @@ function watchPaper() {
 }
 document.addEventListener('click', event => { if (event.target.closest?.('#measurement-paper-expand')) watchPaper(); }, true);
 
+const NOFRAME = `
+/* Side margin comes from ONE place only (ecg-main) */
+@media (max-width:700px){
+  #shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main{padding-left:16px!important;padding-right:16px!important}
+}
+
+/* Text cards: no frame, no background, no side line, full width */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main :is(
+  .glossary-hero,.glossary-guide,.glossary-section,.glossary-term,.glossary-term-body,
+  .glossary-field,.glossary-field-definition,.glossary-field-physiology,.glossary-field-interpretation,
+  .glossary-field-practical,.glossary-field-pediatric,.glossary-field-note,.glossary-source-details,
+  .ecg-lead-detail,.ecg-electrode-detail,
+  .ecg-explanation,.explanation-card,.lesson-card,.learn-panel,.pathway-lesson,
+  .knowledge-pediatric-heading,.clinical-pattern-detail,
+  .cell-ap-card,.cell-ap-phase-detail,.cell-ap-reading,.cell-ap-key-takeaway,.cell-ap-caution,
+  .cell-ap-coupling-detail,.cell-ap-foundation-note,.cell-ap-homeostasis,.cell-ap-properties,
+  .cell-ap-functional-effects,.cell-ap-primer,.cell-ap-primer-contraction,
+  .ecg-change-explanation,.ecg-change-detail,.ecg-change-context-note,.ecg-change-explain,
+  .ecg-advanced-body,.ecg-advanced-result,.ecg-advanced-vignette,.ecg-advanced-mini-card,
+  .ecg-adaptive-card,.ecg-adaptive-findings,
+  .ecx-atlas-detail,.ecx-atlas-fact,.ecx-case-vignette,.ecx-case-warning,.ecx-case-content,.ecx-pacer-facts,
+  .rhythm-info,.rhythm-library-detail,.rhythm-detail-summary,.rhythm-mechanism-card,.rhythm-case-card,
+  .rhythm-study-panel,.rhythm-study-integrated,.rhythm-interpretation-block,
+  .measurement-clinical-note,.measurement-interpretation-panel,.measurement-calculation-instruction,
+  .hv-study-card,.ped-study-card,.ped-case-item,.ped-pattern-card,.ped-calculation-card,
+  .pedi-card,.pedi-card-featured,.pedi-diagnosis-card,.pedi-differential,.pedi-report-section,
+  .pedi-report-details,.pedi-alert-list,.pedi-ecg-redflags,
+  .pediatric-study-panel,.pediatric-reference-item,.pediatric-lesson-callout,
+  .ecg-course-map-details
+){
+  background:none!important;background-image:none!important;
+  border:0!important;border-left:0!important;border-bottom:0!important;border-top:0!important;
+  border-radius:0!important;box-shadow:none!important;
+  padding-left:0!important;padding-right:0!important;
+  margin-left:0!important;margin-right:0!important;
+  width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+}
+
+/* Spacing between sections instead of lines */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main :is(.glossary-field,.glossary-term-body .glossary-field-note){margin-bottom:16px!important;padding-top:0!important;padding-bottom:0!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main :is(.glossary-terms,.glossary-sections){padding-left:0!important;padding-right:0!important;gap:0}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main :is(.glossary-section,.glossary-term)>summary{padding-left:0!important;padding-right:0!important;border:0!important;background:none!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .glossary-term-body{display:block!important;padding-top:4px!important;padding-bottom:12px!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .glossary-field p{line-height:1.8!important}
+
+/* Lead card: Lead II / Positive / Lead view / territory note */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .ecg-lead-detail{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;padding-top:6px!important;padding-bottom:6px!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .ecg-lead-detail :is(div,p,span,section){border:0!important;background:none!important;box-shadow:none!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .ecg-territory-note{margin:12px 0 0!important;padding:0!important}
+
+/* Extra text/note/explanation boxes found by the full class audit */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main :is(
+  .cell-ap-model-note,.cell-ap-absent-phases,.cell-ap-sources,
+  .ecg-advanced-quote,.ecg-axis-case-feedback,.ecg-change-part,.ecg-example-note,
+  .ecg-rhythm-note,.ecg-rhythm-smallprint,.hv-axis-reading,.hv-case-feedback,.hv-source-note,
+  .measurement-calibration-note,.ped-reading-list,.ped-source-footer,.ped-study-source,
+  .pedi-guide-content,.pedi-guide-explanation,.pedi-guide-methods,.pedi-guide-polarities,
+  .pedi-guide-rate-methods,.pedi-hero,.pedi-inline-note,.pedi-interval-note,
+  .pedi-validation-feedback,.pediatric-reference-note,.pediatric-rhythm-context,
+  .ecg-change-source-details,.ecg-lead-source-details,.ecg-lesson-source-details,
+  .glossary-disclaimer,.rhythm-node-note,.rhythm-watch
+){
+  background:none!important;background-image:none!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding-left:0!important;padding-right:0!important;
+  margin-left:0!important;margin-right:0!important;
+  width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+}
+`;
+
 export function applyShbaceEcgUi() {
   let css = '';
   for (const sheet of document.styleSheets) {
@@ -696,7 +766,7 @@ export function applyShbaceEcgUi() {
   }
   let style = document.getElementById('shb-ecg-ui');
   if (!style) { style = document.createElement('style'); style.id = 'shb-ecg-ui'; document.head.appendChild(style); }
-  style.textContent = css + FIXED + POLISH + OVERRIDES;
+  style.textContent = css + FIXED + POLISH + OVERRIDES + NOFRAME;
 }
 applyShbaceEcgUi();
 
