@@ -170,7 +170,7 @@ ${ROOT} #ecg-heart.shb-mini>:not(canvas){display:none!important}
     .cell-ap-key-takeaway,.cell-ap-coupling-detail,
     .pediatric-inline,
     .measurement-workspace,.measurement-task-card,.measurement-calculation-panel,
-    .measurement-interpretation-panel,.measurement-systematic-checklist,.measurement-result,.measurement-derived-output,
+    .measurement-interpretation-panel,.measurement-systematic-checklist,.measurement-derived-output,
     .knowledge-core-assessment,.knowledge-core-assessment-body,.ecg-course-map,
     .ecg-question,.glossary-section,.glossary-term,.glossary-term-body,
     .pediatric-study-panel,.ped-study-card,.ped-case-item,.clinical-pattern-detail,
