@@ -419,3 +419,123 @@
 :host-context(.phone.light) .shb-ausc-layout .speed-control select,
 :host-context(.phone.light) .shb-ausc-layout .search-box,
 :host-context(.phone.light) .shb-ausc-layout .search-box input{background:#F7F9FC!important;color:#1D2B3A!important;border-color:#CBD6E3!important}
+
+
+/* v6 — complete, light-only auscultation surfaces and controls. No audio or layout behaviour changes. */
+:host-context(.phone.light){
+  --sa-text:#1D2B3A;
+  --sa-muted:#5B6B7E;
+  --sa-line:#CBD6E3;
+  --sa-blue:#1F5FA8;
+  --sa-cyan:#1F5FA8;
+  --sa-wave-surface:#EEF3F9;
+  --wave-theme:light;
+  --wave-bg:#EEF3F9;
+  --wave-grid:rgba(31,95,168,.07);
+  --wave-played:#1F5FA8;
+  --wave-rest:#9FB3C8;
+  --wave-playhead:#E0661A;
+  --wave-empty:#5B6B7E;
+  --sa-view-surface:linear-gradient(145deg,#DCE4EE 0%,#C9D5E4 100%);
+  --sa-control-surface:#E7EDF4;
+  --sa-player-surface:linear-gradient(145deg,#F3F6FA 0%,#E9EFF6 100%);
+  --sa-card:linear-gradient(155deg,#F9FBFE 0%,#F0F4F8 100%);
+  --sa-card-surface:#F7F9FC;
+  --sa-chip:#EDF3F9;
+  --sa-panel:#F7F9FC;
+  --sa-section-surface:transparent;
+  --sa-search-surface:#F7F9FC;
+}
+:host-context(.phone.light) .shb-ausc-runtime{
+  background:linear-gradient(145deg,#F4F7FB 0%,#E6EDF6 100%)!important;
+  color:#1D2B3A!important;
+}
+:host-context(.phone.light) .shb-ausc-layout{
+  background:linear-gradient(145deg,#F4F7FB 0%,#E6EDF6 100%)!important;
+  color:#1D2B3A!important;
+}
+:host-context(.phone.light) .shb-ausc-layout :is(.library-shell,.library-workspace,.library-browser,.point-selector,.view-controls,.lung-section,.lung-section-body){
+  background:transparent!important;
+}
+:host-context(.phone.light) .shb-ausc-layout :is(.library-viewer,.viewer-card,.browser-card){
+  background:var(--sa-card)!important;
+  border-color:#CBD6E3!important;
+  color:#1D2B3A!important;
+  box-shadow:0 5px 18px rgba(26,52,81,.08)!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .scene-wrap{
+  background:linear-gradient(145deg,#DCE4EE 0%,#C9D5E4 100%)!important;
+  color:#26384A!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .scene-wrap canvas{background:transparent!important;}
+:host-context(.phone.light) .shb-ausc-layout :is(.orientation,.orientation span,.selected-callout,.selected-callout strong,.selected-callout span,.point-helper){color:#29445F!important;}
+:host-context(.phone.light) .shb-ausc-layout .orientation{
+  border-color:rgba(97,120,147,.26)!important;
+  background:rgba(246,249,252,.92)!important;
+  color:#29445F!important;
+  font:700 11px/1.2 Inter,system-ui,sans-serif!important;
+  letter-spacing:.04em!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .orientation-line{background:#8195AA!important;}
+:host-context(.phone.light) .shb-ausc-layout .scene-tools button{
+  border-color:#AEBCCD!important;
+  background:rgba(246,249,252,.94)!important;
+  color:#29445F!important;
+  box-shadow:0 3px 9px rgba(37,58,84,.12)!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .scene-hint{
+  border-color:#CBD6E3!important;
+  background:rgba(238,243,249,.96)!important;
+  color:#40566F!important;
+  font:12px/1.4 Inter,system-ui,sans-serif!important;
+  letter-spacing:normal!important;
+}
+:host-context(.phone.light) .shb-ausc-layout #point-labels .body-marker{
+  border-color:#1F5FA8!important;
+  background:#EEF3F9!important;
+  color:#1F5FA8!important;
+  box-shadow:0 0 0 3px rgba(31,95,168,.12),0 2px 8px rgba(29,43,58,.12)!important;
+}
+:host-context(.phone.light) .shb-ausc-layout #point-labels .body-marker.active{background:#1F5FA8!important;color:#fff!important;}
+:host-context(.phone.light) .shb-ausc-layout :is(.small-eyebrow,.eyebrow,.library-kicker,.point-group>span,.model-tag,.browser-head .eyebrow,.teaching-card .eyebrow,.guide-section h5){color:#1F5FA8!important;}
+:host-context(.phone.light) .shb-ausc-layout :is(.balanced-reference,.reference-label,.reference-note,[class*="balanced-reference"],[class*="balanced-reference"] *){color:#B45309!important;}
+:host-context(.phone.light) .shb-ausc-layout .pro-sound-panel{
+  background:var(--sa-player-surface)!important;
+  border-color:#CBD6E3!important;
+  color:#1D2B3A!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .wave-wrap{
+  background:var(--wave-bg)!important;
+  border:1px solid #CBD6E3!important;
+  box-shadow:none!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .wave-wrap canvas{background:transparent!important;}
+:host-context(.phone.light) .shb-ausc-layout .wave-placeholder{
+  color:var(--wave-empty)!important;
+  font:14px/1.45 Inter,system-ui,sans-serif!important;
+  letter-spacing:normal!important;
+}
+:host-context(.phone.light) .shb-ausc-layout :is(.wave-meta,.sound-status){
+  color:#465B72!important;
+  font:13px/1.45 Inter,system-ui,sans-serif!important;
+  letter-spacing:normal!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .play-title :is(strong,span){color:#26384A!important;}
+:host-context(.phone.light) .shb-ausc-layout #play.play-button:disabled{
+  border-color:#CBD6E3!important;
+  background:#E3EAF2!important;
+  color:#7D8B9A!important;
+  box-shadow:none!important;
+  opacity:1!important;
+  filter:none!important;
+  cursor:not-allowed!important;
+}
+:host-context(.phone.light) .shb-ausc-layout #play.play-button:disabled::before{color:#7D8B9A!important;opacity:1!important;}
+:host-context(.phone.light) .shb-ausc-layout #play.play-button:disabled #play-icon{color:#7D8B9A!important;opacity:1!important;}
+:host-context(.phone.light) .shb-ausc-layout .segmented button:not(.active){background:transparent!important;color:#53687E!important;}
+:host-context(.phone.light) .shb-ausc-layout .segmented button.active{background:#1F5FA8!important;color:#fff!important;}
+:host-context(.phone.light) .shb-ausc-layout :is(.speed-control select,.search-box,.search-box input){background:#F7F9FC!important;color:#1D2B3A!important;border-color:#CBD6E3!important;}
+:host-context(.phone.light) .shb-ausc-layout :is(.lung-sound-card,.lung-case-card,.heart-section .tree-single-sound){color:#1D2B3A!important;border-color:#CBD6E3!important;}
+:host-context(.phone.light) .shb-ausc-layout :is(.lung-sound-title strong,.tree-single-title,.lung-case-copy strong,.lung-section-copy>strong){color:#1D2B3A!important;}
+:host-context(.phone.light) .shb-ausc-layout :is(.teaching-card,.guide-section,.quiz-panel,.quiz-option,.source-inline){color:#1D2B3A!important;border-color:#CBD6E3!important;}
+:host-context(.phone.light) .shb-ausc-layout :is(.teaching-card p,.teaching-facts p,.guide-section p,.quiz-panel p,.quiz-option){color:#465B72!important;}
