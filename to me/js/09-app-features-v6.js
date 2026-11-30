@@ -330,11 +330,18 @@ function bankBody(){
 function progHTML(){const base=filtered();const t=inTopic();const n=answeredCount(base);const p=pct(n,base.length);return `<div class="qprog"><span>${n} / ${base.length} answered in this view</span><b>${p}%</b></div><div class="qbar"><i style="width:${p}%"></i></div>`}
 window.paintBank=function(){const b=$('#qbBody'),p=$('#qbProg');if(b)b.innerHTML=bankBody();if(p)p.innerHTML=progHTML();document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x.dataset.v===qs.view));const qf=$('.qfilters');if(qf)qf.innerHTML=filtersHTML()};
 function repaintCard(id){const q=QB.find(x=>x.id===id);const el=document.getElementById('qc-'+id);if(!q||!el)return null;const list=filtered();let n=list.findIndex(x=>x.id===id)+1;if(qs.view==='single')n=qs.idx+1;const wrap=document.createElement('div');wrap.innerHTML=cardHTML(q,n||1,qs.view==='single');el.replaceWith(wrap.firstElementChild);return document.getElementById('qc-'+id)}
+function scrollQuestionResult(el){
+ if(!el)return;const reaction=el.querySelector('.qreact'),feedback=el.querySelector('.qfb'),sc=el.closest('.app-scroll')||document.getElementById('phoneContent');
+ if(!sc)return;const first=reaction||feedback||el,last=feedback||reaction||el,a=first.getBoundingClientRect(),b=last.getBoundingClientRect(),v=sc.getBoundingClientRect(),room=v.height-24;
+ let delta=0;if(b.bottom-a.top>room)delta=a.top-(v.top+12);else if(a.top<v.top+12)delta=a.top-(v.top+12);else if(b.bottom>v.bottom-12)delta=b.bottom-(v.bottom-12);
+ if(Math.abs(delta)>1){let behavior='smooth';try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)behavior='auto'}catch(_){}try{sc.scrollBy({top:delta,behavior})}catch(_){sc.scrollTop+=delta}}
+}
 window.qAnswer=function(id,i){const q=QB.find(x=>x.id===id);if(!q||S.ans[id])return;const ok=i===q.k;
+ const oldEl=document.getElementById('qc-'+id),sc=oldEl&&oldEl.closest('.app-scroll'),oldTop=sc?sc.scrollTop:null;
  S.ans[id]={sel:i,ok,t:Date.now()};if(ok){qs.streak=0;S.ans[id].pr=PRAISE[Math.floor(Math.random()*PRAISE.length)];S.ans[id].msg=PRAISE2[Math.floor(Math.random()*PRAISE2.length)]}else{qs.streak++;DOCF[id]=qs.streak>=3?'encouraging':qs.streak===2?'angry':'sad'}save();
- const el=repaintCard(id);const p=$('#qbProg');if(p)p.innerHTML=progHTML();
+ const el=repaintCard(id);const p=$('#qbProg');if(p)p.innerHTML=progHTML();if(sc&&oldTop!==null)sc.scrollTop=oldTop;
  if(el){const r=el.querySelector('.qreact');if(ok){confetti(el);r&&r.insertAdjacentHTML('afterbegin','<span class="burst">'+(S.ans[id].pr||'Excellent!')+'</span>')}
-  setTimeout(()=>{(el.querySelector('.qreact')||el).scrollIntoView({block:'nearest',behavior:'smooth'})},60)}};
+  requestAnimationFrame(()=>scrollQuestionResult(el))}};
 window.qStep=function(d){qs.idx+=d;paintBank();const t=$('#qbBody');t&&t.scrollIntoView({block:'start',behavior:'smooth'})};
 window.qSave=function(id){S.saved[id]?delete S.saved[id]:S.saved[id]=1;save();repaintCard(id);toast(S.saved[id]?'Saved':'Removed from saved',S.saved[id]?'happy':null);if(qs.filter==='bookmarked')paintBank()};
 /* Report Error is switched off until the feature is ready (flag defined once, near the top of the main script): set REPORT_ERROR_ENABLED=true to bring back the button, the handler and the Reported-questions page. Existing S.rep data and backups are untouched. */

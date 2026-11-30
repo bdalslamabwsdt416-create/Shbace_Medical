@@ -198,3 +198,12 @@ test("question topics expand into the question page and collapse back, except wi
   assert.match(motion, /matchMedia\('\(prefers-reduced-motion: reduce\)'\)/);
   assert.match(motion, /duration:420/);
 });
+
+test("answer feedback is revealed within its scroll container without a page jump", () => {
+  const answer = block(appFeatures, "function scrollQuestionResult(el)", "window.qStep=function");
+  assert.match(answer, /sc\.scrollTop=oldTop/);
+  assert.match(answer, /requestAnimationFrame\(\(\)=>scrollQuestionResult\(el\)\)/);
+  assert.match(answer, /sc\.scrollBy\(\{top:delta,behavior\}\)/);
+  assert.match(answer, /prefers-reduced-motion: reduce/);
+  assert.doesNotMatch(answer, /scrollIntoView/);
+});
