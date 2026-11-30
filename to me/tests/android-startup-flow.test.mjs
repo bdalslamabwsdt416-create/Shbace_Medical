@@ -25,10 +25,13 @@ test("verified content updates wait until the next launch without reloading", ()
     "window.__shbRemoteContentSyncComplete = function (raw) {",
     "function renderSettingsStatus()"
   );
-  const updated = block(completion, "if (result.status === 'updated') {", "} else if (result.status === 'up-to-date')");
+  const updated = block(completion, "if (result.status === 'updated' &&", "if (result.status === 'up-to-date')");
   assert.match(updated, /next app launch/);
   assert.doesNotMatch(updated, /location\.reload/);
-  assert.match(remoteContent, /syncWasManual = !!manual/);
+  assert.match(remoteContent, /var syncManual = false/);
+  assert.match(remoteContent, /syncManual = !!manual/);
+  assert.match(remoteContent, /syncManual = false/);
+  assert.match(updated, /result\.version && result\.version !== loadedVersion/);
   assert.match(updated, /if \(manual\) toast/);
 });
 
@@ -73,6 +76,11 @@ test("unfinished onboarding starts without a saved grade while completed users k
   assert.doesNotMatch(androidV13, /selectedGrade=.*\|\|5/);
 });
 
+const coreCss = readFileSync(new URL("../css/bundle-core.css", import.meta.url), "utf8");
+const offlineSetup = readFileSync(new URL("../js/29-offline-setup.js", import.meta.url), "utf8");
+const portal = readFileSync(new URL("../js/25-shb-portal-js.js", import.meta.url), "utf8");
+const bridgeContract = JSON.parse(readFileSync(new URL("../modules/native-bridge-contract.v1.json", import.meta.url), "utf8"));
+
 const mainActivity = readFileSync(
   new URL("../../android/app/src/main/java/com/shbace/medical/MainActivity.java", import.meta.url),
   "utf8"
@@ -84,7 +92,11 @@ const lateCss = readFileSync(
 
 test("Android IME hides the bottom navigation while preserving closed-keyboard padding", () => {
   assert.match(mainActivity, /content\.setPadding\(0, 0, 0, imeBottom\)/);
-  assert.match(mainActivity, /classList\.toggle\('shb-ime-open', "\s*\+ imeVisible/);
+  assert.match(mainActivity, /private volatile boolean imeOpen = false/);
+  assert.match(mainActivity, /public boolean isImeVisible\(\) \{ return imeOpen; \}/);
+  assert.match(mainActivity, /new CustomEvent\('shbace-ime',\{detail:\{open:/);
+  assert.match(mainActivity, /classList\.toggle\('shb-ime-open', "\s*\+ keyboardOpen/);
+  assert.match(appMain, /shb-android-ime-open/);
   assert.match(lateCss, /html\.shb-ime-open \.phone \.app-nav\{display:none!important\}/);
   assert.match(lateCss, /\.phone \.screen\.app-shell>\.app-nav\{margin-bottom:calc\(var\(--nav-gap\) \+ var\(--nav-sab\)\)!important\}/);
 });
@@ -103,11 +115,13 @@ const capacitorConfig = JSON.parse(readFileSync(
 ));
 
 test("native splash stays until the shared web splash is ready, with a timeout", () => {
-  assert.match(mainActivity, /NATIVE_SPLASH_TIMEOUT_MS = 8000L/);
+  assert.match(mainActivity, /NATIVE_SPLASH_MAX_WAIT_MS = 3000L/);
   assert.match(mainActivity, /setKeepOnScreenCondition\(\(\) ->/);
-  assert.match(mainActivity, /SystemClock\.elapsedRealtime\(\) - splashStartedAt < NATIVE_SPLASH_TIMEOUT_MS/);
-  assert.match(splashIndex, /el\.classList\.add\('sp-ready'\)[\s\S]*?ShbaceInsets\.ready\(\)/);
+  assert.match(mainActivity, /SystemClock\.elapsedRealtime\(\) - splashStartedAt < NATIVE_SPLASH_MAX_WAIT_MS/);
+  assert.match(splashIndex, /el\.classList\.add\('sp-ready'\)[\s\S]*?nativeInsets\.ready\(\)/);
   assert.match(splashIndex, /setTimeout\(go,1600\)/);
+  assert.match(splashIndex, /<div class="splash-visual">[\s\S]*class="splash-poster"[\s\S]*class="sp-frame"/);
+  assert.match(splashIndex, /box\.clientWidth/);
 });
 
 test("startup splash uses the native background color and reveals poster, heart and ECG together", () => {
@@ -116,10 +130,12 @@ test("startup splash uses the native background color and reveals poster, heart 
   assert.match(colors, /<color name="colorPrimaryDark">#030B1F<\/color>/);
   assert.match(colors, /<color name="shbace_bg">#030B1F<\/color>/);
   assert.match(mainActivity, /APP_BG = Color\.parseColor\("#030B1F"\)/);
-  assert.match(splashIndex, /html:has\(#startupSplash\)\{background:#030B1F\}/);
-  assert.match(lateCss, /html:has\(#startupSplash\)\{background:#030B1F\}/);
-  assert.match(lateCss, /#startupSplash \.sp-frame,#startupSplash \.splash-backdrop\{animation:none!important\}/);
-  assert.match(lateCss, /#startupSplash \.sp-ecg\{animation:none!important;clip-path:none!important;opacity:1!important\}/);
+  assert.match(splashIndex, /html:has\(#startupSplash\)\{background:#030b1f\}/i);
+  assert.match(lateCss, /html:has\(#startupSplash\)\{background:#030b1f\}/i);
+  assert.match(lateCss, /#startupSplash \.splash-visual>\.splash-poster,#startupSplash \.splash-visual>\.splash-wide,#startupSplash \.splash-visual>\.sp-frame\{animation:none!important;will-change:auto\}/);
+  assert.match(coreCss, /#startupSplash \.splash-backdrop\{[^}]*filter:none!important\}/);
+  assert.match(lateCss, /#startupSplash \.splash-backdrop\{animation:none!important;filter:none!important\}/);
+  assert.doesNotMatch(coreCss, /#startupSplash \.splash-backdrop\{[^}]*filter:blur/);
 });
 
 test("Home renders once at app entry without a background warmup racing the splash", () => {
@@ -133,6 +149,10 @@ test("Home renders once at app entry without a background warmup racing the spla
   assert.match(enter[0], /renderAppDemo\(\)/);
   assert.match(appMain, /SPLASH_DURATION_MS=7000/);
   assert.match(appMain, /SPLASH_SESSION_KEY/);
+  assert.match(appMain, /new Event\('shb-app-entered'\)/);
+  assert.match(portal, /new Event\('shb-app-entered'\)/);
+  assert.match(offlineSetup, /addEventListener\('shb-app-entered',function\(\)\{applyStagedNow\(\)\.catch\(noop\)\}/);
+  assert.ok(bridgeContract.interfaces.find(x => x.name === "ShbaceInsets").methods.some(x => x.name === "isImeVisible"));
 });
 
 const drawerMenu = readFileSync(
@@ -176,7 +196,9 @@ test("statistics tabs stay on one line and bring the active tab into view", () =
 });
 
 test("exam planner uses a neutral status when no date is configured", () => {
-  assert.match(androidV13, /status=!e\.date\?'No date set':m\.past\?/);
+  assert.match(androidV13, /status=!e\.date\?'':m\.past\?/);
+  assert.match(androidV13, /\(status\?'<span class="eg-status /);
+  assert.doesNotMatch(androidV13, /No date set/);
   assert.match(androidV13, /status==='Ahead'\|\|status==='On track'\|\|status==='Complete'\?'good'/);
   assert.match(androidV13, /'Not enough study days'\?'warn':'neutral'/);
 });
