@@ -20,7 +20,7 @@ test("rhythm renderer imports ventricularTiming and reloads with a new module UR
 test("hypertrophy limits the lead menu and switches its default lead by pattern", () => {
   assert.match(changes, /const LVH_LEADS=\['I','aVL','V1','V2','V5','V6'\]/);
   assert.match(changes, /const RVH_LEADS=\['V1','V2','V3','V5','V6'\]/);
-  assert.match(changes, /pattern\.morphology==='rvh'\?'V1':'I'/);
+  assert.match(changes, /currentPattern\(\)\.morphology==='rvh'\?'V1':'I'/);
   assert.match(changes, /hypertrophyReturnLead=getLead\(\)/);
   assert.match(changes, /options\.setLead\?\.\(returnLead\)/);
 });

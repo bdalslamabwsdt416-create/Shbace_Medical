@@ -177,8 +177,8 @@ export function initECGChangesLab(options={}){
      else segmentOpen=false;
    });
    const grid='<defs><pattern id="change-small" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="var(--ecg-paper-grid-small,#e5a8b0)" stroke-opacity=".18" stroke-width=".4"/></pattern><pattern id="change-large" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="url(#change-small)"/><path d="M50 0H0V50" fill="none" stroke="var(--ecg-paper-grid-major,#c97d88)" stroke-opacity=".34" stroke-width=".8"/></pattern><marker id="change-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b45c2c"/></marker></defs><rect width="'+width+'" height="'+height+'" fill="var(--ecg-paper-fill,#fffaf7)"/><rect width="'+width+'" height="'+height+'" fill="url(#change-large)"/>';
-   const header='<text x="12" y="21" font-size="12" fill="var(--ecg-paper-label,#e2edf5)" font-weight="700">'+label+'</text><text x="'+(width-12)+'" y="21" text-anchor="end" font-size="11" fill="var(--ecg-paper-label,#e2edf5)">LEAD '+lead+' · SYNTHETIC TEACHING TRACE</text>';
-   const trace='<path class="ecg-change-wave" d="'+path+'" fill="none" stroke="var(--ecg-paper-wave,#73e4d3)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
+   const header='<text x="12" y="21" font-size="12" fill="var(--ecg-paper-label,#405159)" font-weight="700">'+label+'</text><text x="'+(width-12)+'" y="21" text-anchor="end" font-size="11" fill="var(--ecg-paper-label,#405159)">LEAD '+lead+' · SYNTHETIC TEACHING TRACE</text>';
+   const trace='<path class="ecg-change-wave" d="'+path+'" fill="none" stroke="var(--ecg-paper-wave,#263e4c)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
    const highlight=pattern.id!=='normal'&&delta?'<path class="ecg-change-delta" d="'+delta+'"/>':'';
    let annotation='';
    if(pattern.id!=='normal'&&maxPoint){
