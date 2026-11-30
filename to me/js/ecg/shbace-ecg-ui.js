@@ -626,6 +626,18 @@ const OVERRIDES = `
 /* Keep the four measurement-method choices as a balanced 2×2 control on phones. */
 @media(max-width:700px){#shbEcgOriginalRoot .ecg-main .measurement-mode-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
+
+/* Final phone overrides: prevent later base/compact rules from shrinking the ECG traces or reintroducing vertical gutters. */
+@media(max-width:700px){
+ #shbEcgOriginalRoot .ecg-main .ecg-changes-traces{grid-template-columns:minmax(0,1fr)!important;gap:10px!important;padding:0!important;margin:0 -16px!important;width:calc(100% + 32px)!important;max-width:none!important}
+ #shbEcgOriginalRoot .ecg-main .ecg-change-trace-card{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+ #shbEcgOriginalRoot .ecg-main .ecg-change-trace-head{min-height:36px!important;padding:6px 10px!important;gap:6px!important}
+ #shbEcgOriginalRoot .ecg-main .ecg-change-trace-card svg{display:block!important;width:100%!important;height:240px!important;min-height:240px!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important}
+ #shbEcgOriginalRoot .ecg-main .pediatric-reference-item{grid-template-columns:minmax(0,1fr)!important}
+ #shbEcgOriginalRoot .ecg-main .pediatric-reference-item>strong{grid-column:1!important;grid-row:auto!important;text-align:left!important;font-size:19px!important;overflow-wrap:normal}
+ #shbEcgOriginalRoot .ecg-main .pediatric-reference-item>small{grid-column:1!important}
+}
+
 `;
 function fitPaper(card) {
   const svg = card.querySelector('#measurement-svg'), box = card.querySelector('.measurement-strip-scroll');
