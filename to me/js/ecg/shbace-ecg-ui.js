@@ -388,10 +388,10 @@ body.shb-ecg-kbd-open .app-nav,body.shb-ecg-kbd-open [class*="bottom-nav"]{displ
  #shbEcgOriginalRoot .ecg-main .ecg-change-part-list>button{flex:1 1 calc(50% - 8px);min-width:0;white-space:normal}
  #shbEcgOriginalRoot .ecg-main :is(table,.ped-table-scroll,.ecg-course-map-table-wrap){max-width:100%}
  #shbEcgOriginalRoot .ecg-main :is(input,select,textarea){width:100%;max-width:100%}
- #shbEcgOriginalRoot .ecg-main .ecg-changes-traces{grid-template-columns:minmax(0,1fr)!important;gap:8px!important;padding:6px!important;margin-inline:-8px!important;width:calc(100% + 16px)!important;max-width:none!important}
- #shbEcgOriginalRoot .ecg-main .ecg-change-trace-card{width:100%!important;max-width:none!important;min-width:0!important}
- #shbEcgOriginalRoot .ecg-main .ecg-change-trace-head{padding:6px 8px!important;gap:6px!important}
- #shbEcgOriginalRoot .ecg-main .ecg-change-trace-card svg{display:block!important;width:100%!important;height:220px!important;max-width:none!important;overflow:hidden!important}
+ #shbEcgOriginalRoot .ecg-main .ecg-changes-traces{grid-template-columns:minmax(0,1fr)!important;gap:10px!important;padding:0!important;margin-inline:-16px!important;width:calc(100% + 32px)!important;max-width:none!important}
+ #shbEcgOriginalRoot .ecg-main .ecg-change-trace-card{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+ #shbEcgOriginalRoot .ecg-main .ecg-change-trace-head{min-height:36px!important;padding:6px 10px!important;gap:6px!important}
+ #shbEcgOriginalRoot .ecg-main .ecg-change-trace-card svg{display:block!important;width:100%!important;height:240px!important;min-height:240px!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important}
  #shbEcgOriginalRoot .ecg-main .pediatric-reference-item{grid-template-columns:minmax(0,1fr)!important}
  #shbEcgOriginalRoot .ecg-main .pediatric-reference-item>strong{grid-column:1!important;grid-row:auto!important;text-align:left!important;font-size:19px!important;overflow-wrap:normal}
  #shbEcgOriginalRoot .ecg-main .pediatric-reference-item>small{grid-column:1!important}
