@@ -486,6 +486,8 @@ const OVERRIDES = `
   border-radius:8px;
 }
 #shbEcgOriginalRoot #rhythm-strip{
+  --ecg-paper-grid-small:rgba(198,103,126,.18);
+  --ecg-paper-grid-major:rgba(174,76,100,.30);
   --rhythm-trace-line:#147e92;
   --rhythm-trace-label:#263d48;
   display:block;
