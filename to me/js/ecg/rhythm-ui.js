@@ -13,8 +13,8 @@ export function initRhythms(){
  $('#rhythm-ghost').onchange=e=>heart?.setGhost(e.target.checked);
  document.querySelectorAll('[data-rhythm-view]').forEach(b=>b.onclick=()=>heart?.setView(b.dataset.rhythmView));
  function draw(){
-  const width=stripSvg.clientWidth,height=150;
-  if(!width)return;
+  const width=Math.floor(stripSvg.getBoundingClientRect().width||stripSvg.parentElement?.getBoundingClientRect().width||stripSvg.clientWidth),height=150;
+  if(width<=32){stripSvg.innerHTML='';return;}
   const duration=TIMELINES[id].duration,windowSize=width<500?3:5,scale=(width-32)/windowSize;
   const start=Math.min(Math.max(0,time-windowSize*.68),duration-windowSize),baseline=91,left=16,right=width-16;
   const samples=Math.max(220,Math.ceil(width-32)),points=[];
@@ -45,11 +45,14 @@ export function initRhythms(){
   stripSvg.innerHTML=grid+ticks+'<path class="rhythm-wave" d="'+path+'"/><line class="rhythm-cursor" x1="'+cursorX.toFixed(1)+'" y1="16" x2="'+cursorX.toFixed(1)+'" y2="138"/><circle class="rhythm-cursor-dot" cx="'+cursorX.toFixed(1)+'" cy="'+Math.max(8,Math.min(142,cursorY)).toFixed(1)+'" r="3.5"/>'+labels;
  }
  function paint(){const s=rhythmState(time,id);$('#rhythm-stage').textContent=s.stage;$('#rhythm-time').textContent=s.time.toFixed(2)+' s';$('#rhythm-scrub').value=s.time/TIMELINES[id].duration*1000;stripSvg.setAttribute('aria-label',RHYTHMS[id].name+' ECG. '+RHYTHMS[id].ecg);draw();heart?.update(s);}
- async function load(){if(started)return;started=true;try{const {RhythmHeart}=await import('./rhythm-heart.js?v=physiology-5');heart=new RhythmHeart($('#rhythm-heart'),kind=>{$('#rhythm-node-note').hidden=false;$('#rhythm-node-note').textContent=nodeNotes[kind];});heart.onError=message=>{$('#rhythm-loading').hidden=false;$('#rhythm-loading').textContent=message;};await heart.load();heart.setRhythm(id);heart.setGhost($('#rhythm-ghost').checked);$('#rhythm-loading').hidden=true;paint();}catch(error){$('#rhythm-loading').textContent='The 3D heart could not load. Reload to retry. The ECG and explanations remain available.';console.error(error);}}
- const resize=new ResizeObserver(()=>{if(active)paint();});resize.observe(stripSvg);
+ async function load(){if(started)return;started=true;try{const {RhythmHeart}=await import('./rhythm-heart.js?v=physiology-6');heart=new RhythmHeart($('#rhythm-heart'),kind=>{$('#rhythm-node-note').hidden=false;$('#rhythm-node-note').textContent=nodeNotes[kind];});heart.onError=message=>{$('#rhythm-loading').hidden=false;$('#rhythm-loading').textContent=message;};await heart.load();heart.setRhythm(id);heart.setGhost($('#rhythm-ghost').checked);$('#rhythm-loading').hidden=true;if(active)requestAnimationFrame(()=>requestAnimationFrame(()=>{if(active){heart?.resize();paint();}}));}catch(error){$('#rhythm-loading').textContent='The 3D heart could not load. Reload to retry. The ECG and explanations remain available.';console.error(error);}}
+ const resizeTargets=[stripSvg,stripSvg.parentElement,stripSvg.closest('.rhythm-visual'),stripSvg.closest('#panel-rhythms')].filter((node,index,list)=>node&&list.indexOf(node)===index);
+ const redraw=()=>{if(!active)return;requestAnimationFrame(()=>{if(!active)return;heart?.resize();paint();});};
+ const resize=new ResizeObserver(redraw);resizeTargets.forEach(node=>resize.observe(node));
+ const onWindowResize=()=>redraw();window.addEventListener('resize',onWindowResize,{passive:true});
  function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.08);last=now;if(!active||document.hidden)return;if(playing)time=(time+dt*speed)%TIMELINES[id].duration;if(now-lastPaint>30){lastPaint=now;paint();}}
  select(id);playback();const learning=initRhythmLearning({onOpenMechanism:key=>select(key)});requestAnimationFrame(animate);
- window.addEventListener('pagehide',e=>{if(!e.persisted){resize.disconnect();heart?.dispose();}});
+ window.addEventListener('pagehide',e=>{if(!e.persisted){resize.disconnect();window.removeEventListener('resize',onWindowResize);heart?.dispose();}});
  window.addEventListener('pageshow',e=>{if(e.persisted&&active)heart?.resize();});
- return {setActive(value){active=value;if(value){load();heart?.resize();paint();}},setMode(mode){learning.setMode(mode);},getCasesPanel:learning.getCasesPanel};
+ return {setActive(value){active=Boolean(value);if(active){load();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(active){heart?.resize();paint();}}));}},setMode(mode){learning.setMode(mode);},getCasesPanel:learning.getCasesPanel};
 }

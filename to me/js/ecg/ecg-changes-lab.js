@@ -144,37 +144,30 @@ export function initECGChangesLab(options={}){
    return p+qrs+tWave+transverse+st+u;
  }
 
- function displayLeadForPattern(selected,pattern){
-   const lateral=['I','aVL','V5','V6'],rightPrecordial=['V1','V2','V3'];
-   if(pattern.morphology==='lvh'&&!lateral.includes(selected))return 'V5';
-   if(pattern.morphology==='rvh'&&!rightPrecordial.includes(selected))return 'V1';
-   if(pattern.st&&pattern.region){
-     const territory=REGION_LEADS[pattern.region]||[];
-     if(territory.length&&!territory.includes(selected))return territory[0];
-   }
-   return selected;
- }
  function draw(svg,base,lead,pattern,intensity,label){
    const width=1160,height=190,left=96,right=18,baseline=110,sweepWidth=width-left-right;
-   const rr=Math.max(.2,timing(base).rr),duration=rr*5,scale=sweepWidth/duration,samples=1600,points=[];
-   let maxDifference=0,maxPoint=null;
+   // Keep the original five consecutive RR cycles so the duplicated trace joins at the loop.
+   const rr=Math.max(.2,timing(base).rr),duration=rr*5,scale=sweepWidth/duration,samples=1600;
+   let path='',maxDifference=0,maxPoint=null;
+   const points=[];
    for(let i=0;i<=samples;i++){
      const t=duration*i/samples,x=left+t*scale;
      const mv=waveform(t,base,lead,pattern,intensity);
      const reference=waveform(t,base,lead,PATTERNS.normal,1);
-     const difference=Math.abs(mv-reference),y=clamp(baseline-mv*72,10,height-10);
+     const y=clamp(baseline-mv*72,10,height-10);
+     const difference=Math.abs(mv-reference);
+     path+=(i?' L':'M')+x.toFixed(2)+' '+y.toFixed(2);
      points.push({x,y,difference});
      if(difference>maxDifference){maxDifference=difference;maxPoint={x,y};}
    }
-   const path=points.map((point,i)=>(i?'L':'M')+point.x.toFixed(2)+' '+point.y.toFixed(2)).join(' ');
    const cutoff=Math.max(.025,maxDifference*.32);let delta='',segmentOpen=false;
    points.forEach(point=>{
      if(point.difference>=cutoff){delta+=(segmentOpen?' L':'M')+point.x.toFixed(2)+' '+point.y.toFixed(2);segmentOpen=true;}
      else segmentOpen=false;
    });
    const grid='<defs><pattern id="change-small" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="var(--ecg-paper-grid-small,#e5a8b0)" stroke-opacity=".18" stroke-width=".4"/></pattern><pattern id="change-large" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="url(#change-small)"/><path d="M50 0H0V50" fill="none" stroke="var(--ecg-paper-grid-major,#c97d88)" stroke-opacity=".34" stroke-width=".8"/></pattern><marker id="change-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b45c2c"/></marker></defs><rect width="1160" height="190" fill="var(--ecg-paper-fill,#fffaf7)"/><rect width="1160" height="190" fill="url(#change-large)"/>';
-   const header='<text x="18" y="23" font-size="12" fill="var(--ecg-paper-label,#e2edf5)" font-weight="700">'+label+'</text><text x="1142" y="23" text-anchor="end" font-size="11" fill="var(--ecg-paper-label,#e2edf5)">LEAD '+lead+' · SYNTHETIC TEACHING TRACE</text>';
-   const trace='<path class="ecg-change-wave" d="'+path+'" fill="none" stroke="var(--ecg-paper-wave,#73e4d3)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
+   const header='<text x="18" y="23" font-size="12" fill="var(--ecg-paper-label,#56666c)" font-weight="700">'+label+'</text><text x="1142" y="23" text-anchor="end" font-size="11" fill="var(--ecg-paper-label,#56666c)">LEAD '+lead+' · SYNTHETIC TEACHING TRACE</text>';
+   const wave='<path class="ecg-change-wave" d="'+path+'" fill="none" stroke="var(--ecg-paper-wave,#147e92)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
    const highlight=pattern.id!=='normal'&&delta?'<path class="ecg-change-delta" d="'+delta+'"/>':'';
    let annotation='';
    if(pattern.id!=='normal'&&maxPoint){
@@ -182,14 +175,16 @@ export function initECGChangesLab(options={}){
      const labelX=clamp(maxPoint.x,130,1030),labelY=Math.max(39,Math.min(72,maxPoint.y-24));
      annotation='<g class="ecg-change-annotation"><line class="ecg-change-marker" x1="'+labelX+'" y1="'+(labelY+4)+'" x2="'+maxPoint.x.toFixed(2)+'" y2="'+(maxPoint.y-4).toFixed(2)+'" marker-end="url(#change-arrow)"/><text class="ecg-change-marker-label" x="'+labelX+'" y="'+labelY+'" text-anchor="middle">'+labelText+'</text></g>';
    }
+   // Both copies move beneath the same stationary cursor, as in the first SHBACE version.
+   const trace='<g class="ecg-change-paper-track">'+wave+highlight+annotation+'<g transform="translate('+sweepWidth+' 0)">'+wave+highlight+annotation+'</g></g>';
    const cursorX=left+sweepWidth*.62;
    const cursor='<line class="ecg-change-sweep" x1="'+cursorX+'" y1="32" x2="'+cursorX+'" y2="174"/>';
    svg.style.setProperty('--ecg-change-sweep-duration',duration+'s');
-   svg.innerHTML=grid+header+trace+highlight+annotation+cursor;
+   svg.innerHTML=grid+header+trace+cursor;
    svg.setAttribute('viewBox','0 0 1160 190');
-   svg.setAttribute('preserveAspectRatio','none');
    svg.setAttribute('aria-label',pattern.id==='normal'?'Normal reference ECG on Lead '+lead:pattern.label+' pattern on Lead '+lead+', with the changed waveform segment highlighted.');
  }
+
  function renderParts(){
    partsRoot.innerHTML=PARTS.map(p=>'<button type="button" class="ecg-change-part" data-change-part="'+p.id+'" aria-pressed="'+(p.id===activePart)+'"><strong>'+p.label+'</strong><span>'+p.sub+'</span></button>').join('');
  }
@@ -256,7 +251,7 @@ export function initECGChangesLab(options={}){
    levelWrap.hidden=!hasLevel;
    levelInput.value=String(level);
    $('#ecg-change-level-value').textContent=hasLevel?(p.multi==='hyperK'?['Early-like','More changes','Marked conduction effect'][level-1]:p.multi==='hypoK'?['Subtle','More visible','Prominent'][level-1]:['Mild','Moderate','Pronounced'][level-1]):'';
-   const graphLead=displayLeadForPattern(lead,p);$('#ecg-change-active-lead').textContent=graphLead===lead?'Lead '+lead+' · synced with 12-lead ECG':'Graph: Lead '+graphLead+' · selected lead: '+lead;
+   $('#ecg-change-active-lead').textContent='Lead '+lead+' · synced with 12-lead ECG';
    leadSelect.value=lead;
    const quiz=$('#ecg-change-question');
    quiz.textContent=p.question||'Which ECG feature is being demonstrated?';
@@ -267,8 +262,7 @@ export function initECGChangesLab(options={}){
  }
  function render(){
    if(!active&&$('#panel-changes')?.hidden)return;
-   const base=getSettings(),selectedLead=getLead(),pattern=currentPattern();
-   const lead=displayLeadForPattern(selectedLead,pattern);
+   const base=getSettings(),lead=getLead(),pattern=currentPattern();
    draw(normalSvg,base,lead,PATTERNS.normal,1,'REFERENCE');
    draw(abnormalSvg,base,lead,pattern,level,'COMPARE · '+(pattern.label||pattern.title||'SELECTED PATTERN'));
    renderTeaching();

@@ -23,6 +23,7 @@ on:
       - main
       - feat/android-ecg-library-20261129
       - fix/android-startup-flow-20261130
+      - fix/splash-7s-independent-transition-20261130
       - feat/basic-usage-analytics-20261121
       - fix/vercel-production-api-paths-20261122
     paths:

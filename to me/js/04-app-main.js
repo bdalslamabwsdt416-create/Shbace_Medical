@@ -135,12 +135,9 @@ async function selectGrade(n){
  if(continueBtn)continueBtn.disabled=false;
  document.querySelectorAll('.grade-select').forEach(el=>el.disabled=false);
  stage.classList.remove('climbing');
- scheduleHomeWarmup();
 }
 
-function enterAppDemo(){if(!onboardingDone()&&!(mode==='preview'&&slide===screenTitles.length-1))return; /* never mark complete before the last step */ markOnboardingDone();obReplay=false;try{if(selectedGrade)localStorage.setItem('shbace_onboarding_v3_grade',String(selectedGrade));}catch(e){} mode='app';appPage='subjects';
- if(preparedHomeMarkup&&preparedHomeGrade===selectedGrade&&phoneContent){const view=document.getElementById('previewView');if(view)view.classList.toggle('hide',false);phoneContent.innerHTML=preparedHomeMarkup;preparedHomeMarkup='';preparedHomeGrade=null;return;}
- setModeUI()}
+function enterAppDemo(){if(!onboardingDone()&&!(mode==='preview'&&slide===screenTitles.length-1))return; /* never mark complete before the last step */ markOnboardingDone();obReplay=false;try{if(selectedGrade)localStorage.setItem('shbace_onboarding_v3_grade',String(selectedGrade));}catch(e){} mode='app';appPage='subjects';setModeUI();renderAppDemo()}
 function setModeUI(){
  if(mode==='app'&&!onboardingDone())mode='preview';
  else if(mode==='preview'&&onboardingDone()&&!obReplay)mode='app';
@@ -179,33 +176,6 @@ function renderAppDemo(){
   appPage==='stats'?statsView():
   appPage==='search'?searchView():menuView();
  phoneContent.innerHTML='<div class="device-status"><span>9:41</span><span>● ● ● ▰</span></div><section class="screen" style="padding-top:11px;padding-bottom:10px">'+body+appNav()+'</section>';
-}
-
-let preparedHomeMarkup='',preparedHomeGrade=null,homeWarmupGeneration=0;
-function warmHomeForTransition(){
- const grade=selectedGrade;
- if(grade===null||!phoneContent||mode!=='preview')return false;
- const previousMarkup=phoneContent.innerHTML,previousMode=mode,previousPage=appPage;
- try{
-  mode='app';appPage='subjects';
-  if(typeof window.renderAppDemo==='function')window.renderAppDemo();
-  if(mode==='app'&&appPage==='subjects'&&selectedGrade===grade){
-   preparedHomeMarkup=phoneContent.innerHTML;preparedHomeGrade=grade;return true;
-  }
- }catch(error){console.warn('Home prebuild was skipped:',error)}
- finally{phoneContent.innerHTML=previousMarkup;mode=previousMode;appPage=previousPage}
- return false;
-}
-function scheduleHomeWarmup(){
- const generation=++homeWarmupGeneration,grade=selectedGrade;
- preparedHomeMarkup='';preparedHomeGrade=null;
- if(grade===null)return;
- const run=function(){
-  if(generation!==homeWarmupGeneration||selectedGrade!==grade||mode!=='preview')return;
-  warmHomeForTransition();
- };
- if(typeof window.requestIdleCallback==='function')window.requestIdleCallback(run,{timeout:1200});
- else setTimeout(run,180);
 }
 
 /* True while the start-up splash overlay is still in the DOM. Nothing behind it may be built, so the
@@ -260,8 +230,9 @@ function gradeHasPediatrics(){const g=obGradeNow()||5;   /* 0 = older install th
    Android can vibrate automatically only through the native Haptics bridge.
    The Web Vibration API remains gated by browser sticky user activation. */
 const SP_HAPTIC=[24,80,16];
-const SPLASH_DURATION_MS=7000;      /* Splash stays fully visible for exactly 7 s; the dissolve starts AFTER this and is not part of it */
-const SPLASH_FADE_MS=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?350:1900;           /* dissolve duration (1.8–2 s). The real screen is already drawn under the splash */
+const SPLASH_DURATION_MS=7000;      /* 7,000 ms of visible splash time, excluding the transition */
+const SPLASH_FADE_MS=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?420:1340; /* fallback only; normal portal uses the exact Home transition timings */
+const SPLASH_SESSION_KEY='shbace_startup_splash_seen_v1';
 let spBeats=0,spHapticTimer=null,spHapticDubTimer=null,spHapticLoopTimer=null;
 let splashDeadline=0,splashCompletionTimer=null,splashFinalized=false,splashRouteDone=false,splashPre=false;
 function nativeHapticsBridge(){
@@ -369,10 +340,11 @@ function completeSplashOnce(overlay,instant){
  if(!splashRouteDone){splashRouteDone=true;routeAfterSplash();}
  cancelSplashHaptics();
  const fin=()=>{if(overlay&&overlay.isConnected)overlay.remove();splashPre=false};
- if(instant||!overlay||!overlay.isConnected){fin();return}
- /* same cinematic transition as Onboarding -> Home (defined in #shb-portal-js); the old left->right dissolve stays only as a fallback */
+ const appEntered=()=>{try{window.dispatchEvent(new Event('shb-app-entered'))}catch(e){}};
+ if(instant||!overlay||!overlay.isConnected){fin();if(mode==='app')appEntered();return}
+ /* Use the same portal duration and easing as the final Onboarding -> Home hand-off. The 7 s hold has already ended. */
  if(window.shbPortalSplash&&window.shbPortalSplash(overlay,fin))return;
- splashDissolve(overlay,SPLASH_FADE_MS,fin);
+ splashDissolve(overlay,SPLASH_FADE_MS,()=>{fin();if(mode==='app')appEntered()});
 }
 function syncSplashOnForeground(){
  const overlay=document.getElementById('startupSplash');if(!overlay||splashFinalized||window.__shbBooted!==true)return;
@@ -392,18 +364,32 @@ window.addEventListener('focus',syncSplashOnForeground);
 /* The hand-off to Onboarding / Home starts only once the ECG head has really reached the right edge (published by the splash ECG). Safety: never waits longer than ~0.8 s. */
 function whenSplashEcgDone(fn){const e=window.__spEcg;if(!e||e.done||document.hidden){fn();return}let n=0;const w=()=>{if(splashFinalized)return;if(e.done||++n>50){fn();return}setTimeout(w,16)};w()}
 let splashLoadAt=0;window.addEventListener('load',()=>{splashLoadAt=performance.now()});
-const splashPreReady=()=>splashLoadAt>0&&performance.now()-splashLoadAt>700;   /* wait for load plus a short paint window, then build Home under the splash even if the document loaded slowly */
+const splashPreReady=()=>splashLoadAt>0&&performance.now()-splashLoadAt>700&&performance.now()-splashLoadAt<4000;   /* the page overrides (hologram, cards, backgrounds) are defined further down the file: drawing before 'load' produced the old plain first page */
 function launchExperience(){
  /* Warm up artwork while the seven-second splash is visible. */
  try{[IMG.iconBig,IMG.icon].forEach(src=>{if(!src)return;const im=new Image();im.src=src;im.decode&&im.decode().catch(()=>{})})}catch(e){}
  try{const raw=localStorage.getItem('shbace_home_tip_index_v3');activeDailyTip=(Number(raw||'-1')+1)%5;localStorage.setItem('shbace_home_tip_index_v3',String(activeDailyTip));}catch(e){}
  const overlay=document.getElementById('startupSplash');
+ let splashAlreadyShown=false;
+ try{splashAlreadyShown=sessionStorage.getItem(SPLASH_SESSION_KEY)==='1';if(overlay&&!splashAlreadyShown)sessionStorage.setItem(SPLASH_SESSION_KEY,'1')}catch(e){}
+ if(overlay&&splashAlreadyShown){
+  splashFinalized=true;splashRouteDone=true;splashPre=true;
+  const skipSplashAfterReload=()=>{
+   if(window.__shbBooted!==true){window.setTimeout(skipSplashAfterReload,50);return}
+   routeAfterSplash();
+   if(overlay.isConnected)overlay.remove();
+   splashPre=false;
+   if(mode==='app'){try{window.dispatchEvent(new Event('shb-app-entered'))}catch(e){}}
+  };
+  skipSplashAfterReload();
+  return;
+ }
  if(!overlay){
   if(window.__shbBooted===true){routeAfterSplash();return;}
   document.addEventListener('shb-scripts-ready',function(){if(window.__shbBooted===true)routeAfterSplash()},{once:true});
   return;
  }
- /* The startup splash is replayed for every app document load. Automatic update checks have their own seven-day clock. */
+ /* The splash plays once per app launch session; same-session reloads resume at the destination. */
  splashDeadline=(function(){const e=window.__spEcg;return Date.now()-((e&&e.t0!==null)?Math.max(0,performance.now()-e.t0):0)})()+SPLASH_DURATION_MS;      /* end of the 7 s hold (same clock as the ECG head); the transition starts here */
  splashFinalized=false;splashRouteDone=false;spBeats=0;
  startSplashHaptics();
@@ -425,10 +411,8 @@ function launchExperience(){
 }
 /* The ONLY routing decision after the splash:  first run -> Onboarding;  already completed -> Home directly (no onboarding, no Completion). */
 function routeAfterSplash(){
- const complete=onboardingDone();
- if(complete){try{const g=Number(localStorage.getItem(OB_GRADE_KEY));if(g>=1&&g<=5)selectedGrade=g;}catch(e){}}
- else{selectedGrade=null;try{localStorage.removeItem(OB_GRADE_KEY);}catch(e){}}
- if(complete){returningUser=true;appPage='subjects';
+ try{const g=Number(localStorage.getItem(OB_GRADE_KEY));if(g>=1&&g<=5)selectedGrade=g;}catch(e){}
+ if(onboardingDone()){returningUser=true;appPage='subjects';
   const rv=[];if(obSetOn('obFirst'))rv.push(0);if(obSetOn('obLast'))rv.push(screenTitles.length-1);
   if(rv.length){obReplay=true;mode='preview';slide=rv[0]}else{obReplay=false;mode='app'}}
  else{obReplay=false;returningUser=false;mode='preview';slide=0;appPage='subjects';}
