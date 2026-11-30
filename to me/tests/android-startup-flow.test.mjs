@@ -113,7 +113,8 @@ test("native splash stays until the shared web splash is ready, with a timeout",
 test("startup splash uses the native background color and reveals poster, heart and ECG together", () => {
   assert.equal(capacitorConfig.backgroundColor, "#030B1F");
   assert.equal(capacitorConfig.android.backgroundColor, "#030B1F");
-  assert.match(colors, /<color name="colorPrimary">#030B1F<\/color>/);
+  assert.match(colors, /<color name="colorPrimaryDark">#030B1F<\/color>/);
+  assert.match(colors, /<color name="shbace_bg">#030B1F<\/color>/);
   assert.match(mainActivity, /APP_BG = Color\.parseColor\("#030B1F"\)/);
   assert.match(splashIndex, /html:has\(#startupSplash\)\{background:#030B1F\}/);
   assert.match(lateCss, /html:has\(#startupSplash\)\{background:#030B1F\}/);
@@ -121,14 +122,17 @@ test("startup splash uses the native background color and reveals poster, heart 
   assert.match(lateCss, /#startupSplash \.sp-ecg\{animation:none!important;clip-path:none!important;opacity:1!important\}/);
 });
 
-test("Home is prebuilt after grade selection and reused without a second render at transition time", () => {
-  assert.match(appMain, /function scheduleHomeWarmup\(\)/);
-  assert.match(appMain, /requestIdleCallback\(run,\{timeout:1200\}\)/);
-  assert.match(appMain, /scheduleHomeWarmup\(\);/);
-  assert.match(appMain, /preparedHomeMarkup&&preparedHomeGrade===selectedGrade/);
-  assert.doesNotMatch(appMain.match(/function enterAppDemo\(\)[\s\S]*?\nfunction setModeUI/)[0], /setModeUI\(\);renderAppDemo\(\)/);
-  assert.match(appMain, /splashPreReady=\(\)=>splashLoadAt>0&&performance\.now\(\)-splashLoadAt>700/);
-  assert.doesNotMatch(appMain, /performance\.now\(\)-splashLoadAt<4000/);
+test("Home renders once at app entry without a background warmup racing the splash", () => {
+  assert.doesNotMatch(appMain, /function scheduleHomeWarmup\(\)/);
+  assert.doesNotMatch(appMain, /function warmHomeForTransition\(\)/);
+  assert.doesNotMatch(appMain, /preparedHomeMarkup/);
+  const enter = appMain.match(/function enterAppDemo\(\)[\s\S]*?\n\s*function setModeUI/);
+  assert.ok(enter, "app-entry function remains present");
+  assert.match(enter[0], /mode='app'/);
+  assert.match(enter[0], /appPage='subjects'/);
+  assert.match(enter[0], /renderAppDemo\(\)/);
+  assert.match(appMain, /SPLASH_DURATION_MS=7000/);
+  assert.match(appMain, /SPLASH_SESSION_KEY/);
 });
 
 const drawerMenu = readFileSync(
