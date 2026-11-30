@@ -50,7 +50,7 @@
   var currentBankId = '';
   var currentSystemId = '';
   var syncStarted = false;
-  var syncWasManual = false;
+  var syncManual = false;
   var assetCache = Object.create(null);
   var coreSpecialtiesView = window.specialtiesView;
   var coreTopicsView = window.topicsView;
@@ -891,13 +891,14 @@
       }
       return false;
     }
+    syncManual = !!manual;
     syncStarted = true;
-    syncWasManual = !!manual;
     updateSettingsStatus('Checking the remote learning-content package…');
     updateSyncButton(true);
     var accepted = false;
     try { accepted = N.startRemoteContentSync(MANIFEST_URL) === true; } catch (e) {}
     if (!accepted) {
+      syncManual = false;
       syncStarted = false;
       updateSettingsStatus('The content update check could not be started. Try again.');
       updateSyncButton(false);
@@ -915,8 +916,8 @@
       updateSettingsStatus('Rollback requires a newer Android app build.');
       return false;
     }
+    syncManual = false;
     syncStarted = true;
-    syncWasManual = false;
     updateSettingsStatus('Verifying and restoring the previous content package…');
     updateSyncButton(true);
     var accepted = false;
@@ -930,9 +931,9 @@
   }
 
   window.__shbRemoteContentSyncComplete = function (raw) {
+    var manual = syncManual;
+    syncManual = false;
     syncStarted = false;
-    var manual = syncWasManual;
-    syncWasManual = false;
     var result = safeJson(raw) || { ok: false, error: 'Invalid update response.' };
     if (!result.ok) {
       try { localStorage.setItem(CHECK_KEY, String(Date.now() - CHECK_EVERY + CHECK_RETRY)); } catch (e) {}
@@ -944,21 +945,29 @@
     try { localStorage.setItem(CHECK_KEY, String(Date.now())); } catch (e) {}
     updateSettingsStatus('Content version: ' + String(result.version || 'unknown') +
       ' · ' + Number(result.updated || 0) + ' files changed');
-    if (result.status === 'rolled-back' && result.version && result.version !== loadedVersion) {
+    if (result.status === 'rolled-back' &&
+        result.version && result.version !== loadedVersion) {
       updateSettingsStatus('Previous verified content restored. Reopening the app…');
       setTimeout(function () { location.reload(); }, 500);
       return;
     }
+    if (result.status === 'updated' &&
+        result.version && result.version !== loadedVersion) {
+      updateSyncButton(false);
+      if (manual) {
+        updateSettingsStatus('New content is downloaded and verified. It will be used the next time you open the app.');
+        toast('New learning content is ready for the next launch.');
+      }
+      if (appPage === 'settings') renderSettingsStatus();
+      return;
+    }
     updateSyncButton(false);
-    if (result.status === 'updated') {
-      updateSettingsStatus('New learning content is ready for the next app launch.');
-      if (manual) toast('New learning content is ready for the next app launch.');
-    } else if (result.status === 'up-to-date') {
+    if (result.status === 'up-to-date') {
       updateSettingsStatus('No new learning content is available. You are up to date.');
-      if (manual) toast('Your learning content is up to date.');
+      toast('Your learning content is up to date.');
     } else if (Number(result.updated || 0) > 0) {
       updateSettingsStatus('New learning content has been installed successfully.');
-      if (manual) toast('New learning content has been installed.');
+      toast('New learning content has been installed.');
     } else {
       updateSettingsStatus('The update check completed. No files needed to be downloaded.');
     }
