@@ -207,3 +207,14 @@ test("answer feedback is revealed within its scroll container without a page jum
   assert.match(answer, /prefers-reduced-motion: reduce/);
   assert.doesNotMatch(answer, /scrollIntoView/);
 });
+
+test("Question Bank all-filter labels omit totals while other counts and progress remain", () => {
+  const filters = block(appFeatures, "function filterItems()", "function filtersHTML()");
+  assert.match(filters, /\['all','All Questions'\]/);
+  assert.match(filters, /\['all','All Tags'\]/);
+  assert.doesNotMatch(filters, /All Questions \('\+L\.length\+'\)/);
+  assert.doesNotMatch(filters, /All Tags \('\+L\.length\+'\)/);
+  assert.match(filters, /l\+' \('\+c\[k\]\+'\)'/);
+  assert.match(filters, /t\+' \('\+\(c\[t\]\|\|0\)\+'\)'/);
+  assert.match(appFeatures, /\$\{n\} \/ \$\{base\.length\} answered in this view/);
+});
