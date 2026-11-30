@@ -386,7 +386,7 @@ const OVERRIDES = `
 :is(.phone.light,body.light) #shbEcgOriginalRoot .ecg-main .ecg-lead-detail{background:#f1f5f9!important;color:#1d2b3a!important}
 #shbEcgOriginalRoot .ecg-main .ecg-paper-frame{overflow:hidden!important;padding:0!important;background:transparent!important}
 #shbEcgOriginalRoot .ecg-main #ecg-paper-lab{display:block;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;max-height:none!important}
-#shbEcgOriginalRoot{--ecg-paper-grid-small:rgba(105,167,212,.18);--ecg-paper-grid-major:rgba(88,147,192,.32);--ecg-paper-fill:#12233a;--ecg-paper-wave:#73e4d3;--ecg-paper-label:#e2edf5}
+#shbEcgOriginalRoot{--ecg-paper-grid-small:rgba(198,103,126,.18);--ecg-paper-grid-major:rgba(174,76,100,.30);--ecg-paper-fill:#fffaf7;--ecg-paper-wave:#147e92;--ecg-paper-label:#263d48}
 :is(.phone.light,body.light) #shbEcgOriginalRoot{--ecg-paper-grid-small:rgba(198,103,126,.18);--ecg-paper-grid-major:rgba(174,76,100,.30);--ecg-paper-fill:#fffaf7;--ecg-paper-wave:#147e92;--ecg-paper-label:#263d48}
 #shbEcgOriginalRoot .ecg-main .ecg-changes-traces{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important;width:100%;max-width:none;padding:12px 0!important;border:0!important;background:transparent!important}
 #shbEcgOriginalRoot .ecg-main .ecg-change-trace-card{min-width:0;border:0!important;border-radius:0!important;background:transparent!important;overflow:visible}
@@ -475,6 +475,28 @@ const OVERRIDES = `
 :is(.phone.light,body.light) #shbEcgOriginalRoot #ecg-paper-lab .ecg-wave-label{stroke:#fffaf7}
 #shbEcgOriginalRoot .ecg-main .pedi-more-findings-body>.pedi-card{padding:10px 0!important;border:0!important;border-bottom:1px solid var(--shb-line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
 #shbEcgOriginalRoot .ecg-main .pedi-field-grid:empty{display:none!important}
+
+/* ECG paper is a clinical sheet in both app themes; only the surrounding UI changes theme. */
+#shbEcgOriginalRoot #ecg-trace,
+#shbEcgOriginalRoot #ecg-paper-lab,
+#shbEcgOriginalRoot #measurement-svg,
+#shbEcgOriginalRoot #rhythm-strip{
+  background:#fffaf7!important;
+  border:1px solid #e8cfd5!important;
+  border-radius:8px;
+}
+#shbEcgOriginalRoot #rhythm-strip{
+  --rhythm-trace-line:#147e92;
+  --rhythm-trace-label:#263d48;
+  display:block;
+}
+#shbEcgOriginalRoot #rhythm-strip .rhythm-wave-label{stroke:rgba(255,250,247,.96)!important}
+#shbEcgOriginalRoot #rhythm-strip .rhythm-cursor{stroke:#b45309!important}
+#shbEcgOriginalRoot #rhythm-strip .rhythm-cursor-dot{fill:#e0661a!important;stroke:#fffaf7!important}
+:is(.phone.light,body.light) #shbEcgOriginalRoot #rhythm-strip{
+  --rhythm-trace-line:#147e92;
+  --rhythm-trace-label:#263d48;
+}
 
 `;
 function fitPaper(card) {
