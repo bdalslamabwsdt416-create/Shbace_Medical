@@ -445,6 +445,16 @@ const OVERRIDES = `
 #shbEcgOriginalRoot .ecg-main .ecg-foundation-card:has(.ecg-thorax-viewport)>:not(.ecg-thorax-viewport){margin-inline:16px}
 #shbEcgOriginalRoot .ecg-main .ecg-thorax-viewport{width:100%;height:clamp(330px,60vw,470px);border:0!important;border-radius:0!important;background:radial-gradient(ellipse at 50% 44%,#35464e,#14262e 76%)}
 :is(.phone.light,body.light) #shbEcgOriginalRoot .ecg-main .ecg-thorax-viewport{background:linear-gradient(135deg,#dce4ee 0%,#c9d5e4 100%)!important;color:#26384a!important}
+#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker{box-sizing:border-box;min-width:0;width:auto;height:26px;padding:3px 7px;border-radius:999px;background:rgba(19,42,60,.68);font:600 12px/1 Inter,system-ui,sans-serif;backdrop-filter:blur(5px)}
+#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker::before{content:"";display:inline-block;flex:none;width:5px;height:5px;margin-inline-end:5px;border-radius:50%;background:currentColor}
+#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker{z-index:3;font-size:12px!important}
+#shbEcgOriginalRoot .ecg-main .thorax-leaders{position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+#shbEcgOriginalRoot .ecg-main .thorax-leader-line{stroke:rgba(217,232,241,.76);stroke-width:1}
+#shbEcgOriginalRoot .ecg-main .thorax-leader-dot{r:2.2;fill:#d9edff;stroke:#173149;stroke-width:1}
+:is(.phone.light,body.light) #shbEcgOriginalRoot .ecg-main .thorax-leader-line{stroke:rgba(37,60,82,.66)}
+:is(.phone.light,body.light) #shbEcgOriginalRoot .ecg-main .thorax-leader-dot{fill:#263f59;stroke:#edf3f8}
+:is(.phone.light,body.light) #shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker{background:rgba(248,251,254,.78)!important;color:#263d55!important;border-color:rgba(52,78,105,.5)!important}
+
 #shbEcgOriginalRoot .ecg-main .ecg-thorax-view-label{top:12px;left:auto;right:12px;padding:5px 10px;border:1px solid rgba(220,234,244,.44);border-radius:999px;background:rgba(15,32,48,.48);color:#f1f7fc;font:600 11px/1.2 Inter,system-ui,sans-serif;letter-spacing:.06em;backdrop-filter:blur(8px)}
 :is(.phone.light,body.light) #shbEcgOriginalRoot .ecg-main .ecg-thorax-view-label{background:rgba(255,255,255,.58)!important;color:#26384a!important;border-color:rgba(54,77,101,.2)!important}
 #shbEcgOriginalRoot .ecg-main .ecg-lead-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;padding:0 16px 16px!important}
