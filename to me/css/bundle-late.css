@@ -646,12 +646,13 @@ body.app-mode .phone-content>.sw-pane{padding-top:calc(var(--sat,0px) + 18px)}
 @keyframes sbPosterIn{from{opacity:0;transform:scale(1.045)}to{opacity:1;transform:none}}
 @keyframes sbSoftIn{from{opacity:0}to{opacity:1}}
 #startupSplash{animation:sbRootIn .3s ease-out backwards;transition:opacity .75s cubic-bezier(.4,0,.2,1),visibility .75s linear}
-#startupSplash .splash-poster,#startupSplash .splash-wide{animation:sbPosterIn .35s ease-out both;will-change:opacity,transform}
-#startupSplash .splash-backdrop{animation:sbSoftIn .3s ease both}
-#startupSplash .sp-frame{animation:sbSoftIn .3s ease-out both}
+#startupSplash .splash-visual{opacity:0;transition:opacity .4s ease}
+#startupSplash.sp-ready .splash-visual{opacity:1}
+#startupSplash .splash-visual>.splash-poster,#startupSplash .splash-visual>.splash-wide,#startupSplash .splash-visual>.sp-frame{animation:none!important;will-change:auto}
+#startupSplash .splash-backdrop{animation:none!important;filter:none!important}
 #startupSplash .splash-timer{animation:sbSoftIn .3s ease-out both}
 #startupSplash .splash-timer,#startupSplash .splash-timer *{display:none!important;animation:none!important}
-@media(prefers-reduced-motion:reduce){#startupSplash,#startupSplash .sp-frame,#startupSplash .splash-timer,#startupSplash .splash-backdrop{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){#startupSplash,#startupSplash .splash-visual,#startupSplash .sp-frame,#startupSplash .splash-timer,#startupSplash .splash-backdrop{animation:none!important;transition:none!important}}
 /* ===== "Try a medical question": slower, softer motion; the box now resizes smoothly ===== */
 .qd{overflow:hidden;overflow:clip}
 .qd.qd-swap>*:not(.question-meta){animation:qdOut .26s ease forwards}
