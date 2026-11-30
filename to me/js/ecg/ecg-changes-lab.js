@@ -158,7 +158,7 @@ export function initECGChangesLab(options={}){
  }
  function draw(svg,base,lead,pattern,intensity,label){
    const measuredWidth=Math.round(svg.clientWidth||svg.parentElement?.clientWidth||360);
-   const width=Math.max(280,measuredWidth),height=220,left=12,right=12,baseline=132,sweepWidth=width-left-right;
+   const width=Math.max(280,measuredWidth),height=220,left=12,right=12,baseline=120,sweepWidth=width-left-right;
    const rr=Math.max(.2,timing(base).rr),visibleBeats=3,duration=rr*visibleBeats*2;
    const scale=sweepWidth/(rr*visibleBeats),samples=Math.max(1800,Math.ceil(sweepWidth*5)),points=[];
    let maxDifference=0,maxPoint=null;
@@ -166,7 +166,7 @@ export function initECGChangesLab(options={}){
      const t=duration*i/samples,x=left+t*scale;
      const mv=waveform(t,base,lead,pattern,intensity);
      const reference=waveform(t,base,lead,PATTERNS.normal,1);
-     const difference=Math.abs(mv-reference),y=clamp(baseline-mv*60,16,height-14);
+     const difference=Math.abs(mv-reference),y=clamp(baseline-mv*82,16,height-14);
      points.push({x,y,difference});
      if(difference>maxDifference){maxDifference=difference;maxPoint={x,y};}
    }
