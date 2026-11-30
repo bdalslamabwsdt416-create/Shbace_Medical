@@ -129,9 +129,9 @@ jobs:
           done
           unzip -p "$APK" assets/public/js/ecg/template.html > "$RUNNER_TEMP/ecg-template.html"
           cmp -s "to me/js/ecg/template.html" "$RUNNER_TEMP/ecg-template.html"
-          grep -Fq "LVH / RVH voltage patterns" "$RUNNER_TEMP/ecg-template.html"
           grep -Fq "Pattern prominence" "$RUNNER_TEMP/ecg-template.html"
           unzip -p "$APK" assets/public/js/ecg/ecg-changes-lab.js > "$RUNNER_TEMP/ecg-changes.js"
+          grep -Fq "LVH / RVH voltage patterns" "$RUNNER_TEMP/ecg-changes.js"
           grep -Fq "morphology:'lvh'" "$RUNNER_TEMP/ecg-changes.js"
           grep -Fq "morphology:'rvh'" "$RUNNER_TEMP/ecg-changes.js"
           grep -Fq "'Mild','Moderate','Pronounced'" "$RUNNER_TEMP/ecg-changes.js"
