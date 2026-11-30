@@ -1,6 +1,6 @@
 ﻿import {initECGFoundationLab} from './ecg-education-lab.js?v=shb-lead-lab-3';
 import {initECGChangesLab} from './ecg-changes-lab.js?v=ecg-sweep-lead-sync-3';
-import {initRhythms} from './rhythm-ui.js?v=ecg-ui-copy-repair-2';
+import {initRhythms} from './rhythm-ui.js?v=ecg-fix-1';
 import {initClinicalExpansion} from './ecg-clinical-expansion.js?v=ecg-case-library-clarified-1';
 import {DEFAULTS,normalize,timing,voltage,interval} from './ecg-model.js?v=course-bazett-model-1';
 import {conductionStage as stageAt,conductionStageTime as stageTime,conductionWindows,CONDUCTION_COLORS,STAGE_KEYS} from './conduction-timing.js?v=live-follow-4';

@@ -39,6 +39,9 @@ const PATTERNS={
 
 const DEFAULT_PATTERN={p:'pTall',pr:'prLong',qrs:'qrsWide',st:'stElevation',t:'hyperK',qt:'qtLong',u:'hypokalemia',axis:'axisLeft',hypertrophy:'lvh'};
 const LEAD_ANGLE={I:0,II:60,III:120,aVR:-150,aVL:-30,aVF:90,V1:180,V2:150,V3:120,V4:90,V5:60,V6:20};
+const ALL_LEADS=Object.keys(LEAD_ANGLE);
+const LVH_LEADS=['I','aVL','V1','V2','V5','V6'];
+const RVH_LEADS=['V1','V2','V3','V5','V6'];
 const REGION_LEADS={inferior:['II','III','aVF'],lateral:['I','aVL','V5','V6'],anterior:['V3','V4'],septal:['V1','V2']};
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
 const smooth=x=>x<=0||x>=1?0:Math.sin(Math.PI*x)**2;
@@ -50,12 +53,12 @@ export function initECGChangesLab(options={}){
  const getSettings=options.getSettings||(()=>({rate:72,pr:160,qrs:90,qtc:410,axis:60}));
  const getLead=options.getLead||(()=> 'II');
  const getContext=options.getContext||(()=>({pediatricMode:true,ageId:'newborn'}));
- let activePart='p',patternId=DEFAULT_PATTERN.p,level=1,playing=false,active=false,axisAngle=Number(getSettings().axis??60);
+ let activePart='p',patternId=DEFAULT_PATTERN.p,level=1,playing=false,active=false,axisAngle=Number(getSettings().axis??60),hypertrophyReturnLead=null;
 
  const normalSvg=$('#ecg-change-normal'),abnormalSvg=$('#ecg-change-abnormal');
  const patternSelect=$('#ecg-change-pattern');
  const leadSelect=$('#ecg-change-lead');
- leadSelect.innerHTML=Object.keys(LEAD_ANGLE).map(name=>'<option value="'+name+'">Lead '+name+'</option>').join('');
+ leadSelect.innerHTML=ALL_LEADS.map(name=>'<option value="'+name+'">Lead '+name+'</option>').join('');
  const levelWrap=$('#ecg-change-level-wrap');
  const levelInput=$('#ecg-change-level');
  const playButton=$('#ecg-change-play');
@@ -145,9 +148,8 @@ export function initECGChangesLab(options={}){
  }
 
  function displayLeadForPattern(selected,pattern){
-   const lateral=['I','aVL','V5','V6'],rightPrecordial=['V1','V2','V3'];
-   if(pattern.morphology==='lvh'&&!lateral.includes(selected))return 'V5';
-   if(pattern.morphology==='rvh'&&!rightPrecordial.includes(selected))return 'V1';
+   if(pattern.morphology==='lvh'&&!LVH_LEADS.includes(selected))return 'I';
+   if(pattern.morphology==='rvh'&&!RVH_LEADS.includes(selected))return 'V1';
    if(pattern.st&&pattern.region){
      const territory=REGION_LEADS[pattern.region]||[];
      if(territory.length&&!territory.includes(selected))return territory[0];
@@ -155,14 +157,16 @@ export function initECGChangesLab(options={}){
    return selected;
  }
  function draw(svg,base,lead,pattern,intensity,label){
-   const width=1160,height=190,left=96,right=18,baseline=110,sweepWidth=width-left-right;
-   const rr=Math.max(.2,timing(base).rr),duration=rr*5,scale=sweepWidth/duration,samples=1600,points=[];
+   const measuredWidth=Math.round(svg.clientWidth||svg.parentElement?.clientWidth||360);
+   const width=Math.max(280,measuredWidth),height=220,left=12,right=12,baseline=132,sweepWidth=width-left-right;
+   const rr=Math.max(.2,timing(base).rr),visibleBeats=3,duration=rr*visibleBeats*2;
+   const scale=sweepWidth/(rr*visibleBeats),samples=Math.max(1800,Math.ceil(sweepWidth*5)),points=[];
    let maxDifference=0,maxPoint=null;
    for(let i=0;i<=samples;i++){
      const t=duration*i/samples,x=left+t*scale;
      const mv=waveform(t,base,lead,pattern,intensity);
      const reference=waveform(t,base,lead,PATTERNS.normal,1);
-     const difference=Math.abs(mv-reference),y=clamp(baseline-mv*72,10,height-10);
+     const difference=Math.abs(mv-reference),y=clamp(baseline-mv*60,16,height-14);
      points.push({x,y,difference});
      if(difference>maxDifference){maxDifference=difference;maxPoint={x,y};}
    }
@@ -172,21 +176,23 @@ export function initECGChangesLab(options={}){
      if(point.difference>=cutoff){delta+=(segmentOpen?' L':'M')+point.x.toFixed(2)+' '+point.y.toFixed(2);segmentOpen=true;}
      else segmentOpen=false;
    });
-   const grid='<defs><pattern id="change-small" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="var(--ecg-paper-grid-small,#e5a8b0)" stroke-opacity=".18" stroke-width=".4"/></pattern><pattern id="change-large" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="url(#change-small)"/><path d="M50 0H0V50" fill="none" stroke="var(--ecg-paper-grid-major,#c97d88)" stroke-opacity=".34" stroke-width=".8"/></pattern><marker id="change-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b45c2c"/></marker></defs><rect width="1160" height="190" fill="var(--ecg-paper-fill,#fffaf7)"/><rect width="1160" height="190" fill="url(#change-large)"/>';
-   const header='<text x="18" y="23" font-size="12" fill="var(--ecg-paper-label,#e2edf5)" font-weight="700">'+label+'</text><text x="1142" y="23" text-anchor="end" font-size="11" fill="var(--ecg-paper-label,#e2edf5)">LEAD '+lead+' · SYNTHETIC TEACHING TRACE</text>';
+   const grid='<defs><pattern id="change-small" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="var(--ecg-paper-grid-small,#e5a8b0)" stroke-opacity=".18" stroke-width=".4"/></pattern><pattern id="change-large" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="url(#change-small)"/><path d="M50 0H0V50" fill="none" stroke="var(--ecg-paper-grid-major,#c97d88)" stroke-opacity=".34" stroke-width=".8"/></pattern><marker id="change-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b45c2c"/></marker></defs><rect width="'+width+'" height="'+height+'" fill="var(--ecg-paper-fill,#fffaf7)"/><rect width="'+width+'" height="'+height+'" fill="url(#change-large)"/>';
+   const header='<text x="12" y="21" font-size="12" fill="var(--ecg-paper-label,#e2edf5)" font-weight="700">'+label+'</text><text x="'+(width-12)+'" y="21" text-anchor="end" font-size="11" fill="var(--ecg-paper-label,#e2edf5)">LEAD '+lead+' · SYNTHETIC TEACHING TRACE</text>';
    const trace='<path class="ecg-change-wave" d="'+path+'" fill="none" stroke="var(--ecg-paper-wave,#73e4d3)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
    const highlight=pattern.id!=='normal'&&delta?'<path class="ecg-change-delta" d="'+delta+'"/>':'';
    let annotation='';
    if(pattern.id!=='normal'&&maxPoint){
      const labelText=pattern.label||pattern.title||'Changed waveform';
-     const labelX=clamp(maxPoint.x,130,1030),labelY=Math.max(39,Math.min(72,maxPoint.y-24));
-     annotation='<g class="ecg-change-annotation"><line class="ecg-change-marker" x1="'+labelX+'" y1="'+(labelY+4)+'" x2="'+maxPoint.x.toFixed(2)+'" y2="'+(maxPoint.y-4).toFixed(2)+'" marker-end="url(#change-arrow)"/><text class="ecg-change-marker-label" x="'+labelX+'" y="'+labelY+'" text-anchor="middle">'+labelText+'</text></g>';
+     const labelX=clamp(maxPoint.x,Math.min(48,left+24),Math.max(64,width-36)),labelY=Math.max(38,Math.min(78,maxPoint.y-24));
+     const annotationBody='<line class="ecg-change-marker" x1="'+labelX+'" y1="'+(labelY+4)+'" x2="'+maxPoint.x.toFixed(2)+'" y2="'+(maxPoint.y-4).toFixed(2)+'" marker-end="url(#change-arrow)"/><text class="ecg-change-marker-label" x="'+labelX+'" y="'+labelY+'" text-anchor="middle">'+labelText+'</text>';
+     annotation='<g class="ecg-change-annotation">'+annotationBody+'</g><g transform="translate('+sweepWidth.toFixed(2)+' 0)"><g class="ecg-change-annotation">'+annotationBody+'</g></g>';
    }
    const cursorX=left+sweepWidth*.62;
-   const cursor='<line class="ecg-change-sweep" x1="'+cursorX+'" y1="32" x2="'+cursorX+'" y2="174"/>';
-   svg.style.setProperty('--ecg-change-sweep-duration',duration+'s');
-   svg.innerHTML=grid+header+trace+highlight+annotation+cursor;
-   svg.setAttribute('viewBox','0 0 1160 190');
+   const cursor='<line class="ecg-change-sweep" x1="'+cursorX.toFixed(2)+'" y1="34" x2="'+cursorX.toFixed(2)+'" y2="'+(height-12)+'"/>';
+   svg.style.setProperty('--ecg-change-sweep-duration',(rr*visibleBeats)+'s');
+   svg.style.setProperty('--ecg-change-scroll-offset',(-sweepWidth).toFixed(2)+'px');
+   svg.innerHTML=grid+header+'<g class="ecg-change-paper-track">'+trace+highlight+annotation+'</g>'+cursor;
+   svg.setAttribute('viewBox','0 0 '+width+' '+height);
    svg.setAttribute('preserveAspectRatio','none');
    svg.setAttribute('aria-label',pattern.id==='normal'?'Normal reference ECG on Lead '+lead:pattern.label+' pattern on Lead '+lead+', with the changed waveform segment highlighted.');
  }
@@ -265,9 +271,33 @@ export function initECGChangesLab(options={}){
    $('#ecg-change-feedback').className='ecg-change-feedback';
    $('#ecg-change-explain').hidden=true;
  }
+ function syncLeadChoices(){
+   const pattern=currentPattern();
+   const allowed=activePart==='hypertrophy'?(pattern.morphology==='rvh'?RVH_LEADS:LVH_LEADS):ALL_LEADS;
+   const selected=getLead();
+   if(!allowed.includes(selected))options.setLead?.(pattern.morphology==='rvh'?'V1':pattern.morphology==='lvh'?'I':'II');
+   const desired=allowed.join('|');
+   if([...leadSelect.options].map(option=>option.value).join('|')!==desired)
+     leadSelect.innerHTML=allowed.map(name=>'<option value="'+name+'">Lead '+name+'</option>').join('');
+   leadSelect.value=getLead();
+ }
+ function changePart(id){
+   if(!PARTS.some(item=>item.id===id))return;
+   const entering=id==='hypertrophy'&&activePart!=='hypertrophy';
+   const leaving=activePart==='hypertrophy'&&id!=='hypertrophy';
+   const returnLead=leaving?hypertrophyReturnLead:null;
+   if(entering)hypertrophyReturnLead=getLead();
+   if(leaving)hypertrophyReturnLead=null;
+   activePart=id;patternId=DEFAULT_PATTERN[id]||'normal';level=1;
+   if(id==='hypertrophy')options.setLead?.('I');
+   else if(returnLead!==null)options.setLead?.(returnLead);
+   renderParts();renderPatternOptions();render();
+ }
  function render(){
    if(!active&&$('#panel-changes')?.hidden)return;
-   const base=getSettings(),selectedLead=getLead(),pattern=currentPattern();
+   const pattern=currentPattern();
+   syncLeadChoices();
+   const base=getSettings(),selectedLead=getLead();
    const lead=displayLeadForPattern(selectedLead,pattern);
    draw(normalSvg,base,lead,PATTERNS.normal,1,'REFERENCE');
    draw(abnormalSvg,base,lead,pattern,level,'COMPARE · '+(pattern.label||pattern.title||'SELECTED PATTERN'));
@@ -275,9 +305,13 @@ export function initECGChangesLab(options={}){
  }
  partsRoot.addEventListener('click',e=>{
    const b=e.target.closest('[data-change-part]');if(!b)return;
-   activePart=b.dataset.changePart;patternId=DEFAULT_PATTERN[activePart]||'normal';level=1;renderParts();renderPatternOptions();render();
+   changePart(b.dataset.changePart);
  });
- patternSelect.addEventListener('change',e=>{patternId=e.target.value;level=1;render();});
+ patternSelect.addEventListener('change',e=>{
+   patternId=e.target.value;level=1;
+   if(activePart==='hypertrophy')options.setLead?.(currentPattern().morphology==='rvh'?'V1':'I');
+   render();
+ });
  window.addEventListener('medara:ecg-scope-change',event=>{
    contentScope=event.detail?.scope||document.documentElement.dataset.ecgScope||'all';
    if(contentScope==='college'&&!PATTERN_SOURCES[patternId]&&patternId!=='normal')patternId=DEFAULT_PATTERN[activePart]||'normal';
@@ -295,6 +329,7 @@ export function initECGChangesLab(options={}){
  $('#ecg-change-reset').addEventListener('click',()=>{
    setSweepPlaying(false);
    level=1;patternId=DEFAULT_PATTERN[activePart]||'normal';
+   if(activePart==='hypertrophy')options.setLead?.('I');
    renderPatternOptions();render();
  });
  $('#ecg-change-options').addEventListener('click',e=>{
@@ -306,14 +341,24 @@ export function initECGChangesLab(options={}){
    $('#ecg-change-explain').hidden=false;
    $('#ecg-change-explain').textContent=p.meaning;
  });
- function setPart(id){
-   if(!PARTS.some(item=>item.id===id))return;
-   activePart=id;patternId=DEFAULT_PATTERN[id]||'normal';level=1;
-   renderParts();renderPatternOptions();render();
+ function setPart(id){changePart(id);}
+ function activate(){
+   if(activePart==='hypertrophy'&&hypertrophyReturnLead===null){hypertrophyReturnLead=getLead();options.setLead?.(currentPattern().morphology==='rvh'?'V1':'I');}
+   active=true;render();if(playing)$('#ecg-changes-traces').classList.add('is-playing');
  }
- function activate(){active=true;render();if(playing)$('#ecg-changes-traces').classList.add('is-playing');}
- function deactivate(){active=false;$('#ecg-changes-traces').classList.remove('is-playing');}
+ function deactivate(){
+   active=false;$('#ecg-changes-traces').classList.remove('is-playing');
+   if(activePart==='hypertrophy'&&hypertrophyReturnLead!==null){options.setLead?.(hypertrophyReturnLead);hypertrophyReturnLead=null;}
+ }
  function refresh(){render();}
+ let lastTraceWidth=0;
+ if(typeof ResizeObserver==='function'){
+   const traceResizeObserver=new ResizeObserver(()=>{
+     const nextWidth=Math.round(normalSvg.getBoundingClientRect().width);
+     if(nextWidth>0&&nextWidth!==lastTraceWidth){lastTraceWidth=nextWidth;if(active)render();}
+   });
+   traceResizeObserver.observe(normalSvg);
+ }
  setSweepPlaying(false);
  renderParts();renderPatternOptions();render();
  return {activate,deactivate,refresh,setPart,getPattern:()=>patternId,getPart:()=>activePart};
