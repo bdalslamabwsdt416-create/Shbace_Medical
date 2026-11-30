@@ -93,3 +93,35 @@ test("Android IME hides the bottom navigation while preserving closed-keyboard p
   assert.match(lateCss, /html\.shb-ime-open \.phone \.app-nav\{display:none!important\}/);
   assert.match(lateCss, /\.phone \.screen\.app-shell>\.app-nav\{margin-bottom:calc\(var\(--nav-gap\) \+ var\(--nav-sab\)\)!important\}/);
 });
+
+const splashIndex = readFileSync(
+  new URL("../index.html", import.meta.url),
+  "utf8"
+);
+const colors = readFileSync(
+  new URL("../../android/app/src/main/res/values/colors.xml", import.meta.url),
+  "utf8"
+);
+const capacitorConfig = JSON.parse(readFileSync(
+  new URL("../../capacitor.config.json", import.meta.url),
+  "utf8"
+));
+
+test("native splash stays until the shared web splash is ready, with a timeout", () => {
+  assert.match(mainActivity, /NATIVE_SPLASH_TIMEOUT_MS = 8000L/);
+  assert.match(mainActivity, /setKeepOnScreenCondition\(\(\) ->/);
+  assert.match(mainActivity, /SystemClock\.elapsedRealtime\(\) - splashStartedAt < NATIVE_SPLASH_TIMEOUT_MS/);
+  assert.match(splashIndex, /el\.classList\.add\('sp-ready'\)[\s\S]*?ShbaceInsets\.ready\(\)/);
+  assert.match(splashIndex, /setTimeout\(go,1600\)/);
+});
+
+test("startup splash uses the native background color and reveals poster, heart and ECG together", () => {
+  assert.equal(capacitorConfig.backgroundColor, "#030B1F");
+  assert.equal(capacitorConfig.android.backgroundColor, "#030B1F");
+  assert.match(colors, /<color name="colorPrimary">#030B1F<\/color>/);
+  assert.match(mainActivity, /APP_BG = Color\.parseColor\("#030B1F"\)/);
+  assert.match(splashIndex, /html:has\(#startupSplash\)\{background:#030B1F\}/);
+  assert.match(lateCss, /html:has\(#startupSplash\)\{background:#030B1F\}/);
+  assert.match(lateCss, /#startupSplash \.sp-frame,#startupSplash \.splash-backdrop\{animation:none!important\}/);
+  assert.match(lateCss, /#startupSplash \.sp-ecg\{animation:none!important;clip-path:none!important;opacity:1!important\}/);
+});

@@ -1739,11 +1739,13 @@ html button,html [role="button"],html [onclick],html a[href],html label[for],htm
 
 /* ===== shb-v47-css ===== */
 /* v47 · splash: nothing is painted until poster + heart are decoded, then ONE layer fades in (no lone heart, no scale mismatch) */
-html:has(#startupSplash){background:#030b16}
+html:has(#startupSplash){background:#030B1F}
 #startupSplash:not(.sp-ready)>*{opacity:0!important}
 #startupSplash>*{transition:opacity .4s ease}
 #startupSplash.sp-ready>*{opacity:1}
 #startupSplash .splash-poster{animation:none!important}
+#startupSplash .splash-wide,#startupSplash .sp-frame,#startupSplash .splash-backdrop{animation:none!important}
+#startupSplash .sp-ecg{animation:none!important;clip-path:none!important;opacity:1!important}
 /* v47 · grade stage: never shrunk by flex / min-height; JS sizes it */
 #gradeStage.gx{min-height:0!important;flex:0 0 auto}
 
