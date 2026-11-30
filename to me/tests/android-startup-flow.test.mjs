@@ -32,7 +32,7 @@ test("verified content updates wait until the next launch without reloading", ()
   assert.match(remoteContent, /syncManual = !!manual/);
   assert.match(remoteContent, /syncManual = false/);
   assert.match(updated, /result\.version && result\.version !== loadedVersion/);
-  assert.match(updated, /if \(manual\) toast/);
+  assert.match(updated, /if \(manual\) \{[\s\S]*?toast/);
 });
 
 test("the user's verified rollback remains available and reloads restored content", () => {
@@ -120,7 +120,7 @@ test("native splash stays until the shared web splash is ready, with a timeout",
   assert.match(mainActivity, /NATIVE_SPLASH_MAX_WAIT_MS = 3000L/);
   assert.match(mainActivity, /setKeepOnScreenCondition\(\(\) ->/);
   assert.match(mainActivity, /SystemClock\.elapsedRealtime\(\) - splashStartedAt < NATIVE_SPLASH_MAX_WAIT_MS/);
-  assert.match(splashIndex, /el\.classList\.add\('sp-ready'\)[\s\S]*?nativeInsets\.ready\(\)/);
+  assert.match(splashIndex, /el\.classList\.add\('sp-ready'\)[\s\S]*?ShbaceInsets\.ready\(\)/);
   assert.match(splashIndex, /setTimeout\(go,1600\)/);
   assert.match(splashIndex, /<div class="splash-visual">[\s\S]*class="splash-poster"[\s\S]*class="sp-frame"/);
   assert.match(splashIndex, /box\.clientWidth/);
