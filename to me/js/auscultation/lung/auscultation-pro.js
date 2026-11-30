@@ -431,6 +431,45 @@ function drawWave(){
  if(!w||!h)return;
  if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);}
  ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);
+ const waveStyle=getComputedStyle(root),waveTheme=waveStyle.getPropertyValue('--wave-theme').trim();
+ if(waveTheme==='light'){
+  const grid=waveStyle.getPropertyValue('--wave-grid').trim()||'rgba(31,95,168,.07)';
+  const played=waveStyle.getPropertyValue('--wave-played').trim()||'#1F5FA8';
+  const rest=waveStyle.getPropertyValue('--wave-rest').trim()||'#9FB3C8';
+  const playhead=waveStyle.getPropertyValue('--wave-playhead').trim()||'#E0661A';
+  ctx.strokeStyle=grid;ctx.lineWidth=1;ctx.beginPath();
+  for(let x=0;x<w;x+=w/10){ctx.moveTo(x,0);ctx.lineTo(x,h);}
+  ctx.stroke();
+  const buffer=sound.buffer;
+  if(!buffer||!state.waveStarted){
+   ctx.save();ctx.strokeStyle=rest;ctx.globalAlpha=.76;ctx.lineWidth=1;ctx.setLineDash([3,4]);
+   ctx.beginPath();ctx.moveTo(0,h/2);ctx.lineTo(w,h/2);ctx.stroke();ctx.restore();
+   return;
+  }
+  const data=buffer.getChannelData(0),duration=buffer.duration,sr=buffer.sampleRate,span=4;
+  if(sound.playing&&sound.context)state.waveElapsed=Math.max(0,(sound.context.currentTime-sound.startedAt)*sound.playbackRate);
+  const cursor=Math.max(0,Math.min(state.waveElapsed,duration));
+  const start=Math.max(0,Math.min(Math.floor(cursor/span)*span,Math.max(0,duration-span)));
+  const samplesPerPixel=Math.max(1,Math.ceil(sr*span/w));
+  ctx.lineWidth=1.8;ctx.lineCap='round';
+  for(let x=0;x<w;x+=1.5){
+   const t=start+span*x/w;
+   if(t>=duration)continue;
+   const sampleEnd=Math.min(duration,t+span/w);
+   const firstSample=Math.floor(t*sr)%data.length;
+   const count=Math.max(1,Math.min(samplesPerPixel,Math.ceil((sampleEnd-t)*sr)));
+   let min=0,max=0;
+   for(let i=0;i<count;i+=3){const v=data[(firstSample+i)%data.length]*(sound.normalization||1)*sound.volume*(sound.strength||1);min=Math.min(min,v);max=Math.max(max,v);}
+   const top=h/2-Math.min(h*.44,max*h*1.35),bottom=h/2-Math.max(-h*.44,min*h*1.35);
+   ctx.strokeStyle=t<cursor?played:rest;ctx.globalAlpha=t<cursor?1:.9;
+   ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,Math.max(top+.8,bottom));ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+  const playX=Math.max(0,Math.min(w,(cursor-start)/span*w));
+  ctx.strokeStyle=playhead;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(playX,5);ctx.lineTo(playX,h-5);ctx.stroke();
+  ctx.fillStyle=playhead;ctx.beginPath();ctx.arc(playX,6,2.7,0,Math.PI*2);ctx.fill();
+  return;
+ }
  ctx.strokeStyle='rgba(181,197,187,.14)';ctx.lineWidth=1;ctx.beginPath();
  for(let x=0;x<w;x+=w/10){ctx.moveTo(x,0);ctx.lineTo(x,h);}ctx.moveTo(0,h/2);ctx.lineTo(w,h/2);ctx.stroke();
  const buffer=sound.buffer;if(!buffer||!state.waveStarted)return;

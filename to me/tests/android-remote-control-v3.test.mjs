@@ -71,8 +71,9 @@ test("APK drawer exposes an expandable Auscultation Library from the original dr
   assert.match(drawer, /aria-expanded="false"/);
   assert.match(drawer, /Heart Auscultation/);
   assert.match(drawer, /Lung Auscultation/);
-  assert.match(drawer, /data-shb-ausc-download="heart"/);
-  assert.match(drawer, /data-shb-ausc-download="lung"/);
+  assert.doesNotMatch(drawer, /data-shb-ausc-download/);
+  assert.doesNotMatch(drawer, /shb-ausc-(?:total|child-count)/);
+  assert.match(drawer, /shb-ausc-child-arrow/);
   assert.match(drawer, /children\.hidden=expanded/);
   assert.match(drawer, /getPlatform\(\)==='android'/);
   assert.match(drawer, /\$\{drawerAuscultationMarkup\(\)\}/);

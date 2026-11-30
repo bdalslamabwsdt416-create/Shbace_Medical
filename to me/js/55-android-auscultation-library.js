@@ -21,7 +21,6 @@
 
   var ROUTES = { heart:'auscultationheart', lung:'auscultationlung' };
   var TITLES = { heart:'Heart Auscultation', lung:'Lung Auscultation' };
-  var lastPackState = { heart:null, lung:null };
   var lastPackPhase = { heart:'', lung:'' };
   var lastPackError = { heart:'', lung:'' };
 
@@ -82,7 +81,6 @@
   }
   function renderPackPage(system) {
     var state = packState(system);
-    lastPackState[system] = state;
     var facts = pageFacts(system);
     var head = typeof window.appHeader === 'function' ? window.appHeader(TITLES[system]) : '';
     var body;
@@ -130,29 +128,6 @@
     if (currentPage() === ROUTES[system] && typeof window.renderAppDemo === 'function') {
       window.renderAppDemo();
     }
-    refreshDrawerButtons();
-  }
-  function refreshDrawerButton(system) {
-    var button = document.querySelector('[data-shb-ausc-download="' + system + '"]');
-    if (!button) return;
-    var state = packState(system);
-    lastPackState[system] = state;
-    button.disabled = !!state.downloading || !!state.installed;
-    button.setAttribute('aria-label', state.installed ? TITLES[system] + ' downloaded' :
-      state.downloading ? 'Downloading ' + TITLES[system] : 'Download ' + TITLES[system]);
-    button.title = state.installed ? 'Downloaded' :
-      state.downloading ? 'Downloading…' : 'Download ' + TITLES[system];
-    button.innerHTML = state.installed
-      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>'
-      : state.downloading
-        ? '<span class="shb-ausc-download-spinner" aria-hidden="true"></span>'
-        : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 18v3h16v-3"/></svg>';
-    button.classList.toggle('is-installed', !!state.installed);
-    button.classList.toggle('is-downloading', !!state.downloading);
-  }
-  function refreshDrawerButtons() {
-    refreshDrawerButton('heart');
-    refreshDrawerButton('lung');
   }
   function drawerAuscultationMarkup() {
     return '<section class="shb-ausc-menu" data-shb-auscultation-menu="1">' +
@@ -174,7 +149,6 @@
       '.phone .shb-ausc-parent{box-sizing:border-box;width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;border:1px solid rgba(56,189,248,.28);border-radius:14px;background:linear-gradient(110deg,rgba(47,139,255,.16),rgba(56,189,248,.07));color:#e7f4ff;text-align:left;font-family:inherit;font-size:14px;font-weight:700;line-height:1.3;cursor:pointer}',
       '.phone .shb-ausc-parent-main{display:flex;align-items:center;gap:11px;min-width:0}',
       '.phone .shb-ausc-parent-icon{width:21px;height:21px;flex:none;color:#62c6ff}',
-      '.phone .shb-ausc-total{margin-left:auto;padding:4px 8px;border:1px solid rgba(56,189,248,.24);border-radius:999px;background:rgba(56,189,248,.10);color:#8fd8ff;font-size:10px;font-weight:800;white-space:nowrap}',
       '.phone .shb-ausc-chevron{width:17px;height:17px;flex:none;color:#8fc6ff;transition:transform .18s ease}',
       '.phone .shb-ausc-parent[aria-expanded=true] .shb-ausc-chevron{transform:rotate(180deg)}',
       '.phone .shb-ausc-children{display:grid;gap:5px;padding:7px 0 2px 9px}',
@@ -183,19 +157,11 @@
       '.phone .shb-ausc-child-open{flex:1;min-width:0;min-height:35px;display:flex;align-items:center;gap:10px;padding:4px 2px;border:0;background:transparent;color:inherit;text-align:left;font:inherit}',
       '.phone .shb-ausc-child-open svg{width:19px;height:19px;flex:none}',
       '.phone .shb-ausc-child-open .shb-ausc-child-arrow{width:15px;height:15px;margin-left:auto;color:currentColor;opacity:.72}',
-      '.phone .shb-ausc-download{width:34px;height:34px;flex:none;display:grid;place-items:center;border:1px solid rgba(56,189,248,.2);border-radius:10px;background:rgba(44,139,210,.1);color:#8fd8ff}',
-      '.phone .shb-ausc-download svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}',
-      '.phone .shb-ausc-download:disabled{opacity:.65;cursor:default}',
-      '.phone .shb-ausc-download.is-installed{color:#6ee7b7;border-color:rgba(110,231,183,.25)}',
-      '.phone .shb-ausc-download.is-downloading{color:#8fd8ff}',
-      '.phone .shb-ausc-download-spinner{width:15px;height:15px;border:2px solid rgba(143,216,255,.25);border-top-color:#8fd8ff;border-radius:50%;animation:shbAuscSpin .8s linear infinite}',
       '.phone .shb-ausc-child svg{width:19px;height:19px;flex:none}',
       '.phone .shb-ausc-child[data-system=heart] svg{color:#f28b9a}',
       '.phone .shb-ausc-child[data-system=lung] svg{color:#64c6ff}',
       '.phone.light .shb-ausc-parent{color:#173451;background:linear-gradient(110deg,rgba(47,139,255,.10),rgba(56,189,248,.05));border-color:rgba(47,139,255,.25)}',
       '.phone.light .shb-ausc-child{color:#395571;background:rgba(47,139,255,.045)}',
-      '.phone.light .shb-ausc-total,.phone.light .shb-ausc-child-count{color:#17669b;background:rgba(47,139,255,.08);border-color:rgba(47,139,255,.18)}',
-      '@keyframes shbAuscSpin{to{transform:rotate(360deg)}}'
     ].join('');
     document.head.appendChild(style);
   }
@@ -217,7 +183,6 @@
       var drawer = document.getElementById('drawer');
       if (drawer && drawer.classList && drawer.classList.contains('open')) {
         ensureAuscultationDrawerEntry(drawer);
-        refreshDrawerButtons();
       }
       return result;
     }
@@ -227,7 +192,6 @@
     var drawer = document.getElementById('drawer');
     if (drawer && drawer.classList && drawer.classList.contains('open')) {
       ensureAuscultationDrawerEntry(drawer);
-      refreshDrawerButtons();
     }
     return true;
   }
@@ -236,7 +200,6 @@
     var state = packState(system);
     if (state.installed) {
       notify(TITLES[system] + ' is already downloaded.');
-      refreshDrawerButton(system);
       return true;
     }
     if (state.downloading) {
@@ -257,7 +220,6 @@
       notify(TITLES[system] + ' download could not start. Check the connection and try again.');
       refreshPackPage(system);
     }
-    refreshDrawerButton(system);
     return started;
   }
   function openAuscultation(system) {
@@ -386,7 +348,6 @@
     .phone .shb-ausc-primary svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
     .phone .shb-ausc-primary:disabled svg{animation:shbAuscDownloadFloat 1.7s ease-in-out infinite}
     .phone .shb-ausc-integrated{display:block;width:100%;min-width:0;margin:0;padding:0;background:transparent}
-    .phone .shb-ausc-download-spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;display:inline-block;animation:shbAuscPackSpin .8s linear infinite}
     .phone.light .shb-ausc-pack-page{background:radial-gradient(ellipse at 50% 3%,rgba(64,154,222,.14),transparent 50%),linear-gradient(155deg,#edf4f8,#e5eef5 70%);color:#18324a}
     .phone.light .shb-ausc-pack-gate{--gate-card:rgba(249,252,254,.94);border-color:rgba(53,120,169,.18);background:radial-gradient(ellipse at 50% 0%,rgba(91,174,225,.2),transparent 49%),linear-gradient(145deg,rgba(255,255,255,.94),rgba(239,246,250,.94));box-shadow:0 22px 56px rgba(31,73,105,.13),inset 0 1px #fff}
     .phone.light .shb-ausc-gate-icon{border-color:rgba(65,140,189,.18);background:linear-gradient(145deg,rgba(101,183,224,.2),rgba(93,137,205,.1))}
@@ -418,7 +379,7 @@
     version:3,
     state:function (system) { return packState(system || 'heart'); },
     refresh:function (system) { refreshPackPage(system || 'heart'); },
-    refreshDrawer:refreshDrawerButtons
+
   };
 
   document.addEventListener('click', function (event) {
@@ -435,15 +396,6 @@
       event.preventDefault();
       openAuscultation(open.getAttribute('data-shb-ausc-open'));
       return;
-    }
-    var download = event.target && event.target.closest
-      ? event.target.closest('[data-shb-ausc-download]') : null;
-    if (download) {
-      var system = download.getAttribute('data-shb-ausc-download');
-      if (ROUTES[system]) {
-        event.preventDefault();
-        downloadPack(system);
-      }
     }
   }, true);
 
@@ -473,5 +425,4 @@
   scanIntegratedHosts();
   window.addEventListener('shbace-auscultation-pack-progress', onPackEvent);
   window.addEventListener('shbace-auscultation-pack-result', onPackEvent);
-  setTimeout(refreshDrawerButtons, 0);
 })();

@@ -244,8 +244,16 @@ test("Heart and Lung render natively inside Shbace without a Medara page iframe"
   assert.match(page, /mountAuscultation\(root, system\)/);
   assert.match(page, /native-assets\.js/);
   assert.doesNotMatch(page, /<iframe|pack-frame/);
-  assert.match(page, /77 primary heart sounds/);
-  assert.match(page, /31 distinct lung sounds/);
+  assert.doesNotMatch(page, /77 primary heart sounds/);
+  assert.doesNotMatch(page, /31 distinct lung sounds/);
+  assert.match(page, /size:'24.0 MB'/);
+  assert.match(page, /size:'28.6 MB'/);
+  assert.match(page, /data-shb-pack-download=/);
+  assert.match(integratedCss, /--wave-bg:#EEF3F9/);
+  assert.match(integratedCss, /--wave-played:#1F5FA8/);
+  assert.match(integratedCss, /--wave-rest:#9FB3C8/);
+  assert.match(integratedCss, /--wave-playhead:#E0661A/);
+  assert.match(heartRuntime, /getComputedStyle\(root\)/);
   for (const runtime of [heartRuntime, lungRuntime]) {
     assert.match(runtime, /export function mountAuscultation\(root,systemOverride=/);
     assert.match(runtime, /root\.querySelector/);
@@ -279,20 +287,16 @@ test("Sidebar creates and recovers the Heart/Lung entry in the native Android dr
     "Auscultation markup remains part of the original drawer HTML when native detection is ready");
   assert.match(drawer, /data-shb-ausc-open="heart"/);
   assert.match(drawer, /data-shb-ausc-open="lung"/);
-  assert.match(drawer, /data-shb-ausc-download="heart"/);
-  assert.match(drawer, /data-shb-ausc-download="lung"/);
-  assert.match(drawer, /shb-ausc-total">108 sounds/);
-  assert.match(drawer, /shb-ausc-child-count">77/);
-  assert.match(drawer, /shb-ausc-child-count">31/);
+  assert.doesNotMatch(drawer, /data-shb-ausc-download/);
+  assert.doesNotMatch(drawer, /shb-ausc-(?:total|child-count)/);
+  assert.match(drawer, /shb-ausc-child-arrow/);
   assert.match(drawer, /children\.hidden=expanded/);
   assert.doesNotMatch(remoteControl, /installAuscultationDrawerMenu|previousToggleDrawer/,
     "the old post-open injection must not compete with the native drawer");
-  assert.match(page, /facts:\[\['77','distinct sounds'\]/);
-  assert.match(page, /facts:\[\['31','distinct sounds'\]/);
-  assert.doesNotMatch(page, /\['73','recordings'\]/);
-  assert.match(page, /data-shb-ausc-download/);
-  assert.match(page, /refreshDrawer:refreshDrawerButtons/);
-  assert.match(page, /button\.disabled = !!state\.downloading \|\| !!state\.installed/);
+  assert.doesNotMatch(page, /facts:\[\['77','distinct sounds'\]/);
+  assert.doesNotMatch(page, /facts:\[\['31','distinct sounds'\]/);
+  assert.doesNotMatch(page, /data-shb-ausc-download/);
+  assert.match(page, /data-shb-pack-download/);
 });
 test("Late-loaded Auscultation script repairs the final Android drawer override", () => {
   assert.match(page, /typeof bridge\.getAuscultationPackState !== 'function'/);
