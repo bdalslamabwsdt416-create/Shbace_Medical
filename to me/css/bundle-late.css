@@ -1670,6 +1670,8 @@ body.app-mode .phone.light,.phone.light{
 .phone.light .btn.danger{color:#b3283a!important}
 /* ---- Light: side drawer header/footer text was white-on-white ---- */
 .phone.light .drawer .dr-top b{color:#152a44!important}
+.phone.light .drawer .drawer-brand b{color:#152a44!important}
+.phone.light .drawer .drawer-brand b span{color:#176286!important}
 .phone.light .drawer .dr-top small{color:#5d7188!important}
 .phone.light .drawer .dr-foot b{color:#152a44!important}
 .phone.light .drawer .dr-foot span{color:#2d6fb0!important}

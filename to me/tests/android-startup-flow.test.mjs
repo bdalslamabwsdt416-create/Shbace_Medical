@@ -135,3 +135,15 @@ test("Home is prebuilt after grade selection and reused without a second render 
   assert.match(appMain, /splashPreReady=\(\)=>splashLoadAt>0&&performance\.now\(\)-splashLoadAt>700/);
   assert.doesNotMatch(appMain, /performance\.now\(\)-splashLoadAt<4000/);
 });
+
+const drawerMenu = readFileSync(
+  new URL("../js/06-drawer-menu.js", import.meta.url),
+  "utf8"
+);
+
+test("light drawer title and brand accent keep readable contrast without changing dark mode", () => {
+  assert.match(drawerMenu, /class="brand-small drawer-brand"/);
+  assert.match(lateCss, /\.phone\.light \.drawer \.drawer-brand b\{color:#152a44!important\}/);
+  assert.match(lateCss, /\.phone\.light \.drawer \.drawer-brand b span\{color:#176286!important\}/);
+  assert.doesNotMatch(lateCss, /\.phone:not\(\.light\) \.drawer \.drawer-brand/);
+});
