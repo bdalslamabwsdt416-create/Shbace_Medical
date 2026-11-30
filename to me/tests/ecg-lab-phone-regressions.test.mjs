@@ -28,7 +28,7 @@ test("hypertrophy limits the lead menu and switches its default lead by pattern"
 test("phone ECG changes render three visible beats with an exactly repeated sweep segment", () => {
   assert.match(changes, /visibleBeats=3,duration=rr\*visibleBeats\*2/);
   assert.match(changes, /height=240,left=8,right=8,baseline=132/);
-  assert.match(changes, /baseline-mv\\*94/);
+  assert.ok(changes.includes('baseline-mv*94'));
   assert.match(changes, /--ecg-change-scroll-offset/);
   assert.match(changes, /setAttribute\('viewBox','0 0 '\+width\+' '\+height\)/);
   assert.match(specialty, /translateX\(var\(--ecg-change-scroll-offset/);
