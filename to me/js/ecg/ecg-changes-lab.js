@@ -269,7 +269,7 @@ export function initECGChangesLab(options={}){
    levelWrap.hidden=!hasLevel;
    levelInput.value=String(level);
    $('#ecg-change-level-value').textContent=hasLevel?(p.multi==='hyperK'?['Early-like','More changes','Marked conduction effect'][level-1]:p.multi==='hypoK'?['Subtle','More visible','Prominent'][level-1]:['Mild','Moderate','Pronounced'][level-1]):'';
-   $('#ecg-change-active-lead').textContent='Lead '+lead+' · synced with 12-lead ECG';
+   const graphLead=displayLeadForPattern(lead,p);$('#ecg-change-active-lead').textContent=graphLead===lead?'Lead '+lead+' · synced with 12-lead ECG':'Graph: Lead '+graphLead+' · selected lead: '+lead;
    leadSelect.value=lead;
    const quiz=$('#ecg-change-question');
    quiz.textContent=p.question||'Which ECG feature is being demonstrated?';
