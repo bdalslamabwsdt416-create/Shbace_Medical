@@ -164,13 +164,13 @@ ${ROOT} #ecg-heart.shb-mini>:not(canvas){display:none!important}
   #shbEcgPersistentRoot ${ROOT} .ecg-main :is(
     .ecg-axis-method,.ecg-axis-practice,.ecg-pediatric-axis-profile,
     .ecg-electrode-detail,.ecg-lead-detail,
-    .cell-ap-primer,.cell-ap-primer-journey article,.cell-ap-cell-types article,
+    .cell-ap-primer,.cell-ap-primer-journey,.cell-ap-primer-journey article,.cell-ap-cell-types,.cell-ap-cell-types article,
     .cell-ap-primer-contraction,.cell-ap-foundation-note,.cell-ap-module,
     .cell-ap-action,.cell-ap-card,.cell-ap-phase-detail,.cell-ap-reading,
     .cell-ap-key-takeaway,.cell-ap-coupling-detail,
     .pediatric-inline,
     .measurement-workspace,.measurement-task-card,.measurement-calculation-panel,
-    .measurement-interpretation-panel,.measurement-systematic-checklist,.measurement-result,
+    .measurement-interpretation-panel,.measurement-systematic-checklist,.measurement-result,.measurement-derived-output,
     .knowledge-core-assessment,.knowledge-core-assessment-body,.ecg-course-map,
     .ecg-question,.glossary-section,.glossary-term,.glossary-term-body,
     .pediatric-study-panel,.ped-study-card,.ped-case-item,.clinical-pattern-detail,
@@ -178,9 +178,9 @@ ${ROOT} #ecg-heart.shb-mini>:not(canvas){display:none!important}
     .hv-study-card,.hv-reference-control,.hv-case-workspace,
     .rhythm-info,.rhythm-library-detail,.rhythm-mechanism-card,
     .rhythm-interpretation-block,.rhythm-case-card,
-    .ecg-advanced-mini-card,.ecg-report-block,.ecg-advanced-result,
+    .ecg-advanced-mini-card,.ecg-advanced-vignette,.ecg-advanced-result,.ecg-adaptive-card,.ecg-adaptive-findings,
     .ecx-atlas-detail,.ecx-atlas-fact,.ecx-atlas-caution,.ecx-atlas-quiz,
-    .ecx-case-task,.ecx-pacer-detail,.ecx-pacer-facts,.ecx-pacer-action,.ecx-pacer-question,
+    .ecx-case-task,.ecx-pacer-detail,.ecx-pacer-facts,.ecx-pacer-facts>section,.ecx-pacer-action,.ecx-pacer-question,.ecx-case-answer>section,
     .pedi-diagnosis-card,.pedi-differential,.pedi-report-section,
     .pedi-report-details,.pedi-ecg-redflags,.pedi-metric,.pedi-coreplus-step,.pedi-inline-details
   ){
