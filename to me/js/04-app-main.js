@@ -230,8 +230,9 @@ function gradeHasPediatrics(){const g=obGradeNow()||5;   /* 0 = older install th
    Android can vibrate automatically only through the native Haptics bridge.
    The Web Vibration API remains gated by browser sticky user activation. */
 const SP_HAPTIC=[24,80,16];
-const SPLASH_DURATION_MS=7000;      /* Splash stays fully visible for exactly 7 s; the dissolve starts AFTER this and is not part of it */
-const SPLASH_FADE_MS=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?350:1900;           /* dissolve duration (1.8–2 s). The real screen is already drawn under the splash */
+const SPLASH_DURATION_MS=7000;      /* 7,000 ms of visible splash time, excluding the transition */
+const SPLASH_FADE_MS=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?420:1340; /* fallback only; normal portal uses the exact Home transition timings */
+const SPLASH_SESSION_KEY='shbace_startup_splash_seen_v1';
 let spBeats=0,spHapticTimer=null,spHapticDubTimer=null,spHapticLoopTimer=null;
 let splashDeadline=0,splashCompletionTimer=null,splashFinalized=false,splashRouteDone=false,splashPre=false;
 function nativeHapticsBridge(){
@@ -339,10 +340,11 @@ function completeSplashOnce(overlay,instant){
  if(!splashRouteDone){splashRouteDone=true;routeAfterSplash();}
  cancelSplashHaptics();
  const fin=()=>{if(overlay&&overlay.isConnected)overlay.remove();splashPre=false};
- if(instant||!overlay||!overlay.isConnected){fin();return}
- /* same cinematic transition as Onboarding -> Home (defined in #shb-portal-js); the old left->right dissolve stays only as a fallback */
+ const appEntered=()=>{try{window.dispatchEvent(new Event('shb-app-entered'))}catch(e){}};
+ if(instant||!overlay||!overlay.isConnected){fin();if(mode==='app')appEntered();return}
+ /* Use the same portal duration and easing as the final Onboarding -> Home hand-off. The 7 s hold has already ended. */
  if(window.shbPortalSplash&&window.shbPortalSplash(overlay,fin))return;
- splashDissolve(overlay,SPLASH_FADE_MS,fin);
+ splashDissolve(overlay,SPLASH_FADE_MS,()=>{fin();if(mode==='app')appEntered()});
 }
 function syncSplashOnForeground(){
  const overlay=document.getElementById('startupSplash');if(!overlay||splashFinalized||window.__shbBooted!==true)return;
@@ -368,6 +370,20 @@ function launchExperience(){
  try{[IMG.iconBig,IMG.icon].forEach(src=>{if(!src)return;const im=new Image();im.src=src;im.decode&&im.decode().catch(()=>{})})}catch(e){}
  try{const raw=localStorage.getItem('shbace_home_tip_index_v3');activeDailyTip=(Number(raw||'-1')+1)%5;localStorage.setItem('shbace_home_tip_index_v3',String(activeDailyTip));}catch(e){}
  const overlay=document.getElementById('startupSplash');
+ let splashAlreadyShown=false;
+ try{splashAlreadyShown=sessionStorage.getItem(SPLASH_SESSION_KEY)==='1';if(overlay&&!splashAlreadyShown)sessionStorage.setItem(SPLASH_SESSION_KEY,'1')}catch(e){}
+ if(overlay&&splashAlreadyShown){
+  splashFinalized=true;splashRouteDone=true;splashPre=true;
+  const skipSplashAfterReload=()=>{
+   if(window.__shbBooted!==true){window.setTimeout(skipSplashAfterReload,50);return}
+   routeAfterSplash();
+   if(overlay.isConnected)overlay.remove();
+   splashPre=false;
+   if(mode==='app'){try{window.dispatchEvent(new Event('shb-app-entered'))}catch(e){}}
+  };
+  skipSplashAfterReload();
+  return;
+ }
  if(!overlay){
   if(window.__shbBooted===true){routeAfterSplash();return;}
   document.addEventListener('shb-scripts-ready',function(){if(window.__shbBooted===true)routeAfterSplash()},{once:true});
