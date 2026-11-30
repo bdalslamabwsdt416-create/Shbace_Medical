@@ -253,6 +253,9 @@ test("Heart and Lung render natively inside Shbace without a Medara page iframe"
   assert.match(integratedCss, /--wave-played:#1F5FA8/);
   assert.match(integratedCss, /--wave-rest:#9FB3C8/);
   assert.match(integratedCss, /--wave-playhead:#E0661A/);
+  assert.match(integratedCss, /--sa-wave-surface:#EEF3F9/);
+  assert.match(integratedCss, /--sa-player-surface:linear-gradient\(145deg,#F3F6FA 0%,#E9EFF6 100%\)/);
+  assert.match(integratedCss, /\.thorax-leader-line/);
   assert.match(heartRuntime, /getComputedStyle\(root\)/);
   for (const runtime of [heartRuntime, lungRuntime]) {
     assert.match(runtime, /export function mountAuscultation\(root,systemOverride=/);
