@@ -497,6 +497,41 @@ const OVERRIDES = `
   --rhythm-trace-line:#147e92;
   --rhythm-trace-label:#263d48;
 }
+/* Keep checkbox and radio controls at native control size; they are not text fields. */
+#shbEcgOriginalRoot .ecg-main input[type="checkbox"],
+#shbEcgOriginalRoot .ecg-main input[type="radio"]{
+  box-sizing:border-box!important;
+  display:inline-block!important;
+  width:20px!important;height:20px!important;
+  min-width:20px!important;max-width:20px!important;
+  min-height:20px!important;max-height:20px!important;
+  padding:0!important;margin:1px 0 0!important;
+  flex:0 0 20px!important;
+  accent-color:var(--shb-accent)!important;
+  vertical-align:middle;
+}
+#shbEcgOriginalRoot .ecg-main input[type="checkbox"]{border-radius:4px!important}
+#shbEcgOriginalRoot .ecg-main input[type="radio"]{border-radius:50%!important}
+#shbEcgOriginalRoot .ecg-main .pedi-check{display:flex;align-items:flex-start;gap:8px;min-width:0}
+#shbEcgOriginalRoot .ecg-main .pedi-check>span{flex:1;min-width:0;overflow-wrap:anywhere}
+
+/* The 3D anatomy sits on a calm blue-grey surface in light mode, with a readable legend. */
+:is(.phone.light,body.light) #shbEcgOriginalRoot .ecg-main .heart-stage{
+  background:linear-gradient(135deg,#dce4ee 0%,#c9d5e4 100%)!important;
+  color:#26384a!important;border-color:#b8c7d8!important;
+}
+:is(.phone.light,body.light) #shbEcgOriginalRoot .ecg-main .heart-stage :is(span,label,small,p,strong,h2,h3,h4){color:#26384a!important}
+:is(.phone.light,body.light) #shbEcgOriginalRoot .ecg-main .heart-stage .heart-node{
+  background:rgba(248,251,254,.82)!important;color:#26384a!important;
+  border-color:rgba(68,96,126,.46)!important;box-shadow:0 2px 8px rgba(32,52,74,.14)!important;
+}
+:is(.phone.light,body.light) #shbEcgOriginalRoot .ecg-main .heart-stage .heart-node.active{background:#176cb4!important;color:#fff!important;border-color:#176cb4!important}
+:is(.phone.light,body.light) #shbEcgOriginalRoot .ecg-main #ecg-heart.shb-mini{background:linear-gradient(135deg,#dce4ee 0%,#c9d5e4 100%)!important}
+:is(.phone.light,body.light) #shbEcgOriginalRoot #ecg-thorax-view{background:transparent!important;color:#26384a!important}
+:is(.phone.light,body.light) #shbEcgOriginalRoot .rhythm-detail-note{background:rgba(248,251,254,.92)!important;color:#30465b!important;border:1px solid rgba(68,96,126,.24)!important}
+
+/* Keep the four measurement-method choices as a balanced 2×2 control on phones. */
+@media(max-width:700px){#shbEcgOriginalRoot .ecg-main .measurement-mode-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
 `;
 function fitPaper(card) {
