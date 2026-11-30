@@ -301,7 +301,7 @@ export function initECGChangesLab(options={}){
    const base=getSettings(),selectedLead=getLead();
    const lead=displayLeadForPattern(selectedLead,pattern);
    draw(normalSvg,base,lead,PATTERNS.normal,1,'REFERENCE');
-   draw(abnormalSvg,base,lead,pattern,level,'COMPARE · '+(pattern.label||pattern.title||'SELECTED PATTERN'));
+   draw(abnormalSvg,base,lead,pattern,level,'COMPARE');
    renderTeaching();
  }
  partsRoot.addEventListener('click',e=>{
