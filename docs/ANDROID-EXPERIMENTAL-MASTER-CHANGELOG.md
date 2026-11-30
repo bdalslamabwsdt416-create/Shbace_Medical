@@ -19,7 +19,8 @@
 
 ## 2. Android navigation and study experience
 
-- Hide the bottom navigation while the Android keyboard is open.
+- Hide the bottom navigation while the Android keyboard is open, using the native IME visibility event.
+- Keep an exam planner entry neutral when it has no exam date; do not show a misleading progress status.
 - Keep the drawer brand readable in Light mode.
 - Keep Study Hub cards and count pills consistent in Light mode.
 - Keep Statistics tabs on one scrollable row.
@@ -48,6 +49,8 @@
 - LVH/RVH lead restrictions and automatic Lead selection remain in the ECG Changes lab.
 - Rhythm Library keeps the `ventricularTiming` import and cache-busted module URL.
 - Pediatric reference rows remain single-column on phones.
+- ECG thorax lead labels are separated around the anatomy and connected to their projected points with leader lines.
+- ECG Changes identifies when the displayed schematic graph lead differs from the student's selected lead.
 - Measurement paper uses one Pointer Events gesture path for pinch, midpoint-anchored zoom and two-axis panning.
 - Normal page scrolling remains available at 100%; the zoomed ECG paper owns its gestures.
 - Immersive paper mode retains its own zoom dimensions and Reset behavior.
@@ -60,7 +63,7 @@
 
 - Keep the Heart/Lung library integrated in the native SHBACE drawer.
 - Retain the offline audio/model package behavior.
-- Improve the Light-mode waveform and integrated auscultation surfaces without changing the Dark-mode palette.
+- Add the complete Auscultation Light Theme v6 surface and waveform tokens without changing the Dark-mode palette.
 
 **Source files:** `to me/js/55-android-auscultation-library.js`, `to me/js/auscultation/heart/auscultation-pro.js`, `to me/js/auscultation/shbace-integrated.css`.
 
@@ -69,7 +72,8 @@
 - Startup-flow tests cover Splash, portal timing, Android startup and remote-update staging.
 - Grade 5 has its own regression test to prevent default selection from returning.
 - ECG pointer tests cover Pointer Events, pinch zoom, panning, Reset and installed-state messaging.
-- ECG phone tests cover strip geometry, hypertrophy leads and mobile pediatric rows.
+- ECG phone tests cover strip geometry, hypertrophy leads, thorax leader lines and mobile pediatric rows.
+- Auscultation tests protect the Light Theme v6 tokens and surfaces.
 - Theme tests cover in-place switching without rebuilding the active screen.
 - Android packaging validates ECG runtime assets inside the APK.
 - PWA checks validate To Me, Chrome and Computer builds.
