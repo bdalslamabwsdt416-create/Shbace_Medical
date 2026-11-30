@@ -69,11 +69,13 @@ test("local dark/light preference remains owned by the existing settings store",
 
 
 test("theme changes apply in place without rebuilding the active screen", () => {
-  const setter = settings.match(/window\\.setSet=function\\(k,v\\)\\{([\\s\\S]*?)\\};/);
-  assert.ok(setter, "setSet handler exists");
-  assert.ok(setter[1].includes("if(k==='theme'){syncThemeControls();return}"),
+  const setterStart = settings.indexOf("window.setSet=function(k,v){");
+  assert.notEqual(setterStart, -1, "setSet handler exists");
+  const setterEnd = settings.indexOf("\n", setterStart);
+  const setter = settings.slice(setterStart, setterEnd);
+  assert.ok(setter.includes("if(k==='theme'){syncThemeControls();return}"),
     "theme changes return before page renderers are called");
-  assert.ok(setter[1].includes("renderAppDemo()"), "non-theme settings keep their existing renderer");
+  assert.ok(setter.includes("renderAppDemo()"), "non-theme settings keep their existing renderer");
   assert.ok(settings.includes("function syncThemeControls()"));
   assert.ok(settings.includes("button.classList.toggle('on',selected)"));
   assert.ok(settings.includes("button.setAttribute('aria-pressed',String(selected))"));
