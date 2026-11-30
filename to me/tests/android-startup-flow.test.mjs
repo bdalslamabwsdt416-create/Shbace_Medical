@@ -159,3 +159,15 @@ test("light study hub strip and collection question counts use readable light su
   assert.match(lateCss, /\.phone\.light \.ped-collection-count\{border-color:#bfd2e3!important;background:#e4eff8!important;color:#1f5f91!important\}/);
   assert.match(lateCss, /\.phone\.light \.ped-collection-previous \.ped-collection-count\{border-color:#b8d9d2!important;background:#e5f3ef!important;color:#21685e!important\}/);
 });
+
+const appFeatures = readFileSync(
+  new URL("../js/09-app-features-v6.js", import.meta.url),
+  "utf8"
+);
+
+test("statistics tabs stay on one line and bring the active tab into view", () => {
+  assert.match(appFeatures, /class="seg wide st-tabs"/);
+  assert.match(appFeatures, /window\.stSet=function\(t\)[\s\S]*?requestAnimationFrame\(function\(\)[\s\S]*?scrollIntoView\(\{behavior:'smooth',block:'nearest',inline:'nearest'\}\)/);
+  assert.match(lateCss, /\.phone \.st-tabs\{[^}]*flex-wrap:nowrap!important[^}]*overflow-x:auto!important/);
+  assert.match(lateCss, /\.phone \.st-tabs>button\{flex:0 0 auto!important[^}]*white-space:nowrap!important/);
+});

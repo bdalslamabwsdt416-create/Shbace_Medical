@@ -2641,3 +2641,8 @@ body.eb-bank-mode .qcard.nl-clean .qacts .qa{direction:ltr}
 .cc-question .qopts .qopt.incorrect{border-color:rgba(239,116,116,.6)!important;background:rgba(142,48,55,.17)!important}
 .cc-question .qopts .qopt.dim{opacity:.62}
 .cc-question .qopts .qopt:disabled{cursor:default;opacity:1}
+
+/* Statistics tabs stay on one line and scroll horizontally on narrow phones. */
+.phone .st-tabs{display:flex!important;flex-wrap:nowrap!important;max-width:100%;overflow-x:auto!important;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.phone .st-tabs::-webkit-scrollbar{display:none}
+.phone .st-tabs>button{flex:0 0 auto!important;min-width:max-content;white-space:nowrap!important;overflow-wrap:normal}

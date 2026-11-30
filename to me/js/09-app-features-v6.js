@@ -2492,7 +2492,7 @@ function qzStats(){const A=QZ.attempts,by={sp:{},tp:{}},seen=new Set();let tot=0
  return {A,by,tot,cor,inc,un,seen:seen.size}}
 /* ===== Unit 5: Statistics — three separate sources, each with its own definitions ===== */
 let stTab='overview',stTopF='prog',stLim=30;
-window.stSet=function(t){stTab=t;stLim=30;renderAppDemo()};
+window.stSet=function(t){stTab=t;stLim=30;renderAppDemo();requestAnimationFrame(function(){const active=document.querySelector('.st-tabs .on');if(active)active.scrollIntoView({behavior:'smooth',block:'nearest',inline:'nearest'})})};
 window.stTopSet=function(f){stTopF=f;stLim=30;renderAppDemo()};
 window.stMore=function(){stLim+=30;renderAppDemo()};
 const stSrc=t=>`<p class="stsrc">${t}</p>`;
@@ -2541,7 +2541,7 @@ function stSRHTML(){const T=srTotals(),src0=stSrc('Source: Smart Review only');
  ${stDef(`<p class="meta"><b>Mastery</b> is computed from each question's level and schedule, never from correct-answer percentage alone, and questions not yet met in Smart Review count as New. <b>Due now</b> = review time has arrived. <b>Overdue</b> = due before today began. <b>Needs attention</b> = questions flagged weak. Smart Review memory is independent of Question Bank answers and Quiz results.</p>`)}`}
 statsView=function(){const tab=(v,l)=>`<button type="button" class="${stTab===v?'on':''}" onclick="stSet('${v}')">${l}</button>`;
  const title={quiz:'Quiz Statistics',bank:'Question Bank Progress',sr:'Smart Review Statistics'}[stTab]||'Quiz Statistics';
- return `${appHeader('Statistics')}<div class="rs"><h1>Statistics</h1><div class="seg wide" style="margin:6px 0 10px">${tab('quiz','Quiz')}${tab('bank','Question Bank')}${tab('sr','Smart Review')}</div><h2 class="sth">${title}</h2>${stTab==='bank'?stBankHTML():stTab==='sr'?stSRHTML():stQuizHTML()}</div>`};
+ return `${appHeader('Statistics')}<div class="rs"><h1>Statistics</h1><div class="seg wide st-tabs" style="margin:6px 0 10px">${tab('quiz','Quiz')}${tab('bank','Question Bank')}${tab('sr','Smart Review')}</div><h2 class="sth">${title}</h2>${stTab==='bank'?stBankHTML():stTab==='sr'?stSRHTML():stQuizHTML()}</div>`};
 window.qzClearAsk=function(){confirmBox({title:'Delete quiz history?',text:`${QZ.attempts.length} completed quiz${QZ.attempts.length>1?'zes':''} and all statistics based on them will be removed.`,detail:'Question Bank answers, saved questions, notes, reports and Smart Review are not affected.',ok:'Delete',danger:true},()=>{QZ.attempts=[];qzSave();renderAppDemo()})};
 /* ===== Study Session Timer (real): counts ACTIVE time only; Pause/Resume; sessions + progress saved on this device ===== */
 const STK='shbace_studytime_v1',ST_IDLE=5*60*1000;
