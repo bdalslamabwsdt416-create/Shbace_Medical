@@ -243,7 +243,6 @@
         '<button class="shb-ecg-primary" id="shbEcgPackageDownload" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 18v3h16v-3"/></svg><span id="shbEcgPackageDownloadLabel">Download ECG library</span></button>',
       '</section>',
       '<section class="shb-ecg-home" id="shbEcgHome" hidden>',
-        '<span class="shb-ecg-package-chip"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg> Complete ECG package installed · Offline ready</span>',
         '<h1>Electrocardiography</h1>',
         '<p class="shb-ecg-home-intro">Choose a section to begin. Each section opens its original learning tools and interactive content.</p>',
         '<button class="shb-ecg-resume" id="shbEcgResume" type="button" hidden>Continue learning</button>',
@@ -419,7 +418,7 @@
       var status = persistentRoot.querySelector('#shbEcgDetailSubtitle');
       status.textContent = 'Loading the ECG learning engine…';
       await Promise.all([
-        addStylesheet('shb-ecg-core-css','js/ecg/shbace-ecg-core.css?v=shbace-theme-core-2'),
+        addStylesheet('shb-ecg-core-css','js/ecg/shbace-ecg-core.css?v=shbace-theme-core-3'),
         addStylesheet('shb-ecg-specialty-css','js/ecg/shbace-ecg-specialty.css?v=shbace-theme-specialty-2'),
         addStylesheet('shb-ecg-native-theme','js/ecg/shbace-ecg-theme.css?v=shbace-native-theme-1')
       ]);
@@ -441,10 +440,10 @@
       original.appendChild(document.importNode(main, true));
       host.appendChild(original);
       window.__shbEcgActive = true;
-      await loadScriptModule('js/ecg/shbace-ecg-ui.js?v=shbace-design-system-6');
+      await loadScriptModule('js/ecg/shbace-ecg-ui.js?v=shbace-design-system-pointer-1');
       await loadScriptModule('js/ecg/ecg.js?v=shbace-design-study-3');
       await loadScriptModule('js/ecg/cardiac-electrophysiology.js');
-      await loadScriptModule('js/ecg/ecg-measurement.js?v=shb-paper-fit-zoom-3');
+      await loadScriptModule('js/ecg/ecg-measurement.js?v=shb-paper-pointer-4');
       await loadScriptModule('js/ecg/ecg-clinical-skills.js');
       await loadScriptModule('js/ecg/ecg-pediatric-interpreter.js?v=pediatric-layout-1');
       await loadScriptModule('js/ecg/ecg-pediatric-paper-guide.js?v=visual-grid-theme-7');
@@ -697,7 +696,6 @@
   window.addEventListener('shbace-ecg-pack-result', function (event) {
     var detail = event && event.detail || {};
     if (detail.status === 'installed') {
-      notify('The complete ECG package is installed and ready offline.');
       lastDownloadError = '';
       lastDownloadPhase = 'installed';
     } else if (detail.status === 'error') {

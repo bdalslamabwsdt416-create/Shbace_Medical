@@ -656,8 +656,8 @@
 .shb-ecg-root .measurement-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 17px;border-bottom:1px solid #e5ded4}
 .shb-ecg-root .measurement-card-head strong{color:#473e37;font-size:12px}
 .shb-ecg-root .measurement-card-head span{color:#8c7c6a;font:9px var(--mono);letter-spacing:.6px;text-align:right}
-.shb-ecg-root .measurement-strip-scroll{max-width:100%;max-height:min(70vh,640px);overflow:auto;padding:12px 10px 8px;background:#fffaf8;touch-action:pan-x pan-y;overscroll-behavior:contain}
-.shb-ecg-root #measurement-svg{display:block;max-width:none;height:auto;user-select:none;touch-action:pan-x pan-y}
+.shb-ecg-root .measurement-strip-scroll{max-width:100%;max-height:min(70vh,640px);overflow:auto;padding:12px 10px 8px;background:#fffaf8;touch-action:pan-y;overscroll-behavior:contain}
+.shb-ecg-root #measurement-svg{display:block;max-width:none;height:auto;user-select:none;touch-action:pan-y}
 .shb-ecg-root .measurement-wave{fill:none;stroke:#343c38;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .shb-ecg-root .measurement-baseline{stroke:#957d73;stroke-width:1;stroke-dasharray:4 5;opacity:.75}
 .shb-ecg-root .measurement-column-separator{stroke:#c6b7aa;stroke-width:1;stroke-dasharray:3 3}
@@ -849,7 +849,7 @@
 .shb-ecg-root .measurement-paper-immersive .measurement-strip-scroll{
   flex:1 1 auto;min-height:0;max-height:none!important;width:100%;
   display:flex;align-items:center;justify-content:center;
-  overflow:auto;padding:8px;background:#fffaf8;touch-action:pan-x pan-y
+  overflow:auto;padding:8px;background:#fffaf8;touch-action:pan-y
 }
 .shb-ecg-root .measurement-paper-immersive #measurement-svg{
   display:block;width:100%!important;min-width:0!important;max-width:none!important;
@@ -875,7 +875,7 @@
 .shb-ecg-root .measurement-paper-rotated-landscape .measurement-strip-scroll{
   flex:1 1 auto;min-height:0;max-height:none!important;width:100%;
   display:flex;align-items:center;justify-content:center;overflow:auto;
-  padding:4px;background:#fffaf8;touch-action:pan-x pan-y
+  padding:4px;background:#fffaf8;touch-action:pan-y
 }
 .shb-ecg-root .measurement-paper-rotated-landscape #measurement-svg{
   display:block;width:100%!important;min-width:0!important;max-width:none!important;
@@ -890,7 +890,7 @@
 .shb-ecg-root .measurement-paper-reset:hover{background:#e9ddd2}
 .shb-ecg-root .measurement-paper-reset:focus-visible{outline:2px solid #9a6b50;outline-offset:3px}
 .shb-ecg-root .measurement-paper-reset[hidden]{display:none!important}
-.shb-ecg-root .measurement-strip-scroll{touch-action:pan-x pan-y}
+.shb-ecg-root .measurement-strip-scroll{touch-action:pan-y}
 .shb-ecg-root .measurement-paper-zoom-stage{display:block;width:auto;max-width:none;flex:0 0 auto}
 .shb-ecg-root .measurement-paper-immersive .measurement-paper-zoom-stage,.shb-ecg-root .measurement-paper-rotated-landscape .measurement-paper-zoom-stage{width:100%}
 .shb-ecg-root .measurement-strip-scroll.measurement-strip-zoomed{justify-content:flex-start!important;align-items:flex-start!important;overscroll-behavior:contain}
@@ -904,8 +904,8 @@
 }
 
 .shb-ecg-root /* Bidirectional ECG paper navigation: pinch to zoom; one finger/mouse drag to pan only while zoomed. */
-.measurement-strip-scroll{max-height:min(70vh,640px);touch-action:pan-x pan-y;overscroll-behavior:contain}
-.shb-ecg-root #measurement-svg{touch-action:pan-x pan-y}
+.measurement-strip-scroll{max-height:min(70vh,640px);touch-action:pan-y;overscroll-behavior:contain}
+.shb-ecg-root #measurement-svg{touch-action:pan-y}
 .shb-ecg-root .measurement-strip-scroll.measurement-strip-zoomed{touch-action:none!important;cursor:grab}
 .shb-ecg-root .measurement-strip-scroll.measurement-strip-zoomed.measurement-paper-panning{cursor:grabbing;user-select:none}
 .shb-ecg-root .measurement-paper-immersive .measurement-strip-scroll,.shb-ecg-root .measurement-paper-rotated-landscape .measurement-strip-scroll{max-height:none!important}
@@ -1005,3 +1005,8 @@
 .shb-ecg-root #hr-rate-category-feedback{margin:8px 0 0}
 @media(max-width:720px){.shb-ecg-root .hr-age-profile-control{max-width:none}.shb-ecg-root .hr-rate-category-question{padding:11px}}
 .shb-ecg-root{--paper:#081727;--sheet:#0d2035;--ink:#e7f2ff;--muted:#9bb4cc;--line:rgba(95,157,207,.25);--accent:#248bea;--stage:#081a2b;--medara-ink:#e7f2ff;--medara-wine:#248bea;--medara-rule:rgba(95,157,207,.25);--medara-muted:#9bb4cc;background:transparent!important;color:#e7f2ff!important;color-scheme:dark;--ecg-shb-bg:#081727;--ecg-shb-surface:#0d2035;--ecg-shb-raised:#122b44;--ecg-shb-border:rgba(95,157,207,.28);--ecg-shb-text:#e6f2ff;--ecg-shb-muted:#9bb4cc;--ecg-shb-blue:#248bea;--ecg-shb-cyan:#30b5d8;max-width:100%;min-width:0}.shb-ecg-root .ecg-main{max-width:100%;padding:0;margin:0;background:transparent;color:var(--ecg-shb-text)}.shb-ecg-root .ecg-heading,.shb-ecg-root .ecg-tabs,.shb-ecg-root .interpretation-tabs{display:none!important}.shb-ecg-root [hidden]{display:none!important}.shb-ecg-root :is(input,select,textarea){background:#0a1c2d!important;color:#e7f2ff!important;border:1px solid #315674!important;border-radius:8px!important}.shb-ecg-root :is(input,select,textarea)::placeholder{color:#7f9ab4}.shb-ecg-root :is(.ecg-paper,.ecg-question,.ecg-controls,.sequence-panel,.knowledge-core-assessment,.knowledge-core-assessment-body,.glossary-section,.axis-wheel-wrap,.lead-card,.question-review-list,.question-review-item,.ecg-explanation){background:#0d2035!important;color:#e5f1ff!important;border-color:var(--ecg-shb-border)!important;box-shadow:0 12px 28px rgba(0,0,0,.16)}.shb-ecg-root :is(.solid-button,.answer-button,.knowledge-core-assessment>summary,.knowledge-core-assessment .quiz-mode-switch button){background:linear-gradient(135deg,#12395d,#0b2744)!important;color:#e8f5ff!important;border:1px solid #287fbd!important;box-shadow:0 5px 18px rgba(0,102,180,.16)}.shb-ecg-root :is(.outline-button,.text-control,.ecg-footer a,.knowledge-glossary-tools a){color:#54b9ee!important;border-color:#315b7a}.shb-ecg-root :is(.ecg-footer,.knowledge-core-heading,.ecg-explain-grid,.paper-footer,.transport,.phase-row){border-color:var(--ecg-shb-border)!important}.shb-ecg-root .ecg-kicker,.shb-ecg-root .ecg-explanation h2,.shb-ecg-root .axis-intro h2{color:#62c5ef!important}.shb-ecg-root .heart-stage{background:radial-gradient(ellipse at 45% 45%,#133b5b,#081a2b 78%)!important}.shb-ecg-root .ecg-main a{color:#54b9ee}.shb-ecg-root :is(button,input,select):focus-visible{outline:2px solid #39b8ed!important;outline-offset:3px}
+
+/* Android WebView: keep normal page scroll at 1x and reserve zoomed-paper gestures for Pointer Events. */
+.shb-ecg-root .measurement-strip-scroll{touch-action:pan-y!important}
+.shb-ecg-root .measurement-strip-scroll.measurement-strip-zoomed{touch-action:none!important}
+.shb-ecg-root .measurement-strip-scroll.measurement-paper-pointer-gesture{touch-action:none!important;overscroll-behavior:contain!important}

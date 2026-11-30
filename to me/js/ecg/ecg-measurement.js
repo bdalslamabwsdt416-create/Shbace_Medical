@@ -1474,6 +1474,8 @@ if (root) {
   let pinchStartZoom=1;
   let touchPanStart=null;
   let mousePanStart=null;
+  const activeTouchPointers=new Map();
+  const blockedTouchPointers=new Set();
 
   function paperPoint(clientX,clientY){
     const rect=paperViewport.getBoundingClientRect();
@@ -1490,12 +1492,21 @@ if (root) {
       anchorX=(paperViewport.scrollLeft+point.x)/previousZoom;
       anchorY=(paperViewport.scrollTop+point.y)/previousZoom;
     }
-    const basePaperWidth=parseFloat(getComputedStyle(svg).width)/previousZoom;
+    const renderedWidth=parseFloat(getComputedStyle(svg).width);
+    const renderedHeight=parseFloat(getComputedStyle(svg).height);
+    const basePaperWidth=(Number.isFinite(renderedWidth)?renderedWidth:paperZoomStage.getBoundingClientRect().width)/previousZoom;
+    const basePaperHeight=(Number.isFinite(renderedHeight)?renderedHeight:svg.getBoundingClientRect().height)/previousZoom;
     paperZoom=nextZoom;
     if(paperZoom>1.005){
       paperZoomStage.style.width=String(Number((basePaperWidth*paperZoom).toFixed(2)))+'px';
+      if(measurementPaper.classList.contains('measurement-paper-immersive')){
+        svg.style.setProperty('--ecg-paper-w',String(Number((basePaperWidth*paperZoom).toFixed(2)))+'px');
+        svg.style.setProperty('--ecg-paper-h',String(Number((basePaperHeight*paperZoom).toFixed(2)))+'px');
+      }
     }else{
       paperZoomStage.style.removeProperty('width');
+      svg.style.removeProperty('--ecg-paper-w');
+      svg.style.removeProperty('--ecg-paper-h');
     }
     paperResetButton.hidden=paperZoom<=1.005;
     paperViewport.classList.toggle('measurement-strip-zoomed',paperZoom>1.005);
@@ -1505,40 +1516,71 @@ if (root) {
       paperViewport.scrollTop=Math.max(0,anchorY*paperZoom-point.y);
     }
   }
-  function touchDistance(touches){
-    const dx=touches[0].clientX-touches[1].clientX;
-    const dy=touches[0].clientY-touches[1].clientY;
+  function touchDistance(points){
+    const dx=points[0].x-points[1].x;
+    const dy=points[0].y-points[1].y;
     return Math.hypot(dx,dy);
   }
-  paperViewport.addEventListener('touchstart',event=>{
-    if(event.touches.length===2){
-      pinchStartDistance=touchDistance(event.touches);
+  function captureTouchPointer(pointerId){
+    try{paperViewport.setPointerCapture(pointerId);}catch(error){}
+  }
+  function beginTouchPan(point,pointerId){
+    touchPanStart={x:point.x,y:point.y,left:paperViewport.scrollLeft,top:paperViewport.scrollTop};
+    paperViewport.classList.add('measurement-paper-pointer-gesture','measurement-paper-panning');
+    captureTouchPointer(pointerId);
+  }
+  function preventGestureDefault(event){
+    if(event.cancelable)event.preventDefault();
+  }
+  function blockTouchGesture(pointerId){
+    activeTouchPointers.forEach((point,id)=>blockedTouchPointers.add(id));
+    activeTouchPointers.clear();
+    blockedTouchPointers.add(pointerId);
+    pinchStartDistance=0;
+    touchPanStart=null;
+    paperViewport.classList.add('measurement-paper-pointer-gesture');
+    paperViewport.classList.remove('measurement-paper-panning');
+  }
+  function beginTouchPointer(event){
+    if(event.pointerType!=='touch')return false;
+    if(blockedTouchPointers.size||event.target.closest?.('.measurement-cursor')){
+      blockTouchGesture(event.pointerId);
+      return true;
+    }
+    activeTouchPointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+    if(activeTouchPointers.size===1){
+      pinchStartDistance=0;
+      pinchStartZoom=paperZoom;
+      if(paperZoom>1.005){
+        beginTouchPan({x:event.clientX,y:event.clientY},event.pointerId);
+        preventGestureDefault(event);
+      }
+    }else if(activeTouchPointers.size===2){
+      const points=[...activeTouchPointers.values()];
+      pinchStartDistance=Math.max(1,touchDistance(points));
       pinchStartZoom=paperZoom;
       touchPanStart=null;
-      event.preventDefault();
-      return;
+      paperViewport.classList.add('measurement-paper-pointer-gesture','measurement-paper-panning');
+      activeTouchPointers.forEach((point,id)=>captureTouchPointer(id));
+      preventGestureDefault(event);
     }
-    pinchStartDistance=0;
-    if(event.touches.length===1&&paperZoom>1.005&&!event.target.closest?.('.measurement-cursor')){
-      const touch=event.touches[0];
-      touchPanStart={x:touch.clientX,y:touch.clientY,left:paperViewport.scrollLeft,top:paperViewport.scrollTop};
-      event.preventDefault();
-    }else{
-      touchPanStart=null;
-    }
-  },{passive:false});
-  paperViewport.addEventListener('touchmove',event=>{
-    if(event.touches.length===2&&pinchStartDistance){
-      const distance=touchDistance(event.touches);
-      const clientX=(event.touches[0].clientX+event.touches[1].clientX)/2;
-      const clientY=(event.touches[0].clientY+event.touches[1].clientY)/2;
+    return true;
+  }
+  function moveTouchPointer(event){
+    if(blockedTouchPointers.has(event.pointerId))return true;
+    if(event.pointerType!=='touch'||!activeTouchPointers.has(event.pointerId))return false;
+    activeTouchPointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+    if(activeTouchPointers.size===2&&pinchStartDistance){
+      const points=[...activeTouchPointers.values()];
+      const distance=Math.max(1,touchDistance(points));
+      const clientX=(points[0].x+points[1].x)/2;
+      const clientY=(points[0].y+points[1].y)/2;
       setPaperZoom(pinchStartZoom*(distance/pinchStartDistance),clientX,clientY);
-      event.preventDefault();
-      return;
+      preventGestureDefault(event);
+      return true;
     }
-    if(event.touches.length===1&&touchPanStart&&paperZoom>1.005){
-      const touch=event.touches[0];
-      const dx=touch.clientX-touchPanStart.x,dy=touch.clientY-touchPanStart.y;
+    if(activeTouchPointers.size===1&&touchPanStart&&paperZoom>1.005){
+      const dx=event.clientX-touchPanStart.x,dy=event.clientY-touchPanStart.y;
       if(measurementPaper.classList.contains('measurement-paper-rotated-landscape')){
         paperViewport.scrollLeft=touchPanStart.left-dy;
         paperViewport.scrollTop=touchPanStart.top+dx;
@@ -1546,22 +1588,39 @@ if (root) {
         paperViewport.scrollLeft=touchPanStart.left-dx;
         paperViewport.scrollTop=touchPanStart.top-dy;
       }
-      event.preventDefault();
+      preventGestureDefault(event);
     }
-  },{passive:false});
-  const finishPinch=event=>{
-    if(event.touches.length<2)pinchStartDistance=0;
-    if(event.touches.length===1&&paperZoom>1.005){
-      const touch=event.touches[0];
-      touchPanStart={x:touch.clientX,y:touch.clientY,left:paperViewport.scrollLeft,top:paperViewport.scrollTop};
-    }else if(event.touches.length===0){
+    return true;
+  }
+  function finishTouchPointer(event){
+    if(blockedTouchPointers.has(event.pointerId)){
+      blockedTouchPointers.delete(event.pointerId);
+      if(!blockedTouchPointers.size)paperViewport.classList.remove('measurement-paper-pointer-gesture','measurement-paper-panning');
+      return true;
+    }
+    if(!activeTouchPointers.has(event.pointerId))return false;
+    activeTouchPointers.delete(event.pointerId);
+    const remaining=[...activeTouchPointers.entries()];
+    if(remaining.length===1){
+      pinchStartDistance=0;
+      const [pointerId,point]=remaining[0];
       touchPanStart=null;
+      if(paperZoom>1.005)beginTouchPan(point,pointerId);
+      else paperViewport.classList.remove('measurement-paper-panning');
+    }else if(remaining.length===0){
+      pinchStartDistance=0;
+      touchPanStart=null;
+      paperViewport.classList.remove('measurement-paper-pointer-gesture','measurement-paper-panning');
+    }else{
+      const points=remaining.map(([id,point])=>point);
+      pinchStartDistance=Math.max(1,touchDistance(points));
+      pinchStartZoom=paperZoom;
     }
-  };
-  paperViewport.addEventListener('touchend',finishPinch,{passive:true});
-  paperViewport.addEventListener('touchcancel',finishPinch,{passive:true});
+    return true;
+  }
 
   paperViewport.addEventListener('pointerdown',event=>{
+    if(beginTouchPointer(event))return;
     if(event.pointerType!=='mouse'||!event.isPrimary||event.button!==0)return;
     if(event.target.closest?.('.measurement-cursor'))return;
     const canScroll=paperZoom>1.005||
@@ -1575,6 +1634,7 @@ if (root) {
     event.preventDefault();
   });
   paperViewport.addEventListener('pointermove',event=>{
+    if(moveTouchPointer(event))return;
     if(!mousePanStart||event.pointerId!==mousePanStart.pointerId)return;
     const dx=event.clientX-mousePanStart.x,dy=event.clientY-mousePanStart.y;
     if(measurementPaper.classList.contains('measurement-paper-rotated-landscape')){
@@ -1591,12 +1651,25 @@ if (root) {
     mousePanStart=null;
     paperViewport.classList.remove('measurement-paper-panning');
   };
-  paperViewport.addEventListener('pointerup',finishMousePan);
-  paperViewport.addEventListener('pointercancel',finishMousePan);
-  paperViewport.addEventListener('lostpointercapture',finishMousePan);
+  const finishPaperPointer=event=>{
+    const wasTouch=finishTouchPointer(event);
+    if(!wasTouch)finishMousePan(event);
+  };
+  paperViewport.addEventListener('pointerup',finishPaperPointer);
+  paperViewport.addEventListener('pointercancel',finishPaperPointer);
+  paperViewport.addEventListener('lostpointercapture',finishPaperPointer);
   paperResetButton.addEventListener('click',()=>{
+    activeTouchPointers.clear();
+    blockedTouchPointers.clear();
+    pinchStartDistance=0;
+    touchPanStart=null;
+    mousePanStart=null;
     setPaperZoom(1);
-    paperViewport.scrollTo({left:0,top:0,behavior:'smooth'});
+    svg.style.removeProperty('--ecg-paper-w');
+    svg.style.removeProperty('--ecg-paper-h');
+    paperViewport.classList.remove('measurement-paper-pointer-gesture','measurement-paper-panning');
+    paperViewport.scrollLeft=0;
+    paperViewport.scrollTop=0;
   });
 
   function syncPaperOrientation(){
