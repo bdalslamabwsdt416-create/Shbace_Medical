@@ -158,16 +158,20 @@ export function initECGChangesLab(options={}){
  }
  function draw(svg,base,lead,pattern,intensity,label){
    const measuredWidth=Math.round(svg.clientWidth||svg.parentElement?.clientWidth||360);
-   // The SVG viewBox matches its CSS box so the 10-unit ECG grid remains square on phones.
+   // Match the SVG viewBox to its rendered box so each ECG grid cell remains square.
    const width=Math.max(280,measuredWidth),height=240,left=8,right=8,baseline=132,sweepWidth=width-left-right;
    const rr=Math.max(.2,timing(base).rr),visibleBeats=3,duration=rr*visibleBeats*2;
-   const scale=sweepWidth/(rr*visibleBeats),samples=Math.max(1800,Math.ceil(sweepWidth*5)),points=[];
-   let maxDifference=0,maxPoint=null;
+   const scale=sweepWidth/(rr*visibleBeats),samples=Math.max(1800,Math.ceil(sweepWidth*5));
+   const points=[];
+   let maxDifference=0,maxPoint=null,path='';
+   // The track contains two identical three-beat windows. It scrolls by exactly one
+   // window, so the second window replaces the first without a gap at the loop.
    for(let i=0;i<=samples;i++){
      const t=duration*i/samples,x=left+t*scale;
      const mv=waveform(t,base,lead,pattern,intensity);
      const reference=waveform(t,base,lead,PATTERNS.normal,1);
      const difference=Math.abs(mv-reference),y=clamp(baseline-mv*94,18,height-14);
+     path+=(i?' L':'M')+x.toFixed(2)+' '+y.toFixed(2);
      points.push({x,y,difference});
      if(difference>maxDifference){maxDifference=difference;maxPoint={x,y};}
    }
@@ -178,26 +182,27 @@ export function initECGChangesLab(options={}){
    });
    const grid='<defs><pattern id="change-small" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="var(--ecg-paper-grid-small,#e5a8b0)" stroke-opacity=".18" stroke-width=".4"/></pattern><pattern id="change-large" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="url(#change-small)"/><path d="M50 0H0V50" fill="none" stroke="var(--ecg-paper-grid-major,#c97d88)" stroke-opacity=".34" stroke-width=".8"/></pattern><marker id="change-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b45c2c"/></marker></defs><rect width="'+width+'" height="'+height+'" fill="var(--ecg-paper-fill,#fffaf7)"/><rect width="'+width+'" height="'+height+'" fill="url(#change-large)"/>';
    const header='<text x="8" y="23" font-size="13" fill="var(--ecg-paper-label,#405159)" font-weight="700">'+label+'</text><text x="'+(width-12)+'" y="21" text-anchor="end" font-size="12" fill="var(--ecg-paper-label,#405159)">LEAD '+lead+' · SYNTHETIC TEACHING TRACE</text>';
-   const trace='<path class="ecg-change-wave" d="'+path+'" fill="none" stroke="var(--ecg-paper-wave,#263e4c)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
+   const wave='<path class="ecg-change-wave" d="'+path+'" fill="none" stroke="var(--ecg-paper-wave,#263e4c)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
    const highlight=pattern.id!=='normal'&&delta?'<path class="ecg-change-delta" d="'+delta+'"/>':'';
    let annotation='';
    if(pattern.id!=='normal'&&maxPoint){
      const labelText=pattern.label||pattern.title||'Changed waveform';
-     const labelX=clamp(maxPoint.x,Math.min(48,left+24),Math.max(64,width-36)),labelY=Math.max(38,Math.min(78,maxPoint.y-24));
-     const annotationBody='<line class="ecg-change-marker" x1="'+labelX+'" y1="'+(labelY+4)+'" x2="'+maxPoint.x.toFixed(2)+'" y2="'+(maxPoint.y-4).toFixed(2)+'" marker-end="url(#change-arrow)"/><text class="ecg-change-marker-label" x="'+labelX+'" y="'+labelY+'" text-anchor="middle">'+labelText+'</text>';
+     const firstWindowX=left+(((maxPoint.x-left)%sweepWidth)+sweepWidth)%sweepWidth;
+     const labelX=clamp(firstWindowX,Math.min(48,left+24),Math.max(64,width-36));
+     const labelY=Math.max(38,Math.min(78,maxPoint.y-24));
+     const annotationBody='<line class="ecg-change-marker" x1="'+labelX+'" y1="'+(labelY+4)+'" x2="'+firstWindowX.toFixed(2)+'" y2="'+(maxPoint.y-4).toFixed(2)+'" marker-end="url(#change-arrow)"/><text class="ecg-change-marker-label" x="'+labelX+'" y="'+labelY+'" text-anchor="middle">'+labelText+'</text>';
      annotation='<g class="ecg-change-annotation">'+annotationBody+'</g><g transform="translate('+sweepWidth.toFixed(2)+' 0)"><g class="ecg-change-annotation">'+annotationBody+'</g></g>';
    }
-   // Both copies move beneath the same stationary cursor, as in the first SHBACE version.
-   const trace='<g class="ecg-change-paper-track">'+wave+highlight+annotation+'<g transform="translate('+sweepWidth+' 0)">'+wave+highlight+annotation+'</g></g>';
+   const track='<g class="ecg-change-paper-track">'+wave+highlight+annotation+'</g>';
    const cursorX=left+sweepWidth*.62;
    const cursor='<line class="ecg-change-sweep" x1="'+cursorX.toFixed(2)+'" y1="28" x2="'+cursorX.toFixed(2)+'" y2="'+(height-12)+'"/>';
    svg.style.setProperty('--ecg-change-sweep-duration',(rr*visibleBeats)+'s');
    svg.style.setProperty('--ecg-change-scroll-offset',(-sweepWidth).toFixed(2)+'px');
-   svg.innerHTML=grid+header+'<g class="ecg-change-paper-track">'+trace+highlight+annotation+'</g>'+cursor;
+   svg.innerHTML=grid+header+track+cursor;
    svg.setAttribute('viewBox','0 0 '+width+' '+height);
+   svg.setAttribute('preserveAspectRatio','none');
    svg.setAttribute('aria-label',pattern.id==='normal'?'Normal reference ECG on Lead '+lead:pattern.label+' pattern on Lead '+lead+', with the changed waveform segment highlighted.');
  }
-
  function renderParts(){
    partsRoot.innerHTML=PARTS.map(p=>'<button type="button" class="ecg-change-part" data-change-part="'+p.id+'" aria-pressed="'+(p.id===activePart)+'"><strong>'+p.label+'</strong><span>'+p.sub+'</span></button>').join('');
  }
