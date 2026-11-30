@@ -110,7 +110,7 @@ function specialtiesHtml(){
  }).join('')+'</div>'
 }
 function examCard(e,s,t){
- var m=calc(e,s),status=!e.date?'No date set':m.past?'Date passed':m.today?'Exam today':s.remaining===0?'Complete':m.constrained?'Not enough study days':m.unrealistic?'High daily target':t.count>m.target?'Ahead':t.count===m.target?'On track':'Behind',
+ var m=calc(e,s),status=!e.date?'':m.past?'Date passed':m.today?'Exam today':s.remaining===0?'Complete':m.constrained?'Not enough study days':m.unrealistic?'High daily target':t.count>m.target?'Ahead':t.count===m.target?'On track':'Behind',
  cls=status==='Ahead'||status==='On track'||status==='Complete'?'good':status==='Behind'||status==='High daily target'||status==='Not enough study days'?'warn':'neutral',
  target=!e.date||m.past||m.today?'—':String(m.target),days=!e.date||m.past?'—':m.today?'Today':String(m.days),
  sentence=e.date&&!m.past&&!m.today&&s.remaining>0?'<p class="eg-sentence">Answer about '+m.target+' questions each day to finish the currently unanswered bank before this exam date.</p>':
@@ -120,7 +120,7 @@ function examCard(e,s,t){
  ring='<div class="eg-ring" style="--eg-progress:'+pct+'%"><div><b>'+t.count+'</b><small> / '+m.target+'</small></div></div>',
  average=avgMs(),minutes=average&&s.remaining?Math.max(1,Math.round(s.remaining*average/60000)):'—',
  time=average&&s.remaining?'About '+minutes+' min':'—';
- return '<article class="eg-card" data-eg-card="'+esc(e.id)+'"><div class="eg-card-head"><div><span class="eg-kicker">EXAM</span><h2>'+esc(e.name)+'</h2><span class="eg-status '+cls+'">'+status+'</span></div><button type="button" class="eg-remove" data-eg-remove="'+esc(e.id)+'" aria-label="Remove exam">×</button></div>'+
+ return '<article class="eg-card" data-eg-card="'+esc(e.id)+'"><div class="eg-card-head"><div><span class="eg-kicker">EXAM</span><h2>'+esc(e.name)+'</h2>'+(status?'<span class="eg-status '+cls+'">'+status+'</span>':'')+'</div><button type="button" class="eg-remove" data-eg-remove="'+esc(e.id)+'" aria-label="Remove exam">×</button></div>'+
  '<label class="eg-label" for="eg-type-'+esc(e.id)+'">Exam name</label><input id="eg-type-'+esc(e.id)+'" class="eg-type" type="text" maxlength="80" placeholder="e.g. Pediatrics Final, OSCE, Surgery Paper" value="'+esc(e.name)+'" data-eg-name="'+esc(e.id)+'"/>'+
  '<label class="eg-label" for="eg-date-'+esc(e.id)+'">Your exam date</label><input id="eg-date-'+esc(e.id)+'" class="eg-date" type="date" dir="ltr" lang="en-GB" value="'+esc(e.date)+'" min="'+today()+'" data-eg-date="'+esc(e.id)+'"/>'+
  '<div class="eg-stats"><div><b>'+days+'</b><small>Days left</small></div><div><b>'+s.remaining.toLocaleString('en-GB')+'</b><small>Questions remaining</small></div><div class="eg-target"><b>'+target+'</b><small>Questions per day</small><em>Smart Review · '+dueReview()+' due</em></div></div>'+sentence+warning+
