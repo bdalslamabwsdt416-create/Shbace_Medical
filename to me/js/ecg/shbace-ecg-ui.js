@@ -393,7 +393,7 @@ body.shb-ecg-kbd-open .app-nav,body.shb-ecg-kbd-open [class*="bottom-nav"]{displ
  #shbEcgOriginalRoot .ecg-main .ecg-change-trace-head{padding:6px 8px!important;gap:6px!important}
  #shbEcgOriginalRoot .ecg-main .ecg-change-trace-card svg{display:block!important;width:100%!important;height:220px!important;max-width:none!important;overflow:hidden!important}
  #shbEcgOriginalRoot .ecg-main .pediatric-reference-item{grid-template-columns:minmax(0,1fr)!important}
- #shbEcgOriginalRoot .ecg-main .pediatric-reference-item>strong{grid-column:1!important;grid-row:auto!important;text-align:left!important;font-size:19px!important;overflow-wrap:normal!important}
+ #shbEcgOriginalRoot .ecg-main .pediatric-reference-item>strong{grid-column:1!important;grid-row:auto!important;text-align:left!important;font-size:19px!important;overflow-wrap:normal}
  #shbEcgOriginalRoot .ecg-main .pediatric-reference-item>small{grid-column:1!important}
 }
 

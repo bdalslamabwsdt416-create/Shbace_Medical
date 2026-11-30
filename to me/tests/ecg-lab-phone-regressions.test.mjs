@@ -35,6 +35,6 @@ test("phone ECG changes render three visible beats with an exactly repeated swee
 
 test("pediatric reference rows stack fully on phones", () => {
   assert.match(ui, /\.pediatric-reference-item\{grid-template-columns:minmax\(0,1fr\)!important\}/);
-  assert.match(ui, /\.pediatric-reference-item>strong\{grid-column:1!important;grid-row:auto!important;text-align:left!important;font-size:19px!important;overflow-wrap:normal!important\}/);
+  assert.match(ui, /\.pediatric-reference-item>strong\{grid-column:1!important;grid-row:auto!important;text-align:left!important;font-size:19px!important;overflow-wrap:normal\}/);
   assert.match(ui, /\.pediatric-reference-item>small\{grid-column:1!important\}/);
 });
