@@ -1423,6 +1423,7 @@ body.app-mode .phone-content>.screen:not(.intro):not(.cp-screen){padding-top:max
 @supports not (height:1dvh){.phone{--nav-gap:clamp(12px,2.1vh,24px)}}
 .phone .screen.app-shell:has(>.app-nav){padding-bottom:0!important}
 .phone .screen.app-shell>.app-nav{margin-bottom:calc(var(--nav-gap) + var(--nav-sab))!important}
+html.shb-ime-open .phone .app-nav{display:none!important}
 
 /* ===== ob-frame-v24 ===== */
 /* v24 · Phase 2 — page-level details only (structure from v23 untouched; no colours, fonts, texts or animation changed).

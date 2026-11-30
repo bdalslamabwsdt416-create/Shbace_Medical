@@ -77,3 +77,19 @@ test("unfinished onboarding starts without a saved grade while completed users k
   assert.doesNotMatch(androidV13, /localStorage\.setItem\(['"]shbace_onboarding_v3_grade['"],['"]5['"]\)/);
   assert.doesNotMatch(androidV13, /selectedGrade=.*\|\|5/);
 });
+
+const mainActivity = readFileSync(
+  new URL("../../android/app/src/main/java/com/shbace/medical/MainActivity.java", import.meta.url),
+  "utf8"
+);
+const lateCss = readFileSync(
+  new URL("../css/bundle-late.css", import.meta.url),
+  "utf8"
+);
+
+test("Android IME hides the bottom navigation while preserving closed-keyboard padding", () => {
+  assert.match(mainActivity, /content\.setPadding\(0, 0, 0, imeBottom\)/);
+  assert.match(mainActivity, /classList\.toggle\('shb-ime-open', "\s*\+ imeVisible/);
+  assert.match(lateCss, /html\.shb-ime-open \.phone \.app-nav\{display:none!important\}/);
+  assert.match(lateCss, /\.phone \.screen\.app-shell>\.app-nav\{margin-bottom:calc\(var\(--nav-gap\) \+ var\(--nav-sab\)\)!important\}/);
+});

@@ -140,7 +140,7 @@ public class MainActivity extends BridgeActivity {
                     bars.top / d, imeVisible ? 0f : bars.bottom / d, bars.left / d, bars.right / d);
 
             web.post(() -> {
-                web.evaluateJavascript("window.dispatchEvent(new Event('shbace-insets'))", null);
+                web.evaluateJavascript("document.documentElement.classList.toggle('shb-ime-open', " + imeVisible + ");window.dispatchEvent(new Event('shbace-insets'))", null);
                 if (debuggable) logLayout(web, decor);
             });
             return ViewCompat.onApplyWindowInsets(v, insets); // not consumed
