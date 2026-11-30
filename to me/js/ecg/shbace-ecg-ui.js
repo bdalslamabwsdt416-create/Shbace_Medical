@@ -173,16 +173,16 @@ ${ROOT} #ecg-heart.shb-mini>:not(canvas){display:none!important}
     .measurement-interpretation-panel,.measurement-systematic-checklist,.measurement-derived-output,
     .knowledge-core-assessment,.knowledge-core-assessment-body,.ecg-course-map,
     .ecg-question,.glossary-section,.glossary-term,.glossary-term-body,
-    .pediatric-study-panel,.ped-study-card,.ped-case-item,.clinical-pattern-detail,
+    .pediatric-study-panel,.ped-study-card,.ped-calculation-card,.ped-case-item,.clinical-pattern-detail,
     .ecg-change-axis-panel,
     .hv-study-card,.hv-reference-control,.hv-case-workspace,
     .rhythm-info,.rhythm-library-detail,.rhythm-mechanism-card,
     .rhythm-interpretation-block,.rhythm-case-card,
-    .ecg-advanced-mini-card,.ecg-advanced-vignette,.ecg-advanced-result,.ecg-adaptive-card,.ecg-adaptive-findings,
-    .ecx-atlas-detail,.ecx-atlas-fact,.ecx-atlas-caution,.ecx-atlas-quiz,
+    .ecg-advanced-mini-card,.ecg-advanced-result,.ecg-adaptive-card,
+    .ecx-atlas-detail,.ecx-atlas-fact,.ecx-atlas-quiz,
     .ecx-case-task,.ecx-pacer-detail,.ecx-pacer-facts,.ecx-pacer-facts>section,.ecx-pacer-action,.ecx-pacer-question,.ecx-case-answer>section,
     .pedi-diagnosis-card,.pedi-differential,.pedi-report-section,
-    .pedi-report-details,.pedi-ecg-redflags,.pedi-metric,.pedi-coreplus-step,.pedi-inline-details
+    .pedi-report-details,.pedi-metric,.pedi-coreplus-step,.pedi-inline-details
   ){
     background:transparent!important;border:0!important;border-radius:0!important;
     box-shadow:none!important;padding:0 0 14px!important;margin:0 0 14px!important;
