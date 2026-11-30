@@ -1493,12 +1493,20 @@ if (root) {
       anchorY=(paperViewport.scrollTop+point.y)/previousZoom;
     }
     const renderedWidth=parseFloat(getComputedStyle(svg).width);
+    const renderedHeight=parseFloat(getComputedStyle(svg).height);
     const basePaperWidth=(Number.isFinite(renderedWidth)?renderedWidth:paperZoomStage.getBoundingClientRect().width)/previousZoom;
+    const basePaperHeight=(Number.isFinite(renderedHeight)?renderedHeight:svg.getBoundingClientRect().height)/previousZoom;
     paperZoom=nextZoom;
     if(paperZoom>1.005){
       paperZoomStage.style.width=String(Number((basePaperWidth*paperZoom).toFixed(2)))+'px';
+      if(measurementPaper.classList.contains('measurement-paper-immersive')){
+        svg.style.setProperty('--ecg-paper-w',String(Number((basePaperWidth*paperZoom).toFixed(2)))+'px');
+        svg.style.setProperty('--ecg-paper-h',String(Number((basePaperHeight*paperZoom).toFixed(2)))+'px');
+      }
     }else{
       paperZoomStage.style.removeProperty('width');
+      svg.style.removeProperty('--ecg-paper-w');
+      svg.style.removeProperty('--ecg-paper-h');
     }
     paperResetButton.hidden=paperZoom<=1.005;
     paperViewport.classList.toggle('measurement-strip-zoomed',paperZoom>1.005);
@@ -1657,6 +1665,8 @@ if (root) {
     touchPanStart=null;
     mousePanStart=null;
     setPaperZoom(1);
+    svg.style.removeProperty('--ecg-paper-w');
+    svg.style.removeProperty('--ecg-paper-h');
     paperViewport.classList.remove('measurement-paper-pointer-gesture','measurement-paper-panning');
     paperViewport.scrollLeft=0;
     paperViewport.scrollTop=0;

@@ -29,6 +29,8 @@ test("pinch keeps its midpoint anchored and zoomed one-finger drags pan both axe
   assert.ok(measure.includes("paperViewport.scrollTop=touchPanStart.top-dy"));
   assert.ok(measure.includes("paperViewport.scrollLeft=0"));
   assert.ok(measure.includes("paperViewport.scrollTop=0"));
+  assert.ok(measure.includes("svg.style.setProperty('--ecg-paper-w'"));
+  assert.ok(measure.includes("svg.style.setProperty('--ecg-paper-h'"));
 });
 
 test("base zoom still permits page scrolling while custom gestures block browser takeover", () => {
