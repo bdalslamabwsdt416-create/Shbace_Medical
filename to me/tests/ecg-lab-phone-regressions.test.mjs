@@ -27,12 +27,15 @@ test("hypertrophy limits the lead menu and switches its default lead by pattern"
 
 test("phone ECG changes render three visible beats with an exactly repeated sweep segment", () => {
   assert.match(changes, /visibleBeats=3,duration=rr\*visibleBeats\*2/);
-  assert.match(changes, /baseline=120/);
-  assert.match(changes, /baseline-mv\*82/);
+  assert.match(changes, /height=240,left=8,right=8,baseline=132/);
+  assert.match(changes, /baseline-mv\\*94/);
   assert.match(changes, /--ecg-change-scroll-offset/);
   assert.match(changes, /setAttribute\('viewBox','0 0 '\+width\+' '\+height\)/);
   assert.match(specialty, /translateX\(var\(--ecg-change-scroll-offset/);
   assert.match(changes, /new ResizeObserver/);
+  assert.match(ui, /\.ecg-change-trace-card svg\{display:block!important;width:100%!important;height:240px!important;min-height:240px!important/);
+  assert.match(changes, /font-size="13"/);
+  assert.match(changes, /font-size="12"/);
 });
 
 test("pediatric reference rows stack fully on phones", () => {
