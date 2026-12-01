@@ -41,10 +41,11 @@ test("ECG Changes questions and section labels are white across all patterns",()
  assert.match(ecgUi,/#ecg-change-question\{[\s\S]*color:#fff!important/);
  assert.match(ecgUi,/\.ecg-change-answer\{color:#fff!important/);
 });
-test("ECG thorax markers are compact circles with an expanded touch target",()=>{
- assert.match(theme,/body-marker\{[\s\S]*width:22px!important;[\s\S]*height:22px!important;[\s\S]*border-radius:50%!important/);
+test("ECG thorax markers restore the natural 32px circle with an expanded touch target",()=>{
+ assert.match(theme,/body-marker\{[\s\S]*width:32px!important;[\s\S]*min-width:32px!important;[\s\S]*height:32px!important;[\s\S]*min-height:32px!important;[\s\S]*border-radius:50%!important/);
  assert.match(theme,/body-marker::after\{[\s\S]*inset:-8px/);
- assert.match(scene,/width:onModel\?22:labelWidth\(p\.code\)/);
+ assert.match(scene,/width:onModel\?32:labelWidth\(p\.code\)/);
+ assert.match(scene,/row\.y-16\)\);row\.el\.style\.width=row\.width\+'px';row\.el\.style\.height='32px'/);
 });
 test("Heart and lung auscultation point markers stay circular despite the shared 42px button minimum",()=>{
  assert.match(auscultation,/#point-labels \.body-marker\{[\s\S]*min-height:27px!important;[\s\S]*height:27px!important;[\s\S]*aspect-ratio:1\/1!important;[\s\S]*border-radius:50%!important/);
