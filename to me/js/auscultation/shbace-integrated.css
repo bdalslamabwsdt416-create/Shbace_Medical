@@ -564,3 +564,29 @@
 :host-context(.phone.light) .shb-ausc-layout :is(.lung-sound-title strong,.tree-single-title,.lung-case-copy strong,.lung-section-copy>strong){color:#1D2B3A!important;}
 :host-context(.phone.light) .shb-ausc-layout :is(.teaching-card,.guide-section,.quiz-panel,.quiz-option,.source-inline){color:#1D2B3A!important;border-color:#CBD6E3!important;}
 :host-context(.phone.light) .shb-ausc-layout :is(.teaching-card p,.teaching-facts p,.guide-section p,.quiz-panel p,.quiz-option){color:#465B72!important;}
+
+/* Android: remove outer frame around the full auscultation content */
+@media(max-width:540px){
+
+  .shb-ausc-layout .library-viewer{
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+  }
+
+  /* Restore proper horizontal spacing in clinical explanation */
+  .shb-ausc-layout .teaching-card{
+    box-sizing:border-box!important;
+    width:100%!important;
+    margin:0!important;
+    padding:18px 16px 16px!important;
+    border:0!important;
+    border-top:1px solid var(--sa-line)!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+  }
+
+  .shb-ausc-layout .teaching-quick{
+    padding:10px 12px!important;
+  }
+}

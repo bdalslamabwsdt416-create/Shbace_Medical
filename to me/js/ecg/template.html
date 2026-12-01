@@ -267,8 +267,8 @@
   <article class="ecg-foundation-card">
     <div class="ecg-foundation-card-head"><div><h3>Thorax & precordial leads</h3><p>V1–V6 are placed on the chest model. Standard limb electrodes are shown separately on the body locator below.</p></div><span class="model-tag">6 CHEST SITES</span></div>
     <div class="ecg-thorax-viewport">
-      <div id="ecg-thorax-view" aria-label="Rotatable three-dimensional thorax with V1 to V6 precordial electrode markers"></div>
-      <div id="ecg-thorax-points" aria-label="Selectable V1 to V6 chest electrode positions"></div>
+      <div id="ecg-thorax-view" aria-label="Rotatable three-dimensional thorax with ten selectable ECG electrode markers"></div>
+      <div id="ecg-thorax-points" aria-label="Ten selectable ECG electrode markers positioned on the thorax model"></div>
       <div class="ecg-thorax-loading" id="ecg-thorax-loading" role="status">
         <strong>Preparing the shared 3D thorax</strong><span id="ecg-thorax-status">The anatomical model loads only when this laboratory is opened.</span>
         <progress id="ecg-thorax-progress" max="100" value="0" aria-label="3D anatomy loading progress"></progress>
@@ -281,39 +281,7 @@
       <label>Bones <input type="range" id="ecg-anatomy-bones" min="0" max="60" value="14"></label>
       <button type="button" id="ecg-anatomy-reset">Reset front view</button>
     </div>
-    <section class="ecg-limb-locator" id="ecg-limb-locator" aria-label="Standard limb electrode placement">
-      <div class="ecg-limb-locator-copy">
-        <span class="ecg-limb-overline">STANDARD LIMB ELECTRODES</span>
-        <h4>Place these on the limbs, not the torso</h4>
-        <p>RA and LA are placed just proximal to the wrists. RL and LL are placed just proximal to the ankles. Select a marker to inspect its position and its role in the selected lead.</p>
-        <div class="ecg-limb-key">
-          <span><i class="site-positive"></i> Positive electrode</span>
-          <span><i class="site-reference"></i> Reference / ground</span>
-          <span><i class="site-active"></i> Selected electrode</span>
-        </div>
-      </div>
-      <figure class="ecg-limb-figure">
-        <svg viewBox="0 0 240 300" role="group" aria-label="Anterior body locator; the patient's right side is on the viewer's left">
-          <circle class="ecg-limb-body" cx="120" cy="25" r="14"></circle>
-          <path class="ecg-limb-body" d="M108 42 L99 50 Q87 55 78 68 L49 124 Q45 133 53 139 L61 143 L91 94 L94 144 L100 190 L105 228 L99 272 L111 276 L120 235 L129 276 L141 272 L135 228 L140 190 L146 144 L149 94 L179 143 L187 139 Q195 133 191 124 L162 68 Q153 55 141 50 L132 42 M94 144 Q120 157 146 144 M100 190 L140 190 M105 228 L135 228"></path>
-          <path class="ecg-limb-detail" d="M96 58 Q120 68 144 58 M95 78 Q120 86 145 78 M109 45 L109 66 M131 45 L131 66"></path>
-          <path class="ecg-limb-outline" d="M61 143 L55 154 M179 143 L185 154 M99 272 L96 284 L112 284 M141 272 L144 284 L128 284"></path>
-          <g class="ecg-limb-site" data-electrode-location="ra" role="button" tabindex="0" aria-pressed="false" aria-label="RA, right forearm just proximal to the wrist">
-            <circle cx="54" cy="149" r="10"></circle><text x="26" y="153">RA</text>
-          </g>
-          <g class="ecg-limb-site" data-electrode-location="la" role="button" tabindex="0" aria-pressed="false" aria-label="LA, left forearm just proximal to the wrist">
-            <circle cx="186" cy="149" r="10"></circle><text x="191" y="153">LA</text>
-          </g>
-          <g class="ecg-limb-site" data-electrode-location="rl" role="button" tabindex="0" aria-pressed="false" aria-label="RL, right lower leg just proximal to the ankle">
-            <circle cx="103" cy="277" r="10"></circle><text x="67" y="282">RL</text>
-          </g>
-          <g class="ecg-limb-site" data-electrode-location="ll" role="button" tabindex="0" aria-pressed="false" aria-label="LL, left lower leg just proximal to the ankle">
-            <circle cx="137" cy="277" r="10"></circle><text x="151" y="282">LL</text>
-          </g>
-        </svg>
-        <figcaption>Anterior view · the patient's right is on the viewer's left</figcaption>
-      </figure>
-    </section>
+    <p class="ecg-electrode-placement-note">RA, LA, RL and LL are shown as schematic limb-electrode reminders around the model; their standard application sites are on the limbs. V1–V6 are the six precordial electrodes and are positioned directly on the chest wall.</p>
     <div class="ecg-electrode-detail" aria-live="polite"><strong id="ecg-electrode-name">V1 · V1</strong><p id="ecg-electrode-position">4th intercostal space, right sternal border</p></div>
     <div class="ecg-electrode-chips" id="ecg-electrode-chips" aria-label="Select one of the ten standard ECG electrodes"></div>
     <div class="ecg-lead-legend"><span>Positive pole / exploring electrode</span><span>Reference electrode</span><span>Selected electrode</span></div>

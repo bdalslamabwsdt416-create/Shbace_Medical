@@ -420,7 +420,7 @@
       await Promise.all([
         addStylesheet('shb-ecg-core-css','js/ecg/shbace-ecg-core.css?v=shbace-theme-core-3'),
         addStylesheet('shb-ecg-specialty-css','js/ecg/shbace-ecg-specialty.css?v=shbace-theme-specialty-3'),
-        addStylesheet('shb-ecg-native-theme','js/ecg/shbace-ecg-theme.css?v=shbace-native-theme-3')
+        addStylesheet('shb-ecg-native-theme','js/ecg/shbace-ecg-theme.css?v=shbace-native-theme-4')
       ]);
       await loadScriptModule('js/ecg/native-assets.js');
       if (!window.__shbEcgAssets || typeof window.__shbEcgPrepareAssets !== 'function') {
