@@ -21,6 +21,10 @@ test("ECG route content uses the full app canvas without inherited gutters",()=>
  assert.match(theme,/#shbEcgOriginalRoot#shbEcgOriginalRoot \.ecg-main\{[\s\S]*padding:10px 12px 30px!important/);
  assert.match(theme,/#phoneContent \.shb-ecg-route>\.backb\{[\s\S]*position:relative!important/);
 });
+test("ECG chest-electrode markers are compact circles and V6 has no connector stub",()=>{
+ assert.match(theme,/body-marker\{[\s\S]*width:22px!important;[\s\S]*height:22px!important;[\s\S]*border-radius:50%!important/);
+ assert.match(theme,/body-marker\[data-title="V6"\]::before\{[\s\S]*content:none!important/);
+});
 test("ECG lessons use an interactive summary card rather than a frame around the expanded lesson",()=>{
  assert.match(theme,/details\.cell-ap-module\{[\s\S]*overflow:visible!important;[\s\S]*border:0!important/);
  assert.match(theme,/details\.cell-ap-module>summary\{[\s\S]*border:1px solid[\s\S]*border-radius:15px/);

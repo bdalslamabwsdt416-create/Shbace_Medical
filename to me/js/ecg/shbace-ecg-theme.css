@@ -433,3 +433,33 @@ body.app-mode #phoneContent>.screen.app-shell>.app-scroll:has(.shb-ecg-route){wi
 #shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main details.cell-ap-module>summary>strong{grid-column:1!important;grid-row:3!important}
 }
 @media(prefers-reduced-motion:reduce){#shbEcgOriginalRoot .ecg-main details.cell-ap-module,#shbEcgOriginalRoot .ecg-main details.cell-ap-module>summary{transition:none!important}}
+
+
+/* ECG electrode calibration — compact, legible markers placed on the anatomical chest landmarks. */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker{
+  width:22px!important;
+  min-width:22px!important;
+  height:22px!important;
+  padding:0!important;
+  border-radius:50%!important;
+  font-size:9px!important;
+  line-height:1!important;
+  font-weight:850!important;
+  letter-spacing:-.02em!important;
+  box-sizing:border-box!important;
+  box-shadow:0 2px 7px rgba(0,0,0,.42)!important;
+}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker.active,
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker.electrode-focused{
+  border-width:2px!important;
+  box-shadow:0 0 0 2px rgba(86,207,246,.20),0 2px 8px rgba(0,0,0,.46)!important;
+}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker[data-title="V6"]::before{
+  content:none!important;
+  display:none!important;
+}
+@media(max-width:380px){
+  #shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker{
+    width:22px!important;min-width:22px!important;height:22px!important;
+  }
+}

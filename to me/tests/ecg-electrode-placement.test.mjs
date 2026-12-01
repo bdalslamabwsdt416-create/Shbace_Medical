@@ -24,6 +24,19 @@ test("precordial electrode definitions retain standard landmarks and relationshi
  assert.equal(coord("v1","y"),coord("v2","y"));
  assert.equal(coord("v4","y"),coord("v5","y"));
  assert.equal(coord("v4","y"),coord("v6","y"));
+ assert.deepEqual(["v1","v2","v3","v4","v5","v6"].map(id=>coord(id,"x")).sort((a,b)=>a-b),
+                  ["v1","v2","v3","v4","v5","v6"].map(id=>coord(id,"x")));
+ assert.ok(coord("v2","x")-coord("v1","x")>=.20,"V1 and V2 remain distinct at the two sternal borders");
+ assert.ok(coord("v4","x")-coord("v3","x")>=.20,"V3 sits between V2 and V4");
+ assert.ok(coord("v5","x")-coord("v4","x")>=.30,"V5 is laterally separated at the anterior axillary line");
+ assert.ok(coord("v6","x")-coord("v5","x")>=.25,"V6 is laterally separated at the midaxillary line");
+ assert.equal(coord("v1","x"),.02);
+ assert.equal(coord("v2","x"),.24);
+ assert.equal(coord("v3","x"),.495);
+ assert.equal(coord("v4","x"),.75);
+ assert.equal(coord("v5","x"),1.10);
+ assert.equal(coord("v6","x"),1.42);
+ assert.equal(coord("v4","y"),-.38);
 });
 test("all ten labels are directly on the model without a V6 leader-line exception",()=>{
  assert.match(lab,/points:ELECTRODES\.map\(p=>\(\{\.\.\.p\}\)\)/);
