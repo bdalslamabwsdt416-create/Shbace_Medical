@@ -277,11 +277,16 @@
       <span class="ecg-thorax-view-label" id="ecg-thorax-view-label">FRONT VIEW</span>
     </div>
     <div class="ecg-thorax-toolbar">
+      <div class="ecg-thorax-view-controls" id="ecg-thorax-view-controls" role="group" aria-label="Thorax model view">
+        <button type="button" data-thorax-view="front" aria-pressed="true">Front</button>
+        <button type="button" data-thorax-view="back" aria-pressed="false">Back</button>
+        <button type="button" data-thorax-view="side" aria-pressed="false">Side</button>
+      </div>
       <label><input type="checkbox" id="ecg-anatomy-xray" checked> Show internal anatomy</label>
       <label>Bones <input type="range" id="ecg-anatomy-bones" min="0" max="60" value="14"></label>
       <button type="button" id="ecg-anatomy-reset">Reset front view</button>
     </div>
-    <p class="ecg-electrode-placement-note">RA, LA, RL and LL are shown as schematic limb-electrode reminders around the model; their standard application sites are on the limbs. V1–V6 are the six precordial electrodes and are positioned directly on the chest wall.</p>
+    <p class="ecg-electrode-placement-note">RA, LA, RL and LL are schematic reminders; their standard sites are on the limbs. V1–V6 are anterior chest electrodes. Back view shows the posterior thorax, so the anterior precordial markers are correctly hidden there.</p>
     <div class="ecg-electrode-detail" aria-live="polite"><strong id="ecg-electrode-name">V1 · V1</strong><p id="ecg-electrode-position">4th intercostal space, right sternal border</p></div>
     <div class="ecg-electrode-chips" id="ecg-electrode-chips" aria-label="Select one of the ten standard ECG electrodes"></div>
     <div class="ecg-lead-legend"><span>Positive pole / exploring electrode</span><span>Reference electrode</span><span>Selected electrode</span></div>
