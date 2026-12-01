@@ -560,6 +560,9 @@
 .shb-ecg-root .ecg-thorax-toolbar input[type=range]{width:80px;accent-color:#7f3a4b}
 .shb-ecg-root .ecg-thorax-toolbar input[type=checkbox]{accent-color:#7f3a4b}
 .shb-ecg-root .ecg-thorax-toolbar button{border:1px solid #cfc5b9;background:#fffdfa;color:#435158;border-radius:4px;padding:7px 10px;font-size:11px;cursor:pointer}
+.shb-ecg-root .ecg-thorax-view-controls{display:inline-flex;align-items:center;gap:3px;padding:3px;border:1px solid #cfc5b9;border-radius:8px;background:#ece8e0}
+.shb-ecg-root .ecg-thorax-view-controls button{min-height:32px;padding:6px 10px;border-color:transparent;background:transparent;color:#52616a}
+.shb-ecg-root .ecg-thorax-view-controls button[aria-pressed="true"]{border-color:#8caab1;background:#28464d;color:#fff;font-weight:750;box-shadow:0 2px 7px #243e4533}
 .shb-ecg-root .ecg-thorax-status{padding:8px 15px;color:#778187;font-size:10px;background:#f7f3ec;border-top:1px solid #e4ddd2}
 .shb-ecg-root .ecg-electrode-detail{padding:13px 16px 10px;border-top:1px solid #e5ddd2}
 .shb-ecg-root .ecg-electrode-detail strong{display:block;color:#293941;font-size:13px;margin-bottom:4px}
