@@ -25,7 +25,7 @@ test("ECG route content uses the full app canvas without inherited gutters",()=>
 test("ECG chest-electrode markers restore the natural 32px circle and V6 has no connector stub",()=>{
  assert.match(theme,/body-marker\{[\s\S]*width:32px!important;[\s\S]*min-width:32px!important;[\s\S]*height:32px!important;[\s\S]*min-height:32px!important;[\s\S]*border-radius:50%!important/);
  assert.match(scene,/width:onModel\?32:labelWidth\(p\.code\)/);
- assert.match(scene,/row\.y-16\)\);row\.el\.style\.width=row\.width\+'px';row\.el\.style\.height='32px'/);
+ assert.match(scene,/const halfWidth=row\.width\/2,halfHeight=16;const centerX=[^;]+,centerY=[^;]+;row\.el\.style\.width=row\.width\+'px';row\.el\.style\.height='32px';row\.el\.style\.left=centerX\+'px';row\.el\.style\.top=centerY\+'px'/);
  assert.doesNotMatch(theme,/width:22px!important/);
  assert.match(theme,/body-marker\[data-title="V6"\]::before\{[\s\S]*content:none!important/);
 });
@@ -45,7 +45,7 @@ test("ECG thorax markers restore the natural 32px circle with an expanded touch 
  assert.match(theme,/body-marker\{[\s\S]*width:32px!important;[\s\S]*min-width:32px!important;[\s\S]*height:32px!important;[\s\S]*min-height:32px!important;[\s\S]*border-radius:50%!important/);
  assert.match(theme,/body-marker::after\{[\s\S]*inset:-8px/);
  assert.match(scene,/width:onModel\?32:labelWidth\(p\.code\)/);
- assert.match(scene,/row\.y-16\)\);row\.el\.style\.width=row\.width\+'px';row\.el\.style\.height='32px'/);
+ assert.match(scene,/const halfWidth=row\.width\/2,halfHeight=16;const centerX=[^;]+,centerY=[^;]+;row\.el\.style\.width=row\.width\+'px';row\.el\.style\.height='32px';row\.el\.style\.left=centerX\+'px';row\.el\.style\.top=centerY\+'px'/);
 });
 test("Heart and lung auscultation point markers stay circular despite the shared 42px button minimum",()=>{
  assert.match(auscultation,/#point-labels \.body-marker\{[\s\S]*min-height:27px!important;[\s\S]*height:27px!important;[\s\S]*aspect-ratio:1\/1!important;[\s\S]*border-radius:50%!important/);
@@ -67,4 +67,14 @@ test("Auscultation mobile viewer loses only its outer frame and teaching text re
  assert.match(auscultation,/@media\(max-width:540px\)\s*\{[\s\S]*\.shb-ausc-layout \.library-viewer\{[\s\S]*border:0!important;[\s\S]*border-radius:0!important;[\s\S]*box-shadow:none!important/);
  assert.match(auscultation,/\.shb-ausc-layout \.teaching-card\{[\s\S]*width:100%!important;[\s\S]*padding:18px 16px 16px!important/);
  assert.match(auscultation,/\.shb-ausc-layout \.teaching-quick\{\s*padding:10px 12px!important/);
+});
+
+
+test("ECG selected marker glows through its electrode label without a colored fill or outer halo",()=>{
+ const glow=theme.slice(theme.indexOf("/* ECG electrode selection:"));
+ assert.ok(glow.length>0,"electrode selection override exists");
+ assert.match(glow,/body-marker\.electrode-focused \{[\s\S]*text-shadow:/);
+ assert.match(glow,/background:#152b32e8!important/);
+ assert.doesNotMatch(glow,/background:#(?:146f82|8b314b|315e78)/);
+ assert.doesNotMatch(glow,/box-shadow:0 0 0/);
 });
