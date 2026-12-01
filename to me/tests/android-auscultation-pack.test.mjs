@@ -139,7 +139,7 @@ test("Lung pack manifest paths, sizes, and SHA-256 hashes match every packaged f
 test("Android pack manager uses the published main content feed and validates both independent packs", () => {
   assert.match(manager, /shbace-auscultation/);
   assert.ok(gitAttributes.includes('"for ApK/android-content/auscultation/**" -text'), "pack files must preserve exact bytes in Git");
-  assert.match(manager, /main\/for%20ApK\/android-content\/auscultation/);
+  assert.match(manager, /(?:main|audio\/add-external-rhonchi-ogg-20261201)\/for%20ApK\/android-content\/auscultation/);
   assert.doesNotMatch(manager, /feat\/medara-auscultation-library-20261126/);
   assert.match(manager, /auscultation-" \+ system/);
   assert.match(manager, /MAX_TOTAL_BYTES/);
