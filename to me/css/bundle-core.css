@@ -697,7 +697,7 @@ body.app-mode .phone,.phone{background-color:#030b1f!important;background-image:
 .qz-count-controls .field{flex:1;min-width:0;}
 .rs.quiz-premium .field{min-height:44px;border-radius:13px;border:1px solid rgba(87,151,255,.36);background:rgba(2,13,38,.72);color:#DCE8F2;padding:9px 12px;}
 .qcd-panel[hidden],.qcd-topics[hidden],.qcd-timer[hidden]{display:none!important;}
-.qcd-start-wrap{padding:13px 2px 0;}
+.qcd-start-wrap{padding:0;}
 #qcd-start:disabled{opacity:.42!important;filter:saturate(.55);box-shadow:none!important;}
 /* Same question-card and answer-option language in Quiz and Question Bank. */
 .rs.quiz-premium .qcard{background:linear-gradient(155deg,rgba(14,42,96,.82),rgba(4,17,46,.92));border:1px solid rgba(71,143,255,.35);border-radius:20px;box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(150,205,255,.08);}
