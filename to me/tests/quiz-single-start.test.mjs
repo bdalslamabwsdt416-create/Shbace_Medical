@@ -36,7 +36,7 @@ test("Start commits the current draft, saves it, and then creates the quiz sessi
 });
 
 test("The sticky Start action has no bottom safe-area padding or app-scroll gap on phones", () => {
-  assert.match(core, /\.qcd-start-wrap\{padding:13px 2px 0;\}/);
+  assert.match(core, /\.qcd-start-wrap\{padding:0;\}/);
   assert.doesNotMatch(core, /qcd-apply|qcd-status/);
   assert.match(late, /\.phone \.app-scroll \.qcd-start-wrap\{position:sticky;bottom:0;z-index:4/);
   assert.match(late, /\.phone \.app-scroll \.qcd-start-wrap\{[^}]*padding:8px 0 0!important/);
