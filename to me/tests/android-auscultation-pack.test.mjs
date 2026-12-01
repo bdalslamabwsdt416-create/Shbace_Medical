@@ -374,7 +374,7 @@ test("Late-loaded Auscultation script repairs the final Android drawer override"
 });
 
 test("Lung runtime preserves Normal, Slow, half-speed, patient and teaching variants", () => {
-  assert.match(lungRuntime, /Medical Doctor 4\\.04 · External source/);
+  assert.ok(lungRuntime.includes("Medical Doctor 4.04 · External source"));
   assert.match(lungRuntime, /if\(state\.system==='lung'\)return false/);
   assert.match(lungRuntime, /return 'Half speed'/);
   assert.match(lungRuntime, /return 'Slow speed'/);
