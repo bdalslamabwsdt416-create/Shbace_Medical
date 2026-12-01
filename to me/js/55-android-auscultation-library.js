@@ -56,7 +56,7 @@
           heading:'Lung Auscultation',
           description:'Explore breath sounds through clear 3D chest views.',
           size:'28.6 MB',
-          totalBytes:29993975,
+          totalBytes:29989285,
           button:'Download lung library'
         };
   }
