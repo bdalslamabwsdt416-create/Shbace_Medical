@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 const read=(path)=>readFileSync(new URL(path,import.meta.url),"utf8");
-const index=read("../index.html"),layout=read("../css/shbace-ui-layout-fixes.css"),theme=read("../js/ecg/shbace-ecg-theme.css"),auscultation=read("../js/auscultation/shbace-integrated.css"),ecgUi=read("../js/ecg/shbace-ecg-ui.js"),ecgLibrary=read("../js/56-android-ecg-library.js"),scene=read("../js/ecg/scene.js");
+const index=read("../index.html"),layout=read("../css/shbace-ui-layout-fixes.css"),theme=read("../js/ecg/shbace-ecg-theme.css"),auscultation=read("../js/auscultation/shbace-integrated.css"),ecgUi=read("../js/ecg/shbace-ecg-ui.js"),ecgLibrary=read("../js/56-android-ecg-library.js"),scene=read("../js/ecg/scene.js",ecgTemplate=read("../js/ecg/template.html");
 test("splash backdrop uses atmospheric CSS only and cannot duplicate the poster",()=>{
  assert.match(index,/css\/shbace-ui-layout-fixes\.css/);
  const bundleLate=index.indexOf('css/bundle-late.css'),fixes=index.indexOf('css/shbace-ui-layout-fixes.css');
@@ -77,4 +77,13 @@ test("ECG selected marker glows through its electrode label without a colored fi
  assert.match(glow,/background:#152b32e8!important/);
  assert.doesNotMatch(glow,/background:#(?:146f82|8b314b|315e78)/);
  assert.doesNotMatch(glow,/box-shadow:0 0 0/);
+});
+
+
+test("Heart-rate practice New control is aligned with its title and keeps the randomized-tracing hook",()=>{
+ assert.match(ecgTemplate,/<div class="ecg-foundation-card-head hr-practice-header">[\\s\\S]*<div class="hr-practice-title-row">[\\s\\S]*<h3>Calculate heart rate — four methods<\\/h3>[\\s\\S]*<button type="button" id="hr-method-new" class="hr-new-button"/);
+ assert.match(ecgTemplate,/<button type="button" id="hr-method-new" class="hr-new-button" aria-label="Generate a new randomized ECG tracing">[\\s\\S]*<span>New<\\/span>/);
+ assert.match(ecgTemplate,/<p>Practise on an unsolved ECG paper\\. Use New for a different randomized tracing, then calculate the rate yourself\\.<\\/p>/);
+ assert.match(theme,/hr-practice-title-row \.hr-new-button[\\s\\S]*border-radius:999px!important/);
+ assert.match(theme,/hr-practice-title-row \.hr-new-button svg[\\s\\S]*stroke:currentColor/);
 });
