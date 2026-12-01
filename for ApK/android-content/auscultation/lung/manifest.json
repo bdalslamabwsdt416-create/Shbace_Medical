@@ -2,27 +2,26 @@
   "schema": "shbace-auscultation-pack-v1",
   "packageId": "auscultation-lung",
   "system": "lung",
-  "version": "8cd3a2d2b2f48d3edbbb5637859ad3fa5660f9616e9cc0a7226a4b320633afdd",
-  "contentVersionCode": 4,
+  "version": "b92f3ade03b1c2074734db3b1334464ac3b7f535e1bcdad28f758282ac7ebf67",
+  "contentVersionCode": 5,
   "sourceProject": "Medara_Development",
   "catalogPath": "audio-catalog.json",
   "uniqueSoundCount": 31,
-  "audioFileCount": 73,
-  "audioCatalogEntryCount": 73,
-  "audioBytes": 16675164,
-  "totalBytes": 29946446,
-  "fileCount": 90,
+  "audioFileCount": 74,
+  "audioCatalogEntryCount": 74,
+  "audioBytes": 16722693,
+  "totalBytes": 29993975,
+  "fileCount": 91,
   "audioFormats": [
-    "mp3"
+    "mp3",
+    "ogg"
   ],
   "modelDependencies": [
     "assets/models/thorax.bin",
     "assets/models/thorax.json"
   ],
-  "selectionPolicy": "All Medara MP3 recordings for the 31 distinct respiratory sound titles are retained, including patient, teaching, normal, slow and half-speed variants.",
-  "excludedExternalFiles": [
-    "Rhonchi - Medical Doctor 4.04.ogg"
-  ],
+  "selectionPolicy": "All Medara MP3 recordings for the 31 distinct respiratory sound titles are retained, including patient, teaching, normal, slow and half-speed variants. One additional external Medical Doctor 4.04 OGG Vorbis Rhonchi recording is included as a separate variant.",
+  "excludedExternalFiles": [],
   "files": [
     {
       "path": "assets/models/chunks/thorax.bin.part000",
@@ -413,6 +412,11 @@
       "path": "audio-library/Rhonchi - Patient Recording of Rhonchi.mp3",
       "bytes": 155869,
       "sha256": "cfdc87c7ac76424080c4e167154fc5a60453df668e520692384498a86e94c981"
+    },
+    {
+      "path": "audio-library/Rhonchi-from-Medical-Doctor-4.04.ogg",
+      "bytes": 47529,
+      "sha256": "be243e17a4bf5b14d8bfc246792024e9241f30a8e97ebcd90122047d994e8cce"
     },
     {
       "path": "audio-library/Stridor - Auscultation Sounds.mp3",
