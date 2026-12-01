@@ -18,6 +18,9 @@ const LEAD_INFO = {
   V6:  {type:'Unipolar chest lead', angle:'Left lateral', positive:'V6', negative:'Wilson central terminal', refs:['RA','LA','LL'], region:'lateral', territory:'Lateral view', area:'Left ventricular lateral side (college anatomical relation)', note:'V6 is placed at the left midaxillary line, horizontally level with V4 and V5.'}
 };
 
+// Landmarks use the thorax manifest's Three.js frame: negative X is the patient's right in a front view,
+// positive X is the patient's left; Y tracks the intercostal level. Markers are projected onto the real skin
+// surface, while the transparent skin lets learners see the rib cage behind the correctly placed electrodes.
 const PRECORDIAL_MODEL_COORDS = Object.freeze({
   fourthIntercostalY: -.13,
   fifthIntercostalY: -.38,
