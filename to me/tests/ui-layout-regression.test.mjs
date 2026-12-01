@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 const read=(path)=>readFileSync(new URL(path,import.meta.url),"utf8");
-const index=read("../index.html"),layout=read("../css/shbace-ui-layout-fixes.css"),theme=read("../js/ecg/shbace-ecg-theme.css"),auscultation=read("../js/auscultation/shbace-integrated.css"),ecgUi=read("../js/ecg/shbace-ecg-ui.js"),ecgLibrary=read("../js/56-android-ecg-library.js"),scene=read("../js/ecg/scene.js",ecgTemplate=read("../js/ecg/template.html");
+const index=read("../index.html"),layout=read("../css/shbace-ui-layout-fixes.css"),theme=read("../js/ecg/shbace-ecg-theme.css"),auscultation=read("../js/auscultation/shbace-integrated.css"),ecgUi=read("../js/ecg/shbace-ecg-ui.js"),ecgLibrary=read("../js/56-android-ecg-library.js"),scene=read("../js/ecg/scene.js"),ecgTemplate=read("../js/ecg/template.html");
 test("splash backdrop uses atmospheric CSS only and cannot duplicate the poster",()=>{
  assert.match(index,/css\/shbace-ui-layout-fixes\.css/);
  const bundleLate=index.indexOf('css/bundle-late.css'),fixes=index.indexOf('css/shbace-ui-layout-fixes.css');
