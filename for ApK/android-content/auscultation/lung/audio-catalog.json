@@ -1126,5 +1126,20 @@
         "duplicateOf":  "cc3f936456554c27a6fcfdceaedc1430",
         "duplicateReason":  "SHA-256 identical to another source file; alternate filename retained",
         "sourcePath":  "Respiratory Auscultation/Healthy Whispered Pectoriloquy - Patient Recording of Healthy Whispered Pectoriloquy.mp3"
+    },
+    {
+        "id":  "be243e17a4bf5b14d8bfc246792024e",
+        "system":  "lung",
+        "category":  "Added lung sounds",
+        "subgroup":  "Rhonchi",
+        "title":  "Rhonchi",
+        "variant":  "External recording - Medical Doctor 4.04",
+        "path":  "Rhonchi - Medical Doctor 4.04.ogg",
+        "kind":  "External recording (user-provided HTML export)",
+        "point":  "lung-right",
+        "view":  "front",
+        "timing":  "Not specified in source",
+        "bytes":  47529,
+        "sourcePath":  "Medical Doctor 4.04 / rhonchi.ogg (user-provided HTML export)"
     }
 ]
