@@ -184,6 +184,41 @@ test("Heart and Lung adapters read separate private packs in bounded chunks", ()
   assert.match(lungAssets, /\/js\/auscultation\/lung\//);
 });
 
+test("Lung adapter reads the new Rhonchi OGG from the installed pack and returns audio/ogg", async () => {
+  const oggBytes = Buffer.from([0x4f, 0x67, 0x67, 0x53, 0x00, 0x02, 0x00]);
+  const requested = [];
+  const context = {
+    window: {
+      ShbaceNative: {
+        getAuscultationFileSize(system, path) {
+          requested.push(["size", system, path]);
+          return system === "lung" && path === "audio-library/Rhonchi-from-Medical-Doctor-4.04.ogg"
+            ? oggBytes.length : -1;
+        },
+        readAuscultationFileBase64Chunk(system, path, offset, length) {
+          requested.push(["read", system, path, offset, length]);
+          return oggBytes.subarray(offset, offset + length).toString("base64");
+        }
+      }
+    },
+    document: { baseURI: "file:///android_asset/public/index.html" },
+    URL, Uint8Array, Response, DOMException, atob,
+    fetch: async () => { throw new Error("The installed OGG must be read from the offline pack."); }
+  };
+  vm.runInNewContext(lungAssets, context);
+  const url = new URL(
+    "audio-library/Rhonchi-from-Medical-Doctor-4.04.ogg",
+    "file:///android_asset/public/js/auscultation/lung/auscultation-pro.js"
+  );
+  const response = await context.window.__shbAuscultationFetch(url);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("Content-Type"), "audio/ogg");
+  assert.deepEqual(Buffer.from(await response.arrayBuffer()), oggBytes);
+  assert.ok(requested.some((call) => call[0] === "size" && call[1] === "lung"));
+  assert.ok(requested.some((call) => call[0] === "read" && call[2] === "audio-library/Rhonchi-from-Medical-Doctor-4.04.ogg"));
+  assert.match(lungAssets, /\.ogg\$\/i\.test\(path\)\s*\?\s*'audio\/ogg'/);
+});
+
 test("Heart and Lung catalogue is read from the installed pack before bundled fallback", async () => {
   assert.ok(heartManifest.files.some((file) => file.path === "audio-catalog.json"));
   assert.ok(lungManifest.files.some((file) => file.path === "audio-catalog.json"));
