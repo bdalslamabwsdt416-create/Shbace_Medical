@@ -31,7 +31,7 @@ const ELECTRODES = [
   {id:'v2',code:'V2',name:'V2',position:'4th intercostal space, left sternal border',placement:'precordial',system:'heart',x:.28,y:-.13},
   {id:'v3',code:'V3',name:'V3',position:'Midway between V2 and V4',placement:'precordial',system:'heart',x:.555,y:-.255},
   {id:'v4',code:'V4',name:'V4',position:'5th intercostal space, left midclavicular line',placement:'precordial',system:'heart',x:.83,y:-.38},
-  {id:'v5',code:'V5',name:'V5',position:'Left anterior axillary line, horizontally level with V4',placement:'precordial',system:'heart',x:1.10,y:-.38},
+  {id:'v5',code:'V5',name:'V5',position:'Left anterior axillary line, horizontally level with V4',placement:'precordial',system:'heart',x:1.15,y:-.38},
   {id:'v6',code:'V6',name:'V6',position:'Left midaxillary line, horizontally level with V4 and V5',placement:'precordial',system:'heart',x:1.42,y:-.38}
 ];
 
