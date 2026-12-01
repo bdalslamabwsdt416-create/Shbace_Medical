@@ -98,10 +98,12 @@ test("all ten labels are directly on the model without a V6 leader-line exceptio
 });
 
 
-test("front thorax view is level with the transverse plane so V4–V6 project to one horizontal row",()=>{
+test("front, back and side views keep a level thorax camera and reset returns to front",()=>{
  assert.match(scene,/camera\.position\.set\(0,\.05,7\.5\)/,"initial front view shares the model transverse height");
- assert.match(scene,/camera\.position\.set\(0,\.05,\(this\.isBack\?-1:1\)\*d\)/,"front/back switching remains level with the model");
+ assert.match(scene,/if\(next==='side'\)this\.camera\.position\.set\(d,\.05,0\);else this\.camera\.position\.set\(0,\.05,/,"back view is the true posterior camera direction, not a mirrored front projection");
+ assert.match(scene,/this\.isBack=next==='back'/);
  assert.match(scene,/camera\.position\.set\(0,y,this\.options\.distance\|\|7\.5\)/,"reset view returns to a level anatomical view");
+ assert.match(scene,/const facing=direction\.dot\(p\.normal\)>.2/,"front-facing electrode labels only render when their true surface faces the camera");
  assert.equal(coord("v4","y"),coord("v5","y"));
  assert.equal(coord("v5","y"),coord("v6","y"));
 });
