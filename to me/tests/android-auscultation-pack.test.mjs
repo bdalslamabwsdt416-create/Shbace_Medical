@@ -17,6 +17,7 @@ const heartCatalog = JSON.parse(readFileSync(resolve(heartRoot, "audio-catalog.j
 const heartAudit = JSON.parse(readFileSync(resolve(heartRoot, "audit.json"), "utf8"));
 const lungManifest = JSON.parse(readFileSync(resolve(lungRoot, "manifest.json"), "utf8"));
 const lungCatalog = JSON.parse(readFileSync(resolve(lungRoot, "audio-catalog.json"), "utf8"));
+const lungAppCatalog = JSON.parse(readFileSync(resolve(root, "js/auscultation/lung/audio-catalog.json"), "utf8"));
 const manager = readFileSync(resolve(project, "for ApK/native/com/shbace/medical/AuscultationPackManager.java"), "utf8");
 const native = readFileSync(resolve(project, "android/app/src/main/java/com/shbace/medical/ShbaceNative.java"), "utf8");
 const gitAttributes = readFileSync(resolve(project, ".gitattributes"), "utf8");
@@ -90,21 +91,32 @@ test("Heart package preserves cardiac model dependencies and excludes respirator
   assertAssembledFilesMatch(heartRoot, heartManifest);
 });
 
-test("Lung package contains 31 distinct sounds and retains all 73 Medara MP3 variants", () => {
+test("Lung package keeps 31 sound titles and adds one external OGG beside all 73 Medara MP3 variants", () => {
   assert.equal(lungManifest.packageId, "auscultation-lung");
   assert.equal(lungManifest.system, "lung");
   assert.equal(lungManifest.uniqueSoundCount, 31);
-  assert.equal(lungManifest.audioFileCount, 73);
-  assert.equal(lungManifest.audioCatalogEntryCount, 73);
-  assert.equal(lungCatalog.length, 73);
+  assert.equal(lungManifest.audioFileCount, 74);
+  assert.equal(lungManifest.audioCatalogEntryCount, 74);
+  assert.equal(lungCatalog.length, 74);
+  assert.equal(lungAppCatalog.length, 74);
+  assert.deepEqual(lungAppCatalog, lungCatalog);
   assert.equal(new Set(lungCatalog.map((item) => item.title)).size, 31);
   assert.ok(lungCatalog.every((item) => item.system === "lung"));
   assert.ok(lungCatalog.every((item) => item.variant && item.sourcePath));
   assert.equal(lungManifest.files.filter((item) => item.path.toLowerCase().endsWith(".mp3")).length, 73);
+  assert.equal(lungManifest.files.filter((item) => item.path.toLowerCase().endsWith(".ogg")).length, 1);
+  assert.equal(lungManifest.audioFormats.includes("ogg"), true);
   assert.equal(lungManifest.files.length, lungManifest.fileCount);
   assert.ok(lungManifest.totalBytes < 40 * 1024 * 1024);
   assert.ok(!lungManifest.files.some((item) => /valve-heart/i.test(item.path)));
-  assert.ok(!lungCatalog.some((item) => /Patient 02 - Rhonchi|Medical Doctor/i.test(item.title + " " + item.path)));
+  assert.ok(!lungCatalog.some((item) => /Patient 02 - Rhonchi/i.test(item.title + " " + item.path)));
+  const external = lungCatalog.find((item) => item.path === "Rhonchi - Medical Doctor 4.04.ogg");
+  assert.ok(external, "external Rhonchi OGG must be catalogued");
+  assert.equal(external.title, "Rhonchi");
+  assert.equal(external.variant, "External recording - Medical Doctor 4.04");
+  assert.equal(external.bytes, 47529);
+  assert.equal(lungManifest.contentVersionCode, 5);
+  assert.equal(lungManifest.excludedExternalFiles.length, 0);
 });
 
 test("Lung pack manifest paths, sizes, and SHA-256 hashes match every packaged file", () => {
@@ -133,7 +145,8 @@ test("Android pack manager uses the published main content feed and validates bo
   assert.ok(manager.indexOf("assembleChunkedFiles(staging, manifest);") < manager.indexOf("verifyStagedPackage(system, staging, manifest);"), "chunk assembly must happen before staged verification");
   assert.match(manager, /uniqueSoundCount.*77|77.*uniqueSoundCount/);
   assert.match(manager, /uniqueSoundCount.*31|31.*uniqueSoundCount/);
-  assert.match(manager, /audioFileCount.*73|73.*audioFileCount/);
+  assert.match(manager, /audioFileCount.*74|74.*audioFileCount/);
+  assert.match(manager, /lowerPath\.endsWith\("\\.ogg"\)/);
   assert.match(manager, /Distinct sound title count does not match/);
   assert.match(manager, /expectedAudioFiles/);
   assert.match(manager, /safeChild/);
