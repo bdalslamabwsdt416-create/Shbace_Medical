@@ -34,7 +34,8 @@ import java.util.concurrent.Executors;
  * Android-only remote learning-content store.
  *
  * Content is kept in versioned private app storage. Downloads are staged and verified before
- * current-manifest.json is switched, so an interrupted update never exposes a half-installed pack.
+ * they become the active package. Updates are activated on the next app launch so the current
+ * WebView session keeps reading the manifest and files it loaded at startup.
  * Student answers/progress remain in the existing WebView localStorage and are not touched here.
  */
 final class RemoteContentManager {
@@ -66,6 +67,43 @@ final class RemoteContentManager {
         this.root = new File(activity.getFilesDir(), "shbace-remote-content");
         this.versionsDir = new File(root, "versions");
         if (!versionsDir.exists()) versionsDir.mkdirs();
+        activatePendingManifest();
+    }
+
+    private void activatePendingManifest() {
+        File pendingFile = new File(root, "pending-manifest.json");
+        JSONObject pending = parseStoredManifest("pending-manifest.json");
+        if (pending == null) {
+            if (pendingFile.exists()) pendingFile.delete();
+            return;
+        }
+        try {
+            validateManifest(pending);
+            if (!packageFilesPresent(pending, true)) {
+                Log.w(TAG, "Discarding an incomplete pending content package.");
+                pendingFile.delete();
+                return;
+            }
+            JSONObject current = parseCurrentManifest();
+            String pendingVersion = pending.optString("version", "");
+            String currentVersion = current == null ? "" : current.optString("version", "");
+            if (pendingVersion.equals(currentVersion)) {
+                pendingFile.delete();
+                return;
+            }
+            if (current != null) {
+                writeAtomic(new File(root, "previous-manifest.json"),
+                        current.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            }
+            writeAtomic(new File(root, "current-manifest.json"),
+                    pending.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            if (pendingFile.exists() && !pendingFile.delete()) {
+                Log.w(TAG, "Could not remove the activated pending manifest.");
+            }
+            cleanupOldVersions(pendingVersion, currentVersion);
+        } catch (Throwable error) {
+            Log.e(TAG, "Could not activate the staged content package", error);
+        }
     }
 
     synchronized boolean startSync(String manifestUrl) {
@@ -231,6 +269,11 @@ final class RemoteContentManager {
             if (changedCount != 0 || newByPath.size() != oldByPath.size()) {
                 throw new IllegalArgumentException("The content manifest changed without a version increase.");
             }
+            File stalePending = new File(root, "pending-manifest.json");
+            if (stalePending.exists()) stalePending.delete();
+            JSONObject lastKnownGood = parsePreviousManifest();
+            cleanupOldVersions(installedContentVersion,
+                    lastKnownGood == null ? "" : lastKnownGood.optString("version", ""));
             activity.getSharedPreferences("shbace_remote_content", 0).edit()
                     .putLong("last_sync", System.currentTimeMillis()).apply();
             return successJson(version, 0, 0, 0L, unchangedCount, "up-to-date");
@@ -281,15 +324,13 @@ final class RemoteContentManager {
                 }
             }
 
-            File manifestFile = new File(root, "current-manifest.json");
-            if (previous != null) {
-                writeAtomic(new File(root, "previous-manifest.json"),
-                        previous.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
-            }
-            writeAtomic(manifestFile, manifest.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            writeAtomic(new File(root, "pending-manifest.json"),
+                    manifest.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
             activity.getSharedPreferences("shbace_remote_content", 0).edit()
                     .putLong("last_sync", System.currentTimeMillis()).apply();
-            cleanupOldVersions(version, previous == null ? "" : installedContentVersion);
+            JSONObject lastKnownGood = parsePreviousManifest();
+            cleanupOldVersions(installedContentVersion,
+                    lastKnownGood == null ? "" : lastKnownGood.optString("version", ""));
             committed = true;
 
             int removed = Math.max(0, oldByPath.size() - newByPath.size());
@@ -315,6 +356,10 @@ final class RemoteContentManager {
             throw new IllegalStateException("The previous content package failed its integrity check. The active package was not changed.");
         }
 
+        File pendingFile = new File(root, "pending-manifest.json");
+        if (pendingFile.exists() && !pendingFile.delete()) {
+            throw new IllegalStateException("Could not cancel the staged update before restoring the previous package.");
+        }
         File currentFile = new File(root, "current-manifest.json");
         File previousFile = new File(root, "previous-manifest.json");
         byte[] currentBytes = current.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
@@ -621,11 +666,14 @@ final class RemoteContentManager {
     }
 
     private void cleanupOldVersions(String currentVersion, String previousVersion) {
+        JSONObject pending = parseStoredManifest("pending-manifest.json");
+        String pendingVersion = pending == null ? "" : pending.optString("version", "");
         File[] dirs = versionsDir.listFiles();
         if (dirs == null) return;
         for (File dir : dirs) {
             String name = dir.getName();
-            if (name.equals(currentVersion) || (!previousVersion.isEmpty() && name.equals(previousVersion))) continue;
+            if (name.equals(currentVersion) || name.equals(pendingVersion)
+                    || (!previousVersion.isEmpty() && name.equals(previousVersion))) continue;
             deleteRecursively(dir);
         }
     }

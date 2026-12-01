@@ -1,0 +1,209 @@
+{
+  "schema": "shbace-ecg-pack-v1",
+  "packageId": "ecg-complete",
+  "version": "1.0.0",
+  "contentVersionCode": 1,
+  "minAppVersionCode": 21,
+  "title": "Electrocardiography",
+  "description": "Complete offline ECG teaching, case-image and 3D anatomy asset package.",
+  "fileCount": 33,
+  "totalBytes": 16073594,
+  "files": [
+    {
+      "path": "assets/ecg-cases/college-case-83.jpg",
+      "bytes": 41547,
+      "sha256": "60d4fea7a9550153d7165f4e3d33299314b817480eed5f1231850ce8fa5f1cf1"
+    },
+    {
+      "path": "assets/ecg-cases/college-case-84.jpg",
+      "bytes": 60836,
+      "sha256": "a148a0c6d82cdcf6c50fd5ee640f46e8f33dab571bb3063f90baa7d26eec8ec7"
+    },
+    {
+      "path": "assets/ecg-cases/college-case-85.jpg",
+      "bytes": 47544,
+      "sha256": "3d8e1421a1ec1cf0cf1296ae4c111ee796a07b97988865993a87690bd70306e8"
+    },
+    {
+      "path": "assets/ecg-cases/college-case-86.jpg",
+      "bytes": 37391,
+      "sha256": "aa8d9059dddd6c75681523943fb5872febab3fbc5af54b2d4a47d7e57a9db7f8"
+    },
+    {
+      "path": "assets/ecg-cases/drill-af.jpg",
+      "bytes": 60513,
+      "sha256": "75c517c861230e495a22b64838054ff2af8b54f4fee5fbc99ce850dcca49a3c5"
+    },
+    {
+      "path": "assets/ecg-cases/drill-av-block-1st.jpg",
+      "bytes": 63113,
+      "sha256": "394e67a000dc78d57849099ecc9220eb61e7f471bb7b60964599c998ee7e3271"
+    },
+    {
+      "path": "assets/ecg-cases/drill-av-block-complete.jpg",
+      "bytes": 99369,
+      "sha256": "0c007ba4708efe31a806d4a33b24c470b5e30743188a2ec416d0f10634ca3c5e"
+    },
+    {
+      "path": "assets/ecg-cases/drill-av-block-mobitz1.jpg",
+      "bytes": 54127,
+      "sha256": "d2bb754fbee3a7125a88848589e048bee1648fd47e807023b09cd51c568990eb"
+    },
+    {
+      "path": "assets/ecg-cases/drill-av-block-mobitz2.jpg",
+      "bytes": 38545,
+      "sha256": "5ff7eea0061e6003529c8b65061dfa64750e503b787092030c29cc3a0f281559"
+    },
+    {
+      "path": "assets/ecg-cases/drill-pac.jpg",
+      "bytes": 89840,
+      "sha256": "f6c83a61d4840932f6ce9dbd2d8285278b01bb892074d551a12aad2886d5ed05"
+    },
+    {
+      "path": "assets/ecg-cases/drill-pvc.jpg",
+      "bytes": 142176,
+      "sha256": "63ad69b9e34a5dfcba3f4b021757bd081fb4c9b79e8dfa252564fcd039c9fe50"
+    },
+    {
+      "path": "assets/ecg-cases/drill-sinus-bradycardia.jpg",
+      "bytes": 57683,
+      "sha256": "5bca42f4365d304380b6328b05412bed97b202a016341071886a08576cc14b72"
+    },
+    {
+      "path": "assets/ecg-cases/drill-sinus-tachycardia.jpg",
+      "bytes": 66963,
+      "sha256": "a07685e164deb7dbe5a3f103b066484e14e7d89d8864d36552532c5145ba52e2"
+    },
+    {
+      "path": "assets/ecg-cases/drill-torsades.jpg",
+      "bytes": 75269,
+      "sha256": "f2db665070c890c4930aa56bb5bb96ba66f64deb043012aea76ec0bb4d619709"
+    },
+    {
+      "path": "assets/ecg-cases/drill-vf.jpg",
+      "bytes": 30918,
+      "sha256": "3efca88a2acc05bbce2ccb35051e23138ede167037817a10e8c0a0cc6299c1cf"
+    },
+    {
+      "path": "assets/ecg-cases/drill-vt.jpg",
+      "bytes": 71056,
+      "sha256": "eb4b9e81ff6f158bbe284b343a2c534786bff02e5a5d221cc04a88531dd76632"
+    },
+    {
+      "path": "assets/models/chunks/thorax.bin.part000",
+      "bytes": 1048576,
+      "sha256": "bdb7033f0a54e731d0261974d53d5295b35ba880ed6d4ff031d8d850e29c15bf"
+    },
+    {
+      "path": "assets/models/chunks/thorax.bin.part001",
+      "bytes": 1048576,
+      "sha256": "b46d7e2c090de0c5397b7e51675019f8b18129fc996257e0e56b9c7be95fe9c2"
+    },
+    {
+      "path": "assets/models/chunks/thorax.bin.part002",
+      "bytes": 1048576,
+      "sha256": "4f3baef44dca81bb142bdc5557200973f1dd5f7d145480bd1d5a4c0886fe3865"
+    },
+    {
+      "path": "assets/models/chunks/thorax.bin.part003",
+      "bytes": 1048576,
+      "sha256": "4054a49cb7bded6510331de9d83208cf6724f49813c8cdbd1299e4e6ccf5b9e2"
+    },
+    {
+      "path": "assets/models/chunks/thorax.bin.part004",
+      "bytes": 1048576,
+      "sha256": "b11b27e23981e91509d2b7d04a9bc97ec742f8d39c229ab272fe9e72297d3726"
+    },
+    {
+      "path": "assets/models/chunks/thorax.bin.part005",
+      "bytes": 1048576,
+      "sha256": "30a453034c7e667512abe3d6d2deae7f44a78b3290847fbe85b6d4676c99f111"
+    },
+    {
+      "path": "assets/models/chunks/thorax.bin.part006",
+      "bytes": 1048576,
+      "sha256": "d09c8175f06b290a09c634bcb291409c65e217b1ea9325ab1d2c8ab8e320b51d"
+    },
+    {
+      "path": "assets/models/chunks/thorax.bin.part007",
+      "bytes": 1048576,
+      "sha256": "a2ed6f7e2b669c26c4b9421f42bdfa07df462d5cf27a27df232e86b5ab2fcf1c"
+    },
+    {
+      "path": "assets/models/chunks/thorax.bin.part008",
+      "bytes": 1048576,
+      "sha256": "375302eb4cfb6f055baaf1122303c3e8a017f68c2306d45fe31ad77e2c351217"
+    },
+    {
+      "path": "assets/models/chunks/thorax.bin.part009",
+      "bytes": 1048576,
+      "sha256": "55b0fb5250d47c3e1ecf05b619c82453d8eecbb1455e4308ec640c8504e5023a"
+    },
+    {
+      "path": "assets/models/chunks/thorax.bin.part010",
+      "bytes": 1048576,
+      "sha256": "0f74cf9e24549961ac893a4f2a195cc8ff6474f0c16b7abaa9a3d539bc93bdc5"
+    },
+    {
+      "path": "assets/models/chunks/thorax.bin.part011",
+      "bytes": 1048576,
+      "sha256": "d865768090c6f2a4857a5027aa7c4392b84314e9e46c4d1c2d0c0be31f81907b"
+    },
+    {
+      "path": "assets/models/chunks/thorax.bin.part012",
+      "bytes": 624336,
+      "sha256": "991ec57561bafdc95cba8dab091097ecd7621a73b4971139d9df5b56d897c36f"
+    },
+    {
+      "path": "assets/models/chunks/valve-heart.bin.part000",
+      "bytes": 1048576,
+      "sha256": "12c4a9c635e49d50ba031acc6a9d7f53924a19648dfdb141925496ba0b36d6b8"
+    },
+    {
+      "path": "assets/models/chunks/valve-heart.bin.part001",
+      "bytes": 764048,
+      "sha256": "4bb49bd4b5f68e57698e3e4af7a045c92ca582ebc8c647b1a2d9cdb8be440c9e"
+    },
+    {
+      "path": "assets/models/thorax.json",
+      "bytes": 1676,
+      "sha256": "18aa7239ac8b70e4e77d073a1be6cb9f475a9bcf0fde70c6b7bdcc620c415402"
+    },
+    {
+      "path": "assets/models/valve-heart.json",
+      "bytes": 15156,
+      "sha256": "a77e06c92bb64cdf6e57c20258771395e4f8ceaa85360869161f5642aa8c63c4"
+    }
+  ],
+  "assembledFiles": [
+    {
+      "path": "assets/models/thorax.bin",
+      "bytes": 13207248,
+      "sha256": "72c0d9a5bfc0d1faf1f3c67e82304a4bea8c003c78f4dde54a4d0f4ee36e9a38",
+      "chunkPaths": [
+        "assets/models/chunks/thorax.bin.part000",
+        "assets/models/chunks/thorax.bin.part001",
+        "assets/models/chunks/thorax.bin.part002",
+        "assets/models/chunks/thorax.bin.part003",
+        "assets/models/chunks/thorax.bin.part004",
+        "assets/models/chunks/thorax.bin.part005",
+        "assets/models/chunks/thorax.bin.part006",
+        "assets/models/chunks/thorax.bin.part007",
+        "assets/models/chunks/thorax.bin.part008",
+        "assets/models/chunks/thorax.bin.part009",
+        "assets/models/chunks/thorax.bin.part010",
+        "assets/models/chunks/thorax.bin.part011",
+        "assets/models/chunks/thorax.bin.part012"
+      ]
+    },
+    {
+      "path": "assets/models/valve-heart.bin",
+      "bytes": 1812624,
+      "sha256": "2379185ab268ad7c4ac8132753cf5be43acc9dfc47594035f4999b36df0b2217",
+      "chunkPaths": [
+        "assets/models/chunks/valve-heart.bin.part000",
+        "assets/models/chunks/valve-heart.bin.part001"
+      ]
+    }
+  ]
+}

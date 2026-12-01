@@ -180,7 +180,7 @@ function renderAppDemo(){
 
 /* True while the start-up splash overlay is still in the DOM. Nothing behind it may be built, so the
    onboarding entrance animations start only after the splash has fully faded and been removed. */
-function splashHolding(){return !!document.getElementById('startupSplash')}
+function splashHolding(){const el=document.getElementById('startupSplash');return !!el&&!el.classList.contains('shb-app-entry-veil')}
 
 /* ===== Onboarding completion state: ONE source of truth =====
    Reuses the existing persistent key (shbace_onboarding_v3_complete) so students who already finished onboarding are never sent back to it after an update.
@@ -230,8 +230,11 @@ function gradeHasPediatrics(){const g=obGradeNow()||5;   /* 0 = older install th
    Android can vibrate automatically only through the native Haptics bridge.
    The Web Vibration API remains gated by browser sticky user activation. */
 const SP_HAPTIC=[24,80,16];
-const SPLASH_DURATION_MS=7000;      /* Splash stays fully visible for exactly 7 s; the dissolve starts AFTER this and is not part of it */
-const SPLASH_FADE_MS=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?350:1900;           /* dissolve duration (1.8–2 s). The real screen is already drawn under the splash */
+const SPLASH_DURATION_MS=7000;      /* 7,000 ms of visible splash time, excluding the transition */
+const SPLASH_FADE_MS=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?420:1340; /* fallback only; normal portal uses the exact Home transition timings */
+const SPLASH_SESSION_KEY='shbace_startup_splash_seen_v1';
+const SPLASH_ENABLED_KEY='shbace_startup_splash_enabled_v1';
+function startupSplashEnabled(){try{return localStorage.getItem(SPLASH_ENABLED_KEY)!=='0'}catch(e){return true}}
 let spBeats=0,spHapticTimer=null,spHapticDubTimer=null,spHapticLoopTimer=null;
 let splashDeadline=0,splashCompletionTimer=null,splashFinalized=false,splashRouteDone=false,splashPre=false;
 function nativeHapticsBridge(){
@@ -339,10 +342,11 @@ function completeSplashOnce(overlay,instant){
  if(!splashRouteDone){splashRouteDone=true;routeAfterSplash();}
  cancelSplashHaptics();
  const fin=()=>{if(overlay&&overlay.isConnected)overlay.remove();splashPre=false};
- if(instant||!overlay||!overlay.isConnected){fin();return}
- /* same cinematic transition as Onboarding -> Home (defined in #shb-portal-js); the old left->right dissolve stays only as a fallback */
+ const appEntered=()=>{try{window.dispatchEvent(new Event('shb-app-entered'))}catch(e){}};
+ if(instant||!overlay||!overlay.isConnected){fin();if(mode==='app')appEntered();return}
+ /* Use the same portal duration and easing as the final Onboarding -> Home hand-off. The 7 s hold has already ended. */
  if(window.shbPortalSplash&&window.shbPortalSplash(overlay,fin))return;
- splashDissolve(overlay,SPLASH_FADE_MS,fin);
+ splashDissolve(overlay,SPLASH_FADE_MS,()=>{fin();if(mode==='app')appEntered()});
 }
 function syncSplashOnForeground(){
  const overlay=document.getElementById('startupSplash');if(!overlay||splashFinalized||window.__shbBooted!==true)return;
@@ -367,13 +371,42 @@ function launchExperience(){
  /* Warm up artwork while the seven-second splash is visible. */
  try{[IMG.iconBig,IMG.icon].forEach(src=>{if(!src)return;const im=new Image();im.src=src;im.decode&&im.decode().catch(()=>{})})}catch(e){}
  try{const raw=localStorage.getItem('shbace_home_tip_index_v3');activeDailyTip=(Number(raw||'-1')+1)%5;localStorage.setItem('shbace_home_tip_index_v3',String(activeDailyTip));}catch(e){}
- const overlay=document.getElementById('startupSplash');
- if(!overlay){
-  if(window.__shbBooted===true){routeAfterSplash();return;}
-  document.addEventListener('shb-scripts-ready',function(){if(window.__shbBooted===true)routeAfterSplash()},{once:true});
+ const splashNode=document.getElementById('startupSplash');
+ const splashEnabled=startupSplashEnabled();
+ const overlay=splashEnabled?splashNode:null;
+ const entryVeil=!splashEnabled?splashNode:null;
+ if(entryVeil){entryVeil.classList.add('shb-app-entry-veil');entryVeil.setAttribute('aria-hidden','true');entryVeil.removeAttribute('aria-label');entryVeil.removeAttribute('role');entryVeil.style.removeProperty('--splash-bg');while(entryVeil.firstChild)entryVeil.removeChild(entryVeil.firstChild);}
+ let splashAlreadyShown=false;
+ if(overlay)try{splashAlreadyShown=sessionStorage.getItem(SPLASH_SESSION_KEY)==='1';if(!splashAlreadyShown)sessionStorage.setItem(SPLASH_SESSION_KEY,'1')}catch(e){}
+ if(overlay&&splashAlreadyShown){
+  splashFinalized=true;splashRouteDone=true;splashPre=true;
+  const skipSplashAfterReload=()=>{
+   if(window.__shbBooted!==true){window.setTimeout(skipSplashAfterReload,50);return}
+   routeAfterSplash();
+   if(overlay.isConnected)overlay.remove();
+   splashPre=false;
+   if(mode==='app'){try{window.dispatchEvent(new Event('shb-app-entered'))}catch(e){}}
+  };
+  skipSplashAfterReload();
   return;
  }
- /* The startup splash is replayed for every app document load. Automatic update checks have their own seven-day clock. */
+ if(!overlay){
+  const routeWithoutSplash=()=>{
+   routeAfterSplash();
+   if(mode==='app'&&entryVeil){
+    const finish=()=>{if(entryVeil.isConnected)entryVeil.remove()};
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+     let transitioned=false;
+     try{transitioned=!!(window.shbPortalSplash&&window.shbPortalSplash(entryVeil,finish))}catch(e){}
+     if(!transitioned){finish();try{window.dispatchEvent(new Event('shb-app-entered'))}catch(e){}}
+    }));
+   }else if(entryVeil&&entryVeil.isConnected)entryVeil.remove();
+  };
+  if(window.__shbBooted===true){routeWithoutSplash();return;}
+  document.addEventListener('shb-scripts-ready',function(){if(window.__shbBooted===true)routeWithoutSplash()},{once:true});
+  return;
+ }
+ /* The splash plays once per app launch session; same-session reloads resume at the destination. */
  splashDeadline=(function(){const e=window.__spEcg;return Date.now()-((e&&e.t0!==null)?Math.max(0,performance.now()-e.t0):0)})()+SPLASH_DURATION_MS;      /* end of the 7 s hold (same clock as the ECG head); the transition starts here */
  splashFinalized=false;splashRouteDone=false;spBeats=0;
  startSplashHaptics();
@@ -395,8 +428,10 @@ function launchExperience(){
 }
 /* The ONLY routing decision after the splash:  first run -> Onboarding;  already completed -> Home directly (no onboarding, no Completion). */
 function routeAfterSplash(){
- try{const g=Number(localStorage.getItem(OB_GRADE_KEY));if(g>=1&&g<=5)selectedGrade=g;}catch(e){}
- if(onboardingDone()){returningUser=true;appPage='subjects';
+ const complete=onboardingDone();
+ if(complete){try{const g=Number(localStorage.getItem(OB_GRADE_KEY));if(g>=1&&g<=5)selectedGrade=g;}catch(e){}}
+ else{selectedGrade=null;try{localStorage.removeItem(OB_GRADE_KEY);}catch(e){}}
+ if(complete){returningUser=true;appPage='subjects';
   const rv=[];if(obSetOn('obFirst'))rv.push(0);if(obSetOn('obLast'))rv.push(screenTitles.length-1);
   if(rv.length){obReplay=true;mode='preview';slide=rv[0]}else{obReplay=false;mode='app'}}
  else{obReplay=false;returningUser=false;mode='preview';slide=0;appPage='subjects';}
@@ -432,6 +467,15 @@ renderSlide=function(){__renderSlide.apply(this,arguments);syncHeartbeat();};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopHeartbeat();else syncHeartbeat();});
 function applyAppMode(){document.body.classList.add('app-mode');}
 applyAppMode();
+
+/* Android-only: native insets report keyboard visibility; browsers and other platforms are untouched. */
+(function(){
+ const shbAndroidInsets=window.ShbaceInsets;
+ if(!shbAndroidInsets||typeof shbAndroidInsets.isImeVisible!=='function')return;
+ const apply=function(open){document.documentElement.classList.toggle('shb-android-ime-open',!!open)};
+ window.addEventListener('shbace-ime',function(event){apply(!!(event&&event.detail&&event.detail.open))});
+ try{apply(shbAndroidInsets.isImeVisible())}catch(e){apply(false)}
+})();
 
 /* ===================== v8 SWIPE-ONLY ONBOARDING ===================== */
 (function(){

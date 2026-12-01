@@ -20,7 +20,7 @@
   const outEl=cfg.out||pc;
   let ov=null,finished=false,swapped=false,t1=0,t2=0,core,r1,r2,vig,sw;
   const hint=(el,on)=>{try{if(el&&el.style)el.style.willChange=on?'transform,opacity':''}catch(e){}};
-  const cleanup=()=>{if(finished)return;finished=true;clearTimeout(t1);clearTimeout(t2);try{ov&&ov.remove()}catch(e){}busy=false;if(cfg.marksBusy)window.__xfBusy=false;try{pc.getAnimations().forEach(a=>a.cancel())}catch(e){}try{pc.style.opacity=''}catch(e){}hint(pc,false);hint(outEl,false)};
+  const cleanup=()=>{if(finished)return;finished=true;clearTimeout(t1);clearTimeout(t2);try{ov&&ov.remove()}catch(e){}busy=false;if(cfg.marksBusy)window.__xfBusy=false;try{pc.getAnimations().forEach(a=>a.cancel())}catch(e){}try{pc.style.opacity=''}catch(e){}hint(pc,false);hint(outEl,false);if(cfg.appEntry){try{window.dispatchEvent(new Event('shb-app-entered'))}catch(e){}}};
   /* Phase 2 (hidden under the light at its brightest): build the destination, then let it emerge from the light. The destination stays hidden by an inline
      opacity while it is built, so cancelling the old animations can never flash an unfinished frame. */
   const emerge=()=>{
@@ -57,7 +57,7 @@
    }
    /* the swap runs two painted frames AFTER the light reached its peak, so the heavy build never freezes a half-drawn bloom */
    t1=setTimeout(()=>{requestAnimationFrame(()=>requestAnimationFrame(emerge));setTimeout(emerge,120)},T.out+T.hold);
-  }catch(e){console.error(e);cleanup();try{cfg.swap&&!swapped&&cfg.swap()}catch(_){}return true}
+  }catch(e){console.error(e);try{if(cfg.swap&&!swapped){swapped=true;cfg.swap()}}catch(_){}cleanup();return true}
   setTimeout(()=>{if(!swapped){swapped=true;try{cfg.swap&&cfg.swap()}catch(e){}}cleanup()},T.out+T.hold+T.in+1500); /* safety */
   return true;
  }
@@ -66,13 +66,14 @@
   if(busy)return;
   const pc=document.getElementById('phoneContent');
   /* only animate the real last-step -> Home hand-off; otherwise behave exactly as before */
-  if(!pc||!canAnim()||typeof mode==='undefined'||mode!=='preview'||slide!==screenTitles.length-1){return orig.apply(this,arguments)}
-  if(!portal({out:pc,marksBusy:true,swap:()=>orig.apply(window,[])}))return orig.apply(this,arguments);
+  const entered=()=>{try{window.dispatchEvent(new Event('shb-app-entered'))}catch(e){}};
+  if(!pc||!canAnim()||typeof mode==='undefined'||mode!=='preview'||slide!==screenTitles.length-1){const result=orig.apply(this,arguments);entered();return result}
+  if(!portal({out:pc,marksBusy:true,appEntry:true,swap:()=>orig.apply(window,[])})){const result=orig.apply(this,arguments);entered();return result}
  };
  try{window.enterAppDemo=enterAppDemo}catch(e){}
  /* Splash -> Onboarding page 1  /  Splash -> Home: the destination is already drawn under the opaque splash; the splash pulls back into the same glow. */
  window.shbPortalSplash=function(overlay,finish){
   if(!overlay||!overlay.isConnected)return false;
-  return portal({out:overlay,holdDest:true,marksBusy:false,T:{out:320,hold:50,in:480},ease:'cubic-bezier(.45,.05,.25,1)',swap:()=>{try{finish()}catch(e){}}});   /* splash -> page: a longer, even flash (was 0.52 s + 0.76 s with a front-loaded curve, which read as a sudden cut) */
+  return portal({out:overlay,holdDest:true,marksBusy:false,appEntry:(typeof mode!=='undefined'&&mode==='app'),swap:()=>{try{finish()}catch(e){}}}); /* same 520 + 60 + 760 ms portal and same easing as the final Onboarding -> Home transition */
  };
 })();

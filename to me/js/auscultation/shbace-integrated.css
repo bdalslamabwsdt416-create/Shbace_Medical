@@ -241,3 +241,371 @@
 /* Hide anatomical cues until the listening quiz answer is submitted. */
 .shb-ausc-layout.quiz-mode .selected-callout,
 .shb-ausc-layout.quiz-mode .point-selector{display:none!important}
+
+
+/* Shared reading and control system for the interactive auscultation libraries. */
+:host{--sa-text:#e4edf5;--sa-muted:#b1c2d2;--sa-line:rgba(139,170,198,.3);--sa-blue:#347fb8;--sa-cyan:#75c5e6;--sa-card:#13283d;--sa-chip:#172d43;--sa-panel:#10253a;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+:host-context(.phone.light){--sa-text:#27394b;--sa-muted:#596d80;--sa-line:#d3dee7;--sa-blue:#2d72a8;--sa-cyan:#286e99;--sa-card:#f8fafb;--sa-chip:#f1f5f8;--sa-panel:#f8fafb;--sa-section-surface:transparent;--sa-card-surface:#f8fafb}
+.shb-ausc-layout{width:100%;max-width:1480px;margin:0 auto;padding:16px!important;font-size:16px;line-height:1.6;color:var(--sa-text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.shb-ausc-layout :not(svg):not(svg *){font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+.shb-ausc-layout :is(p,li){font-size:16px;line-height:1.6;overflow-wrap:anywhere}
+.shb-ausc-layout :is(h1,h2,h3,h4,strong){line-height:1.3}
+.shb-ausc-layout :is(.small-eyebrow,.eyebrow,.library-kicker,.point-group>span,.model-tag){font-size:12px!important;line-height:1.35;letter-spacing:.07em;color:var(--sa-cyan)}
+.shb-ausc-layout :is(button,[role=button],summary,select,input){min-width:0;font-size:15px}
+.shb-ausc-layout :is(button,[role=button]){min-height:42px;border-radius:12px}
+.shb-ausc-layout :is(.library-viewer,.browser-card){min-width:0;max-width:100%;border:1px solid var(--sa-line);border-radius:16px;background:var(--sa-card);color:var(--sa-text);box-shadow:0 5px 18px rgba(8,25,45,.08)}
+.shb-ausc-layout .selected-callout{padding:12px 0!important;border:0!important;border-bottom:1px solid var(--sa-line)!important;border-radius:0!important;background:transparent!important;backdrop-filter:none}
+.shb-ausc-layout .selected-callout .small-eyebrow{font-size:12px!important}
+.shb-ausc-layout .selected-callout strong{font-size:16px!important}
+.shb-ausc-layout .selected-callout>span:last-child{font-size:14px!important;line-height:1.5}
+.shb-ausc-layout .point-selector{padding:16px!important;border-top:1px solid var(--sa-line)}
+.shb-ausc-layout .point-heading .small-eyebrow{font-size:12px!important}
+.shb-ausc-layout #point-helper{font-size:13px!important}
+.shb-ausc-layout .point-chip{min-height:42px;padding:8px 13px;border-radius:999px!important;background:var(--sa-chip);color:var(--sa-text);font-size:14px}
+.shb-ausc-layout .point-chip span{font:700 12px Inter,system-ui,sans-serif!important;color:var(--sa-cyan)}
+.shb-ausc-layout .point-chip.active{background:var(--sa-blue)!important;border-color:var(--sa-blue)!important;color:#fff!important;box-shadow:none}
+.shb-ausc-layout .point-chip.active span{color:#fff!important}
+.shb-ausc-layout .point-group>span{font:700 12px Inter,system-ui,sans-serif!important;letter-spacing:.06em}
+.shb-ausc-layout .pro-sound-panel{padding:16px!important;border:0!important;border-top:1px solid var(--sa-line)!important;border-radius:0!important;background:var(--sa-player-surface)!important}
+.shb-ausc-layout .sound-top .small-eyebrow{font-size:12px!important}
+.shb-ausc-layout .sound-status{font-size:13px!important}
+.shb-ausc-layout .wave-meta{font:12px Inter,system-ui,sans-serif!important;letter-spacing:normal}
+.shb-ausc-layout .wave-placeholder{font:14px Inter,system-ui,sans-serif!important}
+.shb-ausc-layout .play-title strong{font:650 16px/1.35 Inter,system-ui,sans-serif!important}
+.shb-ausc-layout .play-title span{font-size:14px!important}
+.shb-ausc-layout .volume-label,.shb-ausc-layout .speed-control{font-size:13px}
+.shb-ausc-layout .speed-control select{min-height:42px;padding:8px 36px 8px 12px;border:1px solid var(--sa-line)!important;border-radius:11px!important;background-color:var(--sa-panel)!important;color:var(--sa-text)!important;font-size:14px!important;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24'%3E%3Cpath d='m7 10 5 5 5-5' fill='none' stroke='%237da8c7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.shb-ausc-layout .browser-card{padding:16px!important}
+.shb-ausc-layout .browser-head .eyebrow{font:700 12px Inter,system-ui,sans-serif!important;letter-spacing:.06em}
+.shb-ausc-layout .browser-head h2{font:650 20px/1.3 Inter,system-ui,sans-serif!important;color:var(--sa-text)}
+.shb-ausc-layout .browser-actions{flex-wrap:wrap}
+.shb-ausc-layout .search-box{min-height:44px;padding:0 12px;border-radius:12px;background:var(--sa-search-surface)}
+.shb-ausc-layout .search-box input{min-height:42px;font:15px Inter,system-ui,sans-serif!important}
+.shb-ausc-layout .search-box kbd{font:12px Inter,system-ui,sans-serif}
+.shb-ausc-layout .tree-category>summary{min-height:48px;padding:12px 8px;font-size:16px}
+.shb-ausc-layout .heart-subgroup>h4,.shb-ausc-layout .lung-subgroup>h4{font-size:13px!important;letter-spacing:.04em}
+.shb-ausc-layout .heart-section .tree-single-sound{border:0!important;border-bottom:1px solid var(--sa-line)!important;border-radius:0!important;margin:0!important;background:transparent!important}
+.shb-ausc-layout .tree-single-title,.shb-ausc-layout .lung-sound-title strong{font-size:15px!important}
+.shb-ausc-layout .recording-option{min-height:42px;padding:8px 12px;border-radius:999px!important;font-size:14px!important}
+.shb-ausc-layout .recording-alternates>summary{min-height:42px;font-size:14px}
+.shb-ausc-layout .lung-section{border:0!important;border-bottom:1px solid var(--sa-line)!important;background:transparent!important}
+.shb-ausc-layout .lung-section>summary{min-height:56px;padding:13px 4px}
+.shb-ausc-layout .lung-section-body{padding:8px 0!important;background:transparent!important}
+.shb-ausc-layout .lung-sound-card,.shb-ausc-layout .lung-case-card{min-height:58px;border:1px solid var(--sa-line)!important;border-radius:13px!important;background:var(--sa-card-surface)!important}
+.shb-ausc-layout .lung-case-copy strong,.shb-ausc-layout .lung-section-copy>strong{font-size:15px}
+.shb-ausc-layout :is(.teaching-card,.teaching-quick,.teaching-anatomy,.teaching-facts,.teaching-facts>div,.teaching-full,.guide-section,.source-inline){border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+.shb-ausc-layout .teaching-card{padding:16px 0!important;border-top:1px solid var(--sa-line)!important}
+.shb-ausc-layout .teaching-card p,.shb-ausc-layout .teaching-facts>div>p{font-size:15px!important;color:var(--sa-text)}
+.shb-ausc-layout .teaching-title{font:650 18px/1.3 Inter,system-ui,sans-serif!important}
+.shb-ausc-layout .teaching-quick{padding:8px 0 8px 12px!important;border-left:2px solid var(--sa-blue)!important}
+.shb-ausc-layout .teaching-facts>div{padding:12px 0!important;border-bottom:1px solid var(--sa-line)!important}
+.shb-ausc-layout .teaching-facts>div>span,.shb-ausc-layout .guide-section h5{font-size:12px!important;letter-spacing:.05em}
+.shb-ausc-layout .teaching-anatomy{padding:12px 0!important;border-top:1px solid var(--sa-line)!important}
+.shb-ausc-layout .teaching-anatomy>button,.shb-ausc-layout .quiz-next{min-height:44px;border-radius:12px!important}
+.shb-ausc-layout .teaching-full>summary,.shb-ausc-layout .source-inline>summary{min-height:48px;padding:12px 0;font-size:15px}
+.shb-ausc-layout .quiz-panel{padding:16px!important;border:1px solid var(--sa-line)!important;border-radius:14px!important;background:var(--sa-quiz-surface)!important}
+.shb-ausc-layout .quiz-option{min-height:48px;padding:10px 14px;border-radius:12px!important;font-size:15px!important}
+.shb-ausc-layout .unclassified-section .unclassified-intro{padding:8px 0 8px 12px!important;border:0!important;border-left:2px solid var(--sa-blue)!important;border-radius:0!important;background:transparent!important;color:var(--sa-muted)}
+.shb-ausc-layout :is(.library-workspace,.browser-card,.library-viewer,.pro-sound-panel,.quiz-panel,.teaching-card){min-width:0;max-width:100%}
+.shb-ausc-layout :is(img,svg,canvas,video){max-width:100%}
+@media(max-width:540px){
+ .shb-ausc-layout{padding:16px!important}
+ .shb-ausc-layout .browser-card{padding:14px!important}
+ .shb-ausc-layout .browser-head{align-items:flex-start;flex-wrap:wrap;gap:9px}
+ .shb-ausc-layout .browser-head h2{font-size:19px!important}
+ .shb-ausc-layout .view-controls{min-height:52px;padding:8px 0}
+ .shb-ausc-layout .scene-tools button{min-width:40px;min-height:40px}
+ .shb-ausc-layout .playback{gap:9px}
+ .shb-ausc-layout .point-chip{flex:0 1 auto}
+ .shb-ausc-layout .library-workspace{grid-template-columns:minmax(0,1fr)!important}
+ .shb-ausc-layout .scene-wrap{width:100%;max-width:100%}
+ .shb-ausc-layout :is(.search-box,.speed-control select){max-width:100%}
+}
+:host-context(.phone.light) .shb-ausc-layout :is(.scene-wrap,.loading,.orientation,.scene-hint){color:#eaf4fb!important}
+:host-context(.phone.light) .shb-ausc-layout .loading strong,
+:host-context(.phone.light) .shb-ausc-layout .loading span,
+:host-context(.phone.light) .shb-ausc-layout .orientation,
+:host-context(.phone.light) .shb-ausc-layout .scene-hint,
+:host-context(.phone.light) .shb-ausc-layout #point-labels .body-marker{color:#edf5fb!important}
+:host-context(.phone.light) .shb-ausc-layout #point-labels .body-marker.active{color:#062333!important}
+
+
+/* Light-only auscultation palette and waveform rendering tokens. The dark palette and model colours remain source-owned. */
+:host{
+ --wave-theme:dark;
+ --wave-bg:var(--sa-wave-surface);
+ --wave-grid:rgba(181,197,187,.14);
+ --wave-played:#df9a77;
+ --wave-rest:#df9a77;
+ --wave-playhead:transparent;
+ --wave-empty:var(--sa-muted);
+}
+:host-context(.phone.light){
+ --wave-theme:light;
+ --wave-bg:#EEF3F9;
+ --wave-grid:rgba(31,95,168,.07);
+ --wave-played:#1F5FA8;
+ --wave-rest:#9FB3C8;
+ --wave-playhead:#E0661A;
+ --wave-empty:#5B6B7E;
+ --sa-text:#1D2B3A;
+ --sa-muted:#5B6B7E;
+ --sa-line:#CBD6E3;
+ --sa-blue:#1F5FA8;
+ --sa-cyan:#1F5FA8;
+ --sa-wave-surface:#EEF3F9;
+ --sa-view-surface:linear-gradient(145deg,#DCE4EE,#C9D5E4);
+ --sa-control-surface:#E7EDF4;
+ --sa-player-surface:linear-gradient(145deg,#F3F6FA,#E9EFF6);
+ --sa-card:linear-gradient(155deg,#F9FBFE,#F0F4F8);
+ --sa-card-surface:#F7F9FC;
+ --sa-chip:#EDF3F9;
+ --sa-panel:#F7F9FC;
+}
+:host-context(.phone.light) .shb-ausc-layout{
+ color:#1D2B3A!important;
+ background:linear-gradient(145deg,#F4F7FB 0%,#E6EDF6 100%)!important;
+}
+:host-context(.phone.light) .shb-ausc-layout :is(.library-shell,.library-workspace,.point-selector,.view-controls){background:transparent!important}
+:host-context(.phone.light) .shb-ausc-layout :is(.viewer-card,.library-viewer,.browser-card,.lung-sound-card,.lung-case-card){background:var(--sa-card)!important;border-color:#CBD6E3!important;box-shadow:0 5px 18px rgba(26,52,81,.08)!important}
+:host-context(.phone.light) .shb-ausc-layout .scene-wrap{
+ color:#E6F0FA!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .loading{background:rgba(238,243,249,.96)!important;color:#1D2B3A!important}
+:host-context(.phone.light) .shb-ausc-layout .loading strong,
+:host-context(.phone.light) .shb-ausc-layout .loading span{color:#334A62!important}
+:host-context(.phone.light) .shb-ausc-layout .orientation{
+ padding:7px 10px;border:1px solid rgba(97,120,147,.26);border-radius:999px;
+ background:rgba(246,249,252,.92);color:#29445F!important;
+ font:700 11px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:.04em;
+}
+:host-context(.phone.light) .shb-ausc-layout .orientation-line{background:#8195AA!important}
+:host-context(.phone.light) .shb-ausc-layout .scene-tools button{
+ border-color:#AEBCCD!important;background:rgba(246,249,252,.94)!important;
+ color:#29445F!important;box-shadow:0 3px 9px rgba(37,58,84,.12)!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .scene-hint{
+ border-color:#CBD6E3!important;background:rgba(238,243,249,.96)!important;
+ color:#40566F!important;font:12px/1.4 Inter,system-ui,sans-serif!important;letter-spacing:normal;
+}
+:host-context(.phone.light) .shb-ausc-layout #point-labels .body-marker{
+ border-color:#1F5FA8!important;background:#EEF3F9!important;color:#1F5FA8!important;
+ box-shadow:0 0 0 3px rgba(31,95,168,.12),0 2px 8px rgba(29,43,58,.12)!important;
+}
+:host-context(.phone.light) .shb-ausc-layout #point-labels .body-marker.active{background:#1F5FA8!important;color:#fff!important}
+:host-context(.phone.light) .shb-ausc-layout .selected-callout{background:rgba(238,243,249,.58)!important}
+:host-context(.phone.light) .shb-ausc-layout .selected-callout :is(strong,span),
+:host-context(.phone.light) .shb-ausc-layout .point-heading #point-helper{color:#334A62!important}
+:host-context(.phone.light) .shb-ausc-layout :is(.small-eyebrow,.eyebrow,.library-kicker,.point-group>span,.model-tag,.browser-head .eyebrow,.teaching-card .eyebrow,.guide-section h5){color:#1F5FA8!important}
+:host-context(.phone.light) .shb-ausc-layout :is(.balanced-reference,.reference-label,.reference-note,[class*="balanced-reference"],[class*="balanced-reference"] *){color:#B45309!important}
+:host-context(.phone.light) .shb-ausc-layout .wave-wrap{
+ position:relative;background:var(--wave-bg)!important;border:1px solid #CBD6E3!important;
+ box-shadow:none!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .wave-wrap canvas{background:transparent!important}
+:host-context(.phone.light) .shb-ausc-layout .wave-placeholder{
+ color:var(--wave-empty)!important;font:14px/1.45 Inter,system-ui,sans-serif!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .wave-meta,
+:host-context(.phone.light) .shb-ausc-layout .sound-status{color:#465B72!important;font:13px/1.45 Inter,system-ui,sans-serif!important;letter-spacing:normal}
+:host-context(.phone.light) .shb-ausc-layout #play.play-button:disabled{
+ border-color:#CBD6E3!important;background:#E3EAF2!important;color:#7D8B9A!important;
+ box-shadow:none!important;opacity:1!important;cursor:not-allowed;
+}
+:host-context(.phone.light) .shb-ausc-layout #play.play-button:disabled #play-icon{color:#7D8B9A!important}
+:host-context(.phone.light) .shb-ausc-layout .segmented button:not(.active){color:#53687E!important}
+:host-context(.phone.light) .shb-ausc-layout .segmented button.active{background:#1F5FA8!important;color:#fff!important}
+:host-context(.phone.light) .shb-ausc-layout .speed-control select,
+:host-context(.phone.light) .shb-ausc-layout .search-box,
+:host-context(.phone.light) .shb-ausc-layout .search-box input{background:#F7F9FC!important;color:#1D2B3A!important;border-color:#CBD6E3!important}
+
+/* Keep the full light-mode library surface consistent, including transparent host edges. */
+:host-context(.phone.light){background:linear-gradient(145deg,#F4F7FB 0%,#E6EDF6 100%)!important}
+:host-context(.phone.light) .shb-ausc-runtime,
+:host-context(.phone.light) .shb-ausc-layout,
+:host-context(.phone.light) .shb-ausc-layout .library-shell{
+ background:linear-gradient(145deg,#F4F7FB 0%,#E6EDF6 100%)!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .scene-wrap{
+ background:radial-gradient(ellipse at 50% 43%,rgba(44,101,151,.45),rgba(7,24,48,.96) 76%)!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .wave-wrap{
+ background:var(--wave-bg)!important;border:1px solid #CBD6E3!important;
+ box-shadow:none!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .wave-wrap canvas{display:block;width:100%;height:100%;background:transparent!important}
+:host-context(.phone.light) .shb-ausc-layout .wave-wrap:has(#wave-placeholder:not([hidden])){
+ border-style:dotted!important;background:#EEF3F9!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .wave-placeholder{
+ color:#5B6B7E!important;font:14px/1.45 Inter,system-ui,sans-serif!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .wave-meta{
+ color:#52677D!important;font:13px/1.45 Inter,system-ui,sans-serif!important;letter-spacing:.02em;
+}
+:host-context(.phone.light) .shb-ausc-layout .sound-status{color:#1F5FA8!important;font:13px/1.45 Inter,system-ui,sans-serif!important}
+:host-context(.phone.light) .shb-ausc-layout .audio-type{color:#B45309!important}
+
+/* v6 — complete, light-only auscultation surfaces and controls. No audio or layout behaviour changes. */
+:host-context(.phone.light){
+  --sa-text:#1D2B3A;
+  --sa-muted:#5B6B7E;
+  --sa-line:#CBD6E3;
+  --sa-blue:#1F5FA8;
+  --sa-cyan:#1F5FA8;
+  --sa-wave-surface:#EEF3F9;
+  --wave-theme:light;
+  --wave-bg:#EEF3F9;
+  --wave-grid:rgba(31,95,168,.07);
+  --wave-played:#1F5FA8;
+  --wave-rest:#9FB3C8;
+  --wave-playhead:#E0661A;
+  --wave-empty:#5B6B7E;
+  --sa-view-surface:linear-gradient(145deg,#DCE4EE 0%,#C9D5E4 100%);
+  --sa-control-surface:#E7EDF4;
+  --sa-player-surface:linear-gradient(145deg,#F3F6FA 0%,#E9EFF6 100%);
+  --sa-card:linear-gradient(155deg,#F9FBFE 0%,#F0F4F8 100%);
+  --sa-card-surface:#F7F9FC;
+  --sa-chip:#EDF3F9;
+  --sa-panel:#F7F9FC;
+  --sa-section-surface:transparent;
+  --sa-search-surface:#F7F9FC;
+}
+:host-context(.phone.light) .shb-ausc-runtime{
+  background:linear-gradient(145deg,#F4F7FB 0%,#E6EDF6 100%)!important;
+  color:#1D2B3A!important;
+}
+:host-context(.phone.light) .shb-ausc-layout{
+  background:linear-gradient(145deg,#F4F7FB 0%,#E6EDF6 100%)!important;
+  color:#1D2B3A!important;
+}
+:host-context(.phone.light) .shb-ausc-layout :is(.library-shell,.library-workspace,.library-browser,.point-selector,.view-controls,.lung-section,.lung-section-body){
+  background:transparent!important;
+}
+:host-context(.phone.light) .shb-ausc-layout :is(.library-viewer,.viewer-card,.browser-card){
+  background:var(--sa-card)!important;
+  border-color:#CBD6E3!important;
+  color:#1D2B3A!important;
+  box-shadow:0 5px 18px rgba(26,52,81,.08)!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .scene-wrap{
+  background:linear-gradient(145deg,#DCE4EE 0%,#C9D5E4 100%)!important;
+  color:#26384A!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .scene-wrap canvas{background:transparent!important;}
+:host-context(.phone.light) .shb-ausc-layout :is(.orientation,.orientation span,.selected-callout,.selected-callout strong,.selected-callout span,.point-helper){color:#29445F!important;}
+:host-context(.phone.light) .shb-ausc-layout .orientation{
+  border-color:rgba(97,120,147,.26)!important;
+  background:rgba(246,249,252,.92)!important;
+  color:#29445F!important;
+  font:700 11px/1.2 Inter,system-ui,sans-serif!important;
+  letter-spacing:.04em!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .orientation-line{background:#8195AA!important;}
+:host-context(.phone.light) .shb-ausc-layout .scene-tools button{
+  border-color:#AEBCCD!important;
+  background:rgba(246,249,252,.94)!important;
+  color:#29445F!important;
+  box-shadow:0 3px 9px rgba(37,58,84,.12)!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .scene-hint{
+  border-color:#CBD6E3!important;
+  background:rgba(238,243,249,.96)!important;
+  color:#40566F!important;
+  font:12px/1.4 Inter,system-ui,sans-serif!important;
+  letter-spacing:normal!important;
+}
+:host-context(.phone.light) .shb-ausc-layout #point-labels .body-marker{
+  border-color:#1F5FA8!important;
+  background:#EEF3F9!important;
+  color:#1F5FA8!important;
+  box-shadow:0 0 0 3px rgba(31,95,168,.12),0 2px 8px rgba(29,43,58,.12)!important;
+}
+:host-context(.phone.light) .shb-ausc-layout #point-labels .body-marker.active{background:#1F5FA8!important;color:#fff!important;}
+:host-context(.phone.light) .shb-ausc-layout :is(.small-eyebrow,.eyebrow,.library-kicker,.point-group>span,.model-tag,.browser-head .eyebrow,.teaching-card .eyebrow,.guide-section h5){color:#1F5FA8!important;}
+:host-context(.phone.light) .shb-ausc-layout :is(.balanced-reference,.reference-label,.reference-note,[class*="balanced-reference"],[class*="balanced-reference"] *){color:#B45309!important;}
+:host-context(.phone.light) .shb-ausc-layout .pro-sound-panel{
+  background:var(--sa-player-surface)!important;
+  border-color:#CBD6E3!important;
+  color:#1D2B3A!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .wave-wrap{
+  background:var(--wave-bg)!important;
+  border:1px solid #CBD6E3!important;
+  box-shadow:none!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .wave-wrap canvas{background:transparent!important;}
+:host-context(.phone.light) .shb-ausc-layout .wave-placeholder{
+  color:var(--wave-empty)!important;
+  font:14px/1.45 Inter,system-ui,sans-serif!important;
+  letter-spacing:normal!important;
+}
+:host-context(.phone.light) .shb-ausc-layout :is(.wave-meta,.sound-status){
+  color:#465B72!important;
+  font:13px/1.45 Inter,system-ui,sans-serif!important;
+  letter-spacing:normal!important;
+}
+:host-context(.phone.light) .shb-ausc-layout .play-title :is(strong,span){color:#26384A!important;}
+:host-context(.phone.light) .shb-ausc-layout #play.play-button:disabled{
+  border-color:#CBD6E3!important;
+  background:#E3EAF2!important;
+  color:#7D8B9A!important;
+  box-shadow:none!important;
+  opacity:1!important;
+  filter:none!important;
+  cursor:not-allowed!important;
+}
+:host-context(.phone.light) .shb-ausc-layout #play.play-button:disabled::before{color:#7D8B9A!important;opacity:1!important;}
+:host-context(.phone.light) .shb-ausc-layout #play.play-button:disabled #play-icon{color:#7D8B9A!important;opacity:1!important;}
+:host-context(.phone.light) .shb-ausc-layout .segmented button:not(.active){background:transparent!important;color:#53687E!important;}
+:host-context(.phone.light) .shb-ausc-layout .segmented button.active{background:#1F5FA8!important;color:#fff!important;}
+:host-context(.phone.light) .shb-ausc-layout :is(.speed-control select,.search-box,.search-box input){background:#F7F9FC!important;color:#1D2B3A!important;border-color:#CBD6E3!important;}
+:host-context(.phone.light) .shb-ausc-layout :is(.lung-sound-card,.lung-case-card,.heart-section .tree-single-sound){color:#1D2B3A!important;border-color:#CBD6E3!important;}
+:host-context(.phone.light) .shb-ausc-layout :is(.lung-sound-title strong,.tree-single-title,.lung-case-copy strong,.lung-section-copy>strong){color:#1D2B3A!important;}
+:host-context(.phone.light) .shb-ausc-layout :is(.teaching-card,.guide-section,.quiz-panel,.quiz-option,.source-inline){color:#1D2B3A!important;border-color:#CBD6E3!important;}
+:host-context(.phone.light) .shb-ausc-layout :is(.teaching-card p,.teaching-facts p,.guide-section p,.quiz-panel p,.quiz-option){color:#465B72!important;}
+
+/* Android: remove outer frame around the full auscultation content */
+@media(max-width:540px){
+
+  .shb-ausc-layout .library-viewer{
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+  }
+
+  /* Restore proper horizontal spacing in clinical explanation */
+  .shb-ausc-layout .teaching-card{
+    box-sizing:border-box!important;
+    width:100%!important;
+    margin:0!important;
+    padding:18px 16px 16px!important;
+    border:0!important;
+    border-top:1px solid var(--sa-line)!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+  }
+
+  .shb-ausc-layout .teaching-quick{
+    padding:10px 12px!important;
+  }
+}
+
+/* Listening-point markers are anatomical labels, not full-size action buttons.
+   Override the shared 42px button minimum so the circles remain truly circular. */
+.shb-ausc-layout #point-labels .body-marker{
+  box-sizing:border-box!important;
+  display:grid!important;
+  place-items:center!important;
+  width:27px!important;
+  min-width:27px!important;
+  max-width:27px!important;
+  height:27px!important;
+  min-height:27px!important;
+  max-height:27px!important;
+  flex:0 0 27px!important;
+  padding:0!important;
+  aspect-ratio:1/1!important;
+  border-radius:50%!important;
+  line-height:1!important;
+}

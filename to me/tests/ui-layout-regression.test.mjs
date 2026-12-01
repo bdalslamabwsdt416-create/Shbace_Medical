@@ -1,0 +1,70 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const read=(path)=>readFileSync(new URL(path,import.meta.url),"utf8");
+const index=read("../index.html"),layout=read("../css/shbace-ui-layout-fixes.css"),theme=read("../js/ecg/shbace-ecg-theme.css"),auscultation=read("../js/auscultation/shbace-integrated.css"),ecgUi=read("../js/ecg/shbace-ecg-ui.js"),ecgLibrary=read("../js/56-android-ecg-library.js"),scene=read("../js/ecg/scene.js");
+test("splash backdrop uses atmospheric CSS only and cannot duplicate the poster",()=>{
+ assert.match(index,/css\/shbace-ui-layout-fixes\.css/);
+ const bundleLate=index.indexOf('css/bundle-late.css'),fixes=index.indexOf('css/shbace-ui-layout-fixes.css');
+ assert.ok(fixes>bundleLate);
+ const backdrop=layout.slice(layout.indexOf("#startupSplash .splash-backdrop{"));
+ assert.match(backdrop,/background-image:[\s\S]*radial-gradient/);
+ assert.doesNotMatch(backdrop,/var\(--splash-bg\)/);
+ assert.match(backdrop,/background-color:#030b1f/);
+});
+test("Study Timer welcome group is raised while its overlay remains full-card",()=>{
+ assert.match(layout,/\.rs\.tm \.tm-intro \.ti-in\{[\s\S]*translateY\(clamp\(-100px,-7vh,-56px\)\)/);
+});
+test("ECG route content uses the full app canvas without inherited gutters",()=>{
+ assert.match(theme,/#phoneContent>\.screen\.app-shell:has\(\.shb-ecg-route\)\{[\s\S]*padding-left:0!important;[\s\S]*padding-right:0!important/);
+ assert.match(theme,/\.app-scroll:has\(\.shb-ecg-route\)\{[\s\S]*max-width:none!important;[\s\S]*padding-left:0!important/);
+ assert.match(theme,/#shbEcgOriginalRoot#shbEcgOriginalRoot \.ecg-main\{[\s\S]*padding:10px 12px 30px!important/);
+ assert.match(theme,/#phoneContent \.shb-ecg-route>\.backb\{position:sticky!important;top:0!important;z-index:30!important/);
+ assert.doesNotMatch(theme,/#phoneContent \.shb-ecg-route>\.backb\{position:relative!important/);
+});
+test("ECG chest-electrode markers restore the natural 32px circle and V6 has no connector stub",()=>{
+ assert.match(theme,/body-marker\{[\s\S]*width:32px!important;[\s\S]*min-width:32px!important;[\s\S]*height:32px!important;[\s\S]*min-height:32px!important;[\s\S]*border-radius:50%!important/);
+ assert.match(scene,/width:onModel\?32:labelWidth\(p\.code\)/);
+ assert.match(scene,/row\.y-16\)\);row\.el\.style\.width=row\.width\+'px';row\.el\.style\.height='32px'/);
+ assert.doesNotMatch(theme,/width:22px!important/);
+ assert.match(theme,/body-marker\[data-title="V6"\]::before\{[\s\S]*content:none!important/);
+});
+test("Measurement Lab header title and 12-lead descriptor stay together",()=>{
+ assert.match(ecgUi,/measurement-card-head \.measurement-paper-heading > :is\(span,strong\)\{[\s\S]*flex:0 0 auto!important/);
+ assert.doesNotMatch(ecgUi,/measurement-card-head :is\(span,strong\)\{[^}]*flex:1 1 150px/);
+ assert.match(ecgUi,/measurement-paper-heading>strong\{color:#f3f8ff!important/);
+ assert.match(ecgUi,/measurement-paper-heading>span\{color:#b8cce0!important/);
+});
+test("ECG Changes questions and section labels are white across all patterns",()=>{
+ assert.match(ecgUi,/\.ecg-change-explanation>h3[\s\S]*color:#fff!important/);
+ assert.match(ecgUi,/\.ecg-change-detail>strong[\s\S]*color:#fff!important/);
+ assert.match(ecgUi,/#ecg-change-question\{[\s\S]*color:#fff!important/);
+ assert.match(ecgUi,/\.ecg-change-answer\{color:#fff!important/);
+});
+test("ECG thorax markers restore the natural 32px circle with an expanded touch target",()=>{
+ assert.match(theme,/body-marker\{[\s\S]*width:32px!important;[\s\S]*min-width:32px!important;[\s\S]*height:32px!important;[\s\S]*min-height:32px!important;[\s\S]*border-radius:50%!important/);
+ assert.match(theme,/body-marker::after\{[\s\S]*inset:-8px/);
+ assert.match(scene,/width:onModel\?32:labelWidth\(p\.code\)/);
+ assert.match(scene,/row\.y-16\)\);row\.el\.style\.width=row\.width\+'px';row\.el\.style\.height='32px'/);
+});
+test("Heart and lung auscultation point markers stay circular despite the shared 42px button minimum",()=>{
+ assert.match(auscultation,/#point-labels \.body-marker\{[\s\S]*min-height:27px!important;[\s\S]*height:27px!important;[\s\S]*aspect-ratio:1\/1!important;[\s\S]*border-radius:50%!important/);
+});
+test("New ECG categories reset the same app scroller to its top while route history remains separate",()=>{
+ assert.match(ecgLibrary,/function scrollEcgViewportTop\(\)[\s\S]*app-shell>\.app-scroll:not\(\.pg-ghost\)/);
+ assert.match(ecgLibrary,/function openCategory\(id\)[\s\S]{0,1600}scrollEcgViewportTop\(\)/);
+ assert.match(ecgLibrary,/function openInterpretationSubcategory\(id\)[\s\S]{0,1000}scrollEcgViewportTop\(\)/);
+ assert.match(ecgLibrary,/function showHome\(\)[\s\S]{0,700}scrollEcgViewportTop\(\)/);
+ assert.match(ecgLibrary,/function showInterpretationList\(\)[\s\S]{0,700}scrollEcgViewportTop\(\)/);
+});
+test("ECG lessons use an interactive summary card rather than a frame around the expanded lesson",()=>{
+ assert.match(theme,/details\.cell-ap-module\{[\s\S]*overflow:visible!important;[\s\S]*border:0!important/);
+ assert.match(theme,/details\.cell-ap-module>summary\{[\s\S]*border:1px solid[\s\S]*border-radius:15px/);
+ assert.match(theme,/details\.cell-ap-module>summary>em\{[\s\S]*background:linear-gradient/);
+ assert.match(theme,/details\.cell-ap-module\[open\]>:not\(summary\)\{[\s\S]*padding-inline:12px!important/);
+});
+test("Auscultation mobile viewer loses only its outer frame and teaching text receives side spacing",()=>{
+ assert.match(auscultation,/@media\(max-width:540px\)\s*\{[\s\S]*\.shb-ausc-layout \.library-viewer\{[\s\S]*border:0!important;[\s\S]*border-radius:0!important;[\s\S]*box-shadow:none!important/);
+ assert.match(auscultation,/\.shb-ausc-layout \.teaching-card\{[\s\S]*width:100%!important;[\s\S]*padding:18px 16px 16px!important/);
+ assert.match(auscultation,/\.shb-ausc-layout \.teaching-quick\{\s*padding:10px 12px!important/);
+});

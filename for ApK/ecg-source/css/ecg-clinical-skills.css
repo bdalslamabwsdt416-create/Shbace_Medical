@@ -1,0 +1,142 @@
+.ecg-advanced-module{
+  margin:22px 0;
+  border:1px solid rgba(104,28,44,.20);
+  border-radius:18px;
+  overflow:hidden;
+  background:linear-gradient(145deg,rgba(255,253,250,.96),rgba(247,242,236,.92));
+  box-shadow:0 10px 28px rgba(54,31,35,.055);
+}
+.ecg-advanced-module[hidden]{display:none}
+.ecg-advanced-summary{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:15px 18px;cursor:pointer;list-style:none;
+}
+.ecg-advanced-summary::-webkit-details-marker{display:none}
+.ecg-advanced-summary::after{
+  content:"+";margin-left:auto;display:grid;place-items:center;
+  width:28px;height:28px;border-radius:50%;background:#681c2c;color:#fff;
+  font-size:20px;font-weight:400;line-height:1;
+}
+.ecg-advanced-module[open] .ecg-advanced-summary::after{content:"−"}
+.ecg-advanced-summary strong{font-size:15px;color:#30262a;letter-spacing:.01em}
+.ecg-advanced-kicker{
+  color:#147e92;font-size:9px;letter-spacing:.12em;font-weight:800;
+}
+.ecg-advanced-open{font-size:11px;color:#796d6f}
+.ecg-advanced-module[open] .ecg-advanced-open{display:none}
+.ecg-advanced-body{padding:0 18px 18px;border-top:1px solid rgba(104,28,44,.10)}
+.ecg-advanced-intro{margin:14px 0;color:#63585b;font-size:13px;line-height:1.65;max-width:900px}
+.ecg-advanced-controls{
+  display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:14px 0;
+}
+.ecg-advanced-controls label,
+.ecg-report-block>label{
+  display:grid;gap:6px;min-width:min(250px,100%);flex:1;
+  color:#51464a;font-size:12px;font-weight:700;
+}
+.ecg-advanced-controls select,
+.ecg-report-block select,
+.ecg-report-fields textarea{
+  width:100%;min-height:42px;padding:10px 12px;
+  color:#2d292b;background:#fff;border:1px solid #d9cdd0;
+  border-radius:10px;font:inherit;line-height:1.45;
+}
+.ecg-advanced-button{
+  appearance:none;border:1px solid #681c2c;border-radius:10px;
+  padding:11px 15px;min-height:42px;background:#681c2c;color:#fff;
+  font:inherit;font-weight:700;font-size:12px;line-height:1.2;cursor:pointer;transition:transform .15s,background .15s;
+}
+.ecg-advanced-button:hover{background:#7b293b;transform:translateY(-1px)}
+.ecg-advanced-button.is-secondary{background:#fff;color:#681c2c}
+.ecg-advanced-button.is-secondary:hover{background:#f7edf0}
+.ecg-advanced-button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.ecg-advanced-result{
+  margin:13px 0;padding:15px 16px;border:1px solid #d9e2df;
+  border-left:4px solid #147e92;border-radius:12px;background:#f7fbfa;
+  color:#3e4c4a;font-size:13px;line-height:1.65;
+}
+.ecg-advanced-result[hidden]{display:none}
+.ecg-advanced-result h3,.ecg-advanced-result h4{margin:0 0 9px;color:#392e31;font-size:15px}
+.ecg-advanced-result p{margin:8px 0}
+.ecg-advanced-result dl{display:grid;grid-template-columns:minmax(130px,.34fr) 1fr;gap:7px 14px;margin:10px 0}
+.ecg-advanced-result dt{font-weight:800;color:#147e92}
+.ecg-advanced-result dd{margin:0}
+.ecg-advanced-result ul{margin:8px 0;padding-left:20px}
+.ecg-advanced-result li{margin:6px 0}
+.ecg-advanced-result.is-correct{border-left-color:#25815b;background:#f4faf6}
+.ecg-advanced-note,.ecg-advanced-source{
+  margin:12px 0;color:#786e70;font-size:11px;line-height:1.6;
+}
+.ecg-advanced-source a{color:#147e92;font-weight:700;text-decoration:underline}
+.ecg-advanced-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0;
+}
+.ecg-advanced-mini-card{
+  display:grid;gap:6px;padding:12px;border:1px solid #e4dadd;
+  border-radius:12px;background:rgba(255,255,255,.74);
+}
+.ecg-advanced-mini-card strong{font-size:12px;color:#681c2c}
+.ecg-advanced-mini-card span{font-size:11px;color:#64585b;line-height:1.45}
+.ecg-advanced-stability{
+  padding:14px;border:1px solid #ead6d9;border-radius:13px;background:#fff8f7;
+}
+.ecg-advanced-stability>strong{color:#681c2c;font-size:13px}
+.ecg-advanced-stability>p{font-size:12px;line-height:1.6;color:#66595b}
+.ecg-advanced-stability .ecg-advanced-controls{margin-bottom:0}
+.ecg-advanced-stability button[aria-pressed="true"]{outline:3px solid rgba(20,126,146,.22);outline-offset:2px}
+.ecg-report-block{padding:14px 0;border-bottom:1px solid #e8dddf}
+.ecg-report-block:last-child{border-bottom:0}
+.ecg-report-block h3{margin:0 0 12px;color:#3c3034;font-size:15px}
+.ecg-report-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.ecg-report-fields label{display:grid;gap:6px;color:#51464a;font-size:11px;font-weight:700}
+.ecg-report-fields label:last-child{grid-column:1/-1}
+.ecg-report-fields textarea{min-height:68px;resize:vertical;font-size:12px;font-weight:400}
+.ecg-advanced-vignette{padding:12px;background:#f8f4ef;border-radius:10px;color:#51474a;font-size:12px;line-height:1.6}
+.ecg-advanced-quote{margin:12px 0;padding:14px;border-left:4px solid #a56d7b;border-radius:9px;background:#f8f2f3;color:#44383b;font-size:13px;line-height:1.65}
+.ecg-adaptive-status{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0}
+.ecg-adaptive-status span:first-child{color:#147e92;font-size:10px;font-weight:900;letter-spacing:.09em}
+.ecg-adaptive-status span:last-child{color:#796d6f;font-size:11px}
+.ecg-adaptive-card{padding:15px;border:1px solid #e6dadd;border-radius:14px;background:rgba(255,255,255,.72)}
+.ecg-adaptive-card>p{line-height:1.6;color:#44393c;font-size:13px}
+.ecg-adaptive-findings{padding:10px 12px;border-radius:9px;background:#f7f1f2;color:#681c2c!important}
+.ecg-adaptive-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:13px 0}
+.ecg-adaptive-option{
+  text-align:left;border:1px solid #d9cdd0;border-radius:10px;
+  padding:11px 12px;background:#fff;color:#3f3639;font:inherit;font-weight:600;font-size:12px;line-height:1.45;cursor:pointer;
+}
+.ecg-adaptive-option:hover:not(:disabled){border-color:#147e92;background:#f5fbfa}
+.ecg-adaptive-option:disabled{cursor:default;opacity:.8}
+.ecg-adaptive-option.is-answer{border-color:#25815b;background:#edf8f1;color:#205d41}
+.ecg-adaptive-option.is-wrong{border-color:#ae4959;background:#fff1f2;color:#8a2639}
+.ecg-advanced-module button:focus-visible,
+.ecg-advanced-module select:focus-visible,
+.ecg-advanced-module textarea:focus-visible{outline:3px solid rgba(20,126,146,.28);outline-offset:2px}
+@media(max-width:700px){
+  .ecg-advanced-summary{padding:13px 14px;gap:8px}
+  .ecg-advanced-summary strong{flex:1 1 100%;order:3}
+  .ecg-advanced-kicker{flex:1}
+  .ecg-advanced-body{padding:0 13px 14px}
+  .ecg-advanced-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ecg-advanced-result dl{grid-template-columns:1fr;gap:3px}
+  .ecg-advanced-result dd{margin-bottom:6px}
+  .ecg-report-fields{grid-template-columns:1fr}
+  .ecg-report-fields label:last-child{grid-column:auto}
+  .ecg-adaptive-options{grid-template-columns:1fr}
+  .ecg-advanced-controls{align-items:stretch}
+  .ecg-advanced-controls label{min-width:100%}
+  .ecg-advanced-controls .ecg-advanced-button{width:100%}
+}
+
+/* Paediatric rhythm interpretation pathways */
+.ecg-rhythm-pathway{display:grid;gap:12px}
+.ecg-rhythm-section-title{margin:12px 0 0;padding-bottom:8px;border-bottom:1px solid rgba(104,28,44,.14);color:#681c2c;font-size:12px;font-weight:900;letter-spacing:.04em}
+.ecg-rhythm-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ecg-rhythm-form label{display:grid;gap:6px;min-width:0;color:#51464a;font-size:12px;font-weight:700}
+.ecg-rhythm-form select,.ecg-rhythm-form input{width:100%;min-width:0;min-height:42px;padding:10px 12px;color:#2d292b;background:#fff;border:1px solid #d9cdd0;border-radius:10px;font:inherit;line-height:1.4}
+.ecg-rhythm-actions{display:flex;gap:10px;flex-wrap:wrap}
+.ecg-rhythm-result{border-left-width:5px}
+.ecg-rhythm-result h4{margin:14px 0 6px;color:#147e92;font-size:12px}
+.ecg-rhythm-result ul{padding-left:20px}
+.ecg-rhythm-smallprint{padding-top:8px;border-top:1px solid #d9e2df;color:#786e70;font-size:11px}
+.ecg-rhythm-note{padding:12px 14px;border:1px solid #d9e2df;border-radius:11px;background:#f7fbfa;color:#596765;font-size:11px;line-height:1.65}
+@media(max-width:700px){.ecg-rhythm-form{grid-template-columns:1fr}.ecg-rhythm-actions{display:grid;grid-template-columns:1fr}.ecg-rhythm-actions .ecg-advanced-button{width:100%}}

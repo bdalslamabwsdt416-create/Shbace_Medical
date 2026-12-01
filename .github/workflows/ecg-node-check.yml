@@ -1,0 +1,33 @@
+name: SHBACE ECG and auscultation Node syntax checks
+on:
+  push:
+    branches:
+      - fix/ecg-light-dark-visual-20261130
+    paths:
+      - 'to me/js/ecg/**'
+      - 'to me/js/auscultation/heart/**'
+      - 'to me/js/55-android-auscultation-library.js'
+      - 'to me/js/56-android-ecg-library.js'
+      - '.github/workflows/ecg-node-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  node-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run Node syntax checks on ECG and auscultation modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in "to me"/js/ecg/*.js "to me"/js/auscultation/heart/*.js "to me"/js/55-android-auscultation-library.js "to me"/js/56-android-ecg-library.js; do
+            [[ -f "$file" ]] || continue
+            echo "node --input-type=module --check < $file"
+            node --input-type=module --check < "$file"
+          done

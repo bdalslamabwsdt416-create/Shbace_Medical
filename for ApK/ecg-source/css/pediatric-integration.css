@@ -1,0 +1,106 @@
+.learning-mode-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 10px;margin:12px 0 14px;border-top:1px solid #d7d2c7;border-bottom:1px solid #d7d2c7;background:#ece9e1}
+.learning-mode-toggle{display:flex;align-items:center;gap:9px;cursor:pointer;font-size:11px;color:#494940}
+.learning-mode-toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.learning-mode-switch{width:30px;height:17px;border-radius:20px;background:#bcb8ad;position:relative;flex:0 0 auto;transition:background .15s}
+.learning-mode-switch:after{content:'';position:absolute;width:11px;height:11px;left:3px;top:3px;border-radius:50%;background:#fff;transition:transform .15s}
+.learning-mode-toggle input:checked+.learning-mode-switch{background:#681c2c}
+.learning-mode-toggle input:checked+.learning-mode-switch:after{transform:translateX(13px)}
+.learning-mode-toggle input:focus-visible+.learning-mode-switch{outline:2px solid #a67a55;outline-offset:3px}
+#learning-mode-state{font:9px var(--mono);letter-spacing:.7px;color:#857869}
+.pediatric-inline{padding:12px 11px;margin-bottom:14px;border:1px solid #d5cbbd;background:#fbf8f1}
+.pediatric-inline[hidden],#pediatric-study-panel[hidden],#pediatric-rhythm-context[hidden],#pediatric-lesson-callout[hidden]{display:none}
+.pediatric-inline>label{display:block;font-size:10px;color:#746b5d;margin-bottom:6px}
+.pediatric-inline select{width:100%;min-height:39px;border:1px solid #c7beb1;background:#fffdf8;padding:8px 10px;color:#39372f;font-size:11px}
+.pediatric-reference-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
+.pediatric-reference-item{padding:8px;background:#f0ede6;border:1px solid #e3ddd2;min-width:0}
+.pediatric-reference-item span{display:block;font:8px var(--mono);letter-spacing:.5px;color:#867b6c;text-transform:uppercase;margin-bottom:4px}
+.pediatric-reference-item strong{display:block;font-size:12px;color:#4c4036;overflow-wrap:anywhere}
+.pediatric-reference-item small{display:block;font-size:9px;color:#857d72;margin-top:3px;line-height:1.45}
+.pediatric-reference-note{font-size:9px;line-height:1.6;color:#80766a;margin:9px 0 0}
+.pathway-lesson{padding:14px 14px 12px;margin:0 0 15px;background:#e9e4da;border-left:3px solid #a7825b}
+.learning-overline{display:block;font:8px var(--mono);letter-spacing:1px;color:#8a7764;text-transform:uppercase}
+.pathway-lesson h3{font:500 17px/1.25 Arial,sans-serif;color:#343832;margin:7px 0}
+.pathway-lesson p{font-size:11px;line-height:1.7;color:#625f55;margin:0}
+.pathway-lesson-link{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #d8d0c3;margin-top:10px;padding-top:8px;font:9px var(--mono);color:#7b6859}
+.pathway-lesson-link button{background:none;border:0;color:#681c2c;font:10px Arial,sans-serif;text-decoration:underline;text-underline-offset:3px;padding:5px 0;cursor:pointer}
+.phase-list-heading{margin:4px 0 3px}
+.sequence-panel #phase-list .phase-row{min-height:58px}
+.pediatric-lesson-callout{margin-top:12px;padding:11px 12px;background:#f7f2e7;border-left:2px solid #a7825b;color:#6d6253;font-size:10px;line-height:1.65}
+.axis-age-note{font-size:10px!important;line-height:1.65!important;color:#8a7d6d!important;margin:8px 0 0!important}
+.pediatric-study-panel{margin-top:25px;border:1px solid #d2cbbf;background:#f1efe8;padding:24px 25px 20px}
+.ped-study-heading{display:flex;justify-content:space-between;align-items:start;gap:20px;padding-bottom:18px;border-bottom:1px solid #d8d1c7}
+.ped-study-heading h2{font:500 25px/1.2 Arial,sans-serif;letter-spacing:-.7px;margin:4px 0 8px;color:#30332f}
+.ped-study-heading p:not(.ecg-kicker){max-width:760px;font-size:12px;line-height:1.7;color:#766f65;margin:0}
+.ped-study-source{flex:0 0 auto;font:9px var(--mono);color:#846b58;border:1px solid #d4c6b6;padding:7px 9px}
+.ped-study-columns{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:12px;margin-top:13px}
+.ped-study-card{padding:17px 18px;background:#fbfaf6;border:1px solid #ddd6ca;min-width:0}
+.ped-study-card h3{font:500 17px/1.3 Arial,sans-serif;color:#353832;margin:7px 0 12px}
+.ped-study-card p{font-size:11px;line-height:1.7;color:#716b61}
+.ped-study-card label{display:block;font-size:10px;color:#736b60;margin:8px 0 6px}
+.ped-study-card select,.ped-study-card input{min-height:38px;border:1px solid #cfc6b8;background:#fffefa;color:#383832;padding:8px 10px;font-size:11px;box-sizing:border-box}
+.ped-pattern-card select{width:100%}
+.ped-reading-list{margin:0;padding-left:22px}
+.ped-reading-list li{padding:8px 0 8px 3px;border-bottom:1px solid #ebe5db;color:#6a6258;font-size:10px;line-height:1.6}
+.ped-reading-list li:last-child{border-bottom:0}
+.ped-reading-list li::marker{font:10px var(--mono);color:#8c6e59}
+.ped-reading-list strong{display:block;color:#46433d;font-size:11px;margin-bottom:2px}
+.clinical-pattern-detail{margin-top:11px;padding:12px;background:#f0ede6;border-left:2px solid #9b8063}
+.clinical-pattern-detail h4{font:500 13px Arial,sans-serif;margin:0 0 6px;color:#4a3e34}
+.clinical-pattern-detail p{margin:6px 0;font-size:10px;line-height:1.7}
+.clinical-pattern-detail .pattern-cue{color:#4d4b44;font-weight:600}
+.clinical-pattern-detail a{font-size:10px;color:#681c2c}
+.ped-calculation-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:22px;margin-top:12px;align-items:center}
+.ped-calculation-card h3{margin-bottom:7px}
+.ped-calculation-card p{margin:0}
+.ped-qtc-inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.ped-qtc-inputs label{margin:0}
+.ped-qtc-inputs input{display:block;width:100%;margin-top:5px}
+.ped-qtc-inputs output,.ped-qtc-inputs small{grid-column:1/-1}
+.ped-qtc-inputs output{font:600 13px var(--mono);color:#681c2c;padding:8px 0 0}
+.ped-qtc-inputs small{font-size:9px;line-height:1.6;color:#857b70}
+.ped-study-tables{margin-top:12px;border:1px solid #ddd6ca;background:#fbfaf6}
+.ped-study-tables details+details{border-top:1px solid #e4ded4}
+.ped-study-tables summary{cursor:pointer;padding:13px 15px;color:#65574a;font-size:11px;font-weight:600;list-style-position:inside}
+.ped-study-tables details[open] summary{border-bottom:1px solid #e5ded4;background:#f1eee7;color:#681c2c}
+.ped-table-scroll{overflow-x:auto;padding:10px 12px}
+.ped-table-scroll table{border-collapse:collapse;width:100%;font-size:9px;white-space:nowrap}
+.ped-table-scroll th,.ped-table-scroll td{padding:7px 8px;text-align:center;border-bottom:1px solid #e9e3d9}
+.ped-table-scroll th{background:#f2efe8;color:#60564b;font-weight:600}
+.ped-table-scroll td{color:#6f685e}
+.ped-table-scroll th:first-child,.ped-table-scroll td:first-child{text-align:left}
+.ped-source-note{font-size:9px;line-height:1.6;color:#857b70;margin:0;padding:0 13px 12px}
+.ped-case-columns{margin-top:12px}
+.ped-case-list{display:grid;gap:8px}
+.ped-case-item{padding:10px 11px;border:1px solid #e5ded3;background:#f4f1ea}
+.ped-case-item>span{font:8px var(--mono);letter-spacing:.8px;color:#8b7664}
+.ped-case-item h4{font:500 12px Arial,sans-serif;color:#403d37;margin:5px 0}
+.ped-case-item p{margin:5px 0;font-size:10px;line-height:1.6}
+.ped-case-item details{border-top:1px solid #e2d9cd;padding-top:7px;margin-top:7px}
+.ped-case-item summary{font-size:10px;color:#681c2c;cursor:pointer}
+.ped-case-item a{font-size:9px;color:#681c2c}
+.ped-safety-list{padding-left:18px;margin:9px 0}
+.ped-safety-list li{font-size:10px;line-height:1.7;color:#6d665c;margin:0 0 7px}
+.ped-source-footer{display:flex;flex-wrap:wrap;gap:9px 15px;align-items:center;border-top:1px solid #d8d1c7;margin-top:15px;padding-top:13px;color:#83796d;font-size:9px}
+.ped-source-footer strong{color:#62584d}
+.ped-source-footer a{color:#681c2c}
+.pediatric-rhythm-context{margin:14px 0 0;padding:14px 17px;background:#f0ece3;border-left:3px solid #9d8061;color:#6b6357}
+.pediatric-rhythm-context strong{font-size:11px;color:#4e473f}
+.pediatric-rhythm-context p{font-size:11px;line-height:1.7;margin:6px 0}
+.pediatric-rhythm-context a{font-size:10px;color:#681c2c}
+.quiz-mode-switch{display:flex;gap:6px;margin:15px 0 0}
+.quiz-mode-switch button{background:none;border:1px solid #cfc6b8;color:#756c60;padding:9px 13px;min-height:38px;font-size:11px}
+.quiz-mode-switch button[aria-pressed=true]{background:#681c2c;border-color:#681c2c;color:#fff8ef}
+@media(max-width:950px){.ped-calculation-card{grid-template-columns:1fr}.ped-study-columns{grid-template-columns:1fr}}
+@media(max-width:720px){.pediatric-study-panel{padding:16px 12px}.ped-study-heading{display:block}.ped-study-source{display:inline-block;margin-top:10px}.ped-study-heading h2{font-size:22px}.ped-study-card{padding:14px}.ped-qtc-inputs{grid-template-columns:1fr 1fr}.ped-source-footer{display:grid;gap:6px}.pediatric-reference-grid{grid-template-columns:1fr 1fr}.sequence-panel{padding:16px}.pathway-lesson{padding:12px}.pathway-lesson h3{font-size:16px}.ped-table-scroll{padding:8px 5px}.ped-table-scroll table{font-size:8px}.ped-table-scroll th,.ped-table-scroll td{padding:7px 6px}.quiz-mode-switch button{flex:1}.ped-reading-list li{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.learning-mode-switch,.learning-mode-switch:after{transition:none}}
+
+/* Reference tables keep readable column widths on phones; only the table viewport scrolls. */
+.ped-table-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.ped-table-scroll table{width:max-content;min-width:100%}
+#pediatric-hr-table{min-width:560px;table-layout:fixed}
+#pediatric-hr-table caption{caption-side:top;text-align:left;padding:8px 9px;color:#5e5146;font-size:10px;font-weight:700;background:#f7f4ed}
+#pediatric-hr-table th:first-child{width:260px;min-width:260px;text-align:left}
+#pediatric-hr-table td{min-width:125px;font-variant-numeric:tabular-nums}
+#pediatric-hr-table .ped-hr-group{display:block;color:#51473e;font-weight:700}
+#pediatric-hr-table .ped-hr-profile{display:block;margin-top:3px;color:#82796e;font-size:8px;line-height:1.45;white-space:normal;font-weight:400}
+@media(max-width:720px){#pediatric-hr-table{min-width:530px}}

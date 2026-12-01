@@ -646,12 +646,13 @@ body.app-mode .phone-content>.sw-pane{padding-top:calc(var(--sat,0px) + 18px)}
 @keyframes sbPosterIn{from{opacity:0;transform:scale(1.045)}to{opacity:1;transform:none}}
 @keyframes sbSoftIn{from{opacity:0}to{opacity:1}}
 #startupSplash{animation:sbRootIn .3s ease-out backwards;transition:opacity .75s cubic-bezier(.4,0,.2,1),visibility .75s linear}
-#startupSplash .splash-poster,#startupSplash .splash-wide{animation:sbPosterIn .35s ease-out both;will-change:opacity,transform}
-#startupSplash .splash-backdrop{animation:sbSoftIn .3s ease both}
-#startupSplash .sp-frame{animation:sbSoftIn .3s ease-out both}
+#startupSplash .splash-visual{opacity:0;transition:opacity .4s ease}
+#startupSplash.sp-ready .splash-visual{opacity:1}
+#startupSplash .splash-visual>.splash-poster,#startupSplash .splash-visual>.splash-wide,#startupSplash .splash-visual>.sp-frame{animation:none!important;will-change:auto}
+#startupSplash .splash-backdrop{animation:none!important;filter:none!important}
 #startupSplash .splash-timer{animation:sbSoftIn .3s ease-out both}
 #startupSplash .splash-timer,#startupSplash .splash-timer *{display:none!important;animation:none!important}
-@media(prefers-reduced-motion:reduce){#startupSplash,#startupSplash .sp-frame,#startupSplash .splash-timer,#startupSplash .splash-backdrop{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){#startupSplash,#startupSplash .splash-visual,#startupSplash .sp-frame,#startupSplash .splash-timer,#startupSplash .splash-backdrop{animation:none!important;transition:none!important}}
 /* ===== "Try a medical question": slower, softer motion; the box now resizes smoothly ===== */
 .qd{overflow:hidden;overflow:clip}
 .qd.qd-swap>*:not(.question-meta){animation:qdOut .26s ease forwards}
@@ -1423,6 +1424,8 @@ body.app-mode .phone-content>.screen:not(.intro):not(.cp-screen){padding-top:max
 @supports not (height:1dvh){.phone{--nav-gap:clamp(12px,2.1vh,24px)}}
 .phone .screen.app-shell:has(>.app-nav){padding-bottom:0!important}
 .phone .screen.app-shell>.app-nav{margin-bottom:calc(var(--nav-gap) + var(--nav-sab))!important}
+html.shb-ime-open .phone .app-nav{display:none!important}
+html.shb-android-ime-open .phone .app-nav{display:none!important}
 
 /* ===== ob-frame-v24 ===== */
 /* v24 · Phase 2 — page-level details only (structure from v23 untouched; no colours, fonts, texts or animation changed).
@@ -1669,6 +1672,8 @@ body.app-mode .phone.light,.phone.light{
 .phone.light .btn.danger{color:#b3283a!important}
 /* ---- Light: side drawer header/footer text was white-on-white ---- */
 .phone.light .drawer .dr-top b{color:#152a44!important}
+.phone.light .drawer .drawer-brand b{color:#152a44!important}
+.phone.light .drawer .drawer-brand b span{color:#176286!important}
 .phone.light .drawer .dr-top small{color:#5d7188!important}
 .phone.light .drawer .dr-foot b{color:#152a44!important}
 .phone.light .drawer .dr-foot span{color:#2d6fb0!important}
@@ -1738,11 +1743,13 @@ html button,html [role="button"],html [onclick],html a[href],html label[for],htm
 
 /* ===== shb-v47-css ===== */
 /* v47 · splash: nothing is painted until poster + heart are decoded, then ONE layer fades in (no lone heart, no scale mismatch) */
-html:has(#startupSplash){background:#030b16}
+html:has(#startupSplash){background:#030B1F}
 #startupSplash:not(.sp-ready)>*{opacity:0!important}
 #startupSplash>*{transition:opacity .4s ease}
 #startupSplash.sp-ready>*{opacity:1}
 #startupSplash .splash-poster{animation:none!important}
+#startupSplash .splash-wide,#startupSplash .sp-frame,#startupSplash .splash-backdrop{animation:none!important}
+#startupSplash .sp-ecg{animation:none!important;clip-path:none!important;opacity:1!important}
 /* v47 · grade stage: never shrunk by flex / min-height; JS sizes it */
 #gradeStage.gx{min-height:0!important;flex:0 0 auto}
 
@@ -2050,6 +2057,8 @@ button.ped-collection-card:active{transform:scale(.99);border-color:rgba(88,214,
 .phone.light .ped-collection-card{background:linear-gradient(145deg,#f7fbff,#edf5fb);border-color:#c9ddeb;color:#193b54}
 .phone.light .ped-collection-copy>b{color:#1d3e59}
 .phone.light .ped-collection-copy small{color:#58738a}
+.phone.light .ped-collection-count{border-color:#bfd2e3!important;background:#e4eff8!important;color:#1f5f91!important}
+.phone.light .ped-collection-previous .ped-collection-count{border-color:#b8d9d2!important;background:#e5f3ef!important;color:#21685e!important}
 .phone.light .ped-collection-footnote{background:#f3f8fc;color:#5a7489;border-color:#d3e2ec}
 
 
@@ -2634,3 +2643,12 @@ body.eb-bank-mode .qcard.nl-clean .qacts .qa{direction:ltr}
 .cc-question .qopts .qopt.incorrect{border-color:rgba(239,116,116,.6)!important;background:rgba(142,48,55,.17)!important}
 .cc-question .qopts .qopt.dim{opacity:.62}
 .cc-question .qopts .qopt:disabled{cursor:default;opacity:1}
+
+/* Statistics tabs stay on one line and scroll horizontally on narrow phones. */
+.phone .st-tabs{display:flex!important;flex-wrap:nowrap!important;max-width:100%;overflow-x:auto!important;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.phone .st-tabs::-webkit-scrollbar{display:none}
+.phone .st-tabs>button{flex:0 0 auto!important;min-width:max-content;white-space:nowrap!important;overflow-wrap:normal}
+
+/* Keep the quiz action reachable above the app navigation while its page scrolls. */
+.phone .app-scroll .qcd-confirm{position:sticky;bottom:0;z-index:4;margin-top:12px;padding:12px 0 max(10px,env(safe-area-inset-bottom));background:#09172a;border-top:1px solid rgba(120,157,195,.28);box-shadow:0 -10px 20px rgba(3,11,31,.18)}
+.phone.light .app-scroll .qcd-confirm{background:#f4f7fb;border-color:#cbd7e4;box-shadow:0 -10px 20px rgba(33,64,98,.08)}
