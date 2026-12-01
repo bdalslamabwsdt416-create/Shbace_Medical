@@ -2,7 +2,7 @@
   "schema": "shbace-auscultation-pack-v1",
   "packageId": "auscultation-lung",
   "system": "lung",
-  "version": "b92f3ade03b1c2074734db3b1334464ac3b7f535e1bcdad28f758282ac7ebf67",
+  "version": "a31de6a13569d36ddf5f402d3a58e6ea301bfb96b80bc4fe53e43782de97ea6c",
   "contentVersionCode": 5,
   "sourceProject": "Medara_Development",
   "catalogPath": "audio-catalog.json",
@@ -10,7 +10,7 @@
   "audioFileCount": 74,
   "audioCatalogEntryCount": 74,
   "audioBytes": 16722693,
-  "totalBytes": 29993975,
+  "totalBytes": 29989285,
   "fileCount": 91,
   "audioFormats": [
     "mp3",
@@ -105,8 +105,8 @@
     },
     {
       "path": "audio-catalog.json",
-      "bytes": 49614,
-      "sha256": "315f7dea2139916043bfe19cffb7e2c7f2f15d3c4c7f59f5b753aff2328bfdec"
+      "bytes": 44924,
+      "sha256": "3c18dbcc58b6abf12f0306033e599372ef348360e3d8b7c776a2daaba3849a0a"
     },
     {
       "path": "audio-library/Abnormal Bronchophony - Auscultation Sounds.mp3",
