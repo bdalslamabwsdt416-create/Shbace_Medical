@@ -1,0 +1,206 @@
+#panel-paediatric .pedi-paper-guide{
+  margin:16px 0 20px;
+  border:1px solid #d7d8d3;
+  border-radius:8px;
+  background:#fffefa;
+  color:#353a38;
+  direction:rtl;
+  box-shadow:0 3px 12px rgba(32,45,42,.035);
+  overflow:hidden;
+}
+#panel-paediatric .pedi-paper-guide>summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:48px;
+  padding:12px 16px;
+  list-style:none;
+  cursor:pointer;
+  color:#35423f;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.5;
+}
+#panel-paediatric .pedi-paper-guide>summary::-webkit-details-marker{display:none}
+#panel-paediatric .pedi-guide-chevron{
+  width:9px;height:9px;flex:none;
+  border-right:1.7px solid #55736d;
+  border-bottom:1.7px solid #55736d;
+  transform:rotate(45deg);
+  transition:transform .18s ease;
+  margin:0 2px 4px 0;
+}
+#panel-paediatric .pedi-paper-guide[open] .pedi-guide-chevron{transform:rotate(225deg);margin-top:7px}
+#panel-paediatric .pedi-guide-content{padding:0 14px 15px;border-top:1px solid #e6e5df}
+#panel-paediatric .pedi-guide-methods,
+#panel-paediatric .pedi-guide-rate-methods,
+#panel-paediatric .pedi-guide-polarities{
+  display:flex;flex-wrap:wrap;gap:6px;
+}
+#panel-paediatric .pedi-guide-methods{padding:12px 0 8px}
+#panel-paediatric .pedi-guide-methods button,
+#panel-paediatric .pedi-guide-rate-methods button,
+#panel-paediatric .pedi-guide-polarities button{
+  min-height:34px;padding:7px 10px;
+  border:1px solid #d5d9d4;border-radius:5px;
+  background:#fff;color:#48544f;
+  font:600 10px/1.35 Arial,sans-serif;
+  cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s;
+}
+#panel-paediatric .pedi-guide-methods button:hover,
+#panel-paediatric .pedi-guide-rate-methods button:hover,
+#panel-paediatric .pedi-guide-polarities button:hover{border-color:#6b9890;background:#f2f7f4}
+#panel-paediatric .pedi-guide-methods button.is-selected,
+#panel-paediatric .pedi-guide-rate-methods button.is-selected,
+#panel-paediatric .pedi-guide-polarities button.is-selected{
+  border-color:#327b78;background:#eaf3ef;color:#225e59;
+}
+#panel-paediatric .pedi-guide-rate-methods{padding:0 0 10px}
+#panel-paediatric .pedi-guide-sheet-wrap,
+#panel-paediatric .pedi-guide-strip-block{
+  overflow:hidden;border:1px solid #dddcd4;border-radius:6px;background:#fffdfb;
+}
+#panel-paediatric .pedi-guide-sheet-label{
+  padding:7px 10px;border-bottom:1px solid #e7e2dc;
+  color:#69716c;font:600 9px Arial,sans-serif;
+  text-align:left;direction:ltr;
+}
+#panel-paediatric .pedi-guide-sheet{
+  display:block;width:100%;height:auto;
+}
+#panel-paediatric .pedi-guide-lead-name{
+  fill:#5e6d66;font:700 12px Arial,sans-serif;
+}
+#panel-paediatric .pedi-guide-lead-trace{
+  fill:none;stroke:#354b4a;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+#panel-paediatric .pedi-guide-lead-highlight{
+  fill:rgba(40,133,128,.07);stroke:#438c83;stroke-width:1.6;stroke-dasharray:4 3;
+}
+#panel-paediatric .pedi-guide-polarity-tag{
+  fill:#237b75;font:700 16px Arial,sans-serif;
+}
+#panel-paediatric .pedi-guide-measure,
+#panel-paediatric .pedi-guide-r-mark{
+  fill:none;stroke:#167f83;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+}
+#panel-paediatric .pedi-guide-r-mark{stroke-dasharray:3 3;stroke-width:1.35}
+#panel-paediatric .pedi-guide-measure-secondary{
+  fill:none;stroke:#9b825f;stroke-width:1.5;stroke-dasharray:4 3;
+}
+#panel-paediatric .pedi-guide-measure-label{
+  fill:#176e70;font:700 11px Arial,sans-serif;
+  paint-order:stroke;stroke:#fffdfb;stroke-width:3px;stroke-linejoin:round;
+}
+#panel-paediatric .pedi-guide-strip-block{margin-top:9px}
+#panel-paediatric .pedi-guide-strip-heading{
+  display:flex;justify-content:space-between;gap:8px;
+  padding:7px 10px;border-bottom:1px solid #e7e2dc;
+  direction:ltr;color:#5f6a64;font:600 9px Arial,sans-serif;
+}
+#panel-paediatric .pedi-guide-strip-heading span{color:#237b75}
+#panel-paediatric .pedi-guide-strip-scroll{
+  width:100%;overflow-x:auto;overflow-y:hidden;
+  overscroll-behavior-x:contain;touch-action:pan-x;
+}
+#panel-paediatric .pedi-guide-strip{display:block;height:112px;max-width:none}
+#panel-paediatric .pedi-guide-rhythm-trace{
+  fill:none;stroke:#354b4a;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+#panel-paediatric .pedi-guide-six-window{
+  fill:rgba(31,137,132,.035);stroke:#268781;stroke-width:1.5;stroke-dasharray:5 4;
+}
+#panel-paediatric .pedi-guide-count-dot{fill:#287f79;stroke:#fff;stroke-width:1.4}
+#panel-paediatric .pedi-guide-count-number{
+  fill:#fff;font:700 10px Arial,sans-serif;text-anchor:middle;
+}
+#panel-paediatric .pedi-guide-count-line{
+  stroke:#328c83;stroke-width:1;stroke-dasharray:2 3;
+}
+#panel-paediatric .pedi-guide-result-label{
+  fill:#26766e;font:700 11px Arial,sans-serif;
+  paint-order:stroke;stroke:#fffdfb;stroke-width:3px;stroke-linejoin:round;
+}
+#panel-paediatric .pedi-guide-calibration-step{
+  fill:none;stroke:#aa8255;stroke-width:1.6;stroke-linejoin:round;
+}
+#panel-paediatric .pedi-guide-axis-practice{
+  display:grid;grid-template-columns:1fr 1fr;gap:9px;
+  margin-top:9px;
+}
+#panel-paediatric .pedi-guide-axis-practice[hidden]{display:none}
+#panel-paediatric .pedi-guide-axis-lead{
+  display:grid;gap:7px;padding:10px;
+  border:1px solid #e0e0d8;border-radius:6px;background:#fffefa;
+  direction:ltr;
+}
+#panel-paediatric .pedi-guide-axis-lead>strong{color:#42534c;font:700 11px Arial,sans-serif}
+#panel-paediatric .pedi-guide-polarities button{flex:1 1 auto}
+#panel-paediatric .pedi-guide-axis-practice>p{
+  grid-column:1/-1;margin:0;padding:9px 11px;
+  border-radius:5px;background:#f2f6f2;
+  color:#53645d;font-size:10px;line-height:1.6;
+}
+#panel-paediatric .pedi-guide-explanation{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  gap:8px 14px;align-items:start;margin-top:10px;padding:11px 12px;
+  border:1px solid #e0e2dc;border-radius:6px;background:#f7f8f4;
+  direction:rtl;
+}
+#panel-paediatric .pedi-guide-explanation>div{min-width:0}
+#panel-paediatric .pedi-guide-explanation strong{
+  display:block;margin:0 0 4px;color:#374b44;font-size:12px;line-height:1.5;
+}
+#panel-paediatric .pedi-guide-explanation p{
+  margin:0;color:#68716a;font-size:10px;line-height:1.65;
+}
+#panel-paediatric .pedi-guide-explanation ul{
+  grid-column:1/-1;margin:0;padding:0 18px 0 0;color:#59645d;
+}
+#panel-paediatric .pedi-guide-explanation li{
+  margin:3px 0;font-size:10px;line-height:1.6;
+}
+#panel-paediatric #pedi-guide-jump{
+  grid-column:2;grid-row:1/3;align-self:center;
+  min-height:34px;padding:7px 10px;border:1px solid #ccd8d0;
+  border-radius:5px;background:#fff;color:#47665b;
+  font:600 10px Arial,sans-serif;cursor:pointer;
+}
+#panel-paediatric #pedi-guide-jump[hidden]{display:none}
+@media(max-width:620px){
+  #panel-paediatric .pedi-guide-content{padding:0 9px 11px}
+  #panel-paediatric .pedi-paper-guide>summary{padding:10px 12px;font-size:12px}
+  #panel-paediatric .pedi-guide-methods{gap:5px}
+  #panel-paediatric .pedi-guide-methods button{flex:1 1 calc(33.333% - 5px);padding:7px 5px;font-size:9px}
+  #panel-paediatric .pedi-guide-rate-methods{display:grid;grid-template-columns:1fr}
+  #panel-paediatric .pedi-guide-rate-methods button{width:100%;text-align:center}
+  #panel-paediatric .pedi-guide-axis-practice{grid-template-columns:1fr}
+  #panel-paediatric .pedi-guide-axis-practice>p{grid-column:1}
+  #panel-paediatric .pedi-guide-explanation{grid-template-columns:1fr}
+  #panel-paediatric #pedi-guide-jump{grid-column:1;grid-row:auto;justify-self:start}
+  #panel-paediatric .pedi-guide-strip{height:104px}
+}
+#panel-paediatric .pedi-guide-rate-methods[hidden]{display:none}
+
+#panel-paediatric .pedi-paper-guide>summary{direction:ltr;text-align:left}
+#panel-paediatric .pedi-guide-methods,#panel-paediatric .pedi-guide-rate-methods{direction:ltr}
+#panel-paediatric .pedi-guide-axis-practice{direction:ltr}
+
+#panel-paediatric .pedi-guide-p-mark{fill:#c28a43;stroke:#fffdfb;stroke-width:1.5}
+#panel-paediatric .pedi-guide-ectopic-mark{fill:rgba(177,111,70,.08);stroke:#a96c46;stroke-width:1.8;stroke-dasharray:4 3}
+#panel-paediatric .pedi-guide-st-mark{fill:rgba(30,127,132,.14);stroke:#277f83;stroke-width:1.4}
+#panel-paediatric .pedi-guide-t-mark{fill:rgba(194,138,67,.13);stroke:#bd8a4c;stroke-width:1.4}
+#panel-paediatric .pedi-field{scroll-margin-top:110px;scroll-margin-bottom:340px}
+#panel-paediatric .pedi-field:focus-within{scroll-margin-top:110px;scroll-margin-bottom:340px}
+@media(max-width:620px){
+  #panel-paediatric .pedi-guide-methods button{flex:1 1 calc(50% - 5px);min-height:36px}
+  #panel-paediatric .pedi-field{scroll-margin-top:100px;scroll-margin-bottom:360px}
+}
+
+#panel-paediatric .pedi-guide-q-mark{fill:rgba(169,108,70,.15);stroke:#a96c46;stroke-width:1.8}
+#panel-paediatric .pedi-guide-voltage-mark{fill:none;stroke:#b58c5c;stroke-width:2;stroke-linecap:round}
+#panel-paediatric .pedi-guide-u-mark{fill:#b58c5c;stroke:#fffdfb;stroke-width:1.3}

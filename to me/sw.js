@@ -16,6 +16,12 @@ const SCOPE = self.registration.scope;
 const INDEX_URL = new URL('index.html', SCOPE).href;
 const NET_TIMEOUT = 8000;      /* runtime fetch of a file that is not cached yet */
 const VERSION_TIMEOUT = 10000; /* manifest / version checks */
+const VERSIONED_ASSETS = new Set([
+  '/js/56-android-ecg-library.js',
+  '/js/ecg/shbace-ecg-ui.js',
+  '/js/auscultation/heart/teaching.css',
+  '/js/auscultation/lung/teaching.css'
+]);
 
 const APP_SHELL = [
   './index.html',
@@ -87,9 +93,13 @@ self.addEventListener('activate', event => {
 async function localFirst(request) {
   const cache = await caches.open(CACHE_NAME);
   const isNav = request.mode === 'navigate';
+  const requestUrl = new URL(request.url);
+  const exactVersionedAsset = VERSIONED_ASSETS.has(requestUrl.pathname) && requestUrl.searchParams.has('v');
   const hit = isNav
     ? (await cache.match(INDEX_URL)) || (await cache.match(request, { ignoreSearch: true }))
-    : await cache.match(request, { ignoreSearch: true });
+    : exactVersionedAsset
+      ? await cache.match(request)
+      : await cache.match(request, { ignoreSearch: true });
   if (hit) return hit;
   try {
     const fresh = await netFetch(request, NET_TIMEOUT);

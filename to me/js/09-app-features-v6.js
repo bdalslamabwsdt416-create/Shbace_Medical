@@ -249,10 +249,10 @@ const PRAISE2=['Excellent work. Keep building on what you know.','Well done — 
    ============================================================ */
 const KIND_ORDER=['Clinical Case','Diagnosis','Investigation','Management','Knowledge'];
 function filterItems(){const L=inTopic(),c={unanswered:0,correct:0,incorrect:0,bookmarked:0};L.forEach(q=>{c[statusOf(q)]++;if(S.saved[q.id])c.bookmarked++});
- const out=[['all','All Questions ('+L.length+')']];[['unanswered','Unanswered'],['correct','Correct'],['incorrect','Incorrect'],['bookmarked','Bookmarked']].forEach(([k,l])=>{if(c[k]||qs.filter===k)out.push([k,l+' ('+c[k]+')'])});return out}
+ const out=[['all','All Questions']];[['unanswered','Unanswered'],['correct','Correct'],['incorrect','Incorrect'],['bookmarked','Bookmarked']].forEach(([k,l])=>{if(c[k]||qs.filter===k)out.push([k,l+' ('+c[k]+')'])});return out}
 function tagItems(){const L=inTopic(),c={};L.forEach(q=>{[q.tag,q.kind].forEach(t=>{if(t)c[t]=(c[t]||0)+1})});
  const order=[...KIND_ORDER,...FULL_TAGS];Object.keys(c).forEach(t=>{if(!order.includes(t))order.push(t)});
- const out=[['all','All Tags ('+L.length+')']];order.forEach(t=>{if(c[t]||qs.tag===t)out.push([t,t+' ('+(c[t]||0)+')'])});return out}
+ const out=[['all','All Tags']];order.forEach(t=>{if(c[t]||qs.tag===t)out.push([t,t+' ('+(c[t]||0)+')'])});return out}
 function filtersHTML(){return ddHTML('filter',filterItems(),qs.filter)+ddHTML('tag',tagItems(),qs.tag)}
 function ddHTML(id,items,val,label){const cur=(items.find(i=>i[0]===val)||items[0])[1];return `<div class="dd ${qs.dd===id?'open':''}" id="dd-${id}"><button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="${qs.dd===id}" onclick="ddToggle('${id}',event)"><span>${esc(label||cur)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-list" role="listbox">${items.map(([v,l])=>`<button type="button" role="option" class="dd-item ${v===val?'sel':''}" onclick="ddPick('${id}','${String(v).replace(/'/g,"\\'")}',event)"><i></i><span>${esc(l)}</span></button>`).join('')}</div></div>`}
 window.ddToggle=function(id,e){e&&e.stopPropagation();qs.dd=qs.dd===id?null:id;refreshDD()};
@@ -330,11 +330,18 @@ function bankBody(){
 function progHTML(){const base=filtered();const t=inTopic();const n=answeredCount(base);const p=pct(n,base.length);return `<div class="qprog"><span>${n} / ${base.length} answered in this view</span><b>${p}%</b></div><div class="qbar"><i style="width:${p}%"></i></div>`}
 window.paintBank=function(){const b=$('#qbBody'),p=$('#qbProg');if(b)b.innerHTML=bankBody();if(p)p.innerHTML=progHTML();document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x.dataset.v===qs.view));const qf=$('.qfilters');if(qf)qf.innerHTML=filtersHTML()};
 function repaintCard(id){const q=QB.find(x=>x.id===id);const el=document.getElementById('qc-'+id);if(!q||!el)return null;const list=filtered();let n=list.findIndex(x=>x.id===id)+1;if(qs.view==='single')n=qs.idx+1;const wrap=document.createElement('div');wrap.innerHTML=cardHTML(q,n||1,qs.view==='single');el.replaceWith(wrap.firstElementChild);return document.getElementById('qc-'+id)}
+function scrollQuestionResult(el){
+ if(!el)return;const reaction=el.querySelector('.qreact'),feedback=el.querySelector('.qfb'),sc=el.closest('.app-scroll')||document.getElementById('phoneContent');
+ if(!sc)return;const first=reaction||feedback||el,last=feedback||reaction||el,a=first.getBoundingClientRect(),b=last.getBoundingClientRect(),v=sc.getBoundingClientRect(),room=v.height-24;
+ let delta=0;if(b.bottom-a.top>room)delta=a.top-(v.top+12);else if(a.top<v.top+12)delta=a.top-(v.top+12);else if(b.bottom>v.bottom-12)delta=b.bottom-(v.bottom-12);
+ if(Math.abs(delta)>1){let behavior='smooth';try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)behavior='auto'}catch(_){}try{sc.scrollBy({top:delta,behavior})}catch(_){sc.scrollTop+=delta}}
+}
 window.qAnswer=function(id,i){const q=QB.find(x=>x.id===id);if(!q||S.ans[id])return;const ok=i===q.k;
+ const oldEl=document.getElementById('qc-'+id),sc=oldEl&&oldEl.closest('.app-scroll'),oldTop=sc?sc.scrollTop:null;
  S.ans[id]={sel:i,ok,t:Date.now()};if(ok){qs.streak=0;S.ans[id].pr=PRAISE[Math.floor(Math.random()*PRAISE.length)];S.ans[id].msg=PRAISE2[Math.floor(Math.random()*PRAISE2.length)]}else{qs.streak++;DOCF[id]=qs.streak>=3?'encouraging':qs.streak===2?'angry':'sad'}save();
- const el=repaintCard(id);const p=$('#qbProg');if(p)p.innerHTML=progHTML();
+ const el=repaintCard(id);const p=$('#qbProg');if(p)p.innerHTML=progHTML();if(sc&&oldTop!==null)sc.scrollTop=oldTop;
  if(el){const r=el.querySelector('.qreact');if(ok){confetti(el);r&&r.insertAdjacentHTML('afterbegin','<span class="burst">'+(S.ans[id].pr||'Excellent!')+'</span>')}
-  setTimeout(()=>{(el.querySelector('.qreact')||el).scrollIntoView({block:'nearest',behavior:'smooth'})},60)}};
+  requestAnimationFrame(()=>scrollQuestionResult(el))}};
 window.qStep=function(d){qs.idx+=d;paintBank();const t=$('#qbBody');t&&t.scrollIntoView({block:'start',behavior:'smooth'})};
 window.qSave=function(id){S.saved[id]?delete S.saved[id]:S.saved[id]=1;save();repaintCard(id);toast(S.saved[id]?'Saved':'Removed from saved',S.saved[id]?'happy':null);if(qs.filter==='bookmarked')paintBank()};
 /* Report Error is switched off until the feature is ready (flag defined once, near the top of the main script): set REPORT_ERROR_ENABLED=true to bring back the button, the handler and the Reported-questions page. Existing S.rep data and backups are untouched. */
@@ -616,7 +623,7 @@ function topicIcon(sp,n,id){return topicIconMarkup(sp,n,id);}
 
 
 function topicCards(){const sp=REAL.spec[qs.spec]||{topics:[]};
- let lastSy=null;return sp.topics.map(([id,n,c,sy])=>{const l=QB.filter(q=>q.topic===id);const done=answeredCount(l);const p=pct(done,l.length);let hd='';if(sy&&sy!==lastSy){lastSy=sy;hd=`<div class="soon-h">${esc(sy)}</div>`}return hd+`<div class="card sc tpc" onclick="openTopic('${qs.spec}',${id})">${topicIcon(qs.spec,n,id)}<div class="tpc-tx"><h3>${esc(n)}</h3><div class="meta">${c} questions${done?` · ${done} answered`:''}</div><div class="bar"><span style="width:${p}%"></span></div></div><span class="chev">›</span></div>`}).join('')}
+ let lastSy=null;return sp.topics.map(([id,n,c,sy])=>{const l=QB.filter(q=>q.topic===id);const done=answeredCount(l);const p=pct(done,l.length);let hd='';if(sy&&sy!==lastSy){lastSy=sy;hd=`<div class="soon-h">${esc(sy)}</div>`}return hd+`<div class="card sc tpc" data-topic-spec="${qs.spec}" data-topic-id="${id}" onclick="openTopic('${qs.spec}',${id})">${topicIcon(qs.spec,n,id)}<div class="tpc-tx"><h3>${esc(n)}</h3><div class="meta">${c} questions${done?` · ${done} answered`:''}</div><div class="bar"><span style="width:${p}%"></span></div></div><span class="chev">›</span></div>`}).join('')}
 topicsView=function(){const sp=REAL.spec[qs.spec]||{q:0,topics:[]};
  return `${appHeader(SPEC_NAME[qs.spec]||'Topics')}<div class="rs"><h1>${SPEC_NAME[qs.spec]||'Topics'}</h1><p class="sub">${sp.topics.length} topics · ${sp.q} questions</p>
  <button type="button" class="btn primary block allq" onclick="openTopic('${qs.spec}',0)">All questions →</button><div id="topicList">${topicCards()}</div></div>`};
@@ -645,7 +652,7 @@ function gFields(x,n){const has=s=>n.some(w=>s.includes(w)),r=[];
 function gScore(x,n){let s=0;n.forEach(w=>{if(x.nq.includes(w))s+=4;if(x.no.includes(w))s+=3;if(x.nt.includes(w))s+=2;if(x.ne.includes(w))s+=1;if(x.ns.includes(w))s+=.5});return s}
 function gSnip(t,tok,len){len=len||170;t=String(t==null?'':t);const re=tokRe(tok);let p=-1;if(re){const m=new RegExp(re.source,'i').exec(t);if(m)p=m.index}
  const s=Math.max(0,p-50);return (s?'…':'')+t.slice(s,s+len)+(s+len<t.length?'…':'')}
-function topicRow(sid,id,n,c,sy){const l=QB.filter(q=>q.topic===id),d=answeredCount(l),p=pct(d,l.length);return `<div class="card sc tpc" role="button" tabindex="0" onclick="openTopic('${sid}',${id})">${topicIcon(sid,n,id)}<div class="tpc-tx"><div class="eyebrow">${esc(SPEC_NAME[sid]||sid)}</div><h3>${GQ_TOK?hl(n,GQ_TOK):esc(n)}</h3><div class="meta">${l.length} questions${d?` · ${d} answered`:''}</div><div class="bar"><span style="width:${p}%"></span></div></div><span class="chev">›</span></div>`}
+function topicRow(sid,id,n,c,sy){const l=QB.filter(q=>q.topic===id),d=answeredCount(l),p=pct(d,l.length);return `<div class="card sc tpc" role="button" tabindex="0" data-topic-spec="${sid}" data-topic-id="${id}" onclick="openTopic('${sid}',${id})">${topicIcon(sid,n,id)}<div class="tpc-tx"><div class="eyebrow">${esc(SPEC_NAME[sid]||sid)}</div><h3>${GQ_TOK?hl(n,GQ_TOK):esc(n)}</h3><div class="meta">${l.length} questions${d?` · ${d} answered`:''}</div><div class="bar"><span style="width:${p}%"></span></div></div><span class="chev">›</span></div>`}
 let GQ_TOK=null;
 function gCard(x,n,tok){const q=x.q,f=tok.length?gFields(x,n):[];
  let prev;
@@ -1889,8 +1896,18 @@ const FZ={small:.92,medium:1,large:1.1};
 Object.keys(ENUM).forEach(k=>{if(!ENUM[k].includes(SET[k]))SET[k]={theme:'dark',font:'medium',doctor:'on',obFirst:'off',obLast:'off'}[k]});
 window.__SET=SET;   /* v47: lets the global onboarding router read the real, persisted switches */
 function persistSettings(){LS.set(SKEY,SET);try{localStorage.setItem('shbace_theme',SET.theme)}catch(e){}}
-function applySettings(){const ph=$('.phone');if(ph){ph.classList.toggle('light',SET.theme==='light');ph.classList.toggle('nodoc',SET.doctor==='off')}document.body.classList.toggle('nodoc',SET.doctor==='off');document.documentElement.style.setProperty('--fz',FZ[SET.font]||1)}
-window.setSet=function(k,v){if(!ENUM[k]||!ENUM[k].includes(v))return;SET[k]=v;persistSettings();applySettings();if(mode==='app')renderAppDemo();else if(mode==='preview')renderSlide()};
+function applySettings(){const ph=$('.phone');if(ph){ph.classList.toggle('light',SET.theme==='light');ph.classList.toggle('nodoc',SET.doctor==='off');ph.dataset.theme=SET.theme}document.body.classList.toggle('nodoc',SET.doctor==='off');document.documentElement.style.setProperty('--fz',FZ[SET.font]||1)}
+function syncThemeControls(){
+ document.querySelectorAll('.seg button').forEach(button=>{
+  const action=button.getAttribute('onclick')||'';
+  const option=action.includes("setSet('theme','dark')")?'dark':action.includes("setSet('theme','light')")?'light':null;
+  if(!option)return;
+  const selected=option===SET.theme;
+  button.classList.toggle('on',selected);
+  button.setAttribute('aria-pressed',String(selected));
+ });
+}
+window.setSet=function(k,v){if(!ENUM[k]||!ENUM[k].includes(v))return;SET[k]=v;persistSettings();applySettings();if(k==='theme'){syncThemeControls();return}if(mode==='app')renderAppDemo();else if(mode==='preview')renderSlide()};
 toggleTheme=function(){setSet('theme',SET.theme==='light'?'dark':'light')};
 const __ht=hdrTap;hdrTap=function(n){if(n==='Settings'){appPage='settings';renderAppDemo();return}__ht(n)};
 DR2.forEach(g=>g[1].forEach(it=>{if(it[0]==='Settings')it[1]='settings'}));
@@ -2295,7 +2312,7 @@ function qzPool(cfg=QC){if(!gradeHasPediatrics())return [];let l=QB;const banks=
 }
 const qzEff=(p,cfg=QC)=>Math.max(1,Math.min(cfg.count,p));
 const qzClone=cfg=>Object.assign({},cfg,{banks:(cfg.banks||[]).slice(),specs:(cfg.specs||[]).slice(),topics:(cfg.topics||[]).slice()});
-let QCD=qzClone(QC),QCD_DIRTY=false;
+let QCD=qzClone(QC);
 function qcdPool(){return qzPool(QCD)}
 function qcdUpdateUI(){
  document.querySelectorAll('[data-qcd-key]').forEach(el=>{const k=el.dataset.qcdKey,v=el.dataset.qcdValue;el.classList.toggle('on',Array.isArray(QCD[k])?QCD[k].includes(v):String(QCD[k])===String(v));});
@@ -2310,34 +2327,32 @@ function qcdUpdateUI(){
  const timer=document.getElementById('qcd-timer');if(timer)timer.hidden=QCD.mode!=='timed';
  const pool=qcdPool(),available=pool.length,chosen=available?Math.min(QCD.count,available):0;
  const p=document.getElementById('qcd-available');if(p)p.textContent=`${available.toLocaleString()} questions available · ${chosen.toLocaleString()} selected`;
- const st=document.getElementById('qcd-status');if(st)st.textContent=QCD_DIRTY?'Selections are not applied yet. Confirm once when you are ready.':'Settings are saved. You can start the quiz.';
- const apply=document.getElementById('qcd-apply');if(apply)apply.classList.toggle('pending',QCD_DIRTY);
- const begin=document.getElementById('qcd-start');if(begin){begin.disabled=QCD_DIRTY||!available;begin.textContent=`Start quiz · ${chosen} questions${QCD.mode==='timed'?' · '+(QCD.mins||chosen)+' min':''}`;}
+ const begin=document.getElementById('qcd-start');if(begin){begin.disabled=!available;begin.textContent=`Start quiz · ${chosen} questions${QCD.mode==='timed'?' · '+(QCD.mins||chosen)+' min':''}`;}
 }
-window.qcDraftSet=function(k,v){if(!['scope','mode','fb','order','filt'].includes(k))return;QCD[k]=v;QCD_DIRTY=true;qcdUpdateUI()};
+window.qcDraftSet=function(k,v){if(!['scope','mode','fb','order','filt'].includes(k))return;QCD[k]=v;qcdUpdateUI()};
 function qcdPrune(){const QG=quizGroups(),b=cfgBanks(QCD),keep=new Set();QG.forEach(g=>{if(groupHas(g,b))g.ids.forEach(id=>keep.add(id))});QCD.specs=QCD.specs.filter(id=>keep.has(id));const okT=new Set();QG.forEach(g=>{if(g.ids.some(id=>QCD.specs.includes(id)))groupTopicsFor(g,b).forEach(t=>okT.add(t[0]))});QCD.topics=QCD.topics.filter(t=>okT.has(t))}
 window.qcDraftToggle=function(k,v){
  if(k==='banks'){if(v==='all')QCD.banks=[];else{const i=QCD.banks.indexOf(v);if(i<0)QCD.banks.push(v);else QCD.banks.splice(i,1)}QCD.bank=QCD.banks.length===1?QCD.banks[0]:'all';qcdPrune()}
  else if(k==='group'){const g=quizGroups().find(x=>x.key===v);if(!g)return;if(g.ids.some(id=>QCD.specs.includes(id))){QCD.specs=QCD.specs.filter(id=>!g.ids.includes(id));const tids=g.topics.map(t=>t[0]);QCD.topics=QCD.topics.filter(t=>!tids.includes(t))}else g.ids.forEach(id=>{if(!QCD.specs.includes(id))QCD.specs.push(id)})}
  else if(k==='topics'){const n=Number(v),i=QCD.topics.indexOf(n);if(i<0)QCD.topics.push(n);else QCD.topics.splice(i,1)}
  else return;
- QCD_DIRTY=true;qcdUpdateUI();
+ qcdUpdateUI();
 };
-window.qcDraftInput=function(k,el){const v=String(el.value||'').trim();if(k==='count')QCD.count=v?Math.max(1,Math.min(5000,parseInt(v,10)||1)):1;else if(k==='mins')QCD.mins=v?Math.max(1,Math.min(600,parseInt(v,10)||1)):0;else return;QCD_DIRTY=true;qcdUpdateUI()};
-window.qcDraftAll=function(){const n=qcdPool().length;QCD.count=Math.max(1,n);const el=document.getElementById('qzCount');if(el)el.value=QCD.count;QCD_DIRTY=true;qcdUpdateUI()};
-window.qcApplyDraft=function(){
- const pool=qcdPool();if(!pool.length){const st=document.getElementById('qcd-status');if(st)st.textContent='No questions match these selections. Change the scope or specialty first.';return;}
+window.qcDraftInput=function(k,el){const v=String(el.value||'').trim();if(k==='count')QCD.count=v?Math.max(1,Math.min(5000,parseInt(v,10)||1)):1;else if(k==='mins')QCD.mins=v?Math.max(1,Math.min(600,parseInt(v,10)||1)):0;else return;qcdUpdateUI()};
+window.qcDraftAll=function(){const n=qcdPool().length;QCD.count=Math.max(1,n);const el=document.getElementById('qzCount');if(el)el.value=QCD.count;qcdUpdateUI()};
+function qcdCommitDraft(){
+ const pool=qcdPool();if(!pool.length)return false;
  QCD.count=Math.max(1,Math.min(Number(QCD.count)||1,pool.length));QCD.mins=QCD.mode==='timed'?(Number(QCD.mins)>0?Math.min(600,Number(QCD.mins)):0):QCD.mins;
- QC=qzClone(QCD);qcSave();QCD=qzClone(QC);QCD_DIRTY=false;const countInput=document.getElementById('qzCount');if(countInput)countInput.value=QCD.count;qcdUpdateUI();
- const st=document.getElementById('qcd-status');if(st)st.textContent='✓ Settings applied and saved. Your quiz is ready.';
-};
+ QC=qzClone(QCD);qcSave();QCD=qzClone(QC);const countInput=document.getElementById('qzCount');if(countInput)countInput.value=QCD.count;qcdUpdateUI();
+ return true;
+}
 function qzNavigate(route){
  try{if(typeof window.__shbNavTap==='function'){window.__shbNavTap(route);return true}}catch(e){}
  try{appPage=route;renderAppDemo();return true}catch(e){return false}
 }
 const qcdSeg=(key,items,wrap)=>`<div class="seg wide"${wrap?' style="flex-wrap:wrap"':''}>${items.map(([v,l])=>`<button type="button" data-qcd-key="${key}" data-qcd-value="${v}" class="${QCD[key]===v?'on':''}" onclick="qcDraftSet('${key}','${v}')">${l}</button>`).join('')}</div>`;
 quizView=function(){
- QCD=qzClone(QC);QCD_DIRTY=false;
+ QCD=qzClone(QC);
  const act=QZ.active,pool=qcdPool(),n=pool.length?qzEff(pool.length,QCD):0,mins=QCD.mins||n;
  let resume='';if(act){const done=Object.keys(act.ans).length;resume=`<div class="card setcard qz-resume"><h3>Quiz in progress</h3><p class="meta">${act.ids.length} questions · ${done} answered · ${act.mode==='timed'?'Timed':'Practice'}</p><div class="setbtns"><button type="button" class="btn primary" onclick="qzResume()">Resume</button><button type="button" class="btn danger" onclick="qzDiscard()">Discard</button></div></div>`}
 const QG=gradeHasPediatrics()?quizGroups():[],QBK=cfgBanks(QCD),gOn=g=>g.ids.some(id=>QCD.specs.includes(id));
@@ -2345,7 +2360,7 @@ const QG=gradeHasPediatrics()?quizGroups():[],QBK=cfgBanks(QCD),gOn=g=>g.ids.som
  const bankChips=[['all','All banks']].concat(BANK_OPTS.filter(o=>o[0]!=='all')).map(([k,l])=>`<button type="button" class="chip qcd-bank${(k==='all'?!QBK.length:QBK.includes(k))?' on':''}" data-qcd-bank="${k}" aria-pressed="${k==='all'?!QBK.length:QBK.includes(k)}" onclick="qcDraftToggle('banks','${k}')">${bankIcon(k)}<span>${esc(l)}</span></button>`).join('');
  const specButtons=QG.map(g=>`<button type="button" class="chip qcd-spec${gOn(g)?' on':''}" data-qcd-group="${esc(g.key)}"${groupHas(g,QBK)?'':' style="display:none"'} onclick="qcDraftToggle('group','${esc(g.key)}')">${esc(g.name)}</button>`).join('');
  const topicPanels=QG.map(g=>{const topics=groupTopicsFor(g,QBK);if(!topics.length)return '';return `<details class="qzd qcd-topics" data-qcd-topic-panel="${esc(g.key)}" ${gOn(g)&&groupHas(g,QBK)?'':'hidden'}><summary>${esc(g.name)} topics <small data-qcd-topic-count="${esc(g.key)}">${topics.filter(t=>QCD.topics.includes(t[0])).length||'all'}${topics.some(t=>QCD.topics.includes(t[0]))?' selected':''}</small></summary>${topics.map(t=>`<label class="qzt"><input type="checkbox" data-qcd-topic="${t[0]}" ${QCD.topics.includes(t[0])?'checked':''} onchange="qcDraftToggle('topics',${t[0]})"><span>${esc(t[1])}</span></label>`).join('')}<p class="meta">No topic selected means the whole system. Banks without topic labels are matched by the topic name inside the question.</p></details>`;}).join('');
- return `${appHeader('Quiz')}<div class="rs quiz-premium"><h1>Quiz mode</h1><p class="sub">Choose everything first. Your selections are saved together only when you confirm.</p>${resume}${QZ.attempts.length?`<button type="button" class="btn block qz-history" style="margin-bottom:10px" onclick="qzNavigate('quizhistory')">Quiz history · ${QZ.attempts.length}</button>`:''}
+ return `${appHeader('Quiz')}<div class="rs quiz-premium"><h1>Quiz mode</h1><p class="sub">Choose your question sources and quiz settings, then start when you are ready.</p>${resume}${QZ.attempts.length?`<button type="button" class="btn block qz-history" style="margin-bottom:10px" onclick="qzNavigate('quizhistory')">Quiz history · ${QZ.attempts.length}</button>`:''}
  <section class="card setcard qz-config"><div class="qz-section-head"><span class="qz-step">01</span><div><h3>Question source</h3><small>Choose where your questions come from</small></div></div>
   <div class="setrow qz-bank-row"><b>Question banks</b><small>Pick one or more banks, or keep All banks.</small><div class="chips qcd-banks">${bankChips}</div></div>
   ${qcdSeg('scope',[['all','All questions'],['sel','By System'],['custom','My study list']])}
@@ -2360,11 +2375,16 @@ const QG=gradeHasPediatrics()?quizGroups():[],QBK=cfgBanks(QCD),gOn=g=>g.ids.som
   <div class="setrow"><b>Feedback</b><small>Choose when the correct answer and explanation appear.</small>${qcdSeg('fb',[['instant','After each answer'],['end','At the end']])}</div>
   <div class="setrow"><b>Question order</b>${qcdSeg('order',[['random','Random order'],['bank','Bank order']])}</div>
  </section>
- <div class="qcd-confirm"><p id="qcd-status" role="status">Settings are saved. You can start the quiz.</p><button type="button" id="qcd-apply" class="btn qcd-apply" onclick="qcApplyDraft()">✓ Confirm my choices</button><button type="button" id="qcd-start" class="btn primary block" onclick="qzStart()" ${pool.length?'':'disabled'}>Start quiz · ${n} questions${QCD.mode==='timed'?' · '+mins+' min':''}</button></div>
+ <div class="qcd-start-wrap"><button type="button" id="qcd-start" class="btn primary block" onclick="qzStart()" ${pool.length?'':'disabled'}>Start quiz · ${n} questions${QCD.mode==='timed'?' · '+mins+' min':''}</button></div>
  </div>`};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 window.qzStart=function(){
- if(QCD_DIRTY){const st=document.getElementById('qcd-status');if(st)st.textContent='Confirm your choices first. Your selections have not been applied yet.';return;}
+ if(!qcdCommitDraft()){
+  const message='No questions match these selections. Change the scope or specialty first.';
+  if(typeof window.toast==='function')window.toast(message);
+  else if(typeof window.showToast==='function')window.showToast(message);
+  return;
+ }
  const pool=qzPool(QC);if(!pool.length)return;
  const go=()=>{const n=qzEff(pool.length,QC);const ids=(QC.order==='random'?shuffle(pool).slice(0,n):pool.slice(0,n)).map(q=>q.id);
   const now=Date.now(),mins=QC.mins||n;
@@ -2492,7 +2512,7 @@ function qzStats(){const A=QZ.attempts,by={sp:{},tp:{}},seen=new Set();let tot=0
  return {A,by,tot,cor,inc,un,seen:seen.size}}
 /* ===== Unit 5: Statistics — three separate sources, each with its own definitions ===== */
 let stTab='overview',stTopF='prog',stLim=30;
-window.stSet=function(t){stTab=t;stLim=30;renderAppDemo()};
+window.stSet=function(t){stTab=t;stLim=30;renderAppDemo();requestAnimationFrame(function(){const active=document.querySelector('.st-tabs .on');if(active)active.scrollIntoView({behavior:'smooth',block:'nearest',inline:'nearest'})})};
 window.stTopSet=function(f){stTopF=f;stLim=30;renderAppDemo()};
 window.stMore=function(){stLim+=30;renderAppDemo()};
 const stSrc=t=>`<p class="stsrc">${t}</p>`;
@@ -2541,7 +2561,7 @@ function stSRHTML(){const T=srTotals(),src0=stSrc('Source: Smart Review only');
  ${stDef(`<p class="meta"><b>Mastery</b> is computed from each question's level and schedule, never from correct-answer percentage alone, and questions not yet met in Smart Review count as New. <b>Due now</b> = review time has arrived. <b>Overdue</b> = due before today began. <b>Needs attention</b> = questions flagged weak. Smart Review memory is independent of Question Bank answers and Quiz results.</p>`)}`}
 statsView=function(){const tab=(v,l)=>`<button type="button" class="${stTab===v?'on':''}" onclick="stSet('${v}')">${l}</button>`;
  const title={quiz:'Quiz Statistics',bank:'Question Bank Progress',sr:'Smart Review Statistics'}[stTab]||'Quiz Statistics';
- return `${appHeader('Statistics')}<div class="rs"><h1>Statistics</h1><div class="seg wide" style="margin:6px 0 10px">${tab('quiz','Quiz')}${tab('bank','Question Bank')}${tab('sr','Smart Review')}</div><h2 class="sth">${title}</h2>${stTab==='bank'?stBankHTML():stTab==='sr'?stSRHTML():stQuizHTML()}</div>`};
+ return `${appHeader('Statistics')}<div class="rs"><h1>Statistics</h1><div class="seg wide st-tabs" style="margin:6px 0 10px">${tab('quiz','Quiz')}${tab('bank','Question Bank')}${tab('sr','Smart Review')}</div><h2 class="sth">${title}</h2>${stTab==='bank'?stBankHTML():stTab==='sr'?stSRHTML():stQuizHTML()}</div>`};
 window.qzClearAsk=function(){confirmBox({title:'Delete quiz history?',text:`${QZ.attempts.length} completed quiz${QZ.attempts.length>1?'zes':''} and all statistics based on them will be removed.`,detail:'Question Bank answers, saved questions, notes, reports and Smart Review are not affected.',ok:'Delete',danger:true},()=>{QZ.attempts=[];qzSave();renderAppDemo()})};
 /* ===== Study Session Timer (real): counts ACTIVE time only; Pause/Resume; sessions + progress saved on this device ===== */
 const STK='shbace_studytime_v1',ST_IDLE=5*60*1000;

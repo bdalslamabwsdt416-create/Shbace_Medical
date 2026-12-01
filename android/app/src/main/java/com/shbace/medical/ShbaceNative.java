@@ -47,12 +47,14 @@ final class ShbaceNative {
     private final Activity activity;
     private final RemoteContentManager remoteContent;
     private final AuscultationPackManager auscultationPacks;
+    private final EcgPackManager ecgPacks;
     private WebView printView;            // kept alive until the print job has been handed to the PrintManager
 
     ShbaceNative(Activity activity, WebView webView) {
         this.activity = activity;
         this.remoteContent = new RemoteContentManager(activity, webView);
         this.auscultationPacks = new AuscultationPackManager(activity, webView);
+        this.ecgPacks = new EcgPackManager(activity, webView);
     }
 
     /** Open only official GitHub HTTPS pages/assets in the user's external browser. */
@@ -430,9 +432,27 @@ final class ShbaceNative {
         return auscultationPacks.readBase64Chunk(system, relativePath, offset, maxBytes);
     }
 
+    // Single complete offline ECG package. Executable runtime code remains APK-bundled.
+    @JavascriptInterface
+    public String getEcgPackState() { return ecgPacks.getState("ecg"); }
+
+    @JavascriptInterface
+    public boolean startEcgPackDownload() { return ecgPacks.startDownload("ecg"); }
+
+    @JavascriptInterface
+    public long getEcgFileSize(String relativePath) {
+        return ecgPacks.getFileSize("ecg", relativePath);
+    }
+
+    @JavascriptInterface
+    public String readEcgFileBase64Chunk(String relativePath, long offset, int maxBytes) {
+        return ecgPacks.readBase64Chunk("ecg", relativePath, offset, maxBytes);
+    }
+
     void shutdown() {
         try { remoteContent.shutdown(); } catch (Throwable ignored) {}
         try { auscultationPacks.shutdown(); } catch (Throwable ignored) {}
+        try { ecgPacks.shutdown(); } catch (Throwable ignored) {}
         try { if (tts != null) { tts.stop(); tts.shutdown(); tts = null; ttsReady = false; } }
         catch (Throwable ignored) {}
         try { activity.getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); }

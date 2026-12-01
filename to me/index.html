@@ -13,7 +13,7 @@
 </script>
 
 <!-- ═══════════ FIRST PAINT: runs before anything else (splash gate, background, status-bar safe area) ═══════════ -->
-<style id="shb-v47-gate">html:has(#startupSplash){background:#030b16}#startupSplash:not(.sp-ready)>*{opacity:0!important}#startupSplash>*{transition:opacity .4s ease}#startupSplash.sp-ready>*{opacity:1}#startupSplash .splash-poster{animation:none!important}</style>
+<style id="shb-v47-gate">html:has(#startupSplash){background:#030b1f}#startupSplash .splash-visual{position:absolute;inset:0;opacity:0;transition:opacity .4s ease}#startupSplash.sp-ready .splash-visual{opacity:1}#startupSplash .splash-visual>.splash-poster,#startupSplash .splash-visual>.splash-wide,#startupSplash .splash-visual>.sp-frame{animation:none!important}</style>
 <style id="sb-early-bg">html{background:#050b16}</style>
 
 <!-- Legacy design-handoff route retired. Keep the real app shell hidden until app-mode is ready. -->
@@ -111,6 +111,15 @@
 
 <!-- student-modules-7-8-10-11 -->
 
+<script id="shb-startup-splash-preference">
+(function(){try{if(localStorage.getItem('shbace_startup_splash_enabled_v1')==='0')document.documentElement.classList.add('shb-splash-disabled')}catch(e){}})();
+</script>
+<style>
+html.shb-splash-disabled #startupSplash{background:#07182b!important}
+html.shb-splash-disabled #startupSplash .splash-backdrop,html.shb-splash-disabled #startupSplash .splash-visual{display:none!important}
+#startupSplash.shb-app-entry-veil{display:block!important;position:fixed!important;inset:0!important;z-index:100000!important;background:#07182b!important;opacity:1!important;visibility:visible!important;animation:none!important;transition:none!important;pointer-events:none!important}
+#startupSplash.shb-app-entry-veil>*{display:none!important}
+</style>
 </head>
 <body>
 
@@ -118,6 +127,7 @@
 
 <div id="startupSplash" aria-label="Shbace Medical startup splash" role="status" style="--splash-bg:url(/assets/img/d407f81c5a39.webp)">
   <div class="splash-backdrop" aria-hidden="true"></div>
+  <div class="splash-visual">
   <img class="splash-poster" alt="Shbace Medical — A World of Knowledge. A Future of Possibilities." src="/assets/img/d407f81c5a39.webp">
   <img class="splash-wide" alt="" aria-hidden="true" src="/assets/img/4f7815b2e6df.webp">
   <div class="sp-frame" aria-hidden="true">
@@ -126,6 +136,7 @@
 <!-- neon progress line under the splash text: switched off until further notice (restore by uncommenting)
 <div class="splash-timer" aria-hidden="true"><span></span></div> -->
 </div>
+  </div>
 </div>
 
 <!-- ═══════════ 2) SPLASH SCREEN: reveal, ECG animation, boot loader ═══════════ -->
@@ -134,15 +145,21 @@
    blurred backdrop (and the poster then faded in with a scale while the sprite did not). Everything inside the splash now stays hidden
    until BOTH images are decoded, then the whole splash fades in as ONE layer. Safety timeout: never blocks the splash. */
 (function(){var el=document.getElementById('startupSplash');if(!el)return;var done=false;
- function go(){if(done)return;done=true;requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('sp-ready')})})}
+ var splashDisabled=document.documentElement.classList.contains('shb-splash-disabled');
+ if(splashDisabled){el.classList.add('shb-app-entry-veil');el.setAttribute('aria-hidden','true');el.removeAttribute('aria-label');el.removeAttribute('role');el.style.removeProperty('--splash-bg');while(el.firstChild)el.removeChild(el.firstChild);}
+ function go(){if(done)return;done=true;requestAnimationFrame(function(){requestAnimationFrame(function(){
+  el.classList.add('sp-ready');
+  try{if(window.ShbaceInsets&&typeof window.ShbaceInsets.ready==='function')window.ShbaceInsets.ready()}catch(e){}
+ })})}
+ if(splashDisabled){go();return;}
  var imgs=[].slice.call(el.querySelectorAll('img.splash-poster,img.sp-beat'));
  try{Promise.all(imgs.map(function(i){return(i.decode?i.decode():Promise.resolve()).catch(function(){})})).then(go,go)}catch(e){go()}
  setTimeout(go,1600);
  /* v47 ROOT CAUSE of the splash glitch: .sp-frame (heart sprite + ECG) was sized from 100vw/100dvh formulas while the poster is drawn inside the
     container's REAL box with object-fit. When the visible height differs from dvh (browser bar, WebView insets, odd aspect ratios) the sprite
     drifted off the poster: the erased-heart patch edges and a stray ECG column showed. The frame now copies the poster's exact rendered box. */
- var fr=el.querySelector('.sp-frame'),po=el.querySelector('img.splash-poster');
- function fit(){if(!fr||!po)return;var W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
+ var fr=el.querySelector('.sp-frame'),po=el.querySelector('img.splash-poster'),box=el.querySelector('.splash-visual');
+ function fit(){if(!fr||!po||!box)return;var W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
   var cover=getComputedStyle(po).objectFit==='cover',k=cover?Math.max(W/1290,H/2796):Math.min(W/1290,H/2796);
   fr.style.width=(1290*k)+'px';fr.style.height=(2796*k)+'px';fr.style.left='50%';fr.style.top='50%'}
  fit();
@@ -581,6 +598,9 @@
 <!-- ═══════════ 4) LATE STYLES (feature & theme layers, in original cascade order) ═══════════ -->
 <!-- home7css -->
 <link rel="stylesheet" href="css/bundle-late.css">
+<link rel="stylesheet" href="css/shb-design-system.css">
+<link rel="stylesheet" href="css/shbace-ui-layout-fixes.css">
+<link rel="stylesheet" href="css/shbace-window-system.css?v=unified-window-system-1">
 <!-- shell7css -->
 
 <!-- sp7css -->
@@ -817,7 +837,8 @@
 <script type="text/shb-deferred" id="android-workflow-engine-v1" data-src="js/53-workflow-engine-v1.js"></script>
 <script id="shbace-analytics-api-config">window.SHBACE_ANALYTICS_API_BASE_URL="__SHBACE_ANALYTICS_API_BASE_URL__";</script>
 <script type="text/shb-deferred" id="usage-analytics-v1" data-src="js/54-usage-analytics.js"></script>
-<script type="text/shb-deferred" id="android-auscultation-library-v1" data-src="js/55-android-auscultation-library.js"></script>
+<script type="text/shb-deferred" id="android-auscultation-library-v1" data-src="js/55-android-auscultation-library.js?v=auscultation-light-20261130-1"></script>
+<script type="text/shb-deferred" id="android-ecg-library-v1" data-src="js/56-android-ecg-library.js?v=ecg-light-20261130-4"></script>
 <script id="shbace-pediatrics-inline-assets">
 window.__SHBACE_AJ_PORTRAIT_DATA__="__SHBACE_AJ_PORTRAIT_DATA__";
 window.__SHBACE_FACULTY_LOGO_DATA__="__SHBACE_FACULTY_LOGO_DATA__";

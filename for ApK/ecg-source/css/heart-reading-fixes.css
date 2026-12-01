@@ -1,0 +1,21 @@
+/* Heart Physiology: readable lesson state and resilient 3D loading */
+#heart-loading[hidden]{display:none!important}
+#ecg-heart{height:370px;min-height:300px}
+.pathway-lesson-note{margin:9px 0 0;font-size:9px;line-height:1.55;color:#81786d}
+.phase-row{cursor:pointer}
+.phase-row:focus-visible{outline:2px solid #8b604a;outline-offset:-2px}
+.phase-row.active strong{color:#681c2c}
+.transport{flex-wrap:wrap}
+#ecg-speed{min-width:155px}
+#ecg-back,#ecg-step{white-space:nowrap}
+#follow[aria-pressed=true]{font-weight:600;color:#8c4b39;text-decoration:none}
+#live-stage{font-weight:600}
+@media(max-width:950px){#ecg-heart{height:350px}}
+@media(max-width:720px){
+  #ecg-heart{height:335px;min-height:285px}
+  .transport{align-items:stretch}
+  .transport #ecg-play,.transport #ecg-back,.transport #ecg-step{flex:1 1 28%;min-width:0;padding:10px 9px}
+  .transport>label{flex:1 1 100%;justify-content:space-between}
+  #ecg-speed{min-width:0;flex:1}
+  .pathway-lesson-note{font-size:10px}
+}

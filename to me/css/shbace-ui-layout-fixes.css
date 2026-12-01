@@ -1,0 +1,17 @@
+/* SHBACE Android UI layout fixes — CSS-only presentation layer; source artwork and app logic remain untouched. */
+
+/* The poster already sits in .splash-visual. Never paint the same poster a second time behind it:
+   the second copy made the tagline and its underline appear as a faint duplicate near the bottom. */
+#startupSplash .splash-backdrop{
+  background-image:
+    radial-gradient(ellipse 62% 34% at 50% 68%,rgba(27,111,214,.22),transparent 74%),
+    radial-gradient(ellipse 100% 70% at 50% 0%,rgba(12,45,88,.72),transparent 78%),
+    linear-gradient(180deg,#061a36 0%,#030b1f 72%,#020817 100%)!important;
+  background-color:#030b1f!important;
+  filter:none!important;
+}
+
+/* Keep the full-card overlay, but move its welcome group into the visible upper-middle area. */
+.rs.tm .tm-intro .ti-in{
+  transform:translateY(clamp(-100px,-7vh,-56px))!important;
+}

@@ -50,6 +50,7 @@
   var currentBankId = '';
   var currentSystemId = '';
   var syncStarted = false;
+  var syncManual = false;
   var assetCache = Object.create(null);
   var coreSpecialtiesView = window.specialtiesView;
   var coreTopicsView = window.topicsView;
@@ -890,12 +891,14 @@
       }
       return false;
     }
+    syncManual = !!manual;
     syncStarted = true;
     updateSettingsStatus('Checking the remote learning-content package…');
     updateSyncButton(true);
     var accepted = false;
     try { accepted = N.startRemoteContentSync(MANIFEST_URL) === true; } catch (e) {}
     if (!accepted) {
+      syncManual = false;
       syncStarted = false;
       updateSettingsStatus('The content update check could not be started. Try again.');
       updateSyncButton(false);
@@ -913,6 +916,7 @@
       updateSettingsStatus('Rollback requires a newer Android app build.');
       return false;
     }
+    syncManual = false;
     syncStarted = true;
     updateSettingsStatus('Verifying and restoring the previous content package…');
     updateSyncButton(true);
@@ -927,6 +931,8 @@
   }
 
   window.__shbRemoteContentSyncComplete = function (raw) {
+    var manual = syncManual;
+    syncManual = false;
     syncStarted = false;
     var result = safeJson(raw) || { ok: false, error: 'Invalid update response.' };
     if (!result.ok) {
@@ -939,12 +945,20 @@
     try { localStorage.setItem(CHECK_KEY, String(Date.now())); } catch (e) {}
     updateSettingsStatus('Content version: ' + String(result.version || 'unknown') +
       ' · ' + Number(result.updated || 0) + ' files changed');
-    if ((result.status === 'updated' || result.status === 'rolled-back') &&
+    if (result.status === 'rolled-back' &&
         result.version && result.version !== loadedVersion) {
-      updateSettingsStatus(result.status === 'rolled-back' ?
-        'Previous verified content restored. Reopening the app…' :
-        'New content verified. Reopening with the updated material…');
+      updateSettingsStatus('Previous verified content restored. Reopening the app…');
       setTimeout(function () { location.reload(); }, 500);
+      return;
+    }
+    if (result.status === 'updated' &&
+        result.version && result.version !== loadedVersion) {
+      updateSyncButton(false);
+      if (manual) {
+        updateSettingsStatus('New content is downloaded and verified. It will be used the next time you open the app.');
+        toast('New learning content is ready for the next launch.');
+      }
+      if (appPage === 'settings') renderSettingsStatus();
       return;
     }
     updateSyncButton(false);

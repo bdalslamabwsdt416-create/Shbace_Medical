@@ -10,6 +10,7 @@ const portal = read("../js/25-shb-portal-js.js");
 const app = read("../js/04-app-main.js");
 const index = read("../index.html");
 const lateCss = read("../css/bundle-late.css");
+const coreCss = read("../css/bundle-core.css");
 const build = read("../scripts/build-pwa.mjs");
 const pkg = JSON.parse(read("../package.json"));
 const pwa = JSON.parse(read("../pwa-version.json"));
@@ -141,16 +142,51 @@ test("The build manifest covers the complete copied package and validates the bo
   assert.equal(pwa.version, "1.3.10-to-me.52");
 });
 
-test("Splash portal transition remains short and app rendering waits for all scripts", () => {
-  const match = portal.match(/shbPortalSplash[\s\S]*?T:\{out:(\d+),hold:(\d+),in:(\d+)\}/);
-  assert.ok(match, "Splash portal timing exists");
-  const total = Number(match[1]) + Number(match[2]) + Number(match[3]);
-  assert.ok(total <= 900, "portal phase budget should be under 0.9 seconds");
-  assert.ok(!portal.includes("T:{out:1150,hold:160,in:1550}"));
+test("Splash uses shared Home portal timing and keeps the faster first-run Onboarding transition", () => {
+  const defaults = portal.match(/const rm=reduce\(\),T=rm\?\{out:(\d+),hold:(\d+),in:(\d+)\}:\(cfg\.T\|\|\{out:(\d+),hold:(\d+),in:(\d+)\}\),EZ=cfg\.ease\|\|EASE;/);
+  assert.ok(defaults, "shared portal timing defaults exist");
+  const timing = defaults.slice(4).map(Number);
+  assert.deepEqual(timing, [520, 60, 760]);
+  assert.equal(timing.reduce((sum, value) => sum + value, 0), 1340);
 
+  const splashPortal = block(portal, "window.shbPortalSplash=function(overlay,finish){", "\n };");
+  assert.match(splashPortal, /destinationIsHome=typeof mode!=='undefined'&&mode==='app'/);
+  const homeStart = splashPortal.indexOf("if(destinationIsHome){");
+  const onboardingStart = splashPortal.indexOf("/* First run / replay", homeStart);
+  const homeBranch = homeStart >= 0 && onboardingStart > homeStart ? splashPortal.slice(homeStart, onboardingStart) : "";
+  assert.ok(homeBranch.includes("appEntry:true"), "Splash -> Home retains the app-entry event");
+  assert.ok(homeBranch.includes("return portal({out:overlay,holdDest:true,marksBusy:false,appEntry:true,swap});"));
+  assert.doesNotMatch(homeBranch, /T:|ease:/, "Home inherits Onboarding -> Home timing and easing");
+  const onboardingBranch = splashPortal.slice(onboardingStart);
+  assert.match(onboardingBranch, /T:\{out:320,hold:50,in:480\}/,
+    "Splash -> Onboarding retains its faster sub-0.9-second timing");
+  assert.match(onboardingBranch, /ease:'cubic-bezier\(\.45,\.05,\.25,1\)'/);
+
+  assert.match(app, /const SPLASH_DURATION_MS=7000/);
+  assert.match(app, /SPLASH_FADE_MS=.*\?420:1340/);
+  assert.ok(app.includes("SPLASH_SESSION_KEY"));
+  assert.ok(app.includes("skipSplashAfterReload"));
   const complete = block(app, "function completeSplashOnce(overlay,instant){", "function syncSplashOnForeground()");
   assert.ok(complete.includes("window.__shbBooted!==true"));
+  assert.ok(complete.includes("The 7 s hold has already ended"));
   assert.ok(app.includes("if(window.__shbBooted!==true){"));
+
+  const startupCss = block(coreCss, "#startupSplash .splash-backdrop{", "/* wide screens");
+  assert.ok(startupCss.includes("filter:none"));
+  assert.ok(!startupCss.includes("filter:blur("), "startup backdrop must not be blurred");
+  assert.ok(updater.includes("window.addEventListener('shb-app-entered'"));
+  const boot = block(updater, "async function boot()", "function kick()");
+  assert.ok(boot.includes("releaseBootGate();"));
+  assert.ok(boot.includes("applyStagedNow().catch(noop)"));
+  assert.ok(!boot.includes("await applyStagedNow()"), "staged update must wait until the app-entry event");
+  assert.match(app, /const SPLASH_ENABLED_KEY='shbace_startup_splash_enabled_v1'/);
+  assert.match(app, /function startupSplashEnabled\(\)\{try\{return localStorage\.getItem\(SPLASH_ENABLED_KEY\)!=='0'\}/);
+  assert.match(app, /function splashHolding\(\)[\s\S]*!el\.classList\.contains\('shb-app-entry-veil'\)/);
+  assert.match(app, /window\.shbPortalSplash&&window\.shbPortalSplash\(entryVeil,finish\)/);
+  assert.match(index, /localStorage\.getItem\('shbace_startup_splash_enabled_v1'\)==='0'/);
+  assert.match(index, /document\.documentElement\.classList\.add\('shb-splash-disabled'\)/);
+  assert.match(index, /el\.classList\.add\('shb-app-entry-veil'\)/);
+  assert.match(index, /if\(splashDisabled\)\{go\(\);return;\}/);
 });
 
 

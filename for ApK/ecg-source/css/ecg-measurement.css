@@ -1,0 +1,410 @@
+﻿/* ECG Measurement & Calculation Lab â€” responsive clinical-learning interface */
+#panel-measurement .ecg-measurement-lab{max-width:1240px;margin:0 auto;padding:24px 0 48px;color:#302f2b}
+.measurement-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:8px 0 22px;border-bottom:1px solid #d5cec2}
+.measurement-heading>div{max-width:860px}
+.measurement-heading h2{margin:5px 0 10px;color:#292b28;font:500 clamp(27px,3.2vw,38px)/1.15 Arial,sans-serif;letter-spacing:-1px}
+.measurement-heading p:not(.ecg-kicker){margin:0;color:#777167;font-size:13px;line-height:1.8}
+.measurement-phase-tag{flex:none;padding:8px 10px;border:1px solid #d8cfc2;color:#755b4d;font:9px var(--mono);letter-spacing:.8px}
+.measurement-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.measurement-steps article{padding:12px 14px;background:#f0ede6;border:1px solid #ded7cc}
+.measurement-steps strong{display:block;margin-bottom:5px;color:#71384a;font-size:11px}
+.measurement-steps span{display:block;color:#756f65;font-size:10px;line-height:1.6}
+.measurement-toolbar{display:flex;flex-wrap:wrap;align-items:end;gap:12px;padding:14px;border:1px solid #d9d1c6;background:#f6f3ed}
+.measurement-toolbar label{display:flex;flex-direction:column;gap:6px;color:#736d62;font:10px var(--mono);letter-spacing:.3px}
+.measurement-toolbar select{min-width:130px;min-height:40px;background:#fffdf9}
+.measurement-toolbar label:first-child select{min-width:255px}
+.measurement-toolbar button{min-height:40px;padding:9px 15px;background:#681c2c;border:1px solid #681c2c;color:#fff;font-size:11px;cursor:pointer}
+.measurement-lead-note{flex-basis:100%;margin:0;color:#82796e;font-size:10px;line-height:1.5}
+.measurement-workspace{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(315px,.9fr);gap:14px;align-items:start;margin-top:14px}
+.measurement-strip-card,.measurement-task-card{min-width:0;border:1px solid #d8d0c5;background:#fffdf9}
+.measurement-workspace-wide{grid-template-columns:minmax(0,1fr)!important}
+.measurement-workspace-wide .measurement-strip-card,.measurement-workspace-wide .measurement-task-card{grid-column:1/-1;width:100%}
+.measurement-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 17px;border-bottom:1px solid #e5ded4}
+.measurement-card-head strong{color:#473e37;font-size:12px}
+.measurement-card-head span{color:#8c7c6a;font:9px var(--mono);letter-spacing:.6px;text-align:right}
+.measurement-strip-scroll{max-width:100%;max-height:min(70vh,640px);overflow:auto;padding:12px 10px 8px;background:#fffaf8;touch-action:pan-x pan-y;overscroll-behavior:contain}
+#measurement-svg{display:block;max-width:none;height:auto;user-select:none;touch-action:pan-x pan-y}
+.measurement-wave{fill:none;stroke:#343c38;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.measurement-baseline{stroke:#957d73;stroke-width:1;stroke-dasharray:4 5;opacity:.75}
+.measurement-column-separator{stroke:#c6b7aa;stroke-width:1;stroke-dasharray:3 3}
+.measurement-lead-label{fill:#76574e;font:10px Arial,sans-serif;font-weight:700;letter-spacing:.5px}
+.measurement-scale-label{fill:#8f7b70;font:9px Arial,sans-serif}
+.measurement-six-second-window{fill:#147d91;opacity:.055}
+.measurement-window-edge{stroke:#147d91;stroke-width:1.5;stroke-dasharray:5 4}
+.measurement-window-label{fill:#147d91;font:9px Arial,sans-serif;font-weight:700;letter-spacing:.5px}
+.measurement-cursor{cursor:ew-resize;touch-action:none}
+.measurement-cursor line{stroke:#147d91;stroke-width:1.8;stroke-dasharray:5 4;pointer-events:none}
+.measurement-cursor circle{fill:#147d91;stroke:#fff;stroke-width:2;cursor:grab}
+.measurement-cursor text{fill:#fff;font:700 9px Arial,sans-serif;pointer-events:none}
+.measurement-cursor:focus{outline:none}
+.measurement-cursor:focus circle{stroke:#262b28;stroke-width:3}
+.measurement-strip-note{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 15px 14px;border-top:1px solid #eee6dc;color:#83796d;font-size:10px;line-height:1.6}
+.measurement-task-card{padding:17px}
+.measurement-task-card .ecg-kicker{margin-bottom:7px}
+.measurement-task-card h3{margin:4px 0 9px;color:#37332e;font:500 21px/1.2 Arial,sans-serif}
+#measurement-task-instruction{margin:0;color:#6e695f;font-size:12px;line-height:1.75}
+.measurement-calculation-panel{margin:15px 0;padding:13px;background:#f4f1ea;border:1px solid #e0d8cc}
+.measurement-calculation-instruction{margin:0 0 12px;color:#756e63;font-size:10px;line-height:1.7}
+.measurement-calculation-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.measurement-calculation-fields label{display:grid;grid-template-rows:minmax(2.8em,auto) 42px;align-content:start;gap:6px;min-width:0;color:#766d61;font:9px/1.4 var(--mono);letter-spacing:.2px}
+.measurement-calculation-fields input,.measurement-calculation-fields select{width:100%;min-width:0;min-height:42px;padding:9px 10px;border:1px solid #cfc6b8;border-radius:0;background:#fffdf9;color:#38332e;font:14px Arial,sans-serif}
+.measurement-calculation-fields input:focus,.measurement-calculation-fields select:focus{outline:2px solid #aa7857;outline-offset:2px}
+.measurement-calculation-fields input.is-correct,.measurement-calculation-fields select.is-correct{border-color:#6b9279;background:#eff5ef}
+.measurement-calculation-fields input.is-incorrect,.measurement-calculation-fields select.is-incorrect{border-color:#b66d61;background:#fbefed}
+.measurement-calculation-fields label:has(#measurement-rate-answer),.measurement-calculation-fields label:has(#measurement-amplitude-answer),.measurement-calculation-fields label:has(#measurement-rs-ratio),.measurement-calculation-fields label:has(#measurement-qtc-bazett),.measurement-calculation-fields label:has(#measurement-qtc-fridericia){grid-column:1/-1}
+.measurement-result{padding:13px;border:1px solid #ded4c8;background:#fbf8f2}
+.measurement-result span{display:block;color:#8a7c6e;font:9px var(--mono);letter-spacing:.6px}
+#measurement-distance{display:block;margin-top:6px;color:#433a33;font:600 17px Arial,sans-serif}
+.measurement-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.measurement-actions button{min-height:40px;padding:9px 12px;border:1px solid #cfc5b8;background:#fffdf9;color:#5b5148;font-size:10px;cursor:pointer}
+.measurement-actions #measurement-check{background:#681c2c;border-color:#681c2c;color:#fff}
+.measurement-actions button:disabled{opacity:.5;cursor:not-allowed}
+#measurement-feedback{min-height:38px;margin:12px 0 0;color:#756e63;font-size:11px;line-height:1.6}
+#measurement-feedback.is-correct{color:#286d58}
+#measurement-feedback.is-incorrect{color:#9a4a42}
+#measurement-solution{margin-top:9px;padding:11px;border-left:3px solid #97745a;background:#f1ede5;color:#665b4f;font-size:10px;line-height:1.7}
+#measurement-solution[hidden]{display:none}
+.measurement-stats{margin:14px 0 0;padding-top:12px;border-top:1px solid #e6ded3;color:#8a8074;font:9px var(--mono);letter-spacing:.4px}
+.measurement-calibration-note{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.measurement-calibration-note p{margin:0;padding:12px 14px;background:#f0ede6;color:#6d665c;font-size:10px;line-height:1.65}
+.measurement-disclaimer{margin:16px 0 0;color:#898074;font-size:10px;line-height:1.7}
+.measurement-clinical-note{margin:15px 0 0;padding:12px 14px;border-left:3px solid #97745a;background:#f4f1ea;color:#6d6257;font-size:10px;line-height:1.75}
+.measurement-clinical-note strong{color:#54483e}
+@media(max-width:1050px){.measurement-workspace{grid-template-columns:1fr}.measurement-task-card{display:block}.measurement-calibration-note{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){
+ #panel-measurement .ecg-measurement-lab{padding:18px 0 34px}
+ .measurement-heading{display:block}
+ .measurement-phase-tag{display:inline-block;margin-top:12px}
+ .measurement-steps{grid-template-columns:1fr;gap:7px}
+ .measurement-toolbar{align-items:stretch}
+ .measurement-toolbar label,.measurement-toolbar select,.measurement-toolbar label:first-child select{width:100%;min-width:0}
+ .measurement-toolbar button{width:100%}
+ .measurement-workspace{grid-template-columns:minmax(0,1fr)}
+ .measurement-task-card{display:block;padding:14px}
+ .measurement-calculation-fields{grid-template-columns:1fr 1fr}
+ .measurement-calibration-note{grid-template-columns:1fr}
+ .measurement-card-head{padding:12px}
+ .measurement-card-head span{font-size:8px}
+ .measurement-strip-note{font-size:9px}
+ .measurement-task-card h3{font-size:19px}
+}
+
+.measurement-challenge-selector{margin:18px 0 14px;padding:16px;border:1px solid #d9d1c6;background:#f7f4ee}
+.measurement-challenge-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.measurement-challenge-heading>div{min-width:0;max-width:780px}
+.measurement-challenge-heading h3{margin:4px 0 7px;color:#39342f;font:500 20px/1.25 Arial,sans-serif}
+.measurement-challenge-heading p:not(.ecg-kicker){margin:0;color:#777064;font-size:11px;line-height:1.7}
+.measurement-challenge-heading>label{display:flex;flex-direction:column;gap:6px;min-width:165px;color:#766d61;font:9px var(--mono)}
+.measurement-challenge-heading select{min-height:40px;padding:8px 10px;border:1px solid #d2c8bb;background:#fffdf9;color:#403a34;font:12px Arial,sans-serif}
+.measurement-mode-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:14px}
+.measurement-mode-cards button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;min-height:85px;padding:12px;border:1px solid #d8d0c5;background:#fffdf9;color:#51483f;text-align:left;cursor:pointer}
+.measurement-mode-cards button strong{color:#483b32;font-size:11px;line-height:1.35}
+.measurement-mode-cards button span{color:#81786d;font-size:9px;line-height:1.55}
+.measurement-mode-cards button[aria-pressed="true"]{border-color:#782b3c;background:#f0e6e3;box-shadow:inset 0 0 0 1px #782b3c}
+.measurement-mode-cards button[aria-pressed="true"] strong{color:#681c2c}
+.measurement-mode-cards button:focus-visible{outline:2px solid #9a6b50;outline-offset:2px}
+.measurement-challenge-status{margin:10px 0 0;color:#7d7165;font-size:10px;line-height:1.6}
+.measurement-toolbar-clinical label[for="measurement-task"],
+.measurement-toolbar-clinical label[for="measurement-view"]{display:none!important}
+.measurement-toolbar-clinical{align-items:end}
+.measurement-toolbar-clinical label[for="measurement-speed"],
+.measurement-toolbar-clinical label[for="measurement-gain"]{opacity:.78}
+
+#measurement-solution{white-space:pre-line}
+@media(max-width:900px){
+ .measurement-mode-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .measurement-challenge-heading{align-items:stretch;flex-direction:column}
+ .measurement-challenge-heading>label{max-width:none}
+}
+@media(max-width:520px){
+ .measurement-challenge-selector{padding:12px}
+ .measurement-mode-cards{grid-template-columns:1fr 1fr;gap:7px}
+ .measurement-mode-cards button{min-height:94px;padding:9px}
+ .measurement-mode-cards button strong{font-size:10px}
+ .measurement-mode-cards button span{font-size:8px}
+}
+
+
+/* Clinical challenge usability: stronger question typography and explicit calculation stages. */
+.measurement-header-actions{display:flex;flex-direction:column;align-items:flex-end;gap:9px;flex:none}
+.measurement-immersive-toggle{min-height:40px;padding:9px 13px;border:1px solid #8a6c58;background:#fffdf9;color:#604636;font:600 11px Arial,sans-serif;cursor:pointer}
+.measurement-immersive-toggle:hover{background:#efe8de}
+.measurement-immersive-toggle:focus-visible{outline:2px solid #9a6b50;outline-offset:3px}
+.measurement-task-stage{margin:0 0 10px!important;color:#7a4b3c!important;font-size:11px!important;font-weight:800!important;letter-spacing:1px!important}
+#measurement-task-instruction{margin:0;color:#34312d;font-size:15px;font-weight:650;line-height:1.85;letter-spacing:.05px}
+.measurement-calculation-instruction{margin:0 0 13px;color:#45413b;font-size:13px;font-weight:550;line-height:1.8}
+.measurement-calculation-fields label{grid-template-rows:minmax(2.8em,auto) 46px;color:#49443d;font:600 11px/1.5 Arial,sans-serif;letter-spacing:0}
+.measurement-calculation-fields input,.measurement-calculation-fields select{min-height:46px;font:500 16px Arial,sans-serif;color:#302c27}
+.measurement-calculation-fields input::placeholder{color:#91877c;opacity:1;font-size:13px}
+.measurement-calculation-fields input.is-pending,.measurement-calculation-fields select.is-pending{border-color:#a89d8d;background:#f2efe8}
+.measurement-task-card h3{font-size:23px}
+.measurement-task-card h4{margin:5px 0 8px;color:#37332e;font-size:18px;line-height:1.35}
+.measurement-interpretation-panel{margin:16px 0;padding:15px;background:#f4f1ea;border:1px solid #d9d0c5}
+.measurement-interpretation-panel>p:not(.ecg-kicker){color:#45413b;font-size:13px;font-weight:550;line-height:1.75}
+.measurement-measurement-summary{max-height:220px;overflow:auto;margin:12px 0;padding:12px 14px;border:1px solid #cfc6b8;background:#f7f4ed;color:#403b34;font-size:12px;font-weight:550;line-height:1.8;overflow-wrap:anywhere}
+#measurement-feedback{font-size:13px;font-weight:600;line-height:1.75}
+#measurement-distance{font-size:18px;font-weight:700}
+#measurement-solution{font-size:12px;line-height:1.85}
+.measurement-card-head strong{font-size:13px}
+.measurement-card-head span{font-size:10px}
+.measurement-lead-label{font-size:12px;font-weight:800}
+.measurement-scale-label{font-size:10px}
+.measurement-calibration-note p{font-size:11px;line-height:1.8}
+.measurement-actions button{font-size:12px;font-weight:650;min-height:43px}
+.measurement-challenge-status{font-size:11px;line-height:1.7}
+.measurement-toolbar label{font-size:11px}
+.measurement-toolbar select{font-size:13px;min-height:43px}
+
+body.measurement-immersive-body{overflow:hidden!important}
+#panel-measurement .ecg-measurement-lab.measurement-immersive{
+  position:fixed;inset:0;z-index:2147483000;width:100vw;height:100dvh;max-width:none;
+  margin:0;padding:16px clamp(14px,2vw,30px) 30px;overflow:auto;box-sizing:border-box;
+  background:#f4f1ea;overscroll-behavior:contain
+}
+.measurement-immersive .measurement-heading{align-items:center}
+.measurement-immersive .measurement-workspace-immersive{grid-template-columns:minmax(0,1fr)!important}
+.measurement-immersive .measurement-workspace-immersive .measurement-strip-card,
+.measurement-immersive .measurement-workspace-immersive .measurement-task-card{grid-column:1/-1;width:100%}
+.measurement-immersive .measurement-strip-scroll{max-height:58dvh}
+.measurement-immersive .measurement-mode-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+.measurement-immersive .measurement-workspace-immersive .measurement-task-card{display:grid;grid-template-columns:1fr;max-width:none}
+#panel-measurement .ecg-measurement-lab.measurement-rotated-landscape{
+  position:fixed;inset:auto;top:0;left:100vw;width:100dvh;height:100vw;max-width:none;
+  margin:0;padding:10px 18px 22px;overflow:auto;box-sizing:border-box;
+  transform:rotate(90deg);transform-origin:top left;z-index:2147483000;background:#f4f1ea;
+  overscroll-behavior:contain
+}
+.measurement-rotated-landscape .measurement-workspace{grid-template-columns:minmax(0,1fr)!important}
+.measurement-rotated-landscape .measurement-workspace .measurement-strip-card,
+.measurement-rotated-landscape .measurement-workspace .measurement-task-card{grid-column:1/-1;width:100%}
+.measurement-rotated-landscape .measurement-mode-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+.measurement-rotated-landscape .measurement-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.measurement-rotated-landscape .measurement-toolbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.measurement-rotated-landscape .measurement-toolbar label{min-width:0}
+.measurement-rotated-landscape .measurement-toolbar label select{width:100%;min-width:0}
+.measurement-rotated-landscape .measurement-task-card{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.measurement-rotated-landscape .measurement-task-card>.ecg-kicker,
+.measurement-rotated-landscape .measurement-task-card>h3,
+.measurement-rotated-landscape .measurement-task-card>#measurement-task-instruction,
+.measurement-rotated-landscape .measurement-task-card>.measurement-calculation-panel,
+.measurement-rotated-landscape .measurement-task-card>.measurement-interpretation-panel,
+.measurement-rotated-landscape .measurement-task-card>.measurement-measurement-summary,
+.measurement-rotated-landscape .measurement-task-card>.measurement-result,
+.measurement-rotated-landscape .measurement-task-card>.measurement-actions,
+.measurement-rotated-landscape .measurement-task-card>#measurement-feedback,
+.measurement-rotated-landscape .measurement-task-card>#measurement-solution,
+.measurement-rotated-landscape .measurement-task-card>.measurement-stats{grid-column:1/-1}
+@media(max-width:720px){
+ .measurement-header-actions{align-items:stretch;width:100%;margin-top:12px}
+ .measurement-immersive-toggle{width:100%}
+ #measurement-task-instruction{font-size:14px;line-height:1.8}
+ .measurement-calculation-instruction{font-size:12px}
+ .measurement-calculation-fields label{font-size:10.5px}
+ .measurement-calculation-fields input,.measurement-calculation-fields select{font-size:16px}
+ .measurement-measurement-summary{font-size:11px}
+}
+
+
+/* ECG-paper-only landscape / fullscreen mode */
+.measurement-header-actions{display:none!important}
+.measurement-card-head{align-items:center}
+.measurement-paper-heading{display:flex;flex-direction:column;gap:4px;min-width:0}
+.measurement-paper-expand{flex:none;min-height:38px;padding:8px 13px;border:1px solid #80624e;background:#fffdf9;color:#624632;font:700 11px Arial,sans-serif;cursor:pointer}
+.measurement-paper-expand:hover{background:#eee5da}
+.measurement-paper-expand:focus-visible{outline:2px solid #9a6b50;outline-offset:3px}
+.measurement-paper-expand[aria-pressed="true"]{background:#681c2c;border-color:#681c2c;color:#fff}
+body.measurement-paper-immersive-body{overflow:hidden!important}
+.measurement-strip-card.measurement-paper-immersive{
+  position:fixed!important;inset:0!important;z-index:2147483000!important;
+  display:flex!important;flex-direction:column!important;gap:0!important;
+  width:100vw!important;height:100dvh!important;max-width:none!important;
+  margin:0!important;padding:10px 14px!important;box-sizing:border-box!important;
+  overflow:hidden!important;border:0!important;border-radius:0!important;
+  background:#fffaf8!important;overscroll-behavior:contain
+}
+.measurement-paper-immersive .measurement-card-head{flex:none;min-height:42px;padding:5px 8px 10px}
+.measurement-paper-immersive .measurement-paper-heading strong{font-size:15px}
+.measurement-paper-immersive .measurement-paper-heading span{font-size:11px}
+.measurement-paper-immersive .measurement-paper-expand{min-width:110px;min-height:36px}
+.measurement-paper-immersive .measurement-strip-scroll{
+  flex:1 1 auto;min-height:0;max-height:none!important;width:100%;
+  display:flex;align-items:center;justify-content:center;
+  overflow:auto;padding:8px;background:#fffaf8;touch-action:pan-x pan-y
+}
+.measurement-paper-immersive #measurement-svg{
+  display:block;width:100%!important;min-width:0!important;max-width:none!important;
+  height:auto!important;max-height:none!important;margin:auto;flex:none
+}
+.measurement-paper-immersive .measurement-strip-note{
+  flex:none;justify-content:center;gap:8px 24px;padding:9px 8px 3px;
+  font-size:12px;line-height:1.5
+}
+.measurement-strip-card.measurement-paper-rotated-landscape{
+  position:fixed!important;inset:auto!important;top:0!important;left:100vw!important;
+  z-index:2147483000!important;display:flex!important;flex-direction:column!important;
+  gap:0!important;width:100dvh!important;height:100vw!important;max-width:none!important;
+  margin:0!important;padding:8px 12px!important;box-sizing:border-box!important;
+  overflow:hidden!important;border:0!important;border-radius:0!important;
+  transform:rotate(90deg)!important;transform-origin:top left!important;
+  background:#fffaf8!important;overscroll-behavior:contain
+}
+.measurement-paper-rotated-landscape .measurement-card-head{flex:none;min-height:38px;padding:3px 6px 7px}
+.measurement-paper-rotated-landscape .measurement-paper-heading strong{font-size:13px}
+.measurement-paper-rotated-landscape .measurement-paper-heading span{font-size:10px}
+.measurement-paper-rotated-landscape .measurement-paper-expand{min-height:32px;padding:6px 10px}
+.measurement-paper-rotated-landscape .measurement-strip-scroll{
+  flex:1 1 auto;min-height:0;max-height:none!important;width:100%;
+  display:flex;align-items:center;justify-content:center;overflow:auto;
+  padding:4px;background:#fffaf8;touch-action:pan-x pan-y
+}
+.measurement-paper-rotated-landscape #measurement-svg{
+  display:block;width:100%!important;min-width:0!important;max-width:none!important;
+  height:auto!important;max-height:none!important;margin:auto;flex:none
+}
+.measurement-paper-rotated-landscape .measurement-strip-note{
+  flex:none;justify-content:space-around;gap:5px 12px;padding:5px 4px 1px;
+  font-size:10px;line-height:1.35
+}
+.measurement-paper-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:none}
+.measurement-paper-reset{min-height:36px;padding:7px 11px;border:1px solid #9a7864;background:#f4eee8;color:#624c3d;font:600 11px Arial,sans-serif;cursor:pointer}
+.measurement-paper-reset:hover{background:#e9ddd2}
+.measurement-paper-reset:focus-visible{outline:2px solid #9a6b50;outline-offset:3px}
+.measurement-paper-reset[hidden]{display:none!important}
+.measurement-strip-scroll{touch-action:pan-x pan-y}
+.measurement-paper-zoom-stage{display:block;width:auto;max-width:none;flex:0 0 auto}
+.measurement-paper-immersive .measurement-paper-zoom-stage,
+.measurement-paper-rotated-landscape .measurement-paper-zoom-stage{width:100%}
+.measurement-strip-scroll.measurement-strip-zoomed{justify-content:flex-start!important;align-items:flex-start!important;overscroll-behavior:contain}
+.measurement-strip-scroll.measurement-strip-zoomed .measurement-paper-zoom-stage{flex:0 0 auto}
+.measurement-strip-scroll.measurement-strip-zoomed #measurement-svg{width:100%!important;min-width:0!important;max-width:none!important;height:auto!important}
+.measurement-paper-immersive .measurement-paper-reset,
+.measurement-paper-rotated-landscape .measurement-paper-reset{min-height:34px;padding:6px 10px}
+@media(max-width:720px){
+ .measurement-card-head{gap:8px;padding:10px}
+ .measurement-paper-expand{font-size:10px;padding:7px 9px}
+ .measurement-paper-immersive .measurement-strip-note,
+ .measurement-paper-rotated-landscape .measurement-strip-note{font-size:9px}
+}
+
+/* Bidirectional ECG paper navigation: pinch to zoom; one finger/mouse drag to pan only while zoomed. */
+.measurement-strip-scroll{max-height:min(70vh,640px);touch-action:pan-x pan-y;overscroll-behavior:contain}
+#measurement-svg{touch-action:pan-x pan-y}
+.measurement-strip-scroll.measurement-strip-zoomed{touch-action:none!important;cursor:grab}
+.measurement-strip-scroll.measurement-strip-zoomed.measurement-paper-panning{cursor:grabbing;user-select:none}
+.measurement-paper-immersive .measurement-strip-scroll,
+.measurement-paper-rotated-landscape .measurement-strip-scroll{max-height:none!important}
+
+/* At 100% allow a vertical swipe over the paper to continue scrolling the page.
+   Once magnified, keep both axes inside the paper viewport. */
+.measurement-strip-scroll{overscroll-behavior:auto}
+.measurement-strip-scroll.measurement-strip-zoomed{overscroll-behavior:contain}
+
+/* Separate bank selection from its explicit launch action. */
+.measurement-mode-card{display:flex;flex-direction:column;gap:7px;min-width:0}
+.measurement-mode-card .measurement-mode-select{
+  display:flex;width:100%;flex:1 1 auto;flex-direction:column;align-items:flex-start;
+  justify-content:flex-start;gap:6px;min-width:0;min-height:85px;padding:12px;
+  border:1px solid #d8d0c5;background:#fffdf9;color:#51483f;text-align:left;cursor:pointer
+}
+.measurement-mode-card .measurement-mode-select strong{color:#483b32;font-size:11px;line-height:1.35}
+.measurement-mode-card .measurement-mode-select span{color:#81786d;font-size:9px;line-height:1.55}
+.measurement-mode-card .measurement-mode-select[aria-pressed="true"]{
+  border-color:#782b3c;background:#f0e6e3;box-shadow:inset 0 0 0 1px #782b3c
+}
+.measurement-mode-card .measurement-mode-select[aria-pressed="true"] strong{color:#681c2c}
+.measurement-mode-card .measurement-mode-new{
+  display:block;width:100%;min-width:0;min-height:36px;padding:8px 10px;
+  border:1px solid #681c2c;background:#681c2c;color:#fff;
+  font:700 10px Arial,sans-serif;text-align:center;cursor:pointer
+}
+.measurement-mode-card .measurement-mode-new:hover{background:#7b293b}
+.measurement-mode-card button:focus-visible{outline:2px solid #9a6b50;outline-offset:2px}
+@media(max-width:520px){
+ .measurement-mode-card{gap:6px}
+ .measurement-mode-card .measurement-mode-select{min-height:94px;padding:9px}
+ .measurement-mode-card .measurement-mode-select strong{font-size:10px}
+ .measurement-mode-card .measurement-mode-select span{font-size:8px}
+ .measurement-mode-card .measurement-mode-new{min-height:36px;padding:7px 5px;font-size:9px}
+}
+
+
+/* Each challenge bank owns a direct New Challenge action below its title. */
+.measurement-mode-card .measurement-mode-new{width:100%;min-height:40px;font-size:11px;font-weight:750;letter-spacing:.15px}
+.measurement-mode-card .measurement-mode-new:focus-visible{outline:2px solid #9a6b50;outline-offset:3px}
+.measurement-mode-card .measurement-mode-new:active{transform:translateY(1px)}
+
+
+/* Randomized, unsolved ECG heart-rate practice */
+.hr-practice-head-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hr-new-button{min-height:38px;padding:8px 17px;border:1px solid #681c2c;background:#681c2c;color:#fff;font:600 11px Arial,sans-serif;letter-spacing:.3px;cursor:pointer;transition:background .15s,transform .15s}
+.hr-new-button:hover{background:#842b42;transform:translateY(-1px)}
+.hr-new-button:focus-visible{outline:2px solid #16839a;outline-offset:3px}
+.hr-case-meta{margin:8px 0 12px;color:#85766a;font:10px var(--mono);letter-spacing:.45px}
+.hr-practice-strip-wrap{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:8px 0;background:#fffaf7;border:1px solid #eadbd5;overscroll-behavior-x:contain;scrollbar-width:thin}
+#hr-practice-strip{display:block;max-width:none;height:190px;user-select:none}
+#hr-ruler-visual svg{display:block;width:100%;max-width:520px;height:auto}
+.hr-ruler-control{margin:12px 0;padding:12px;border:1px solid #e0d8cc;background:#f6f3ed}
+.hr-ruler-control strong{display:block;margin-bottom:8px;color:#5f5146;font-size:11px}
+#hr-ruler-distance-note{margin:6px 0 0;color:#756e63;font-size:10px;line-height:1.6}
+@media(max-width:720px){.hr-practice-head-actions{justify-content:flex-start;margin-top:12px}.hr-new-button{min-width:76px}.hr-case-meta{font-size:9px}}
+
+/* Measurement Lab: derived values are displayed below the student's primary measurement. */
+.measurement-calculation-fields .measurement-derived-output{
+  grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 14px;
+  align-items:center;min-width:0;padding:10px 12px;border:1px solid #d7dfdc;background:#f1f5f2
+}
+.measurement-derived-output>span{color:#65716a;font:9px/1.45 var(--mono);letter-spacing:.25px}
+.measurement-derived-output>strong{color:#315c4e;font:600 13px/1.35 Arial,sans-serif;text-align:right}
+.measurement-derived-output>small{grid-column:1/-1;color:#65766c;font:10px/1.55 Arial,sans-serif}
+.measurement-derived-output.has-derived-value{border-color:#a9c4b4;background:#edf5ef}
+.measurement-derived-output.has-derived-value>strong{color:#27674f}
+.measurement-bank-count{display:block;color:#796f63;font:9px/1.5 var(--mono);letter-spacing:.15px}
+.measurement-systematic-checklist{margin:14px 0;padding:12px 13px;border:1px solid #ddd4c7;background:#f7f4ed}
+.measurement-systematic-checklist>summary{color:#59483d;font:700 11px/1.5 Arial,sans-serif;cursor:pointer}
+.measurement-systematic-checklist>p{margin:7px 0 10px;color:#82776b;font-size:10px;line-height:1.5}
+.measurement-systematic-checklist ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 16px;margin:0;padding-left:22px}
+.measurement-systematic-checklist li{padding-left:2px;color:#84796d;font-size:9px;line-height:1.55}
+.measurement-systematic-checklist label{display:flex;align-items:flex-start;gap:7px;color:#5e574f;cursor:pointer}
+.measurement-systematic-checklist input{flex:none;margin:2px 0 0;accent-color:#681c2c}
+.measurement-systematic-checklist label:has(input:checked){color:#888177}
+.measurement-systematic-checklist label:has(input:checked) input{opacity:.75}
+@media(max-width:600px){
+ .measurement-systematic-checklist ol{grid-template-columns:1fr}
+ .measurement-derived-output>strong{text-align:right;font-size:12px}
+}
+
+/* Age-aware HR practice and the second-stage rate classification */
+.hr-age-profile-control{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:10px 0 14px;padding:11px 13px;border:1px solid #ded4c9;background:#f8f5ef;max-width:520px}
+.hr-age-profile-control label{color:#68574b;font-size:10px;font-weight:700;letter-spacing:.35px}
+.hr-age-profile-control select{width:100%;min-height:38px;padding:8px 10px;border:1px solid #cbbdb1;background:#fff;color:#3d3430;font-size:12px}
+.hr-age-profile-control small{color:#83766a;font-size:9px;line-height:1.5}
+.hr-rate-category-question{margin:12px 0 14px;padding:13px 14px;border:1px solid #d9cec1;background:#f8f5ef}
+.hr-rate-category-question[hidden]{display:none!important}
+.hr-rate-category-question>strong{display:block;color:#5e4c41;font-size:11px;letter-spacing:.2px}
+#hr-rate-category-prompt{margin:6px 0 10px;color:#71645a;font-size:11px;line-height:1.55}
+#hr-rate-category-options{display:flex;gap:8px;flex-wrap:wrap}
+#hr-rate-category-options button{min-height:36px;padding:7px 14px;border:1px solid #b9a99b;background:#fff;color:#57483e;font-size:11px;font-weight:700;cursor:pointer}
+#hr-rate-category-options button.active{border-color:#681c2c;background:#681c2c;color:#fff}
+#hr-rate-category-options button:focus-visible{outline:2px solid #16839a;outline-offset:3px}
+#hr-rate-category-feedback{margin:8px 0 0}
+@media(max-width:720px){.hr-age-profile-control{max-width:none}.hr-rate-category-question{padding:11px}}
+
+
+/* Clinical case vignette: make the patient context the first thing the learner reads. */
+#panel-measurement .measurement-case-vignette{
+  display:block;margin:14px 0 16px;padding:15px 17px;
+  border:1px solid #c5d9e8;border-left:4px solid #287fb2;border-radius:12px;
+  background:linear-gradient(135deg,#f2f7fb,#e8f1f7);color:#17364f;
+}
+#panel-measurement .measurement-case-vignette[hidden]{display:none!important}
+#panel-measurement .measurement-case-vignette-label{
+  display:block;color:#286f9e;font-size:10px;font-weight:800;letter-spacing:.12em;line-height:1.4;
+}
+#panel-measurement .measurement-case-vignette>p{
+  margin:8px 0 0;color:inherit;font-size:18px;font-weight:750;line-height:1.7;
+}
+.measurement-rotated-landscape .measurement-task-card>.measurement-case-vignette{grid-column:1/-1}
+@media(max-width:720px){
+  #panel-measurement .measurement-case-vignette{padding:14px 15px}
+  #panel-measurement .measurement-case-vignette>p{font-size:17px;line-height:1.75}
+}

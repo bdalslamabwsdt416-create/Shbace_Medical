@@ -93,3 +93,39 @@
  .teaching-full .guide-grid{grid-template-columns:1fr}
  .spatial-level{max-width:290px}
 }
+
+/* ===== SHBACE Auscultation: no frames, full-width text =====
+   In-app the page runs inside shbace-integrated.css (--sa-* theme vars, dark default, light via .phone.light),
+   which re-adds a background on .guide-section with !important (specificity 0,3,0).
+   The selectors below are 0,4,0 so they win there and still work standalone.
+   Colours are NOT overridden: the integrated theme already sets them for dark and light. */
+.teaching-card,.teaching-quick,.teaching-anatomy,.teaching-full,.teaching-context,
+.guide-section,.teaching-card .teaching-full .guide-grid .guide-section,
+.teaching-card .lesson-card,.teaching-card .learn-panel{
+  background:none!important;background-image:none!important;
+  border:0!important;border-left:0!important;border-top:0!important;border-bottom:0!important;
+  border-radius:0!important;box-shadow:none!important;
+  width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+}
+/* ONE side margin only (top card) */
+.teaching-card{margin:14px 0!important;padding:0 16px!important}
+.teaching-quick,.teaching-anatomy,.teaching-full,.teaching-context,.guide-section{
+  padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important}
+.guide-section{padding-top:0!important;padding-bottom:12px!important}
+.teaching-facts,.teaching-location-facts,.teaching-facts>div,.teaching-facts>div+div{
+  border:0!important;background:none!important;padding-left:0!important}
+.teaching-facts>div{padding:8px 8px 8px 0!important}
+
+/* Soft hierarchy: theme hairline above every section (1 or 2 columns); light tint only on the two key notes.
+   var() fallbacks work on any WebView (no color-mix needed). */
+.guide-grid{gap:0 18px}
+.teaching-card .teaching-full .guide-grid .guide-section{
+  border-top:1px solid var(--sa-line,rgba(128,128,128,.28))!important;padding-top:12px!important}
+.teaching-quick,.teaching-anatomy{
+  background:rgba(47,139,255,.09)!important;
+  border-radius:10px!important;padding:12px 14px!important;margin:10px 0!important}
+.teaching-facts{border-top:1px solid var(--sa-line,rgba(128,128,128,.28))!important;margin-top:12px!important;padding-top:6px!important}
+.teaching-context{border-top:1px solid var(--sa-line,rgba(128,128,128,.28))!important;padding-top:12px!important;margin-top:12px!important}
+@media(min-width:820px){
+  .teaching-quick>p,.guide-section p,.teaching-context p{max-width:70ch}
+}

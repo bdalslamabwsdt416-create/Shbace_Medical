@@ -32,6 +32,7 @@
     { id: 'updates', title: 'Updates', description: 'Check for a new APK version and refresh learning content.' }
   ];
 
+  var SPLASH_ENABLED_KEY = 'shbace_startup_splash_enabled_v1';
   var queued = false;
   var observer = null;
 
@@ -54,12 +55,57 @@
       '.shb-apk-update-card .shb-apk-download{width:100%;min-height:44px;margin-top:8px}',
       '.shb-apk-update-card .shb-apk-note{font-size:10px;line-height:1.5;color:var(--muted,#91a9c2)}',
       '.shb-apk-update-card .shb-apk-download[hidden]{display:none!important}',
+      '.shb-startup-splash-setting .shb-startup-splash-row{display:flex;align-items:center;justify-content:space-between;gap:12px}',
+      '.shb-startup-splash-setting .shb-startup-splash-copy{min-width:0;flex:1}',
+      '.shb-startup-splash-setting h3{margin:0 0 5px;font-size:14px;font-weight:850}',
+      '.shb-startup-splash-setting .shb-startup-splash-copy p{margin:0;font-size:11px;line-height:1.5;color:var(--muted,#91a9c2)}',
+      '.shb-startup-splash-setting .shb-splash-toggle{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;min-height:44px;padding:5px 9px;border:1px solid rgba(105,178,225,.28);border-radius:999px;background:rgba(15,44,72,.55);color:#eaf5ff;font:800 11px system-ui;cursor:pointer}',
+      '.shb-startup-splash-setting .shb-splash-track{position:relative;width:38px;height:22px;border-radius:999px;background:#52667a;transition:background .2s ease}',
+      '.shb-startup-splash-setting .shb-splash-track:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005;transition:transform .2s ease}',
+      '.shb-startup-splash-setting .shb-splash-toggle[aria-checked="true"] .shb-splash-track{background:#1687c7}',
+      '.shb-startup-splash-setting .shb-splash-toggle[aria-checked="true"] .shb-splash-track:after{transform:translateX(16px)}',
+      '.shb-startup-splash-setting .shb-splash-state{min-width:25px;text-align:center;letter-spacing:.04em}',
+      '.shb-startup-splash-setting .shb-splash-status{margin:9px 0 0;font-size:10px;line-height:1.5;color:var(--muted,#91a9c2)}',
+      '.phone.light .shb-startup-splash-setting .shb-startup-splash-copy p,.phone.light .shb-startup-splash-setting .shb-splash-status{color:#607891}',
+      '.phone.light .shb-startup-splash-setting .shb-splash-toggle{background:#e9f4fc;color:#183b57;border-color:#c5dced}',
       '.phone.light .shb-apk-update-card .shb-apk-note{color:#607891}',
       '.phone.light .shb-android-settings-order>.shb-settings-section{background:rgba(235,246,255,.65);border-color:#d0e0ef}',
       '.phone.light .shb-android-settings-order>.shb-settings-section>header p{color:#607891}',
       '@media(max-width:360px){.shb-android-settings-order>.shb-settings-section{padding:9px;border-radius:14px}}'
     ].join('');
     document.head.appendChild(style);
+  }
+
+  function startupSplashIsEnabled() { try { return localStorage.getItem(SPLASH_ENABLED_KEY) !== '0'; } catch (e) { return true; } }
+  function syncStartupSplashSetting(card) {
+    if (!card) return;
+    var enabled = startupSplashIsEnabled(), button = card.querySelector('[data-shb-splash-toggle]');
+    var state = card.querySelector('.shb-splash-state'), status = card.querySelector('.shb-splash-status');
+    var checked = String(enabled), label = enabled ? 'Startup splash on' : 'Startup splash off';
+    var stateText = enabled ? 'ON' : 'OFF';
+    var statusText = enabled ? 'The branded splash appears when the app opens.' : 'The splash is skipped. A short SHBACE transition opens Home on the next launch.';
+    if (button) {
+      if (button.getAttribute('aria-checked') !== checked) button.setAttribute('aria-checked', checked);
+      if (button.getAttribute('aria-label') !== label) button.setAttribute('aria-label', label);
+    }
+    if (state && state.textContent !== stateText) state.textContent = stateText;
+    if (status && status.textContent !== statusText) status.textContent = statusText;
+  }
+  function ensureStartupSplashSetting(zone) {
+    if (!zone) return;
+    var items = zone.querySelector('.shb-settings-items'); if (!items) return;
+    var card = items.querySelector('.shb-startup-splash-setting');
+    if (!card) {
+      card = document.createElement('section'); card.className = 'card setcard shb-startup-splash-setting';
+      card.innerHTML = '<div class="shb-startup-splash-row"><div class="shb-startup-splash-copy"><h3>Startup splash</h3><p>Show the branded welcome animation before entering the app.</p></div><button type="button" class="shb-splash-toggle" role="switch" aria-checked="true" data-shb-splash-toggle><span class="shb-splash-track" aria-hidden="true"></span><span class="shb-splash-state">ON</span></button></div><p class="shb-splash-status" role="status" aria-live="polite"></p>';
+      var button = card.querySelector('[data-shb-splash-toggle]');
+      if (button) button.addEventListener('click', function () {
+        var next = !startupSplashIsEnabled(); try { localStorage.setItem(SPLASH_ENABLED_KEY, next ? '1' : '0'); } catch (e) {}
+        syncStartupSplashSetting(card);
+      });
+      items.appendChild(card);
+    }
+    syncStartupSplashSetting(card);
   }
 
   function settingsRoot() {
@@ -81,6 +127,7 @@
   }
 
   function categoryFor(node) {
+    if (node.classList.contains('shb-startup-splash-setting')) return 'experience';
     if (node.id === 'bkFile') return 'data';
     if (node.classList.contains('shb-privacy-card')) return 'privacy';
     if (node.classList.contains('shb-remote-settings') || node.classList.contains('shb-apk-update-card')) return 'updates';
@@ -369,6 +416,7 @@
     });
 
     /* The APK release checker is the last card in Settings; content updates remain alongside it. */
+    ensureStartupSplashSetting(state.zones.experience);
     ensureAppUpdateCard(state.zones.updates);
     var contentCard = state.zones.updates.querySelector('.shb-remote-settings');
     var contentButton = contentCard && contentCard.querySelector('[data-shb-remote-check]');

@@ -1,0 +1,604 @@
+/* SHBACE ECG theme layer. Loaded after legacy Medara component styles.
+   Clinical trace paper and evidence colours remain unchanged for interpretation. */
+.shb-ecg-root {
+  --paper:#081727;
+  --sheet:#0d2035;
+  --ink:#e7f2ff;
+  --muted:#9bb4cc;
+  --line:rgba(95,157,207,.25);
+  --accent:#248bea;
+  --stage:#081a2b;
+  --ecg-shb-bg:#081727;
+  --ecg-shb-surface:#0d2035;
+  --ecg-shb-raised:#122b44;
+  --ecg-shb-border:rgba(95,157,207,.28);
+  --ecg-shb-text:#e6f2ff;
+  --ecg-shb-muted:#9bb4cc;
+  --ecg-shb-blue:#248bea;
+  --ecg-shb-cyan:#30b5d8;
+  color:#e7f2ff!important;
+  color-scheme:dark;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;
+}
+.shb-ecg-root .ecg-main {
+  color:#e7f2ff!important;
+  font-family:inherit!important;
+}
+.shb-ecg-root :is(h1,h2,h3,h4,h5,.ecg-changes-heading h2,.cell-ap-header h2,.cell-ap-section-heading h3) {
+  color:#eaf4ff!important;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;
+  letter-spacing:-.02em;
+}
+.shb-ecg-root :is(.ecg-kicker,.learning-overline,.learning-overline,.cell-ap-overline,.cell-ap-small-label,.ecg-advanced-kicker,.ecx-overline,.glossary-kicker,.pedi-overline,.pedi-step-kicker,.rhythm-eyebrow) {
+  color:#63c5f3!important;
+}
+.shb-ecg-root :is(.ecg-subtitle,.ecg-heading-note,.ecg-changes-heading p,.cell-ap-header p:not(.ecg-kicker),.cell-ap-intro,.cell-ap-section-heading p,.cell-ap-phase-detail p,.cell-ap-reading p,.rhythm-detail-note,.rhythm-footnote,.glossary-intro,.glossary-disclaimer,.ecg-advanced-intro,.ecg-advanced-source,.ped-source-note,.ped-source-footer,.pedi-source-line,.pedi-inline-note) {
+  color:#a6bfd7!important;
+}
+
+/* Main cards, information panels and nested learning surfaces */
+.shb-ecg-root :is(
+  .ecg-foundation-card,.ecg-foundation-badge,.ecg-foundation-lab,.ecg-foundation-grid,
+  .ecg-paper,.ecg-paper-frame,.ecg-controls,.sequence-panel,.ecg-question,.ecg-explanation,
+  .explanation-card,.lesson-card,.learn-panel,.pathway-lesson,.knowledge-core-wrap,
+  .knowledge-core-assessment,.knowledge-core-assessment-body,.glossary-section,.glossary-term,
+  .axis-wheel-wrap,.axis-intro,.lead-card,.lead-detail-type,.ecg-electrode-detail,
+  .measurement-workspace,.measurement-task-card,.measurement-calculation-panel,
+  .measurement-calculation-instruction,.measurement-result,.measurement-interpretation-panel,
+  .measurement-clinical-note,.measurement-baseline,.measurement-stats,.measurement-steps,
+  .measurement-systematic-checklist,.measurement-derived-output,.measurement-challenge-selector,
+  .measurement-challenge-status,.measurement-mode-card,.measurement-card-head,
+  .rhythm-layout,.rhythm-info,.rhythm-library-detail,.rhythm-library-item,
+  .rhythm-detail-summary,.rhythm-mechanism-card,.rhythm-case-card,.rhythm-study-panel,
+  .rhythm-study-cases,.rhythm-study-integrated,.rhythm-interpretation-block,
+  .ecg-advanced-module,.ecg-advanced-body,.ecg-advanced-result,.ecg-advanced-vignette,
+  .ecg-advanced-mini-card,.ecx-clinical-atlas,.ecx-atlas-detail,.ecx-case-library,
+  .ecx-case-display,.ecx-case-content,.ecx-pacemaker-panel,.ecx-case-vignette,
+  .ecx-case-warning,.hv-study-card,.hv-case-workspace,.hv-table-wrap,
+  .glossary-hero,.glossary-section,.glossary-term-body,.glossary-guide,
+  .cell-ap-action,.cell-ap-card,.cell-ap-module,.cell-ap-primer,.cell-ap-primer-journey article,
+  .cell-ap-foundation-note,.cell-ap-primer-contraction,.cell-ap-graph-card,
+  .cell-ap-phase-detail,.cell-ap-reading,.cell-ap-coupling-detail,.cell-ap-refrac-chart,
+  .cell-ap-electrical-language-grid,.cell-ap-functional-effects,.cell-ap-properties,
+  .cell-ap-homeostasis,.cell-ap-key-takeaway,.cell-ap-caution,
+  .ped-study-card,.ped-case-item,.ped-pattern-card,.ped-calculation-card,
+  .pedi-card,.pedi-card-featured,.pedi-diagnosis-card,.pedi-differential,
+  .pedi-result,.pedi-report-section,.pedi-report-details,.pedi-optional-card,
+  .pedi-inline-details,.pedi-alert-list,.pedi-ecg-redflags,.pedi-evidence-grade,
+  .pediatric-study-panel,.pediatric-reference-item,.pediatric-lesson-callout
+) {
+  background:linear-gradient(145deg,rgba(15,39,63,.98),rgba(8,25,42,.98))!important;
+  color:#e7f2ff!important;
+  border-color:rgba(91,160,211,.28)!important;
+  border-radius:13px;
+  box-shadow:0 10px 26px rgba(0,0,0,.18);
+}
+.shb-ecg-root :is(.ecg-explain-grid,.ecg-advanced-grid,.ecx-atlas-grid,.hv-study-grid,.ped-study-columns,.ped-case-columns) {
+  color:#e7f2ff!important;
+}
+.shb-ecg-root :is(
+  .ecg-foundation-card-head,.ecg-changes-controls,.ecg-changes-traces,
+  .ecg-change-axis-panel,.ecg-change-explanation,.ecg-change-quiz,.ecg-change-detail,
+  .ecg-change-context-note,.ecg-change-explain,.cell-ap-model-note,
+  .cell-ap-absent-phases,.cell-ap-level,.cell-ap-coupling-track,
+  .rhythm-field,.rhythm-field-grid,.rhythm-filter,.rhythm-transport,
+  .ecg-course-map,.ecg-course-map-details,.ecg-course-map-head,
+  .ecg-adaptive-card,.ecg-adaptive-findings,.ecg-adaptive-status,
+  .ecx-atlas-fact,.ecx-case-task,.ecx-case-options,.ecx-atlas-quiz,
+  .ecx-reference-link,.ecx-pacer-facts,.ecx-pacer-action,
+  .pedi-field,.pedi-check,.pedi-coreplus-card,.pedi-coreplus-step,
+  .pedi-metric,.pedi-progress,.pedi-evidence-grade,.pedi-custom-calibration,
+  .pedi-inline-input,.pedi-validation-feedback,.pedi-report-block,
+  .ped-study-heading,.ped-study-source,.ped-table-scroll,
+  .measurement-calculation-fields,.measurement-calculation-panel,
+  .measurement-column-separator,.measurement-toolbar,.measurement-measurement-summary
+) {
+  background:rgba(17,46,73,.72)!important;
+  color:#dcecff!important;
+  border-color:rgba(91,160,211,.24)!important;
+}
+.shb-ecg-root :is(.ecg-foundation-card h3,.ecg-foundation-card h4,.ecg-explanation h2,.ecg-change-explanation h3,.ecg-change-quiz h3,.cell-ap-card h3,.cell-ap-section-heading h3,.cell-ap-phase-detail h4,.glossary-section-heading,.glossary-term-title,.rhythm-library-item-title,.rhythm-case-header,.ecx-section-heading,.ecx-case-top,.pedi-card-heading,.ped-study-card h3,.ped-case-item h4) {
+  color:#edf6ff!important;
+}
+.shb-ecg-root :is(.ecg-foundation-card p,.ecg-foundation-disclaimer,.ecg-change-explanation p,.ecg-change-quiz p,.ecg-change-detail p,.ecg-change-trace-note,.cell-ap-model-note,.cell-ap-absent-phases,.cell-ap-phase-detail h5,.cell-ap-reading p,.rhythm-case-caution,.rhythm-case-safety-note,.rhythm-case-source,.rhythm-source-line,.rhythm-study-panel p,.ecg-advanced-body p,.ecx-case-content p,.ecx-atlas-detail p,.pedi-field small,.ped-case-item p,.ped-safety-list li,.pedi-result p) {
+  color:#a9c1d8!important;
+}
+
+/* Replace the inherited wine/cream interaction language with SHBACE blue. */
+.shb-ecg-root :is(button,.button,.text-button,.primary-button,.outline-button,.solid-button,.text-control,.ecg-advanced-button,.ecg-change-part,.ecg-change-answer,.cell-ap-mode-switch button,.cell-ap-phase-tabs button,.cell-ap-choice-list button,.rhythm-library-item,.rhythm-study-tab,.ecx-atlas-tab,.ecx-case-button,.ecx-pacemaker-tab,.ecx-pacer-choice,.pedi-primary-button,.pedi-secondary-button,.pedi-mode-switch button,.pedi-guide-methods button,.measurement-mode-select,.measurement-mode-new,.hr-new-button) {
+  border-color:rgba(69,158,220,.38)!important;
+  border-radius:10px!important;
+  font-family:inherit!important;
+  color:#e5f3ff!important;
+  background:linear-gradient(145deg,#12395d,#0b2744)!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.14);
+}
+.shb-ecg-root :is(button[aria-pressed="true"],button.active,button.selected,.ecg-change-part[aria-pressed="true"],.cell-ap-mode-switch button[aria-pressed="true"],.cell-ap-phase-tabs button[aria-pressed="true"],.cell-ap-choice-list button[aria-pressed="true"],.rhythm-study-tab[aria-selected="true"],.ecx-atlas-tab[aria-selected="true"],.ecx-pacemaker-tab[aria-selected="true"],.pedi-mode-switch button[aria-pressed="true"]) {
+  border-color:#35b7e7!important;
+  color:#fff!important;
+  background:linear-gradient(135deg,#167bd5,#168eae)!important;
+  box-shadow:0 0 0 1px rgba(53,183,231,.12),0 7px 20px rgba(16,128,200,.2)!important;
+}
+.shb-ecg-root :is(button:disabled,.measurement-mode-new:disabled) {
+  opacity:.55;
+}
+.shb-ecg-root :is(input,select,textarea) {
+  color:#e7f2ff!important;
+  background:#091d30!important;
+  border:1px solid rgba(95,165,214,.42)!important;
+  border-radius:9px!important;
+  accent-color:#32afe4;
+}
+.shb-ecg-root :is(input,select,textarea)::placeholder {color:#7f9bb5!important}
+.shb-ecg-root :is(input,select,textarea):focus {
+  outline:2px solid rgba(51,183,231,.65)!important;
+  outline-offset:2px;
+}
+.shb-ecg-root :is(.ecg-changes-heading h2,.cell-ap-header h2,.ecg-axis-explorer h2) {
+  font-size:clamp(21px,3vw,29px)!important;
+  font-weight:800!important;
+}
+.shb-ecg-root :is(.ecg-changes-kicker,.cell-ap-overline,.learning-overline,.glossary-kicker,.ecx-overline,.pedi-step-kicker) {
+  letter-spacing:.12em!important;
+  font-weight:800!important;
+}
+.shb-ecg-root :is(.ecg-change-part,.ecg-change-detail,.ecg-change-readouts div,.cell-ap-primer-journey article,.cell-ap-phase-detail,.rhythm-library-item,.rhythm-case-card,.ecx-case-display,.pedi-card,.ped-case-item) {
+  border-radius:12px!important;
+}
+
+/* Detailed rhythm, glossary and clinical-case surfaces */
+.shb-ecg-root :is(.rhythm-library-item-meta,.rhythm-detail-category,.rhythm-tag,.rhythm-rate,.rhythm-case-number,.rhythm-source-pill,.glossary-meta,.glossary-section-count,.glossary-section-number,.ecg-change-status,.ecg-change-axis-readouts div,.ecx-atlas-fact,.pedi-badge,.pedi-badge-accent) {
+  color:#a8dfff!important;
+  background:rgba(35,129,191,.13)!important;
+  border-color:rgba(76,171,225,.28)!important;
+}
+.shb-ecg-root :is(.rhythm-case-answer.correct,.ecg-change-answer.correct,.ecx-answer.correct,.pedi-badge-good,.pedi-result-status.good) {
+  color:#baf2d6!important;
+  background:rgba(39,139,95,.18)!important;
+  border-color:rgba(67,183,130,.42)!important;
+}
+.shb-ecg-root :is(.rhythm-case-answer.wrong,.ecg-change-answer.wrong,.ecx-answer.wrong,.pedi-badge-danger,.pedi-result-status.warning) {
+  color:#ffd0d4!important;
+  background:rgba(160,57,73,.18)!important;
+  border-color:rgba(220,100,116,.42)!important;
+}
+
+/* Keep ECG paper, tracing images and measurement guides legible as clinical paper. */
+.shb-ecg-root :is(.ecg-change-trace-card,.measurement-strip-card,.measurement-paper-immersive,.measurement-paper-rotated-landscape,.pedi-guide-sheet,.pedi-guide-strip,.pedi-guide-strip-block,.pedi-guide-sheet-wrap,.ecx-case-figure,.rhythm-case-figure) {
+  background:#fff!important;
+  color:#27333a!important;
+  border-color:#d3dce5!important;
+}
+.shb-ecg-root .ecg-change-trace-head {
+  background:#102b45!important;
+  color:#e7f2ff!important;
+  border-color:rgba(95,157,207,.28)!important;
+}
+.shb-ecg-root .ecg-change-trace-head span:last-child {color:#9fc4e1!important}
+.shb-ecg-root :is(.cell-ap-axis-label,.cell-ap-axis-title,.cell-ap-threshold-label) {fill:#a9c2da!important}
+.shb-ecg-root :is(.ecg-footer,.ecg-footer details,.glossary-footer,.pedi-source-footer,.paper-footer,.ecg-explain-grid,.transport,.phase-row) {
+  border-color:rgba(95,157,207,.24)!important;
+  color:#9bb4cc!important;
+}
+.shb-ecg-root a {color:#67c5f3!important}
+.shb-ecg-root :is(.ecg-quiz-link,.pedi-reference-link,.ecx-reference-link) {
+  color:#8bd9ff!important;
+  border-color:rgba(69,158,220,.35)!important;
+}
+@media(max-width:620px) {
+  .shb-ecg-root :is(.cell-ap-action,.cell-ap-card,.cell-ap-phase-detail,.ecg-change-explanation,.ecg-change-quiz,.ped-study-card) {
+    padding:13px!important;
+  }
+  .shb-ecg-root :is(.ecg-changes-controls,.ecg-changes-traces) {
+    padding:11px!important;
+  }
+}
+
+/* Repair remaining legacy cream reference surfaces inside the SHBACE runtime.
+   This intentionally excludes ECG paper images and waveform plotting surfaces. */
+.shb-ecg-root .ecg-main :is(.knowledge-pediatric-heading,.clinical-pattern-detail,.ped-study-tables,.glossary-field){
+  background:linear-gradient(145deg,#102b45 0%,#0a1d30 100%)!important;
+  color:#e7f2ff!important;
+  border:1px solid rgba(91,160,211,.3)!important;
+  border-radius:12px!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.18)!important;
+}
+.shb-ecg-root .ecg-main .knowledge-pediatric-heading :is(h2,h3,p,span){
+  color:#e7f2ff!important;
+}
+.shb-ecg-root .ecg-main .knowledge-pediatric-heading :is(.learning-overline,.ecg-kicker){
+  color:#64c8f1!important;
+}
+.shb-ecg-root .ecg-main .clinical-pattern-detail :is(h3,h4,strong){
+  color:#eaf5ff!important;
+}
+.shb-ecg-root .ecg-main .clinical-pattern-detail :is(p,li,small){
+  color:#b5cce1!important;
+}
+.shb-ecg-root .ecg-main :is(.glossary-field,.glossary-field-note,.glossary-field-practical,.glossary-field-pediatric){
+  background:rgba(17,46,73,.76)!important;
+  border:1px solid rgba(91,160,211,.24)!important;
+  border-left:3px solid #268fd0!important;
+  border-radius:9px!important;
+  color:#dcecff!important;
+}
+.shb-ecg-root .ecg-main .glossary-field :is(h4,strong){
+  color:#7dd2f7!important;
+}
+.shb-ecg-root .ecg-main .glossary-field :is(p,li){
+  color:#c0d3e5!important;
+}
+.shb-ecg-root .ecg-main :is(.ecg-course-map-table,.ped-study-tables table){
+  width:100%;
+  background:#091c2e!important;
+  color:#dcecff!important;
+  border-color:rgba(95,157,207,.26)!important;
+  border-collapse:collapse!important;
+}
+.shb-ecg-root .ecg-main :is(.ecg-course-map-table th,.ped-study-tables th){
+  background:#163653!important;
+  color:#cdeaff!important;
+  border-color:rgba(95,157,207,.28)!important;
+}
+.shb-ecg-root .ecg-main :is(.ecg-course-map-table td,.ped-study-tables td){
+  background:#0b2034!important;
+  color:#c1d4e7!important;
+  border-color:rgba(95,157,207,.2)!important;
+}
+.shb-ecg-root .ecg-main :is(.ecg-course-map-table caption,.ped-study-tables caption){
+  background:#102b45!important;
+  color:#a9d8f3!important;
+  border-color:rgba(95,157,207,.24)!important;
+}
+.shb-ecg-root .ecg-main .ped-study-tables>summary,
+.shb-ecg-root .ecg-main .ped-study-tables details>summary{
+  background:#112e49!important;
+  color:#d6ecfb!important;
+  border-color:rgba(95,157,207,.28)!important;
+}
+.shb-ecg-root .ecg-main .ped-study-tables{
+  background:linear-gradient(145deg,#0e2339,#081a2b)!important;
+  color:#e7f2ff!important;
+}
+.shb-ecg-root .ecg-main .ped-study-tables :is(p,small,.ped-source-note){
+  color:#9db8d1!important;
+}
+
+
+
+/* SHBACE ECG design system: readable type, flat teaching sections, consistent controls. */
+.shb-ecg-root{--shb-page:#0a1626;--shb-surface:#12233a;--shb-surface-raised:#172c46;--shb-text:#e6f0fa;--shb-text-strong:#f4f8fc;--shb-muted:#b8ccdf;--shb-line:rgba(139,170,198,.28);--shb-accent:#62b7e8;--shb-accent-fill:#176cb4;--shb-accent-contrast:#fff;--shb-soft:rgba(71,137,186,.12)}
+.shb-ecg-root .ecg-main{box-sizing:border-box;width:100%;max-width:100%;min-width:0;padding:24px 16px 36px!important;color:var(--shb-text)!important;font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+.shb-ecg-root .ecg-main :not(svg):not(svg *){font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+.shb-ecg-root .ecg-main :is(h1,h2,h3,h4,h5){color:var(--shb-text-strong)!important;line-height:1.25!important;letter-spacing:normal!important}
+.shb-ecg-root .ecg-main h1{font-size:clamp(26px,6vw,34px)!important}
+.shb-ecg-root .ecg-main h2{font-size:clamp(22px,5vw,27px)!important}
+.shb-ecg-root .ecg-main h3{font-size:19px!important}
+.shb-ecg-root .ecg-main :is(p,li){font-size:16px;line-height:1.6!important;overflow-wrap:anywhere}
+.shb-ecg-root .ecg-main :is(.ecg-kicker,.ecg-changes-kicker,.rhythm-eyebrow,.learning-overline,.pedi-overline,.ecg-advanced-kicker){font-size:12px!important;line-height:1.35!important;letter-spacing:.08em!important;color:var(--shb-accent)!important}
+.shb-ecg-root .ecg-main :is(p,li,label,summary,button,select,input,textarea,td,th){min-width:0}
+.shb-ecg-root .ecg-main :is(.ecg-heading,.interpretation-heading,.knowledge-core-heading,.knowledge-pediatric-heading,.measurement-heading,.ecg-changes-heading,.rhythm-learning-heading,.ecg-course-map-head,.ped-study-heading){background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding-inline:0!important;margin-bottom:20px}
+.shb-ecg-root .ecg-main :is(.knowledge-core-heading,.knowledge-pediatric-heading,.measurement-heading,.interpretation-heading){padding-block:0!important}
+.shb-ecg-root .ecg-main :is(.ecg-course-map,.rhythm-info,.rhythm-library-detail,.ecg-explanation,.ecg-change-explanation,.ecg-change-quiz,.measurement-calibration-note,.measurement-clinical-note,.ecg-source-note,.hv-source-note,.clinical-pattern-detail,.pedi-reference-strip,.pedi-study-heading,.cell-ap-phase-detail){background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:var(--shb-text)!important}
+.shb-ecg-root .ecg-main :is(.ecg-explanation,.ecg-change-explanation,.cell-ap-phase-detail,.clinical-pattern-detail){padding:16px 0!important;margin-top:12px!important;border-top:1px solid var(--shb-line)!important}
+.shb-ecg-root .ecg-main :is(.measurement-calibration-note>p,.measurement-clinical-note,.ecg-source-note,.hv-source-note,.pedi-source-note,.ecg-example-note){border:0!important;border-left:2px solid var(--shb-accent)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:8px 0 8px 12px!important;color:var(--shb-muted)!important}
+.shb-ecg-root .ecg-main .ecg-advanced-module{background:transparent!important;border:0!important;border-bottom:1px solid var(--shb-line)!important;border-radius:0!important;box-shadow:none!important;overflow:visible}
+.shb-ecg-root .ecg-main .ecg-advanced-summary{display:grid!important;grid-template-columns:36px minmax(0,1fr) 22px!important;gap:12px!important;align-items:center!important;padding:16px 0!important;color:var(--shb-text-strong)!important;list-style:none}
+.shb-ecg-root .ecg-main .ecg-advanced-summary::-webkit-details-marker{display:none}
+.shb-ecg-root .ecg-main .ecg-advanced-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--shb-soft);color:var(--shb-accent)}
+.shb-ecg-root .ecg-main .ecg-advanced-icon svg{width:21px;height:21px}
+.shb-ecg-root .ecg-main .ecg-advanced-summary-copy{display:grid;gap:3px;min-width:0}
+.shb-ecg-root .ecg-main .ecg-advanced-summary-copy strong{font-size:16px;line-height:1.35}
+.shb-ecg-root .ecg-main .ecg-advanced-summary-description{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;color:var(--shb-muted);font-size:14px;line-height:1.45}
+.shb-ecg-root .ecg-main .ecg-advanced-kicker,.shb-ecg-root .ecg-main .ecg-advanced-open{display:none!important}
+.shb-ecg-root .ecg-main .ecg-advanced-chevron{color:var(--shb-accent);font-size:27px;line-height:1;text-align:center}
+.shb-ecg-root .ecg-main .ecg-advanced-body{padding:10px 0 18px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.shb-ecg-root .ecg-main :is(button,[role=tab]){box-sizing:border-box;min-height:42px;padding:9px 15px;border:1px solid var(--shb-line)!important;border-radius:12px;background:var(--shb-surface)!important;color:var(--shb-text-strong)!important;font-size:15px!important;font-weight:600;line-height:1.3;box-shadow:none!important}
+.shb-ecg-root .ecg-main :is(button.primary,[type=submit],.primary){background:linear-gradient(135deg,#237fbd,#145c9a)!important;border-color:#328ac5!important;color:#fff!important}
+.shb-ecg-root .ecg-main :is(button,[role=tab]):is([aria-pressed=true],[aria-selected=true],.active,.selected){background:var(--shb-accent-fill)!important;border-color:var(--shb-accent-fill)!important;color:var(--shb-accent-contrast)!important}
+.shb-ecg-root .ecg-main :is(.ecg-change-part-list,.interpretation-tabs,.pedi-mode-switch,.pedi-guide-methods,.cell-ap-phase-tabs,.measurement-mode-cards,[role=group]){display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.shb-ecg-root .ecg-main :is(.ecg-change-part-list,.pedi-mode-switch,.pedi-guide-methods,.cell-ap-phase-tabs) button{flex:1 1 auto;min-width:max-content;border-radius:999px!important}
+.shb-ecg-root .ecg-main .ecg-change-part-list{margin-block:8px 16px}
+.shb-ecg-root .ecg-main .measurement-mode-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.shb-ecg-root .ecg-main .measurement-mode-card{display:grid;gap:8px;min-width:0;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.shb-ecg-root .ecg-main .measurement-mode-select{display:grid;width:100%;height:100%;min-height:84px;align-content:center;justify-items:start;gap:5px;padding:14px 16px!important;text-align:left;border-radius:14px!important;background:var(--shb-surface)!important}
+.shb-ecg-root .ecg-main .measurement-mode-select span{color:var(--shb-muted);font-size:14px;line-height:1.45}
+.shb-ecg-root .ecg-main :is(select,input,textarea){box-sizing:border-box;min-height:44px;max-width:100%;padding:10px 13px;border:1px solid var(--shb-line)!important;border-radius:12px!important;background-color:var(--shb-surface)!important;color:var(--shb-text-strong)!important;font-size:15px!important;box-shadow:none!important}
+.shb-ecg-root .ecg-main select{appearance:none!important;-webkit-appearance:none!important;padding-right:40px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24'%3E%3Cpath d='m7 10 5 5 5-5' fill='none' stroke='%237da8c7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 12px center!important}
+.shb-ecg-root .ecg-main select option{background:#12233a;color:#e6f0fa}
+.shb-ecg-root .ecg-main :is(.rhythm-rate,.measurement-result,.measurement-derived-output){display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0!important;border-top:1px solid var(--shb-line)!important;border-bottom:1px solid var(--shb-line)!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;color:var(--shb-muted)!important}
+.shb-ecg-root .ecg-main .rhythm-rate strong{color:var(--shb-text-strong)!important;font-size:26px!important;font-variant-numeric:tabular-nums}
+.shb-ecg-root .ecg-main .pediatric-reference-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+.shb-ecg-root .ecg-main .pediatric-reference-item{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;align-items:baseline;padding:14px 0!important;background:transparent!important;border:0!important;border-bottom:1px solid var(--shb-line)!important;border-radius:0!important;box-shadow:none!important}
+.shb-ecg-root .ecg-main .pediatric-reference-item>span{color:var(--shb-accent)!important;font-size:12px!important;font-weight:700;letter-spacing:.06em}
+.shb-ecg-root .ecg-main .pediatric-reference-item>strong{grid-column:2;grid-row:1/3;color:var(--shb-text-strong)!important;font-size:22px!important;font-variant-numeric:tabular-nums;text-align:right}
+.shb-ecg-root .ecg-main .pediatric-reference-item>small{grid-column:1;color:var(--shb-muted)!important;font-size:13px!important;line-height:1.45}
+.shb-ecg-root .ecg-main .measurement-time-help{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:0}
+.shb-ecg-root .ecg-main .measurement-time-tooltip{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--shb-line);border-radius:50%;color:var(--shb-accent);font-size:18px;font-weight:700;cursor:help}
+.shb-ecg-root .ecg-main :is(.pedi-field,.pedi-reference-strip,.ecg-course-map,.measurement-calibration-note,.measurement-clinical-note){padding-inline:0!important}
+.shb-ecg-root .ecg-main .pedi-field{background:transparent!important;border:0!important;border-bottom:1px solid var(--shb-line)!important;border-radius:0!important;box-shadow:none!important}
+.shb-ecg-root .ecg-main .pedi-hero{padding:0!important;margin:0 0 18px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.shb-ecg-root .ecg-main .pedi-hero-hint{margin-top:4px;color:var(--shb-muted)!important;font-size:14px!important}
+.shb-ecg-root .ecg-main :is(.ecg-course-map-details,.ped-study-tables,.pediatric-reference-details){background:transparent!important;border:0!important;border-top:1px solid var(--shb-line)!important;border-radius:0!important;box-shadow:none!important}
+.shb-ecg-root .ecg-main :is(.ecg-course-map-details>summary,.ped-study-tables>summary,.pediatric-reference-details>summary){display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:12px 0!important;background:transparent!important;border:0!important;color:var(--shb-accent)!important;font-size:15px!important;font-weight:650}
+.shb-ecg-root .ecg-main :is(.ecg-course-map-table-wrap,.ped-table-scroll){max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+:is(.phone.light,body.light) .shb-ecg-root{--shb-page:#f1f4f7;--shb-surface:#f9fbfc;--shb-surface-raised:#edf2f5;--shb-text:#26384a;--shb-text-strong:#172d42;--shb-muted:#52677b;--shb-line:#d6e0e8;--shb-accent:#236d9f;--shb-accent-fill:#1768a4;--shb-accent-contrast:#fff;--shb-soft:#e4eef5;color:var(--shb-text)!important}
+:is(.phone.light,body.light) .shb-ecg-root .ecg-main :is(p,li,label,summary,td,th,small,.measurement-mode-select span,.pediatric-reference-item small){color:var(--shb-text)!important}
+:is(.phone.light,body.light) .shb-ecg-root .ecg-main :is(h1,h2,h3,h4,h5,strong,.rhythm-rate strong,.pediatric-reference-item>strong){color:var(--shb-text-strong)!important}
+:is(.phone.light,body.light) .shb-ecg-root .ecg-main :is(.pedi-card,.ecg-foundation-card,.ecg-lead-detail,.measurement-task-card,.measurement-challenge-selector,.rhythm-library-detail,.ecx-case-display,.hv-study-card,.ped-case-item,.measurement-mode-select){background:#f8fafb!important;color:var(--shb-text)!important;border-color:#d6e0e8!important;box-shadow:0 4px 14px rgba(26,52,74,.045)!important}
+:is(.phone.light,body.light) .shb-ecg-root .ecg-main select option{background:#f9fbfc;color:#26384a}
+.shb-ecg-root :is(.heart-stage,.rhythm-heart-wrap,#ecg-thorax-view,.measurement-strip-card,.measurement-strip-scroll,.ecg-paper,.ecg-waveform){color:initial}
+@media(max-width:700px){
+ .shb-ecg-root .ecg-main{padding:18px 16px 28px!important}
+ .shb-ecg-root .ecg-main .measurement-mode-cards{grid-template-columns:minmax(0,1fr)}
+ .shb-ecg-root .ecg-main :is(.ecg-course-map-head,.measurement-challenge-heading,.ecg-axis-practice-head){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px}
+ .shb-ecg-root .ecg-main .ecg-changes-controls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+ .shb-ecg-root .ecg-main .ecg-changes-controls>label{grid-column:1/-1;display:grid;gap:6px}
+ .shb-ecg-root .ecg-main .ecg-changes-controls>button{width:100%}
+ .shb-ecg-root .ecg-main :is(.interpretation-tabs,.ecg-change-part-list){width:100%;gap:8px}
+ .shb-ecg-root .ecg-main .interpretation-tabs>[role=tab]{flex:1 1 calc(50% - 8px);min-width:0}
+ .shb-ecg-root .ecg-main .ecg-change-part-list>button{flex:1 1 calc(50% - 8px);min-width:0;white-space:normal}
+ .shb-ecg-root .ecg-main :is(table,.ped-table-scroll,.ecg-course-map-table-wrap){max-width:100%}
+ .shb-ecg-root .ecg-main :is(input,select,textarea){width:100%;max-width:100%}
+ .shb-ecg-root .ecg-main .pediatric-reference-item{grid-template-columns:minmax(0,1fr) auto}
+}
+
+
+/* Keep 3D teaching stages dark in light mode; keep their labels readable. */
+:is(.phone.light,body.light) .shb-ecg-root .ecg-main :is(.rhythm-visual,.heart-stage,.ecg-thorax-viewport,#ecg-thorax-view){color:#e6f0fa!important}
+:is(.phone.light,body.light) .shb-ecg-root .ecg-main :is(.rhythm-visual,.heart-stage,.ecg-thorax-viewport,#ecg-thorax-view) :is(p,li,label,summary,td,th,small,span,strong,b,button){color:#e6f0fa!important}
+:is(.phone.light,body.light) .shb-ecg-root .ecg-main .heart-node.active{color:#1e2a2b!important}
+:is(.phone.light,body.light) .shb-ecg-root .ecg-main .rhythm-labels button{color:#f4dfbf!important;background:#1b2b31!important}
+:is(.phone.light,body.light) .shb-ecg-root .ecg-main .rhythm-detail-note{color:#edf4fa!important;background:#17252be8!important}
+
+
+/* Keep removed presentation-only labels hidden even when an old saved mode restores visibility. */
+.shb-ecg-root .ecg-main :is(.measurement-stats,.measurement-phase-tag,#ecg-course-scope-note,#ecg-change-active-lead){display:none!important}
+
+/* ===== Android fix: Rhythm Library list without frame ===== */
+.shb-ecg-root .ecg-main .rhythm-library-list{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important;
+  max-height:none!important;height:auto!important;overflow:visible!important;
+  padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important}
+.shb-ecg-root .ecg-main .rhythm-topic-group{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+.shb-ecg-root .ecg-main .rhythm-topic-group-title{
+  grid-column:1/-1!important;margin:6px 2px 0!important;padding:0 0 6px!important;
+  border:0!important;border-bottom:1px solid var(--shb-line)!important;background:transparent!important;
+  box-shadow:none!important;color:var(--shb-accent)!important;
+  font-size:11px!important;font-weight:800!important;letter-spacing:.08em!important;
+  line-height:1.4!important;text-transform:uppercase}
+.shb-ecg-root .ecg-main .rhythm-library-item{min-height:46px!important;padding:10px 12px!important}
+
+/* ===== Android fix: ECG Teaching Tracing card, only the paper is white ===== */
+.shb-ecg-root .ecg-main .measurement-strip-card:not(.measurement-paper-immersive):not(.measurement-paper-rotated-landscape){
+  display:block!important;height:auto!important;min-height:0!important;padding:0!important;
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.shb-ecg-root .ecg-main .measurement-strip-card:not(.measurement-paper-immersive):not(.measurement-paper-rotated-landscape) .measurement-card-head{
+  display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;
+  align-items:center!important;justify-content:space-between!important;gap:8px 12px!important;
+  height:auto!important;min-height:0!important;margin:0!important;padding:0 0 10px!important;
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.shb-ecg-root .ecg-main .measurement-strip-card:not(.measurement-paper-immersive):not(.measurement-paper-rotated-landscape) .measurement-paper-heading{
+  display:flex!important;flex-direction:column!important;gap:2px!important;
+  flex:1 1 180px!important;height:auto!important;min-width:0!important;margin:0!important}
+.shb-ecg-root .ecg-main .measurement-strip-card:not(.measurement-paper-immersive):not(.measurement-paper-rotated-landscape) .measurement-paper-heading strong{
+  color:var(--shb-text-strong)!important;font-size:13px!important}
+.shb-ecg-root .ecg-main .measurement-strip-card:not(.measurement-paper-immersive):not(.measurement-paper-rotated-landscape) .measurement-paper-heading span{
+  color:var(--shb-muted)!important;font-size:10px!important;text-align:left!important}
+.shb-ecg-root .ecg-main .measurement-strip-card:not(.measurement-paper-immersive):not(.measurement-paper-rotated-landscape) .measurement-paper-actions{
+  flex:0 0 auto!important;height:auto!important;margin:0!important}
+.shb-ecg-root .ecg-main .measurement-strip-card:not(.measurement-paper-immersive):not(.measurement-paper-rotated-landscape) .measurement-strip-scroll{
+  margin:0!important;border-radius:10px!important;background:#fffaf8!important}
+.shb-ecg-root .ecg-main .measurement-strip-card:not(.measurement-paper-immersive):not(.measurement-paper-rotated-landscape) .measurement-strip-note{
+  background:transparent!important;border:0!important;padding:10px 0 0!important;color:var(--shb-muted)!important}
+
+
+/* ===== ECG full-width route, clean lesson cards and on-model electrode labels ===== */
+body.app-mode #phoneContent>.screen.app-shell:has(.shb-ecg-route){padding-left:0!important;padding-right:0!important}
+body.app-mode #phoneContent>.screen.app-shell>.app-scroll:has(.shb-ecg-route){width:100%!important;max-width:none!important;margin:0!important;padding-left:0!important;padding-right:0!important}
+#phoneContent .shb-ecg-route{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding-left:0!important;padding-right:0!important;box-sizing:border-box!important}
+#phoneContent .shb-ecg-route>.backb{position:sticky!important;top:0!important;z-index:30!important;inset-inline:auto!important;display:inline-flex!important;float:none!important;vertical-align:top!important;margin:10px 12px 16px!important}
+#phoneContent .shb-ecg-route>.shb-ecg-host,#shbEcgPersistentRoot,#shbEcgTemplateHost,#shbEcgOriginalRoot{display:block;width:100%!important;max-width:none!important;min-width:0!important;margin-inline:0!important;box-sizing:border-box!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:10px 12px 30px!important;overflow:visible!important;box-sizing:border-box!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main>*{box-sizing:border-box!important;min-width:0!important;max-width:100%!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main :is(.ecg-foundation-lab,.ecg-foundation-grid,.ecg-foundation-card,.measurement-workspace,.rhythm-layout){width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+
+/* The summary is the visible interactive module card; opened teaching content flows beneath without a tall surrounding frame. */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main details.cell-ap-module{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0 0 14px!important;padding:0!important;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main details.cell-ap-module>summary{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;align-items:center!important;justify-content:stretch!important;gap:9px 12px!important;width:100%!important;min-width:0!important;min-height:0!important;margin:0!important;padding:14px!important;border:1px solid rgba(83,157,218,.38)!important;border-radius:15px!important;background:linear-gradient(145deg,rgba(17,43,75,.97),rgba(7,22,43,.98))!important;box-shadow:0 8px 20px rgba(0,0,0,.16),inset 0 1px 0 rgba(205,235,255,.06)!important;color:#edf7ff!important;cursor:pointer!important;list-style:none!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main details.cell-ap-module>summary::-webkit-details-marker{display:none!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main details.cell-ap-module>summary>span:first-child{grid-column:1!important;grid-row:1!important;justify-self:start!important;display:inline-flex!important;align-items:center!important;min-height:23px!important;padding:4px 9px!important;border:1px solid rgba(107,187,245,.30)!important;border-radius:999px!important;background:rgba(39,112,180,.17)!important;color:#8fd6ff!important;font-size:10px!important;font-weight:850!important;letter-spacing:.12em!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main details.cell-ap-module>summary>strong{grid-column:1/-1!important;grid-row:2!important;display:block!important;min-width:0!important;color:#edf7ff!important;font-size:16px!important;font-weight:760!important;line-height:1.42!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main details.cell-ap-module>summary>em{grid-column:2!important;grid-row:1!important;justify-self:end!important;display:inline-flex!important;align-items:center!important;gap:7px!important;flex:none!important;padding:7px 12px!important;border:1px solid rgba(91,181,250,.55)!important;border-radius:10px!important;background:linear-gradient(135deg,#1768b5,#144a86)!important;color:#f1f9ff!important;font-size:11px!important;font-style:normal!important;font-weight:800!important;white-space:nowrap!important;box-shadow:0 4px 13px rgba(0,92,180,.22)!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main details.cell-ap-module>summary>em::after{content:"↗";font-size:13px;color:#bfe9ff}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main details.cell-ap-module[open]>summary{border-color:rgba(75,177,245,.68)!important;box-shadow:0 0 0 1px rgba(48,144,220,.12),0 8px 20px rgba(0,0,0,.16)!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main details.cell-ap-module[open]>summary:focus-visible{outline:2px solid #8bd5ff!important;outline-offset:2px!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main details.cell-ap-module[open]>:not(summary){width:100%!important;max-width:100%!important;min-width:0!important;margin-inline:0!important;padding-inline:12px!important;box-sizing:border-box!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main details.cell-ap-module[open]>:nth-child(2){margin-top:10px!important;padding-top:12px!important;border-top:1px solid rgba(91,160,218,.20)!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main details.cell-ap-module[open]>:last-child{margin-bottom:14px!important}
+
+/* Limb markers are schematic reminders; all ten labels stay on the same thorax model. */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker.limb-electrode{border-color:rgba(143,214,255,.88)!important;background:#173e60ee!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker.limb-electrode.lead-related{border-color:#b9e8ff!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .ecg-electrode-placement-note{margin:9px 2px 12px!important;padding:9px 11px!important;border-left:2px solid var(--shb-accent,#62b7e8)!important;background:rgba(26,75,112,.16)!important;color:var(--shb-muted,#b8ccdf)!important;font-size:12px!important;line-height:1.55!important}
+.phone.light #shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main details.cell-ap-module>summary{border-color:#c8dced!important;background:linear-gradient(145deg,#fff,#f1f6fb)!important;box-shadow:0 7px 18px rgba(24,70,108,.08)!important}
+.phone.light #shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main details.cell-ap-module>summary>strong{color:#153653!important}
+.phone.light #shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main details.cell-ap-module>summary>em{background:linear-gradient(135deg,#267ac0,#155a98)!important;color:#fff!important}
+.phone.light #shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .ecg-electrode-placement-note{background:rgba(220,237,249,.62)!important;color:#466783!important}
+@media(max-width:380px){
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main details.cell-ap-module>summary{grid-template-columns:minmax(0,1fr)!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main details.cell-ap-module>summary>em{grid-column:1!important;grid-row:2!important;justify-self:start!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main details.cell-ap-module>summary>strong{grid-column:1!important;grid-row:3!important}
+}
+@media(prefers-reduced-motion:reduce){#shbEcgOriginalRoot .ecg-main details.cell-ap-module,#shbEcgOriginalRoot .ecg-main details.cell-ap-module>summary{transition:none!important}}
+
+
+/* ECG electrode markers — restore the standard 32px circular control from the shared 3D-viewer design.
+   The circle is widened back without moving the underlying projection onto the thorax surface. */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker{
+  position:absolute!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:32px!important;
+  min-width:32px!important;
+  max-width:32px!important;
+  height:32px!important;
+  min-height:32px!important;
+  max-height:32px!important;
+  padding:0!important;
+  border-radius:50%!important;
+  font-size:10px!important;
+  line-height:1!important;
+  font-weight:750!important;
+  box-sizing:border-box!important;
+  box-shadow:0 2px 10px rgba(0,0,0,.42)!important;
+}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker::after{
+  content:"";
+  position:absolute;
+  inset:-8px;
+  border-radius:50%;
+}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker.active,
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker.electrode-focused{
+  border-width:2px!important;
+  box-shadow:0 0 0 2px rgba(86,207,246,.20),0 2px 10px rgba(0,0,0,.46)!important;
+}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker[data-title="V6"]::before{
+  content:none!important;
+  display:none!important;
+}
+
+/* ECG Changes: keep the question/section hierarchy unmistakable across every wave pattern. */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .ecg-change-explanation>h3,
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .ecg-change-quiz>h3{
+  color:#fff!important;
+  font-size:18px!important;
+  font-weight:800!important;
+  line-height:1.35!important;
+}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .ecg-change-detail>strong{
+  display:block!important;
+  margin:0 0 7px!important;
+  color:#fff!important;
+  font-size:14px!important;
+  font-weight:800!important;
+  line-height:1.4!important;
+  letter-spacing:.035em!important;
+}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-change-question{
+  color:#fff!important;
+  font-size:16px!important;
+  font-weight:750!important;
+  line-height:1.5!important;
+}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .ecg-change-answer{
+  color:#fff!important;
+  font-weight:650!important;
+}
+
+
+/* ECG electrode selection: anchor each label at its true projected point and illuminate its glyph only. */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker,
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker.active,
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker.electrode-focused {
+  transform:translate(-50%,-50%)!important;
+}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker.active,
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker.electrode-focused,
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker.pole-positive,
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker.pole-reference {
+  background:#152b32e8!important;
+  color:#f5eee5!important;
+  border-color:#e7e5d9!important;
+  border-width:1px!important;
+  box-shadow:0 2px 10px rgba(0,0,0,.42)!important;
+}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker.electrode-focused {
+  color:#a8e6bc!important;
+  text-shadow:0 0 2px rgba(190,255,215,.72),0 0 7px rgba(62,210,130,.62),0 0 11px rgba(40,168,100,.38)!important;
+  transition:color .16s ease,text-shadow .16s ease,border-color .16s ease!important;
+}
+
+
+/* Heart-rate practice: keep New attached to the heading, not beside the helper paragraph. */
+.shb-ecg-root .ecg-foundation-card-head.hr-practice-header{
+  display:block!important;
+  padding:16px 16px 13px!important;
+}
+.shb-ecg-root .hr-practice-copy{width:100%;min-width:0}
+.shb-ecg-root .hr-practice-title-row{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:10px;min-width:0;
+}
+.shb-ecg-root .hr-practice-title-row h3{
+  flex:1 1 210px;min-width:0;line-height:1.2;
+}
+.shb-ecg-root .hr-practice-title-row .hr-new-button{
+  display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;
+  gap:7px;margin-left:auto;min-width:78px;min-height:38px;padding:8px 14px!important;
+  border:1px solid rgba(91,190,242,.72)!important;border-radius:999px!important;
+  background:linear-gradient(145deg,#174b70,#0b2d4b)!important;
+  color:#d9f2ff!important;font-size:12px!important;font-weight:750!important;
+  letter-spacing:.1px!important;box-shadow:0 5px 15px rgba(0,0,0,.18)!important;
+  white-space:nowrap;
+}
+.shb-ecg-root .hr-practice-title-row .hr-new-button svg{
+  width:15px;height:15px;flex:none;fill:none;stroke:currentColor;
+  stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;
+}
+.shb-ecg-root .hr-practice-title-row .hr-new-button:hover{
+  background:linear-gradient(145deg,#21658e,#104167)!important;
+  transform:translateY(-1px);
+}
+.shb-ecg-root .hr-practice-title-row .hr-new-button:focus-visible{
+  outline:2px solid #81d9ff!important;outline-offset:3px;
+}
+.shb-ecg-root .hr-practice-copy>p{
+  width:100%;margin:6px 0 0!important;line-height:1.55!important;
+}
+
+
+/* ECG electrode buttons: suppress legacy cream focus/hover badges and ring.
+   The selected state is communicated by the electrode glyph glow above only. */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker:is(:hover,:focus,:focus-visible,:active){
+  outline:0!important;
+  outline-offset:0!important;
+}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker:is(:hover,:focus-visible)::after{
+  content:none!important;
+  display:none!important;
+}
+
+
+/* Clinical case vignette: prominent, readable patient context before measurement. */
+.shb-ecg-root .ecg-main .measurement-case-vignette{
+  display:block;width:100%;box-sizing:border-box;margin:14px 0 16px;padding:15px 17px;
+  border:1px solid rgba(99,197,243,.28)!important;
+  border-left:4px solid var(--shb-accent,#63c5f3)!important;border-radius:14px;
+  background:linear-gradient(135deg,rgba(17,46,73,.97),rgba(11,30,51,.96))!important;
+  color:#eef7ff!important;box-shadow:0 8px 22px rgba(0,0,0,.2)!important;
+}
+.shb-ecg-root .ecg-main .measurement-case-vignette[hidden]{display:none!important}
+.shb-ecg-root .ecg-main .measurement-case-vignette-label{
+  display:block;color:#63c5f3!important;font-size:10px!important;font-weight:850!important;
+  letter-spacing:.13em!important;line-height:1.4!important;
+}
+.shb-ecg-root .ecg-main .measurement-case-vignette>p{
+  margin:8px 0 0!important;color:#f2f8ff!important;font-size:18px!important;
+  font-weight:750!important;line-height:1.75!important;letter-spacing:0!important;
+}
+.shb-ecg-root .measurement-rotated-landscape .measurement-task-card>.measurement-case-vignette{grid-column:1/-1}
+:is(.phone.light,body.light) .shb-ecg-root .ecg-main .measurement-case-vignette{
+  background:linear-gradient(135deg,#f2f7fb,#e8f1f7)!important;
+  border-color:#c5d9e8!important;border-left-color:#287fb2!important;color:#17364f!important;
+}
+:is(.phone.light,body.light) .shb-ecg-root .ecg-main .measurement-case-vignette-label{color:#286f9e!important}
+:is(.phone.light,body.light) .shb-ecg-root .ecg-main .measurement-case-vignette>p{color:#17364f!important}
+@media(max-width:720px){
+  .shb-ecg-root .ecg-main .measurement-case-vignette{padding:14px 15px}
+  .shb-ecg-root .ecg-main .measurement-case-vignette>p{font-size:17px!important;line-height:1.75!important}
+}
