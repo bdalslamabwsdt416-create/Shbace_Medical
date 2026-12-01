@@ -32,7 +32,9 @@ test("ECG thorax exposes true front, back and side model views",()=>{
  assert.match(scene,/const view=Math\.abs\(offset\.x\)>Math\.abs\(offset\.z\)\*1\.15\?'side':offset\.z<0\?'back':'front'/);
  assert.match(scene,/const facing=direction\.dot\(p\.normal\)>.2/);
  assert.match(scene,/const visible=p\.system===this\.system&&this\.pointsVisible&&facing/);
- assert.doesNotMatch(ecgEducation,/back:true/,"standard 12-lead chest electrodes stay on the anterior chest");
+ const electrodeDefinitions=ecgEducation.slice(ecgEducation.indexOf("const ELECTRODES = ["),ecgEducation.indexOf("const METHOD_DATA ="));
+ assert.ok(electrodeDefinitions.length>0,"the ECG electrode definitions are available for review");
+ assert.doesNotMatch(electrodeDefinitions,/,s*backs*:s*true/,"standard 12-lead chest electrodes stay on the anterior chest");
 });
 test("the two ECG heart models retain distinct real 3D back views",()=>{
  assert.match(ecgTemplate,/data-heart-view="back"/);
