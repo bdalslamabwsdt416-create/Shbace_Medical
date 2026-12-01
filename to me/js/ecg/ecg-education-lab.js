@@ -27,9 +27,9 @@ const ELECTRODES = [
   {id:'ll',code:'LL',name:'Left leg electrode',position:'Schematic left-leg marker; the standard electrode site is on the left lower limb',placement:'limb',schematicFallback:true,system:'heart',x:.72,y:-1.02},
   // Precordial points sit on the anterior skin surface: V3 is midway between V2 and V4;
   // V4, V5 and V6 share the same horizontal level.
-  {id:'v1',code:'V1',name:'V1',position:'4th intercostal space, right sternal border',placement:'precordial',system:'heart',x:.02,y:-.13},
-  {id:'v2',code:'V2',name:'V2',position:'4th intercostal space, left sternal border',placement:'precordial',system:'heart',x:.24,y:-.13},
-  {id:'v3',code:'V3',name:'V3',position:'Midway between V2 and V4',placement:'precordial',system:'heart',x:.495,y:-.255},
+  {id:'v1',code:'V1',name:'V1',position:'4th intercostal space, right sternal border',placement:'precordial',system:'heart',x:-.18,y:-.13},
+  {id:'v2',code:'V2',name:'V2',position:'4th intercostal space, left sternal border',placement:'precordial',system:'heart',x:.18,y:-.13},
+  {id:'v3',code:'V3',name:'V3',position:'Midway between V2 and V4',placement:'precordial',system:'heart',x:.465,y:-.255},
   {id:'v4',code:'V4',name:'V4',position:'5th intercostal space, left midclavicular line',placement:'precordial',system:'heart',x:.75,y:-.38},
   {id:'v5',code:'V5',name:'V5',position:'Left anterior axillary line, horizontally level with V4',placement:'precordial',system:'heart',x:1.10,y:-.38},
   {id:'v6',code:'V6',name:'V6',position:'Left midaxillary line, horizontally level with V4 and V5',placement:'precordial',system:'heart',x:1.42,y:-.38}
@@ -188,7 +188,7 @@ export function initECGFoundationLab(options={}) {
     loadingEl.hidden=false;
     $('#ecg-thorax-status').textContent='Downloading the shared 3D thorax model…';
     try {
-      const {ThoraxScene}=await import('./scene.js?v=shb-lead-lab-performance-8');
+      const {ThoraxScene}=await import('./scene.js?v=shb-lead-lab-performance-9');
       thorax=new ThoraxScene($('#ecg-thorax-view'),$('#ecg-thorax-points'),{
         onPoint:id=>renderElectrode(id),
         onView:view=>{$('#ecg-thorax-view-label').textContent=view==='back'?'BACK VIEW':'FRONT VIEW';},
