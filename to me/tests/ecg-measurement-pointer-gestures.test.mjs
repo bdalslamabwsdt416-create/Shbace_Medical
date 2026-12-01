@@ -47,5 +47,5 @@ test("only the requested installed/offline chip is removed; package actions rema
   assert.ok(library.includes("lastDownloadPhase = 'installed'"), "installed package state is still retained");
   assert.ok(library.includes("startEcgPackDownload"));
   assert.ok(library.includes("refreshPackageUI"));
-  assert.ok(library.includes("shb-paper-pointer-5"));
+  assert.ok(library.includes("shb-measurement-case-read-6"));
 });
