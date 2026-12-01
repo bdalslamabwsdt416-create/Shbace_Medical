@@ -832,6 +832,12 @@ async function manualCheck(){
  return runFullCheck({manual:true,force:true});
 }
 window.shbaceCheckForUpdate=manualCheck;
+window.shbaceRepairNow=async function(){
+ if(!online())return false;
+ await runFullCheck({force:true});
+ while(busy)await wait(300);
+ return state==='ready';
+};
 window.shbaceLastUpdateCheck=function(){return lsNum(CHECK_OK_KEY)};
 window.shbaceUpdatePending=function(){return lsNum(PENDING_KEY)};
 window.shbaceVersionInfo=function(){return {installed:lsGetJson(VER_KEY),available:lsGetJson(VER_AVAIL_KEY)}};
@@ -902,9 +908,21 @@ async function boot(){
  releaseBootGate();
  /* A recovered but incomplete cache gets an immediate targeted repair check; normal updates
     retain the existing 48-hour schedule and never delay app startup. */
- var shellHit=null;
- try{shellHit=await (await caches.open(CACHE_NAME)).match(urlFor('index.html'))}catch(e){}
- if(!shellHit&&online()){
+ var shellHit=null,missingCount=0;
+ try{
+  var c0=await caches.open(CACHE_NAME);
+  shellHit=await c0.match(urlFor('index.html'));
+  var mr=await c0.match(MANIFEST_URL);
+  if(mr&&mr.ok){
+   var cm=await mr.json();
+   if(validManifest(cm)){
+    var have0=await urlSetOf(c0);
+    missingCount=cm.files.filter(function(f){return !have0[urlFor(f.path)]}).length;
+   }
+  }
+ }catch(e){}
+ window.__SHBACE_MISSING_FILES__=missingCount;
+ if((!shellHit||missingCount>0)&&online()){
   /* Saved package disappeared while the install record survived: restore it now, silently. */
   recoveryCheckAt=Date.now();
   runFullCheck({force:true}).catch(noop);
