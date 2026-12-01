@@ -74,6 +74,13 @@
  /* Splash -> Onboarding page 1  /  Splash -> Home: the destination is already drawn under the opaque splash; the splash pulls back into the same glow. */
  window.shbPortalSplash=function(overlay,finish){
   if(!overlay||!overlay.isConnected)return false;
-  return portal({out:overlay,holdDest:true,marksBusy:false,appEntry:(typeof mode!=='undefined'&&mode==='app'),swap:()=>{try{finish()}catch(e){}}}); /* same 520 + 60 + 760 ms portal and same easing as the final Onboarding -> Home transition */
+  const destinationIsHome=typeof mode!=='undefined'&&mode==='app';
+  const swap=()=>{try{finish()}catch(e){}};
+  if(destinationIsHome){
+   /* Returning users: reuse the final Onboarding -> Home portal defaults and preserve the app-entry event for the updater. */
+   return portal({out:overlay,holdDest:true,marksBusy:false,appEntry:true,swap});
+  }
+  /* First run / replay: preserve the shorter Splash -> Onboarding hand-off. */
+  return portal({out:overlay,holdDest:true,marksBusy:false,T:{out:320,hold:50,in:480},ease:'cubic-bezier(.45,.05,.25,1)',swap});
  };
 })();
