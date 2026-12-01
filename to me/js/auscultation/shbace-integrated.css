@@ -590,3 +590,22 @@
     padding:10px 12px!important;
   }
 }
+
+/* Listening-point markers are anatomical labels, not full-size action buttons.
+   Override the shared 42px button minimum so the circles remain truly circular. */
+.shb-ausc-layout #point-labels .body-marker{
+  box-sizing:border-box!important;
+  display:grid!important;
+  place-items:center!important;
+  width:27px!important;
+  min-width:27px!important;
+  max-width:27px!important;
+  height:27px!important;
+  min-height:27px!important;
+  max-height:27px!important;
+  flex:0 0 27px!important;
+  padding:0!important;
+  aspect-ratio:1/1!important;
+  border-radius:50%!important;
+  line-height:1!important;
+}

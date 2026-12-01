@@ -420,7 +420,7 @@
       await Promise.all([
         addStylesheet('shb-ecg-core-css','js/ecg/shbace-ecg-core.css?v=shbace-theme-core-3'),
         addStylesheet('shb-ecg-specialty-css','js/ecg/shbace-ecg-specialty.css?v=shbace-theme-specialty-3'),
-        addStylesheet('shb-ecg-native-theme','js/ecg/shbace-ecg-theme.css?v=shbace-native-theme-5')
+        addStylesheet('shb-ecg-native-theme','js/ecg/shbace-ecg-theme.css?v=shbace-native-theme-6')
       ]);
       await loadScriptModule('js/ecg/native-assets.js');
       if (!window.__shbEcgAssets || typeof window.__shbEcgPrepareAssets !== 'function') {
@@ -440,7 +440,7 @@
       original.appendChild(document.importNode(main, true));
       host.appendChild(original);
       window.__shbEcgActive = true;
-      await loadScriptModule('js/ecg/shbace-ecg-ui.js?v=shbace-design-system-12');
+      await loadScriptModule('js/ecg/shbace-ecg-ui.js?v=shbace-design-system-13');
       await loadScriptModule('js/ecg/ecg.js?v=shbace-design-study-5');
       await loadScriptModule('js/ecg/cardiac-electrophysiology.js');
       await loadScriptModule('js/ecg/ecg-measurement.js?v=shb-paper-pointer-5');
@@ -464,10 +464,27 @@
     return runtimePromise;
   }
 
+  function scrollEcgViewportTop() {
+    function reset() {
+      var scroller = document.querySelector('#phoneContent .app-shell>.app-scroll:not(.pg-ghost)');
+      if (!scroller) return;
+      try { scroller.scrollTo({top:0,left:0,behavior:'instant'}); }
+      catch (_) { scroller.scrollTop = 0; }
+    }
+    reset();
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(reset);
+      requestAnimationFrame(function () { requestAnimationFrame(reset); });
+    }
+  }
+
   function activateTab(id) {
     window.__shbEcgActive = true;
     var button = persistentRoot.querySelector('[data-tab="' + id + '"]');
-    if (button) button.click();
+    if (button) {
+      button.click();
+      scrollEcgViewportTop();
+    }
   }
   function activateInterpretationTab(id) {
     var button = persistentRoot.querySelector('[data-interpretation-tab="' + id + '"]');
@@ -499,6 +516,7 @@
     persistentRoot.querySelector('#shbEcgDetailTitle').textContent = item.title;
     persistentRoot.querySelector('#shbEcgDetailSubtitle').textContent = item.note;
     persistentRoot.querySelector('#shbEcgTemplateHost').hidden = id === 'interpretation';
+    scrollEcgViewportTop();
     ensureRuntime().then(function () {
       if (id === 'interpretation') {
         hideTemplate();
@@ -525,6 +543,7 @@
     persistentRoot.querySelector('#shbEcgCategoryDetail').hidden = false;
     persistentRoot.querySelector('#shbEcgDetailTitle').textContent = item.title;
     persistentRoot.querySelector('#shbEcgDetailSubtitle').textContent = item.note;
+    scrollEcgViewportTop();
     ensureRuntime().then(function () {
       persistentRoot.querySelector('#shbEcgTemplateHost').hidden = false;
       activateInterpretationTab(id);
@@ -542,6 +561,7 @@
     persistentRoot.querySelector('#shbEcgHome').hidden = false;
     persistentRoot.querySelector('#shbEcgInterpretationList').hidden = true;
     persistentRoot.querySelector('#shbEcgCategoryDetail').hidden = true;
+    scrollEcgViewportTop();
   }
   function showInterpretationList() {
     stage = 'interpretation-list';
@@ -550,6 +570,7 @@
     persistentRoot.querySelector('#shbEcgHome').hidden = true;
     persistentRoot.querySelector('#shbEcgCategoryDetail').hidden = true;
     persistentRoot.querySelector('#shbEcgInterpretationList').hidden = false;
+    scrollEcgViewportTop();
   }
   function showDetail() {
     stage = 'detail';
@@ -560,6 +581,7 @@
       var item = INTERPRETATION.find(function (entry) { return entry.id === selectedSubcategory; });
       if (item) persistentRoot.querySelector('#shbEcgDetailTitle').textContent = item.title;
     }
+    scrollEcgViewportTop();
   }
   function internalBack() {
     if (!isEcgPage() || !persistentRoot || backStack.length === 0) return false;
@@ -619,6 +641,7 @@
   function openPage() {
     setPage(ROUTE);
     if (typeof window.renderAppDemo === 'function') window.renderAppDemo();
+    scrollEcgViewportTop();
     if (typeof window.toggleDrawer === 'function') window.toggleDrawer(false);
   }
   function onClick(event) {

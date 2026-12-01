@@ -903,7 +903,9 @@ const NOFRAME = `
 
 /* ECG paper card (not expanded): readable header, note on paper, sideways scroll instead of clipping */
 #shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .measurement-strip-card:not(.measurement-paper-immersive) .measurement-card-head{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px!important}
-#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .measurement-strip-card:not(.measurement-paper-immersive) .measurement-card-head :is(span,strong){color:#27333a!important;background:transparent!important;flex:1 1 150px;min-width:0}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .measurement-strip-card:not(.measurement-paper-immersive) .measurement-card-head .measurement-paper-heading > :is(span,strong){background:transparent!important;flex:0 0 auto!important;min-width:0!important;align-self:flex-start!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .measurement-strip-card:not(.measurement-paper-immersive) .measurement-paper-heading>strong{color:#f3f8ff!important;font-size:13px!important;line-height:1.2!important}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .measurement-strip-card:not(.measurement-paper-immersive) .measurement-paper-heading>span{color:#b8cce0!important;font-size:11px!important;line-height:1.35!important}
 #shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .measurement-strip-card:not(.measurement-paper-immersive) .measurement-strip-scroll{overflow-x:auto!important;-webkit-overflow-scrolling:touch}
 #shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .measurement-strip-card:not(.measurement-paper-immersive) :is(.measurement-strip-note,.measurement-strip-note *){background:transparent!important;color:#465b70!important;padding-left:12px!important;padding-right:12px!important}
 /* Expanded paper: panning and pinch are handled in JS (ecg-measurement.js), so the browser must not claim the gesture */
@@ -931,6 +933,29 @@ const NOFRAME = `
 /* Expanded paper: dark surround (light header text was invisible on the white card); only the paper itself stays light */
 #shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .measurement-strip-card.measurement-paper-immersive{background:var(--shb-page,#0a1626)!important}
 #shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .measurement-paper-immersive :is(.measurement-strip-note,.measurement-strip-note *){background:transparent!important;color:var(--shb-muted,#c3d8ec)!important}
+
+/* Question labels in the ECG Changes teaching template: white, strong, and shared by every selected pattern. */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .ecg-change-explanation>h3,
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .ecg-change-quiz>h3{
+  color:#fff!important;font-size:18px!important;font-weight:800!important;line-height:1.35!important;
+}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .ecg-change-detail>strong{
+  display:block!important;margin:0 0 7px!important;color:#fff!important;
+  font-size:14px!important;font-weight:800!important;line-height:1.4!important;letter-spacing:.035em!important;
+}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-change-question{
+  color:#fff!important;font-size:16px!important;font-weight:750!important;line-height:1.5!important;
+}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .ecg-change-answer{color:#fff!important;font-weight:650!important}
+
+/* Keep the ECG paper heading and its descriptor compact; neither line expands to a 150px flex basis. */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .measurement-card-head .measurement-paper-heading{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px!important;min-width:0!important;
+}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main .measurement-card-head .measurement-paper-heading>:is(strong,span){
+  flex:0 0 auto!important;min-width:0!important;margin:0!important;
+}
+
 `;
 
 export function applyShbaceEcgUi() {

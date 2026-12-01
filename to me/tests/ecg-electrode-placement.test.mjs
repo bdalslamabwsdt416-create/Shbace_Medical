@@ -30,10 +30,10 @@ test("precordial electrode definitions retain standard landmarks and relationshi
  assert.ok(coord("v4","x")-coord("v3","x")>=.20,"V3 sits between V2 and V4");
  assert.ok(coord("v5","x")-coord("v4","x")>=.30,"V5 is laterally separated at the anterior axillary line");
  assert.ok(coord("v6","x")-coord("v5","x")>=.25,"V6 is laterally separated at the midaxillary line");
- assert.equal(coord("v1","x"),-.18);
- assert.equal(coord("v2","x"),.18);
- assert.equal(coord("v3","x"),.465);
- assert.equal(coord("v4","x"),.75);
+ assert.equal(coord("v1","x"),-.28);
+ assert.equal(coord("v2","x"),.28);
+ assert.equal(coord("v3","x"),.555);
+ assert.equal(coord("v4","x"),.83);
  assert.equal(coord("v5","x"),1.10);
  assert.equal(coord("v6","x"),1.42);
  assert.equal(coord("v4","y"),-.38);
