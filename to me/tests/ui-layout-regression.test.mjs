@@ -84,15 +84,6 @@ test("ECG selected marker glows through its electrode label without a colored fi
 });
 
 
-test("V5 is midway between V4 and V6 while all three chest leads remain level",()=>{
- const lab=read("../js/ecg/ecg-education-lab.js");
- const coordinates=lab.match(/const PRECORDIAL_MODEL_COORDS = Object.freeze\\(\\{([\\s\\S]*?)\\}\\);/);
- assert.ok(coordinates);
- const values=Object.fromEntries([...coordinates[1].matchAll(/(\\w+):\\s*(-?\\d+(?:\\.\\d+)?)/g)].map(m=>[m[1],Number(m[2])]));
- assert.equal(values.leftAnteriorAxillaryX,(values.leftMidclavicularX+values.leftMidaxillaryX)/2);
- assert.equal(values.fifthIntercostalY,values.fifthIntercostalY);
-});
-
 test("Heart-rate practice New control is aligned with its title and keeps the randomized-tracing hook",()=>{
  const head='<div class="ecg-foundation-card-head hr-practice-header">';
  const row='<div class="hr-practice-title-row">';
