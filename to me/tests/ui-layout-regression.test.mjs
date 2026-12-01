@@ -73,7 +73,11 @@ test("Auscultation mobile viewer loses only its outer frame and teaching text re
 test("ECG selected marker glows through its electrode label without a colored fill or outer halo",()=>{
  const glow=theme.slice(theme.indexOf("/* ECG electrode selection:"));
  assert.ok(glow.length>0,"electrode selection override exists");
- assert.match(glow,/body-marker\.electrode-focused \{[\s\S]*text-shadow:/);
+ const selected=glow.match(/body-marker\.electrode-focused \{([^}]*)\}/);
+ assert.ok(selected,"focused electrode style exists");
+ assert.match(selected[1],/color:#a8e6bc!important/);
+ assert.match(selected[1],/rgba\(62,210,130,\.62\)/);
+ assert.doesNotMatch(selected[1],/rgba\(91,218,255/);
  assert.match(glow,/background:#152b32e8!important/);
  assert.doesNotMatch(glow,/background:#(?:146f82|8b314b|315e78)/);
  assert.doesNotMatch(glow,/box-shadow:0 0 0/);
