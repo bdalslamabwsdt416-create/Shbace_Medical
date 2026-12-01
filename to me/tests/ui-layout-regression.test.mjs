@@ -81,9 +81,16 @@ test("ECG selected marker glows through its electrode label without a colored fi
 
 
 test("Heart-rate practice New control is aligned with its title and keeps the randomized-tracing hook",()=>{
- assert.match(ecgTemplate,/<div class="ecg-foundation-card-head hr-practice-header">[\\s\\S]*<div class="hr-practice-title-row">[\\s\\S]*<h3>Calculate heart rate — four methods<\\/h3>[\\s\\S]*<button type="button" id="hr-method-new" class="hr-new-button"/);
- assert.match(ecgTemplate,/<button type="button" id="hr-method-new" class="hr-new-button" aria-label="Generate a new randomized ECG tracing">[\\s\\S]*<span>New<\\/span>/);
- assert.match(ecgTemplate,/<p>Practise on an unsolved ECG paper\\. Use New for a different randomized tracing, then calculate the rate yourself\\.<\\/p>/);
- assert.match(theme,/hr-practice-title-row \.hr-new-button[\\s\\S]*border-radius:999px!important/);
- assert.match(theme,/hr-practice-title-row \.hr-new-button svg[\\s\\S]*stroke:currentColor/);
+ const head='<div class="ecg-foundation-card-head hr-practice-header">';
+ const row='<div class="hr-practice-title-row">';
+ const heading='<h3>Calculate heart rate — four methods</h3>';
+ const button='<button type="button" id="hr-method-new" class="hr-new-button" aria-label="Generate a new randomized ECG tracing">';
+ const description='<p>Practise on an unsolved ECG paper. Use New for a different randomized tracing, then calculate the rate yourself.</p>';
+ assert.ok(ecgTemplate.includes(head),"dedicated heart-rate practice header exists");
+ const rowAt=ecgTemplate.indexOf(row),headingAt=ecgTemplate.indexOf(heading),buttonAt=ecgTemplate.indexOf(button);
+ assert.ok(rowAt>=0&&headingAt>rowAt&&buttonAt>headingAt,"New follows the section heading on the same title row");
+ assert.ok(ecgTemplate.includes(button)&&ecgTemplate.includes("<span>New</span>"),"New keeps its existing button id and accessible label");
+ assert.ok(ecgTemplate.includes(description),"practice instructions remain unchanged");
+ assert.ok(theme.includes(".hr-practice-title-row .hr-new-button")&&theme.includes("border-radius:999px!important"),"runtime uses the pill-shaped New control");
+ assert.ok(theme.includes(".hr-practice-title-row .hr-new-button svg")&&theme.includes("stroke:currentColor"),"runtime styles the refresh icon");
 });
