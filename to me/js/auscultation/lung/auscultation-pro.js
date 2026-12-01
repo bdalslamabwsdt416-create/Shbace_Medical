@@ -80,6 +80,7 @@ function recordingType(item){
 }
 function meaningfulRecordingVariant(item){
  const v=String(item.variant||'').trim();
+ if(/^external recording - medical doctor 4\.04$/i.test(v))return 'Medical Doctor 4.04 · External source';
  if(/^(large defect|large secundum defect|rheumatic example|moderate murmur|mild lesion)$/i.test(v))return v;
  if(/half[\s_-]*speed/i.test(v))return 'Half speed';
  if(/^slow(?:\s+speed)?$/i.test(v))return 'Slow speed';

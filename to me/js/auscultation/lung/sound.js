@@ -1,5 +1,5 @@
-// Medara audio engine. Original synthetic examples are retained; user-library MP3s
-// are decoded from the local audio-library folder and use the same waveform/player.
+// Medara audio engine. Original synthetic examples are retained; user-library MP3/OGG
+// recordings are decoded from the local audio-library folder and use the same waveform/player.
 export const SYNTHETIC_IDS=['stenosis','mitralRegurgitation','aorticRegurgitation','mitralStenosis'];
 export const HEART_RATE=72;
 export const S1_PHASE=.025,S2_PHASE=.49;

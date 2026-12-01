@@ -17,6 +17,7 @@ const heartCatalog = JSON.parse(readFileSync(resolve(heartRoot, "audio-catalog.j
 const heartAudit = JSON.parse(readFileSync(resolve(heartRoot, "audit.json"), "utf8"));
 const lungManifest = JSON.parse(readFileSync(resolve(lungRoot, "manifest.json"), "utf8"));
 const lungCatalog = JSON.parse(readFileSync(resolve(lungRoot, "audio-catalog.json"), "utf8"));
+const lungAppCatalog = JSON.parse(readFileSync(resolve(root, "js/auscultation/lung/audio-catalog.json"), "utf8"));
 const manager = readFileSync(resolve(project, "for ApK/native/com/shbace/medical/AuscultationPackManager.java"), "utf8");
 const native = readFileSync(resolve(project, "android/app/src/main/java/com/shbace/medical/ShbaceNative.java"), "utf8");
 const gitAttributes = readFileSync(resolve(project, ".gitattributes"), "utf8");
@@ -90,21 +91,35 @@ test("Heart package preserves cardiac model dependencies and excludes respirator
   assertAssembledFilesMatch(heartRoot, heartManifest);
 });
 
-test("Lung package contains 31 distinct sounds and retains all 73 Medara MP3 variants", () => {
+test("Lung package keeps 31 sound titles and includes 73 MP3 plus the external Rhonchi OGG", () => {
   assert.equal(lungManifest.packageId, "auscultation-lung");
   assert.equal(lungManifest.system, "lung");
   assert.equal(lungManifest.uniqueSoundCount, 31);
-  assert.equal(lungManifest.audioFileCount, 73);
-  assert.equal(lungManifest.audioCatalogEntryCount, 73);
-  assert.equal(lungCatalog.length, 73);
+  assert.equal(lungManifest.audioFileCount, 74);
+  assert.equal(lungManifest.audioCatalogEntryCount, 74);
+  assert.equal(lungCatalog.length, 74);
+  assert.deepEqual(lungAppCatalog, lungCatalog);
   assert.equal(new Set(lungCatalog.map((item) => item.title)).size, 31);
   assert.ok(lungCatalog.every((item) => item.system === "lung"));
   assert.ok(lungCatalog.every((item) => item.variant && item.sourcePath));
   assert.equal(lungManifest.files.filter((item) => item.path.toLowerCase().endsWith(".mp3")).length, 73);
+  assert.equal(lungManifest.files.filter((item) => item.path.toLowerCase().endsWith(".ogg")).length, 1);
+  assert.ok(lungManifest.audioFormats.includes("ogg"));
+  assert.deepEqual(lungManifest.excludedExternalFiles, []);
+  const rhonchi = lungCatalog.find((item) => item.path === "Rhonchi-from-Medical-Doctor-4.04.ogg");
+  assert.ok(rhonchi, "external Rhonchi OGG must be in the catalogue");
+  assert.equal(rhonchi.title, "Rhonchi");
+  assert.equal(rhonchi.variant, "External recording - Medical Doctor 4.04");
+  assert.equal(rhonchi.bytes, 47529);
+  const ogg = lungManifest.files.find((item) => item.path === "audio-library/Rhonchi-from-Medical-Doctor-4.04.ogg");
+  assert.ok(ogg, "external Rhonchi OGG must be in the offline package manifest");
+  assert.equal(ogg.bytes, 47529);
+  assert.equal(ogg.sha256, "be243e17a4bf5b14d8bfc246792024e9241f30a8e97ebcd90122047d994e8cce");
+  assert.equal(lungManifest.contentVersionCode, 5);
   assert.equal(lungManifest.files.length, lungManifest.fileCount);
+  assert.equal(lungManifest.fileCount, 91);
   assert.ok(lungManifest.totalBytes < 40 * 1024 * 1024);
   assert.ok(!lungManifest.files.some((item) => /valve-heart/i.test(item.path)));
-  assert.ok(!lungCatalog.some((item) => /Patient 02 - Rhonchi|Medical Doctor/i.test(item.title + " " + item.path)));
 });
 
 test("Lung pack manifest paths, sizes, and SHA-256 hashes match every packaged file", () => {
@@ -133,7 +148,8 @@ test("Android pack manager uses the published main content feed and validates bo
   assert.ok(manager.indexOf("assembleChunkedFiles(staging, manifest);") < manager.indexOf("verifyStagedPackage(system, staging, manifest);"), "chunk assembly must happen before staged verification");
   assert.match(manager, /uniqueSoundCount.*77|77.*uniqueSoundCount/);
   assert.match(manager, /uniqueSoundCount.*31|31.*uniqueSoundCount/);
-  assert.match(manager, /audioFileCount.*73|73.*audioFileCount/);
+  assert.match(manager, /audioFileCount.*74|74.*audioFileCount/);
+  assert.match(manager, /lowerPath\.endsWith\("\.ogg"\)/);
   assert.match(manager, /Distinct sound title count does not match/);
   assert.match(manager, /expectedAudioFiles/);
   assert.match(manager, /safeChild/);
@@ -168,6 +184,43 @@ test("Heart and Lung adapters read separate private packs in bounded chunks", ()
   assert.match(heartAssets, /audio-library\/Cardiac Auscultation\//);
   assert.match(lungAssets, /audio-library\//);
   assert.match(lungAssets, /\/js\/auscultation\/lung\//);
+  assert.match(lungAssets, /\.ogg\$/i);
+  assert.match(lungAssets, /audio\/ogg/);
+});
+
+test("Lung adapter reads the new Rhonchi OGG from the installed pack and returns audio/ogg", async () => {
+  const oggBytes = Buffer.from([0x4f, 0x67, 0x67, 0x53, 0x00, 0x02, 0x00]);
+  const requested = [];
+  const context = {
+    window: {
+      ShbaceNative: {
+        getAuscultationFileSize(system, path) {
+          requested.push(["size", system, path]);
+          return system === "lung" && path === "audio-library/Rhonchi-from-Medical-Doctor-4.04.ogg"
+            ? oggBytes.length : -1;
+        },
+        readAuscultationFileBase64Chunk(system, path, offset, length) {
+          requested.push(["read", system, path, offset, length]);
+          return oggBytes.subarray(offset, offset + length).toString("base64");
+        }
+      }
+    },
+    document: { baseURI: "file:///android_asset/public/index.html" },
+    URL, Uint8Array, Response, DOMException, atob,
+    fetch: async () => { throw new Error("The installed OGG must be read from the offline pack."); }
+  };
+  vm.runInNewContext(lungAssets, context);
+  const url = new URL(
+    "audio-library/Rhonchi-from-Medical-Doctor-4.04.ogg",
+    "file:///android_asset/public/js/auscultation/lung/auscultation-pro.js"
+  );
+  const response = await context.window.__shbAuscultationFetch(url);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("Content-Type"), "audio/ogg");
+  assert.deepEqual(Buffer.from(await response.arrayBuffer()), oggBytes);
+  assert.ok(requested.some((call) => call[0] === "size" && call[1] === "lung"));
+  assert.ok(requested.some((call) => call[0] === "read" && call[2] === "audio-library/Rhonchi-from-Medical-Doctor-4.04.ogg"));
+  assert.match(lungAssets, /\.ogg\$\/i\.test\(path\)\s*\?\s*'audio\/ogg'/);
 });
 
 test("Heart and Lung catalogue is read from the installed pack before bundled fallback", async () => {
@@ -321,6 +374,7 @@ test("Late-loaded Auscultation script repairs the final Android drawer override"
 });
 
 test("Lung runtime preserves Normal, Slow, half-speed, patient and teaching variants", () => {
+  assert.ok(lungRuntime.includes("Medical Doctor 4.04 · External source"));
   assert.match(lungRuntime, /if\(state\.system==='lung'\)return false/);
   assert.match(lungRuntime, /return 'Half speed'/);
   assert.match(lungRuntime, /return 'Slow speed'/);
