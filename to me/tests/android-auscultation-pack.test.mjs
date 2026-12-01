@@ -183,6 +183,56 @@ test("Heart and Lung adapters read separate private packs in bounded chunks", ()
   assert.match(lungAssets, /\/js\/auscultation\/lung\//);
 });
 
+test("Lung adapter reads the packaged OGG recording when an older installed pack does not contain it", async () => {
+  const oggBytes = Buffer.from("OggS-rhonchi-test");
+  const fetched = [];
+  const context = {
+    window: {
+      ShbaceNative: {
+        getAuscultationFileSize(system, path) {
+          assert.equal(system, "lung");
+          assert.equal(path, "audio-library/Rhonchi - Medical Doctor 4.04.ogg");
+          return -1;
+        },
+        readAuscultationFileBase64Chunk() {
+          throw new Error("A missing installed OGG must use the bundled fallback.");
+        }
+      }
+    },
+    document: { baseURI: "file:///android_asset/public/index.html" },
+    URL, Uint8Array, Response, DOMException, atob,
+    fetch: async (url) => {
+      fetched.push(String(url));
+      return new Response(oggBytes, { status: 200, headers: { "Content-Type": "audio/ogg" } });
+    }
+  };
+  vm.runInNewContext(lungAssets, context);
+  const audioUrl = new URL(
+    "audio-library/Rhonchi - Medical Doctor 4.04.ogg",
+    "file:///android_asset/public/js/auscultation/lung/auscultation-pro.js"
+  );
+  const response = await context.window.__shbAuscultationFetch(audioUrl);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("Content-Type"), "audio/ogg");
+  assert.deepEqual(Buffer.from(await response.arrayBuffer()), oggBytes);
+  assert.equal(fetched.length, 1);
+  assert.match(fetched[0], /Rhonchi%20-%20Medical%20Doctor%204\.04\.ogg/);
+});
+
+test("Lung runtime merges extra bundled catalogue entries into the installed pack without duplicates", () => {
+  const helper = lungRuntime.match(/function mergeCatalogExtras\(installed,bundled\)\{[\s\S]*?\n\}/);
+  assert.ok(helper, "catalogue merge helper must exist");
+  const context = vm.createContext({});
+  vm.runInContext(helper[0], context);
+  const existing = { id: "existing-rhonchi", title: "Rhonchi", path: "Rhonchi - Patient Recording of Rhonchi.mp3" };
+  const external = { id: "external-rhonchi", title: "Rhonchi", path: "Rhonchi - Medical Doctor 4.04.ogg" };
+  const merged = context.mergeCatalogExtras([existing], [existing, external]);
+  assert.equal(merged.length, 2);
+  assert.equal(merged[0].id, "existing-rhonchi");
+  assert.equal(merged[1].id, "external-rhonchi");
+  assert.match(lungRuntime, /bundledResponse=await fetch\(catalogUrl/);
+});
+
 test("Heart and Lung catalogue is read from the installed pack before bundled fallback", async () => {
   assert.ok(heartManifest.files.some((file) => file.path === "audio-catalog.json"));
   assert.ok(lungManifest.files.some((file) => file.path === "audio-catalog.json"));
