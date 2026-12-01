@@ -38,8 +38,8 @@ test("precordial electrode definitions retain standard landmarks and relationshi
  assert.match(electrode("v1"),/4th intercostal space, right sternal border/);
  assert.match(electrode("v2"),/4th intercostal space, left sternal border/);
  assert.match(electrode("v4"),/5th intercostal space, left midclavicular line/);
- assert.match(electrode("v5"),/Left anterior axillary line, horizontally level with V4/);
- assert.match(electrode("v6"),/Left midaxillary line, horizontally level with V4 and V5/);
+ assert.match(electrode("v5"),/Midway between V4 and V6 on their shared 5th-intercostal horizontal level/);
+ assert.match(electrode("v6"),/5th intercostal space, left midaxillary line, horizontally level with V4 and V5/);
  assert.ok(Math.abs(coord("v3","x")-(coord("v2","x")+coord("v4","x"))/2)<1e-9);
  assert.ok(Math.abs(coord("v3","y")-(coord("v2","y")+coord("v4","y"))/2)<1e-9);
  assert.equal(coord("v1","y"),coord("v2","y"));
@@ -51,11 +51,12 @@ test("precordial electrode definitions retain standard landmarks and relationshi
  assert.ok(coord("v4","x")-coord("v3","x")>=.20,"V3 sits between V2 and V4");
  assert.ok(coord("v5","x")-coord("v4","x")>=.30,"V5 is laterally separated at the anterior axillary line");
  assert.ok(coord("v6","x")-coord("v5","x")>=.25,"V6 is laterally separated at the midaxillary line");
+ assert.equal(coord("v5","x"),(coord("v4","x")+coord("v6","x"))/2,"V5 is exactly midway between V4 and V6 in the model");
  assert.equal(coord("v1","x"),-.28);
  assert.equal(coord("v2","x"),.28);
  assert.ok(Math.abs(coord("v3","x")-.555)<1e-9,"V3 x is the arithmetic midpoint of V2 and V4");
  assert.equal(coord("v4","x"),.83);
- assert.equal(coord("v5","x"),1.15);
+ assert.equal(coord("v5","x"),1.125);
  assert.equal(coord("v6","x"),1.42);
  assert.equal(coord("v4","y"),-.38);
 });
