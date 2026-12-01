@@ -244,8 +244,8 @@ final class AuscultationPackManager {
             throw new IllegalArgumentException("Heart package must contain exactly 77 primary recordings.");
         }
         if (system.equals("lung") &&
-                (manifest.optInt("uniqueSoundCount", -1) != 31 || manifest.optInt("audioFileCount", -1) != 74)) {
-            throw new IllegalArgumentException("Lung package must contain 31 distinct sounds and 74 recordings (73 MP3 + 1 OGG).");
+                (manifest.optInt("uniqueSoundCount", -1) != 31 || manifest.optInt("audioFileCount", -1) != 73)) {
+            throw new IllegalArgumentException("Lung package must contain 31 distinct sounds and 73 Medara MP3 recordings.");
         }
         for (int i = 0; i < files.length(); i++) {
             JSONObject file = files.getJSONObject(i);
@@ -257,8 +257,7 @@ final class AuscultationPackManager {
                 throw new IllegalArgumentException("Invalid package file entry: " + path);
             }
             total += bytes;
-            String lowerPath = path.toLowerCase(java.util.Locale.US);
-            if (lowerPath.endsWith(".mp3") || lowerPath.endsWith(".ogg")) audioFiles++;
+            if (path.toLowerCase(java.util.Locale.US).endsWith(".mp3")) audioFiles++;
             if ("audio-catalog.json".equals(path)) hasCatalog = true;
             if ("assets/models/thorax.json".equals(path)) hasThoraxJson = true;
             if ("assets/models/valve-heart.json".equals(path)) hasValveHeartJson = true;
