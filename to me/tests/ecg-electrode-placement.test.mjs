@@ -73,3 +73,12 @@ test("all ten labels are directly on the model without a V6 leader-line exceptio
  assert.match(scene,/limb-electrode/);
  assert.match(manifest.transform,/crop original z 1000–1470 mm/);
 });
+
+
+test("front thorax view is level with the transverse plane so V4–V6 project to one horizontal row",()=>{
+ assert.match(scene,/camera\.position\.set\(0,\.05,7\.5\)/,"initial front view shares the model transverse height");
+ assert.match(scene,/camera\.position\.set\(0,\.05,\(this\.isBack\?-1:1\)\*d\)/,"front/back switching remains level with the model");
+ assert.match(scene,/camera\.position\.set\(0,y,this\.options\.distance\|\|7\.5\)/,"reset view returns to a level anatomical view");
+ assert.equal(coord("v4","y"),coord("v5","y"));
+ assert.equal(coord("v5","y"),coord("v6","y"));
+});
