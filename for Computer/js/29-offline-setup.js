@@ -747,12 +747,6 @@ async function manualCheck(){
  return runFullCheck({manual:true,force:true});
 }
 window.shbaceCheckForUpdate=manualCheck;
-window.shbaceRepairNow=async function(){
- if(!online())return false;
- await runFullCheck({force:true});
- while(busy)await wait(300);
- return state==='ready';
-};
 window.shbaceLastUpdateCheck=function(){return lsNum(CHECK_OK_KEY)};
 window.shbaceUpdatePending=function(){return lsNum(PENDING_KEY)};
 window.shbaceVersionInfo=function(){return {installed:lsGetJson(VER_KEY),available:lsGetJson(VER_AVAIL_KEY)}};
@@ -794,23 +788,8 @@ async function boot(){
  setState('ready');
  registerSW();
  releaseBootGate();
- var shellHit=null,missingCount=0;
- try{
-  var c0=await caches.open(CACHE_NAME);
-  shellHit=await c0.match(urlFor('index.html'));
-  var mr=await c0.match(MANIFEST_URL);
-  if(mr&&mr.ok){
-   var cm=await mr.json();
-   if(validManifest(cm)){
-    var have0=await urlSetOf(c0);
-    missingCount=cm.files.filter(function(f){return !have0[urlFor(f.path)]}).length;
-   }
-  }
- }catch(e){}
- window.__SHBACE_MISSING_FILES__=missingCount;
- if((!shellHit||missingCount>0)&&online()){
-  runFullCheck({force:true}).catch(noop);
- }else if(online()&&checkDue())runFullCheck({force:true}).catch(noop);
+ /* One background manifest comparison at most every 48 hours; it never delays app startup. */
+ if(online()&&checkDue())runFullCheck({force:true}).catch(noop);
 }
 function kick(){
  if(!started||busy||!online())return;
