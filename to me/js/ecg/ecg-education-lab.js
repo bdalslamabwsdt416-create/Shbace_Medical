@@ -19,16 +19,18 @@ const LEAD_INFO = {
 };
 
 const ELECTRODES = [
-  {id:'ra',code:'RA',name:'Right arm',position:'Right upper limb; torso-equivalent placement may be used only when clinically appropriate and documented',system:'heart',x:-.83,y:.68},
-  {id:'la',code:'LA',name:'Left arm',position:'Left upper limb; torso-equivalent placement may be used only when clinically appropriate and documented',system:'heart',x:.83,y:.68},
-  {id:'rl',code:'RL',name:'Right leg',position:'Right lower limb; commonly used as the ground/reference electrode (shown on the torso here only as a schematic equivalent)',system:'heart',x:-.72,y:-1.02},
-  {id:'ll',code:'LL',name:'Left leg',position:'Left lower limb; contributes to the limb leads (shown on the torso here only as a schematic equivalent)',system:'heart',x:.72,y:-1.02},
-  {id:'v1',code:'V1',name:'V1',position:'4th intercostal space, right sternal border',system:'heart',x:-.22,y:-.13},
-  {id:'v2',code:'V2',name:'V2',position:'4th intercostal space, left sternal border',system:'heart',x:.22,y:-.13},
-  {id:'v3',code:'V3',name:'V3',position:'Midway between V2 and V4',system:'heart',x:.50,y:-.4025},
-  {id:'v4',code:'V4',name:'V4',position:'5th intercostal space, left midclavicular line',system:'heart',x:.78,y:-.675},
-  {id:'v5',code:'V5',name:'V5',position:'Left anterior axillary line, horizontally level with V4',system:'heart',x:1.18,y:-.675},
-  {id:'v6',code:'V6',name:'V6',position:'Left midaxillary line, horizontally level with V4 and V5',system:'heart',x:1.48,y:-.675}
+  // Standard limb electrodes stay on the extremities; they are not plotted on the cropped thorax mesh.
+  {id:'ra',code:'RA',name:'Right arm',position:'Right forearm, just proximal to the wrist',placement:'limb',system:'heart'},
+  {id:'la',code:'LA',name:'Left arm',position:'Left forearm, just proximal to the wrist',placement:'limb',system:'heart'},
+  {id:'rl',code:'RL',name:'Right leg',position:'Right lower leg, just proximal to the ankle',placement:'limb',system:'heart'},
+  {id:'ll',code:'LL',name:'Left leg',position:'Left lower leg, just proximal to the ankle',placement:'limb',system:'heart'},
+  // Precordial positions are projected to the anterior thorax; V4 is the anchor for V3, V5 and V6.
+  {id:'v1',code:'V1',name:'V1',position:'4th intercostal space, right sternal border',placement:'precordial',system:'heart',x:-.28,y:-.13},
+  {id:'v2',code:'V2',name:'V2',position:'4th intercostal space, left sternal border',placement:'precordial',system:'heart',x:.28,y:-.13},
+  {id:'v3',code:'V3',name:'V3',position:'Midway between V2 and V4',placement:'precordial',system:'heart',x:.555,y:-.305},
+  {id:'v4',code:'V4',name:'V4',position:'5th intercostal space, left midclavicular line',placement:'precordial',system:'heart',x:.83,y:-.48},
+  {id:'v5',code:'V5',name:'V5',position:'Left anterior axillary line, horizontally level with V4',placement:'precordial',system:'heart',x:1.00,y:-.48},
+  {id:'v6',code:'V6',name:'V6',position:'Left midaxillary line, horizontally level with V4 and V5',placement:'precordial',system:'heart',x:1.16,y:-.48}
 ];
 
 const METHOD_DATA = {
@@ -84,9 +86,20 @@ export function initECGFoundationLab(options={}) {
     return [...new Set(ids)];
   }
   function updateMarkerStates() {
-    if(!thorax || !thorax.markers) return;
     const info=LEAD_INFO[activeLead];
     const related=relatedElectrodes(info);
+    // The limb locator is independent of the cropped thorax model and is available before 3D loads.
+    $('#ecg-limb-locator')?.querySelectorAll('[data-electrode-location]').forEach(el=>{
+      const id=el.dataset.electrodeLocation;
+      const positive=id===String(info.positive||'').toLowerCase();
+      const reference=related.includes(id)&&!positive;
+      el.classList.toggle('lead-related',related.includes(id));
+      el.classList.toggle('pole-positive',positive);
+      el.classList.toggle('pole-reference',reference);
+      el.classList.toggle('active',id===activeElectrode);
+      el.setAttribute('aria-pressed',String(id===activeElectrode));
+    });
+    if(!thorax || !thorax.markers) return;
     thorax.markers.forEach(({point,el})=>{
       const positive=point.id===String(info.positive||'').toLowerCase();
       const reference=related.includes(point.id)&&!positive;
@@ -173,6 +186,17 @@ export function initECGFoundationLab(options={}) {
   electrodeChips.addEventListener('click',event=>{
     const b=event.target.closest('[data-electrode]');if(b)renderElectrode(b.dataset.electrode);
   });
+  const limbLocator=$('#ecg-limb-locator');
+  limbLocator?.addEventListener('click',event=>{
+    const site=event.target.closest('[data-electrode-location]');
+    if(site)renderElectrode(site.dataset.electrodeLocation);
+  });
+  limbLocator?.addEventListener('keydown',event=>{
+    if(event.key!=='Enter'&&event.key!==' ')return;
+    const site=event.target.closest('[data-electrode-location]');
+    if(!site)return;
+    event.preventDefault();renderElectrode(site.dataset.electrodeLocation);
+  });
   $('#ecg-anatomy-xray').addEventListener('change',e=>thorax?.setXray(e.target.checked));
   $('#ecg-anatomy-bones').addEventListener('input',e=>thorax?.setBoneOpacity(Number(e.target.value)/100));
   $('#ecg-anatomy-reset').addEventListener('click',()=>thorax?.reset());
@@ -184,7 +208,7 @@ export function initECGFoundationLab(options={}) {
     loadingEl.hidden=false;
     $('#ecg-thorax-status').textContent='Downloading the shared 3D thorax model…';
     try {
-      const {ThoraxScene}=await import('./scene.js?v=shb-lead-lab-performance-5');
+      const {ThoraxScene}=await import('./scene.js?v=shb-lead-lab-performance-6');
       thorax=new ThoraxScene($('#ecg-thorax-view'),$('#ecg-thorax-points'),{
         onPoint:id=>renderElectrode(id),
         onView:view=>{$('#ecg-thorax-view-label').textContent=view==='back'?'BACK VIEW':'FRONT VIEW';},
@@ -206,7 +230,7 @@ export function initECGFoundationLab(options={}) {
           $('#ecg-thorax-status').textContent='3D anatomy could not be loaded. The lead map and ECG exercises remain available.';
           $('#ecg-thorax-error').textContent=error?.message||'Anatomy unavailable';
         }
-      },{points:ELECTRODES.map(p=>({...p})),selected:'__no_selected_stethoscope_point__',distance:7.5,centerY:.05,labelsOnModel:true});
+      },{points:ELECTRODES.filter(p=>p.placement==='precordial').map(p=>({...p})),selected:'__no_selected_stethoscope_point__',distance:7.5,centerY:.05,labelsOnModel:false,strictSurfacePoints:true});
       thorax.setSystem('heart');
       thorax.load();
     } catch(error) {

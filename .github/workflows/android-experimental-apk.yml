@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - fix/android-startup-flow-20261130
+      - feat/android-ecg-library-20261129
     paths:
       - 'to me/**'
       - 'android/**'
@@ -72,6 +73,7 @@ jobs:
         run: |
           set -euo pipefail
           node --check "to me/js/56-android-ecg-library.js"
+          node --test "to me/tests/ecg-electrode-placement.test.mjs" "to me/tests/ui-layout-regression.test.mjs"
           grep -Fq "shbace-ecg-theme.css" "to me/js/56-android-ecg-library.js"
           ECG_THEME="to me/js/ecg/shbace-ecg-theme.css"
           for selector in ".knowledge-pediatric-heading" ".clinical-pattern-detail" ".ped-study-tables" ".glossary-field" ".ecg-course-map-table"; do
