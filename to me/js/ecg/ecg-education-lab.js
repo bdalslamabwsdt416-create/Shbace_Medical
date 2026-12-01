@@ -18,6 +18,17 @@ const LEAD_INFO = {
   V6:  {type:'Unipolar chest lead', angle:'Left lateral', positive:'V6', negative:'Wilson central terminal', refs:['RA','LA','LL'], region:'lateral', territory:'Lateral view', area:'Left ventricular lateral side (college anatomical relation)', note:'V6 is placed at the left midaxillary line, horizontally level with V4 and V5.'}
 };
 
+const PRECORDIAL_MODEL_COORDS = Object.freeze({
+  fourthIntercostalY: -.13,
+  fifthIntercostalY: -.38,
+  rightSternalX: -.28,
+  leftSternalX: .28,
+  leftMidclavicularX: .83,
+  leftAnteriorAxillaryX: 1.15,
+  leftMidaxillaryX: 1.42
+});
+const midpointCoordinate = (a,b) => (a+b)/2;
+
 const ELECTRODES = [
   // Limb markers are schematic teaching reminders around the torso model.
   // The standard RA/LA/RL/LL application sites remain on the limbs, not on the chest wall.
@@ -25,14 +36,15 @@ const ELECTRODES = [
   {id:'la',code:'LA',name:'Left arm electrode',position:'Schematic left-arm marker; the standard electrode site is on the left limb',placement:'limb',schematicFallback:true,system:'heart',x:.83,y:.68},
   {id:'rl',code:'RL',name:'Right leg electrode',position:'Schematic right-leg marker; the standard electrode site is on the right lower limb',placement:'limb',schematicFallback:true,system:'heart',x:-.72,y:-1.02},
   {id:'ll',code:'LL',name:'Left leg electrode',position:'Schematic left-leg marker; the standard electrode site is on the left lower limb',placement:'limb',schematicFallback:true,system:'heart',x:.72,y:-1.02},
-  // Precordial points sit on the anterior skin surface: V3 is midway between V2 and V4;
-  // V4, V5 and V6 share the same horizontal level.
-  {id:'v1',code:'V1',name:'V1',position:'4th intercostal space, right sternal border',placement:'precordial',system:'heart',x:-.28,y:-.13},
-  {id:'v2',code:'V2',name:'V2',position:'4th intercostal space, left sternal border',placement:'precordial',system:'heart',x:.28,y:-.13},
-  {id:'v3',code:'V3',name:'V3',position:'Midway between V2 and V4',placement:'precordial',system:'heart',x:.555,y:-.255},
-  {id:'v4',code:'V4',name:'V4',position:'5th intercostal space, left midclavicular line',placement:'precordial',system:'heart',x:.83,y:-.38},
-  {id:'v5',code:'V5',name:'V5',position:'Left anterior axillary line, horizontally level with V4',placement:'precordial',system:'heart',x:1.15,y:-.38},
-  {id:'v6',code:'V6',name:'V6',position:'Left midaxillary line, horizontally level with V4 and V5',placement:'precordial',system:'heart',x:1.42,y:-.38}
+  // Thorax-model transform: x/100 and (z-1230)/100.
+  // V1 and V2 share the 4th intercostal level; V3 is the V2–V4 midpoint.
+  {id:'v1',code:'V1',name:'V1',position:'4th intercostal space, right sternal border',placement:'precordial',system:'heart',x:PRECORDIAL_MODEL_COORDS.rightSternalX,y:PRECORDIAL_MODEL_COORDS.fourthIntercostalY},
+  {id:'v2',code:'V2',name:'V2',position:'4th intercostal space, left sternal border',placement:'precordial',system:'heart',x:PRECORDIAL_MODEL_COORDS.leftSternalX,y:PRECORDIAL_MODEL_COORDS.fourthIntercostalY},
+  {id:'v3',code:'V3',name:'V3',position:'Midway between V2 and V4',placement:'precordial',system:'heart',x:midpointCoordinate(PRECORDIAL_MODEL_COORDS.leftSternalX,PRECORDIAL_MODEL_COORDS.leftMidclavicularX),y:midpointCoordinate(PRECORDIAL_MODEL_COORDS.fourthIntercostalY,PRECORDIAL_MODEL_COORDS.fifthIntercostalY)},
+  // V4–V6 share one horizontal level: midclavicular → anterior axillary → midaxillary.
+  {id:'v4',code:'V4',name:'V4',position:'5th intercostal space, left midclavicular line',placement:'precordial',system:'heart',x:PRECORDIAL_MODEL_COORDS.leftMidclavicularX,y:PRECORDIAL_MODEL_COORDS.fifthIntercostalY},
+  {id:'v5',code:'V5',name:'V5',position:'Left anterior axillary line, horizontally level with V4',placement:'precordial',system:'heart',x:PRECORDIAL_MODEL_COORDS.leftAnteriorAxillaryX,y:PRECORDIAL_MODEL_COORDS.fifthIntercostalY},
+  {id:'v6',code:'V6',name:'V6',position:'Left midaxillary line, horizontally level with V4 and V5',placement:'precordial',system:'heart',x:PRECORDIAL_MODEL_COORDS.leftMidaxillaryX,y:PRECORDIAL_MODEL_COORDS.fifthIntercostalY}
 ];
 
 const METHOD_DATA = {
@@ -188,7 +200,7 @@ export function initECGFoundationLab(options={}) {
     loadingEl.hidden=false;
     $('#ecg-thorax-status').textContent='Downloading the shared 3D thorax model…';
     try {
-      const {ThoraxScene}=await import('./scene.js?v=shb-lead-lab-performance-11');
+      const {ThoraxScene}=await import('./scene.js?v=shb-lead-lab-performance-12');
       thorax=new ThoraxScene($('#ecg-thorax-view'),$('#ecg-thorax-points'),{
         onPoint:id=>renderElectrode(id),
         onView:view=>{$('#ecg-thorax-view-label').textContent=view==='back'?'BACK VIEW':'FRONT VIEW';},
