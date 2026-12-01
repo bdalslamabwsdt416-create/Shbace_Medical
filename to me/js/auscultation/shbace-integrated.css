@@ -609,3 +609,10 @@
   border-radius:50%!important;
   line-height:1!important;
 }
+
+
+/* Explicit hidden-state override: preserve round marker layout while ensuring
+   opposite-side and inactive-system points stay hidden. */
+.shb-ausc-layout #point-labels .body-marker[hidden]{
+  display:none!important;
+}
