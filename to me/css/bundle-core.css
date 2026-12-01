@@ -1558,8 +1558,6 @@ body.app-mode:has(.phone.light) .guide-content p{color:#5d7188!important}
 .phone.light .rs.quiz-premium .qz-help,
 .phone.light .rs.quiz-premium .qzt,
 .phone.light .rs.quiz-premium .setrow>small,
-.phone.light .rs.quiz-premium #qcd-status,
-.phone.light .rs.quiz-premium .qcd-confirm small,
 .phone.light .rs.quiz-premium .qz-count-row small,
 .phone.light .rs.quiz-premium .qcd-panel p,
 .phone.light .rs.quiz-premium .qcd-timer small{color:#536b84!important;opacity:1!important}
