@@ -75,10 +75,17 @@
     try {
       var data = await readInstalledFile(path, signal);
       var type = /\.json$/i.test(path) ? 'application/json' :
-        /\.mp3$/i.test(path) ? 'audio/mpeg' : 'application/octet-stream';
+        /\.mp3$/i.test(path) ? 'audio/mpeg' :
+        /\.ogg$/i.test(path) ? 'audio/ogg' : 'application/octet-stream';
       return new Response(data.buffer, { status: 200, headers: { 'Content-Type': type, 'Content-Length': String(data.byteLength) } });
     } catch (error) {
       if (error && error.name === 'AbortError') throw error;
+      if (/^audio-library\/.*\.ogg$/i.test(path)) {
+        try {
+          var bundled = await fetch(url, options || {});
+          if (bundled && bundled.ok) return bundled;
+        } catch (_) {}
+      }
       return new Response(String(error && error.message || error), {
         status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' }
       });
