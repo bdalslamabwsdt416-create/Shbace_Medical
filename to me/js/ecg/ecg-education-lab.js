@@ -195,6 +195,19 @@ export function initECGFoundationLab(options={}) {
   electrodeChips.addEventListener('click',event=>{
     const b=event.target.closest('[data-electrode]');if(b)renderElectrode(b.dataset.electrode);
   });
+  function updateThoraxViewUI(view='front') {
+    const label={front:'FRONT VIEW',back:'BACK VIEW',side:'SIDE VIEW'}[view]||'FRONT VIEW';
+    $('#ecg-thorax-view-label').textContent=label;
+    $('#ecg-thorax-view-controls')?.querySelectorAll('[data-thorax-view]').forEach(button=>{
+      button.setAttribute('aria-pressed',String(button.dataset.thoraxView===view));
+    });
+  }
+  $('#ecg-thorax-view-controls')?.addEventListener('click',event=>{
+    const button=event.target.closest('[data-thorax-view]');
+    if(!button)return;
+    thorax?.setView(button.dataset.thoraxView);
+    updateThoraxViewUI(button.dataset.thoraxView);
+  });
   $('#ecg-anatomy-xray').addEventListener('change',e=>thorax?.setXray(e.target.checked));
   $('#ecg-anatomy-bones').addEventListener('input',e=>thorax?.setBoneOpacity(Number(e.target.value)/100));
   $('#ecg-anatomy-reset').addEventListener('click',()=>thorax?.reset());
@@ -209,7 +222,7 @@ export function initECGFoundationLab(options={}) {
       const {ThoraxScene}=await import('./scene.js?v=shb-lead-lab-performance-12');
       thorax=new ThoraxScene($('#ecg-thorax-view'),$('#ecg-thorax-points'),{
         onPoint:id=>renderElectrode(id),
-        onView:view=>{$('#ecg-thorax-view-label').textContent=view==='back'?'BACK VIEW':'FRONT VIEW';},
+        onView:view=>updateThoraxViewUI(view),
         onProgress:(received,total)=>{
           const percent=Math.round(received/total*100);
           $('#ecg-thorax-progress').value=percent;
