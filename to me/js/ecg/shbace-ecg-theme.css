@@ -572,3 +572,33 @@ body.app-mode #phoneContent>.screen.app-shell>.app-scroll:has(.shb-ecg-route){wi
   content:none!important;
   display:none!important;
 }
+
+
+/* Clinical case vignette: prominent, readable patient context before measurement. */
+.shb-ecg-root .ecg-main .measurement-case-vignette{
+  display:block;width:100%;box-sizing:border-box;margin:14px 0 16px;padding:15px 17px;
+  border:1px solid rgba(99,197,243,.28)!important;
+  border-left:4px solid var(--shb-accent,#63c5f3)!important;border-radius:14px;
+  background:linear-gradient(135deg,rgba(17,46,73,.97),rgba(11,30,51,.96))!important;
+  color:#eef7ff!important;box-shadow:0 8px 22px rgba(0,0,0,.2)!important;
+}
+.shb-ecg-root .ecg-main .measurement-case-vignette[hidden]{display:none!important}
+.shb-ecg-root .ecg-main .measurement-case-vignette-label{
+  display:block;color:#63c5f3!important;font-size:10px!important;font-weight:850!important;
+  letter-spacing:.13em!important;line-height:1.4!important;
+}
+.shb-ecg-root .ecg-main .measurement-case-vignette>p{
+  margin:8px 0 0!important;color:#f2f8ff!important;font-size:18px!important;
+  font-weight:750!important;line-height:1.75!important;letter-spacing:0!important;
+}
+.shb-ecg-root .measurement-rotated-landscape .measurement-task-card>.measurement-case-vignette{grid-column:1/-1}
+:is(.phone.light,body.light) .shb-ecg-root .ecg-main .measurement-case-vignette{
+  background:linear-gradient(135deg,#f2f7fb,#e8f1f7)!important;
+  border-color:#c5d9e8!important;border-left-color:#287fb2!important;color:#17364f!important;
+}
+:is(.phone.light,body.light) .shb-ecg-root .ecg-main .measurement-case-vignette-label{color:#286f9e!important}
+:is(.phone.light,body.light) .shb-ecg-root .ecg-main .measurement-case-vignette>p{color:#17364f!important}
+@media(max-width:720px){
+  .shb-ecg-root .ecg-main .measurement-case-vignette{padding:14px 15px}
+  .shb-ecg-root .ecg-main .measurement-case-vignette>p{font-size:17px!important;line-height:1.75!important}
+}
