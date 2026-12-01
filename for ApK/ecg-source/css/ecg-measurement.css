@@ -388,3 +388,23 @@ body.measurement-paper-immersive-body{overflow:hidden!important}
 #hr-rate-category-options button:focus-visible{outline:2px solid #16839a;outline-offset:3px}
 #hr-rate-category-feedback{margin:8px 0 0}
 @media(max-width:720px){.hr-age-profile-control{max-width:none}.hr-rate-category-question{padding:11px}}
+
+
+/* Clinical case vignette: make the patient context the first thing the learner reads. */
+#panel-measurement .measurement-case-vignette{
+  display:block;margin:14px 0 16px;padding:15px 17px;
+  border:1px solid #c5d9e8;border-left:4px solid #287fb2;border-radius:12px;
+  background:linear-gradient(135deg,#f2f7fb,#e8f1f7);color:#17364f;
+}
+#panel-measurement .measurement-case-vignette[hidden]{display:none!important}
+#panel-measurement .measurement-case-vignette-label{
+  display:block;color:#286f9e;font-size:10px;font-weight:800;letter-spacing:.12em;line-height:1.4;
+}
+#panel-measurement .measurement-case-vignette>p{
+  margin:8px 0 0;color:inherit;font-size:18px;font-weight:750;line-height:1.7;
+}
+.measurement-rotated-landscape .measurement-task-card>.measurement-case-vignette{grid-column:1/-1}
+@media(max-width:720px){
+  #panel-measurement .measurement-case-vignette{padding:14px 15px}
+  #panel-measurement .measurement-case-vignette>p{font-size:17px;line-height:1.75}
+}
