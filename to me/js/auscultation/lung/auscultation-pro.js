@@ -497,15 +497,6 @@ function pauseAudioOnBackground(){
  sound.pause();state.playing=false;updateAudioUI();
  if(state.selected&&!sound.buffer)$('#wave-placeholder').textContent='Tap Play to listen';
 }
-function mergeCatalogExtras(installed,bundled){
- const merged=Array.isArray(installed)?installed.slice():[];
- const seen=new Set(merged.map(item=>String(item&& (item.id||item.path)||'' )).filter(Boolean));
- (Array.isArray(bundled)?bundled:[]).forEach(item=>{
-  const key=String(item&&(item.id||item.path)||'');
-  if(key&&!seen.has(key)){merged.push(item);seen.add(key);}
- });
- return merged;
-}
 ownerDocument.addEventListener('visibilitychange',pauseAudioOnBackground);
 async function init(){
  const catalogUrl=new URL('audio-catalog.json',import.meta.url);const packFetch=(typeof window!=='undefined'&&window.__shbAuscultationFetch)||null;let response=null,catalogError='';
@@ -513,10 +504,6 @@ async function init(){
  if(!response){try{response=await fetch(catalogUrl,{cache:'no-store'});}catch(error){throw new Error((catalogError?catalogError+' | ':'')+'bundled copy: '+String(error&&error.message||error));}if(!response.ok)throw new Error((catalogError?catalogError+' | ':'')+'bundled copy: HTTP '+response.status);}
  if(!mounted)return;
  state.items=await response.json();
- try{
-  const bundledResponse=await fetch(catalogUrl,{cache:'no-store'});
-  if(bundledResponse.ok)state.items=mergeCatalogExtras(state.items,await bundledResponse.json());
- }catch(_){}
  const countSounds=system=>new Set(state.items.filter(x=>x.system===system&&(!x.duplicateOf||system==='lung')&&!isPlaybackOnlyVariant(x)).map(x=>x.title)).size;
  const heart=countSounds('heart'),lung=countSounds('lung');
  $('#heart-count').textContent=heart;$('#lung-count').textContent=lung;$('#total-count').textContent=heart+lung;
