@@ -26,3 +26,22 @@ footer{font-family:Arial,Helvetica,sans-serif;font-size:9px;letter-spacing:0}.di
 /* Medara: a flat outlined wordmark; colour is reserved for brand and navigation. */
 .brand{color:var(--accent);letter-spacing:0;line-height:1;flex-shrink:0}.brand img{display:block;width:146px;height:38px;max-width:100%}.topbar{border-bottom-color:#b7afa5}.module-nav a[aria-current=page]{border-bottom-width:2px}.text-button{color:#514e49}
 @media(max-width:540px){.brand img{width:133px;height:35px}}
+
+
+/* ECG electrode selection parity: preserve marker geometry and use a restrained glyph-only focus state. */
+#point-labels .body-marker:is(:hover,:focus,:focus-visible,:active){
+  outline:0!important;
+  outline-offset:0!important;
+}
+#point-labels .body-marker:is(:hover,:focus-visible)::after{
+  content:none!important;
+  display:none!important;
+}
+#point-labels .body-marker.active{
+  background:#152b32e8!important;
+  color:#a8e6bc!important;
+  border-color:#e7e5d9!important;
+  transform:translate(-50%,-50%)!important;
+  box-shadow:0 2px 10px rgba(0,0,0,.42)!important;
+  text-shadow:0 0 2px rgba(190,255,215,.72),0 0 7px rgba(62,210,130,.62),0 0 11px rgba(40,168,100,.38)!important;
+}
