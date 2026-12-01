@@ -1,5 +1,5 @@
 /* Android-only offline content adapter for the Lung Auscultation iframe.
- * Large MP3/model files are read in bounded chunks from the installed private pack.
+ * MP3/OGG audio and model files are read in bounded chunks from the installed private pack.
  * The source app and browser/PWA do not use this bridge.
  */
 (function () {
