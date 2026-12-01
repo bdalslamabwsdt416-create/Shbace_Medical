@@ -14,7 +14,7 @@ function electrode(id) {
   return block[0];
 }
 function coord(id, axis) {
-  const found = electrode(id).match(new RegExp("\\b" + axis + ":(-?\\d+(?:\\.\\d+)?)"));
+  const found = electrode(id).match(new RegExp("\\b" + axis + ":(-?(?:\\d+(?:\\.\\d*)?|\\.\\d+))"));
   assert.ok(found, id + " has " + axis + " coordinate");
   return Number(found[1]);
 }
@@ -23,7 +23,7 @@ test("standard limb electrodes are not assigned false points on the cropped thor
   for (const id of ["ra", "la", "rl", "ll"]) {
     const item = electrode(id);
     assert.match(item, /placement:'limb'/);
-    assert.doesNotMatch(item, /\\b[xy]:/);
+    assert.doesNotMatch(item, /\b[xy]:/);
   }
   assert.match(electrode("ra"), /proximal to the wrist/);
   assert.match(electrode("la"), /proximal to the wrist/);
