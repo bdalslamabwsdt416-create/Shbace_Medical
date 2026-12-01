@@ -39,7 +39,7 @@ test("The sticky Start action has no bottom safe-area padding or app-scroll gap 
   assert.match(core, /\.qcd-start-wrap\{padding:0;\}/);
   assert.doesNotMatch(core, /qcd-apply|qcd-status/);
   assert.match(late, /\.phone \.app-scroll \.qcd-start-wrap\{position:sticky;bottom:0;z-index:4/);
-  assert.match(late, /\.phone \.app-scroll \.qcd-start-wrap\{[^}]*padding:8px 0 0!important/);
+  assert.match(late, /\.phone \.app-scroll \.qcd-start-wrap\{[^}]*margin:0!important;padding:0!important/);
   assert.match(late, /\.phone \.app-scroll \.qcd-start-wrap #qcd-start\{display:flex;width:100%;min-height:56px;margin:0!important\}/);
   assert.match(late, /\.phone \.app-scroll:has\(\.qcd-start-wrap\)\{padding-bottom:0!important\}/);
   assert.doesNotMatch(late, /qcd-confirm/);
