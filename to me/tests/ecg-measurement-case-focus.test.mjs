@@ -34,10 +34,15 @@ for (const source of sources) {
     assert.match(source.js, /config\.instruction='Measure only the primary values requested/);
     assert.doesNotMatch(source.js, /config\.instruction=c\.patient/);
     assert.doesNotMatch(source.js, /config\.hint='At '\+speed\+' mm\/s/);
-    assert.match(source.js, /const speedNote=\$\('#measurement-speed-note'\);if\(speedNote\)/);
-    assert.match(source.js, /const gainNote=\$\('#measurement-gain-note'\);if\(gainNote\)/);
     assert.match(source.css, /measurement-case-vignette>p/);
     assert.match(source.css, /font-size:17px/);
     assert.match(source.css, /measurement-case-vignette\[hidden\]/);
+  });
+}
+
+
+for (const source of sources) {
+  test(source.name + " has no references to removed calibration-note elements", () => {
+    assert.doesNotMatch(source.js, /measurement-(?:speed|gain)-note/);
   });
 }
