@@ -534,11 +534,15 @@
             <svg id="measurement-svg" viewBox="0 0 1000 240" role="img" aria-label="Synthetic ECG strip for manual measurement and calculation practice"></svg>
           </div>
         </div>
-        <div class="measurement-strip-note"><span id="measurement-speed-note">25 mm/s · 1 small square = 40 ms</span><span id="measurement-gain-note">10 mm/mV · 10 mm = 1 mV</span><span>Each small ECG square is 1 mm; five small squares make one large square.</span></div>
+
       </section>
       <aside class="measurement-task-card">
         <p id="measurement-task-stage" class="ecg-kicker measurement-task-stage">STAGE 1 / MEASUREMENTS &amp; CALCULATIONS</p>
         <h3 id="measurement-task-title">PR interval</h3>
+        <div id="measurement-case-vignette" class="measurement-case-vignette" hidden role="note" aria-label="Clinical case">
+          <span class="measurement-case-vignette-label">READ THE CLINICAL CASE</span>
+          <p id="measurement-case-vignette-text"></p>
+        </div>
         <p id="measurement-task-instruction"></p>
         <div class="measurement-calculation-panel">
           <p id="measurement-calculation-instruction" class="measurement-calculation-instruction">Count the ECG grid yourself. Count the small squares on the ECG grid, then calculate the value using the calibration shown above.</p>
