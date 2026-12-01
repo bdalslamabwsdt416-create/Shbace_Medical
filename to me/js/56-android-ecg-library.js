@@ -420,7 +420,7 @@
       await Promise.all([
         addStylesheet('shb-ecg-core-css','js/ecg/shbace-ecg-core.css?v=shbace-theme-core-3'),
         addStylesheet('shb-ecg-specialty-css','js/ecg/shbace-ecg-specialty.css?v=shbace-theme-specialty-3'),
-        addStylesheet('shb-ecg-native-theme','js/ecg/shbace-ecg-theme.css?v=shbace-native-theme-7')
+        addStylesheet('shb-ecg-native-theme','js/ecg/shbace-ecg-theme.css?v=shbace-native-theme-8')
       ]);
       await loadScriptModule('js/ecg/native-assets.js');
       if (!window.__shbEcgAssets || typeof window.__shbEcgPrepareAssets !== 'function') {
@@ -443,7 +443,7 @@
       await loadScriptModule('js/ecg/shbace-ecg-ui.js?v=shbace-design-system-13');
       await loadScriptModule('js/ecg/ecg.js?v=shbace-design-study-6');
       await loadScriptModule('js/ecg/cardiac-electrophysiology.js');
-      await loadScriptModule('js/ecg/ecg-measurement.js?v=shb-paper-pointer-5');
+      await loadScriptModule('js/ecg/ecg-measurement.js?v=shb-measurement-case-read-6');
       await loadScriptModule('js/ecg/ecg-clinical-skills.js');
       await loadScriptModule('js/ecg/ecg-pediatric-interpreter.js?v=pediatric-layout-1');
       await loadScriptModule('js/ecg/ecg-pediatric-paper-guide.js?v=visual-grid-theme-7');
