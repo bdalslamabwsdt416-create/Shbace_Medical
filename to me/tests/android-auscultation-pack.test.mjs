@@ -17,6 +17,7 @@ const heartCatalog = JSON.parse(readFileSync(resolve(heartRoot, "audio-catalog.j
 const heartAudit = JSON.parse(readFileSync(resolve(heartRoot, "audit.json"), "utf8"));
 const lungManifest = JSON.parse(readFileSync(resolve(lungRoot, "manifest.json"), "utf8"));
 const lungCatalog = JSON.parse(readFileSync(resolve(lungRoot, "audio-catalog.json"), "utf8"));
+const lungAppCatalog = JSON.parse(readFileSync(resolve(root, "js/auscultation/lung/audio-catalog.json"), "utf8"));
 const manager = readFileSync(resolve(project, "for ApK/native/com/shbace/medical/AuscultationPackManager.java"), "utf8");
 const native = readFileSync(resolve(project, "android/app/src/main/java/com/shbace/medical/ShbaceNative.java"), "utf8");
 const gitAttributes = readFileSync(resolve(project, ".gitattributes"), "utf8");
@@ -97,6 +98,7 @@ test("Lung package keeps 31 sound titles and includes 73 MP3 plus the external R
   assert.equal(lungManifest.audioFileCount, 74);
   assert.equal(lungManifest.audioCatalogEntryCount, 74);
   assert.equal(lungCatalog.length, 74);
+  assert.deepEqual(lungAppCatalog, lungCatalog);
   assert.equal(new Set(lungCatalog.map((item) => item.title)).size, 31);
   assert.ok(lungCatalog.every((item) => item.system === "lung"));
   assert.ok(lungCatalog.every((item) => item.variant && item.sourcePath));
@@ -182,6 +184,8 @@ test("Heart and Lung adapters read separate private packs in bounded chunks", ()
   assert.match(heartAssets, /audio-library\/Cardiac Auscultation\//);
   assert.match(lungAssets, /audio-library\//);
   assert.match(lungAssets, /\/js\/auscultation\/lung\//);
+  assert.match(lungAssets, /\.ogg\$/i);
+  assert.match(lungAssets, /audio\/ogg/);
 });
 
 test("Lung adapter reads the new Rhonchi OGG from the installed pack and returns audio/ogg", async () => {
@@ -370,6 +374,7 @@ test("Late-loaded Auscultation script repairs the final Android drawer override"
 });
 
 test("Lung runtime preserves Normal, Slow, half-speed, patient and teaching variants", () => {
+  assert.match(lungRuntime, /Medical Doctor 4\\.04 · External source/);
   assert.match(lungRuntime, /if\(state\.system==='lung'\)return false/);
   assert.match(lungRuntime, /return 'Half speed'/);
   assert.match(lungRuntime, /return 'Slow speed'/);
