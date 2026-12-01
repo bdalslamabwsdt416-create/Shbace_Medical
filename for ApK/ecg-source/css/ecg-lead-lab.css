@@ -99,3 +99,22 @@
 /* Keep the V6 label readable without moving its anatomical electrode coordinate. */
 #ecg-thorax-points .body-marker[data-title="V6"]{z-index:5}
 
+
+
+/* Heart-rate practice header: New sits on the title row and wraps right on narrow phones. */
+.ecg-foundation-card-head.hr-practice-header{display:block;padding:16px 16px 13px}
+.hr-practice-copy{width:100%;min-width:0}
+.hr-practice-title-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;min-width:0}
+.hr-practice-title-row h3{flex:1 1 210px;min-width:0;line-height:1.2}
+.hr-practice-title-row .hr-new-button{
+  display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:7px;
+  margin-left:auto;min-width:78px;min-height:38px;padding:8px 14px;
+  border:1px solid rgba(91,190,242,.72);border-radius:999px;
+  background:linear-gradient(145deg,#174b70,#0b2d4b);color:#e4f5ff;
+  font:700 12px Arial,sans-serif;letter-spacing:.1px;white-space:nowrap;
+  box-shadow:0 5px 15px rgba(0,0,0,.18);cursor:pointer;
+}
+.hr-practice-title-row .hr-new-button svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hr-practice-title-row .hr-new-button:hover{background:linear-gradient(145deg,#21658e,#104167);transform:translateY(-1px)}
+.hr-practice-title-row .hr-new-button:focus-visible{outline:2px solid #81d9ff;outline-offset:3px}
+.hr-practice-copy>p{width:100%;margin:6px 0 0;line-height:1.55}
