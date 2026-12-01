@@ -48,7 +48,7 @@ function coord(id,axis){
 }
 test("limb electrode reminders stay selectable on the shared thorax model",()=>{
  for(const id of ["ra","la","rl","ll"]){const item=electrode(id);assert.match(item,/placement:'limb'/);assert.match(item,/schematicFallback:true/);assert.match(item,/Schematic .* marker/);assert.match(item,/\bx:-?(?:\d|\.)/);assert.match(item,/\by:-?(?:\d|\.)/)}
- assert.match(template,/RA, LA, RL and LL are shown as schematic limb-electrode reminders/);
+ assert.match(template,/RA, LA, RL and LL are schematic reminders/);
  assert.doesNotMatch(template,/ecg-limb-locator/);
  assert.match(lab,/points:ELECTRODES\.map\(p=>\(\{\.\.\.p\}\)\)/);
 });
