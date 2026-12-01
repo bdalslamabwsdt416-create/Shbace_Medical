@@ -171,6 +171,14 @@ test("Splash holds for seven seconds separately, then uses the same portal as On
   assert.ok(boot.includes("releaseBootGate();"));
   assert.ok(boot.includes("applyStagedNow().catch(noop)"));
   assert.ok(!boot.includes("await applyStagedNow()"), "staged update must wait until the app-entry event");
+  assert.match(app, /const SPLASH_ENABLED_KEY='shbace_startup_splash_enabled_v1'/);
+  assert.match(app, /function startupSplashEnabled\(\)\{try\{return localStorage\.getItem\(SPLASH_ENABLED_KEY\)!=='0'\}/);
+  assert.match(app, /function splashHolding\(\)[\s\S]*!el\.classList\.contains\('shb-app-entry-veil'\)/);
+  assert.match(app, /window\.shbPortalSplash&&window\.shbPortalSplash\(entryVeil,finish\)/);
+  assert.match(index, /localStorage\.getItem\('shbace_startup_splash_enabled_v1'\)==='0'/);
+  assert.match(index, /document\.documentElement\.classList\.add\('shb-splash-disabled'\)/);
+  assert.match(index, /el\.classList\.add\('shb-app-entry-veil'\)/);
+  assert.match(index, /if\(splashDisabled\)\{go\(\);return;\}/);
 });
 
 

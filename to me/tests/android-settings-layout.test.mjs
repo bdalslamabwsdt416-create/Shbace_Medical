@@ -32,6 +32,16 @@ test("settings layout keeps every existing setting family and unknown cards", ()
   assert.match(layout, /classList\.contains\('shb-remote-settings'\)/);
 });
 
+test("startup splash switch is grouped with Onboarding and defaults to ON", () => {
+  assert.match(layout, /var SPLASH_ENABLED_KEY = 'shbace_startup_splash_enabled_v1'/);
+  assert.match(layout, /function startupSplashIsEnabled\(\)[\s\S]*getItem\(SPLASH_ENABLED_KEY\) !== '0'/);
+  assert.match(layout, /classList\.contains\('shb-startup-splash-setting'\)\) return 'experience'/);
+  assert.match(layout, /role="switch" aria-checked="true" data-shb-splash-toggle/);
+  assert.match(layout, /localStorage\.setItem\(SPLASH_ENABLED_KEY, next \? '1' : '0'\)/);
+  assert.match(layout, /ensureStartupSplashSetting\(state\.zones\.experience\)/);
+  assert.match(layout, /short SHBACE transition opens Home on the next launch/i);
+});
+
 test("the update checker is the final settings section and invokes the native content updater", () => {
   assert.ok(layout.indexOf("id: 'updates'") > layout.indexOf("id: 'other'"));
   assert.match(remote, /data-shb-remote-check>Check for update<\/button>/);

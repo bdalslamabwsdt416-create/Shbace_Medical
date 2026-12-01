@@ -22,8 +22,11 @@ test("ECG route content uses the full app canvas without inherited gutters",()=>
  assert.match(theme,/#phoneContent \.shb-ecg-route>\.backb\{position:sticky!important;top:0!important;z-index:30!important/);
  assert.doesNotMatch(theme,/#phoneContent \.shb-ecg-route>\.backb\{position:relative!important/);
 });
-test("ECG chest-electrode markers are compact circles and V6 has no connector stub",()=>{
- assert.match(theme,/body-marker\{[\s\S]*width:22px!important;[\s\S]*height:22px!important;[\s\S]*border-radius:50%!important/);
+test("ECG chest-electrode markers restore the natural 32px circle and V6 has no connector stub",()=>{
+ assert.match(theme,/body-marker\{[\s\S]*width:32px!important;[\s\S]*min-width:32px!important;[\s\S]*height:32px!important;[\s\S]*min-height:32px!important;[\s\S]*border-radius:50%!important/);
+ assert.match(scene,/width:onModel\?32:labelWidth\(p\.code\)/);
+ assert.match(scene,/row\.y-16\)\);row\.el\.style\.width=row\.width\+'px';row\.el\.style\.height='32px'/);
+ assert.doesNotMatch(theme,/width:22px!important/);
  assert.match(theme,/body-marker\[data-title="V6"\]::before\{[\s\S]*content:none!important/);
 });
 test("Measurement Lab header title and 12-lead descriptor stay together",()=>{

@@ -111,6 +111,15 @@
 
 <!-- student-modules-7-8-10-11 -->
 
+<script id="shb-startup-splash-preference">
+(function(){try{if(localStorage.getItem('shbace_startup_splash_enabled_v1')==='0')document.documentElement.classList.add('shb-splash-disabled')}catch(e){}})();
+</script>
+<style>
+html.shb-splash-disabled #startupSplash{background:#07182b!important}
+html.shb-splash-disabled #startupSplash .splash-backdrop,html.shb-splash-disabled #startupSplash .splash-visual{display:none!important}
+#startupSplash.shb-app-entry-veil{display:block!important;position:fixed!important;inset:0!important;z-index:100000!important;background:#07182b!important;opacity:1!important;visibility:visible!important;animation:none!important;transition:none!important;pointer-events:none!important}
+#startupSplash.shb-app-entry-veil>*{display:none!important}
+</style>
 </head>
 <body>
 
@@ -136,10 +145,13 @@
    blurred backdrop (and the poster then faded in with a scale while the sprite did not). Everything inside the splash now stays hidden
    until BOTH images are decoded, then the whole splash fades in as ONE layer. Safety timeout: never blocks the splash. */
 (function(){var el=document.getElementById('startupSplash');if(!el)return;var done=false;
+ var splashDisabled=document.documentElement.classList.contains('shb-splash-disabled');
+ if(splashDisabled){el.classList.add('shb-app-entry-veil');el.setAttribute('aria-hidden','true');el.removeAttribute('aria-label');el.removeAttribute('role');el.style.removeProperty('--splash-bg');while(el.firstChild)el.removeChild(el.firstChild);}
  function go(){if(done)return;done=true;requestAnimationFrame(function(){requestAnimationFrame(function(){
   el.classList.add('sp-ready');
   try{if(window.ShbaceInsets&&typeof window.ShbaceInsets.ready==='function')window.ShbaceInsets.ready()}catch(e){}
  })})}
+ if(splashDisabled){go();return;}
  var imgs=[].slice.call(el.querySelectorAll('img.splash-poster,img.sp-beat'));
  try{Promise.all(imgs.map(function(i){return(i.decode?i.decode():Promise.resolve()).catch(function(){})})).then(go,go)}catch(e){go()}
  setTimeout(go,1600);
