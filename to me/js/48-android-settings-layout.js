@@ -67,7 +67,7 @@
       '.shb-startup-splash-setting .shb-splash-state{min-width:25px;text-align:center;letter-spacing:.04em}',
       '.shb-startup-splash-setting .shb-splash-status{margin:9px 0 0;font-size:10px;line-height:1.5;color:var(--muted,#91a9c2)}',
       '.phone.light .shb-startup-splash-setting .shb-startup-splash-copy p,.phone.light .shb-startup-splash-setting .shb-splash-status{color:#607891}',
-      '.phone.light .shb-startup-splash-setting .shb-splash-toggle{background:#e9f4fc;color:#183b57;border-color:#c5dced}'
+      '.phone.light .shb-startup-splash-setting .shb-splash-toggle{background:#e9f4fc;color:#183b57;border-color:#c5dced}',
       '.phone.light .shb-apk-update-card .shb-apk-note{color:#607891}',
       '.phone.light .shb-android-settings-order>.shb-settings-section{background:rgba(235,246,255,.65);border-color:#d0e0ef}',
       '.phone.light .shb-android-settings-order>.shb-settings-section>header p{color:#607891}',
