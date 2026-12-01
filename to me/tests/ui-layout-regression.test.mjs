@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 const read=(path)=>readFileSync(new URL(path,import.meta.url),"utf8");
-const index=read("../index.html"),layout=read("../css/shbace-ui-layout-fixes.css"),theme=read("../js/ecg/shbace-ecg-theme.css"),auscultation=read("../js/auscultation/shbace-integrated.css"),ecgUi=read("../js/ecg/shbace-ecg-ui.js"),ecgLibrary=read("../js/56-android-ecg-library.js"),scene=read("../js/ecg/scene.js"),ecgTemplate=read("../js/ecg/template.html");
+const index=read("../index.html"),layout=read("../css/shbace-ui-layout-fixes.css"),theme=read("../js/ecg/shbace-ecg-theme.css"),auscultation=read("../js/auscultation/shbace-integrated.css"),auscultationLibrary=read("../js/55-android-auscultation-library.js"),ecgUi=read("../js/ecg/shbace-ecg-ui.js"),ecgLibrary=read("../js/56-android-ecg-library.js"),scene=read("../js/ecg/scene.js"),ecgEducation=read("../js/ecg/ecg-education-lab.js"),ecgHeart=read("../js/ecg/ecg-heart.js"),rhythmHeart=read("../js/ecg/rhythm-heart.js"),ecgTemplate=read("../js/ecg/template.html");
 test("splash backdrop uses atmospheric CSS only and cannot duplicate the poster",()=>{
  assert.match(index,/css\/shbace-ui-layout-fixes\.css/);
  const bundleLate=index.indexOf('css/bundle-late.css'),fixes=index.indexOf('css/shbace-ui-layout-fixes.css');
@@ -15,12 +15,30 @@ test("splash backdrop uses atmospheric CSS only and cannot duplicate the poster"
 test("Study Timer welcome group is raised while its overlay remains full-card",()=>{
  assert.match(layout,/\.rs\.tm \.tm-intro \.ti-in\{[\s\S]*translateY\(clamp\(-100px,-7vh,-56px\)\)/);
 });
-test("ECG route content uses the full app canvas without inherited gutters",()=>{
- assert.match(theme,/#phoneContent>\.screen\.app-shell:has\(\.shb-ecg-route\)\{[\s\S]*padding-left:0!important;[\s\S]*padding-right:0!important/);
+test("ECG and auscultation inherit the shared app-page side inset",()=>{
+ assert.doesNotMatch(theme,/body\.app-mode #phoneContent>\.screen\.app-shell:has\(\.shb-ecg-route\)\{[^}]*padding-(?:left|right):0!important/);
  assert.match(theme,/\.app-scroll:has\(\.shb-ecg-route\)\{[\s\S]*max-width:none!important;[\s\S]*padding-left:0!important/);
- assert.match(theme,/#shbEcgOriginalRoot#shbEcgOriginalRoot \.ecg-main\{[\s\S]*padding:10px 12px 30px!important/);
- assert.match(theme,/#phoneContent \.shb-ecg-route>\.backb\{position:sticky!important;top:0!important;z-index:30!important/);
- assert.doesNotMatch(theme,/#phoneContent \.shb-ecg-route>\.backb\{position:relative!important/);
+ assert.match(theme,/#shbEcgOriginalRoot#shbEcgOriginalRoot \.ecg-main\{[\s\S]*padding:10px 0 30px!important/);
+ assert.match(theme,/#phoneContent \.shb-ecg-route>\.backb\{position:sticky!important;top:0!important;z-index:30!important;[\s\S]*margin:10px 0 16px!important/);
+ assert.doesNotMatch(auscultationLibrary,/\.app-scroll\{margin-left:-16px;margin-right:-16px/);
+ assert.match(auscultation,/\.shb-ausc-layout\{width:100%;max-width:1480px;margin:0 auto;padding:0!important/);
+});
+test("ECG thorax exposes true front, back and side model views",()=>{
+ for(const view of ["front","back","side"])assert.match(ecgTemplate,new RegExp('data-thorax-view="'+view+'"'));
+ assert.match(ecgEducation,/thorax\?\.setView\(button\.dataset\.thoraxView\)/);
+ assert.match(ecgEducation,/onView:view=>updateThoraxViewUI\(view\)/);
+ assert.match(scene,/this\.isBack=next==='back'/);
+ assert.match(scene,/if\(next==='side'\)this\.camera\.position\.set\(d,\.05,0\);else this\.camera\.position\.set\(0,\.05,/);
+ assert.match(scene,/const view=Math\.abs\(offset\.x\)>Math\.abs\(offset\.z\)\*1\.15\?'side':offset\.z<0\?'back':'front'/);
+ assert.match(scene,/const facing=direction\.dot\(p\.normal\)>.2/);
+ assert.match(scene,/const visible=p\.system===this\.system&&this\.pointsVisible&&facing/);
+ assert.doesNotMatch(ecgEducation,/back:true/,"standard 12-lead chest electrodes stay on the anterior chest");
+});
+test("the two ECG heart models retain distinct real 3D back views",()=>{
+ assert.match(ecgTemplate,/data-heart-view="back"/);
+ assert.match(ecgTemplate,/data-rhythm-view="back"/);
+ assert.match(ecgHeart,/view==='back'\?-6\.5/);
+ assert.match(rhythmHeart,/view==='back'\?-6\.7/);
 });
 test("ECG chest-electrode markers restore the natural 32px circle and V6 has no connector stub",()=>{
  assert.match(theme,/body-marker\{[\s\S]*width:32px!important;[\s\S]*min-width:32px!important;[\s\S]*height:32px!important;[\s\S]*min-height:32px!important;[\s\S]*border-radius:50%!important/);
