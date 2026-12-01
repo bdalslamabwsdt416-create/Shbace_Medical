@@ -315,7 +315,15 @@ if (root) {
       input.addEventListener('change',()=>{input.classList.remove('is-correct','is-incorrect');challenge.submittedCalculationReview='';});
     });
   }
+  function setClinicalCaseVignette(text){
+    const panel=$('#measurement-case-vignette');
+    const copy=$('#measurement-case-vignette-text');
+    if(!panel||!copy)return;
+    copy.textContent=String(text||'').trim();
+    panel.hidden=!copy.textContent;
+  }
   function setExercise(config){
+    setClinicalCaseVignette('');
     challenge.exercise=config;
     $('#measurement-task-instruction').textContent=config.instruction;
     $('#measurement-calculation-instruction').textContent=config.hint||'Count the ECG grid yourself. Enter every requested measurement and complete the calculation before checking.';
@@ -323,6 +331,7 @@ if (root) {
   }
 
   function buildExercise(){
+    setClinicalCaseVignette('');
     const c=challenge,key=c.key,lead=c.lead,data=getLeadData(lead);
     const g=c.gain,ms=c.smallMs;
     let config={instruction:'',hint:'Count first, then calculate. Keep the units shown in each field.',fields:[],optionalFields:[],expected:{},tolerances:{},solution:''};
@@ -477,6 +486,7 @@ if (root) {
 
   function buildClinicalCaseExercise(){
     const c=challenge.caseDef,v=c.values,g=challenge.gain,speed=challenge.speed,unit=challenge.smallMs;
+    setClinicalCaseVignette(c.patient);
     const config={instruction:'',hint:'Count the tracing first. Enter the primary measurements; the derived conversions appear underneath automatically.',fields:[],measurementFields:[],interpretationFields:[],expected:{},tolerances:{},calculations:[],solution:'',caseReport:''};
     const add=(id,label,placeholder,expected,tolerance=.1,step='1')=>{
       const field=numberField(id,label,placeholder,step,tolerance);
@@ -559,10 +569,9 @@ if (root) {
     const correctDdx=CASE_DDX_OPTIONS[c.ddxCorrect]||[c.ddxCorrect,c.ddxList[0]];
     const ddxOptions=[{value:c.ddxCorrect,label:correctDdx[1]},...c.ddxList.map((label,index)=>({value:'alternative-'+index,label})).filter(option=>option.label!==correctDdx[1])];
     addSelect('measurement-case-ddx','Choose the closest differential diagnosis',ddxOptions,c.ddxCorrect);
-    config.instruction=c.patient+' Measure only the primary values requested. Enter the grid-square count or vertical displacement; the corresponding ms, bpm or mV value is calculated beneath it. You will interpret the ECG in the next stage.';
+    config.instruction='Measure only the primary values requested. Enter the grid-square count or vertical displacement; the corresponding ms, bpm or mV value is calculated beneath it. You will interpret the ECG in the next stage.';
     const ageReference=c.ageId?PEDIATRIC_AGES.find(item=>item.id===c.ageId):null;
     const pediatricReferenceText=ageReference?['Paediatric reference ('+ageReference.label+'): HR '+ageReference.hrRange+' bpm','QRS axis '+ageReference.axis,ageReference.prUpper!=null?'PR upper reference '+ageReference.prUpper+' ms':null,ageReference.qrsUpper!=null?'QRS upper reference '+ageReference.qrsUpper+' ms':null].filter(Boolean).join(' · ')+'. Apply age- and heart-rate-appropriate ranges; these are teaching references, not stand-alone diagnostic cut-offs.':'';
-    config.hint='At '+speed+' mm/s, one small square = '+fmt(unit)+' ms and five small squares = '+fmt(unit*5)+' ms. Voltage (mV) = vertical height (mm) ÷ '+g+' mm/mV. The conversion is shown automatically from your measurement.'+(pediatricReferenceText?' '+pediatricReferenceText:'');
     config.solution=formulas.join(' ');
     config.caseReport='CASE REVIEW\n'+
       'Clinical context: '+c.patient+'\n\n'+
@@ -794,8 +803,8 @@ if (root) {
     $('#measurement-next').hidden=true;
     $('#measurement-check').disabled=false;
     $('#measurement-show-answer').textContent='Show worked solution';
-    $('#measurement-speed-note').textContent=speed+' mm/s · 1 small square = '+fmt(unit)+' ms · 5 small squares = '+fmt(unit*5)+' ms';
-    $('#measurement-gain-note').textContent=gain+' mm/mV · '+gain+' mm vertically = 1 mV';
+    const speedNote=$('#measurement-speed-note');if(speedNote)speedNote.textContent=speed+' mm/s · 1 small square = '+fmt(unit)+' ms · 5 small squares = '+fmt(unit*5)+' ms';
+    const gainNote=$('#measurement-gain-note');if(gainNote)gainNote.textContent=gain+' mm/mV · '+gain+' mm vertically = 1 mV';
     $('#measurement-stats').textContent='Cases attempted: '+checkedCount+' · Fully correct interpretations: '+accurateCount;
     $('#measurement-lead-note').textContent=(ageGroup==='paediatric'
       ?'Pediatric 12-lead ECG · use age-specific rate, interval and axis reference values.'
@@ -829,8 +838,8 @@ if (root) {
     challenge.speed=speed;challenge.gain=gain;challenge.smallMs=unit;
     challenge.values.speed=speed;challenge.values.gain=gain;challenge.values.smallMs=unit;
     challenge.beats=createBeats(challenge.values,'clinical-case',challenge.caseDef);
-    $('#measurement-speed-note').textContent=speed+' mm/s · 1 small square = '+fmt(unit)+' ms · 5 small squares = '+fmt(unit*5)+' ms';
-    $('#measurement-gain-note').textContent=gain+' mm/mV · '+gain+' mm vertically = 1 mV';
+    const speedNote=$('#measurement-speed-note');if(speedNote)speedNote.textContent=speed+' mm/s · 1 small square = '+fmt(unit)+' ms · 5 small squares = '+fmt(unit*5)+' ms';
+    const gainNote=$('#measurement-gain-note');if(gainNote)gainNote.textContent=gain+' mm/mV · '+gain+' mm vertically = 1 mV';
     $('#measurement-task-title').textContent=(challenge.caseDef.ageGroup==='paediatric'?'Paediatric ':'')+(trainingMode==='mixed'?'Mixed':trainingMode==='normal'?'Normal':'Abnormal')+' ECG challenge · '+String(challengeNumber).padStart(2,'0')+(challenge.caseDef.ageLabel?' · '+challenge.caseDef.ageLabel:'')+(speed===25?'':' · '+speed+' mm/s')+(gain===10?'':' · '+gain+' mm/mV');
     $('#measurement-distance').textContent='Calibration changed. Recheck the measurements.';
     $('#measurement-feedback').textContent='The same ECG case is preserved. Its paper spacing and vertical scale have been redrawn using the new calibration; please re-enter the measurements.';
@@ -1068,7 +1077,7 @@ if (root) {
     $('#measurement-speed').disabled=Boolean(task.fixedSpeed);
     $('#measurement-view').disabled=task.view==='12lead';
     $('#measurement-speed-note').textContent=speed+' mm/s · 1 small square = '+unit+' ms · 5 small squares = '+unit*5+' ms';
-    $('#measurement-gain-note').textContent=gain+' mm/mV · '+gain+' mm vertically = 1 mV';
+    const gainNote=$('#measurement-gain-note');if(gainNote)gainNote.textContent=gain+' mm/mV · '+gain+' mm vertically = 1 mV';
     $('#measurement-stats').textContent='Problems checked: '+checkedCount+' · Fully correct: '+accurateCount;
     const view=task.view==='12lead'?'12lead':$('#measurement-view').value;
     if(key==='axis'||key==='progression'||key==='integrated')$('#measurement-view').value='12lead';
