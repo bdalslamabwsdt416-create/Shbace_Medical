@@ -246,7 +246,7 @@
 /* Shared reading and control system for the interactive auscultation libraries. */
 :host{--sa-text:#e4edf5;--sa-muted:#b1c2d2;--sa-line:rgba(139,170,198,.3);--sa-blue:#347fb8;--sa-cyan:#75c5e6;--sa-card:#13283d;--sa-chip:#172d43;--sa-panel:#10253a;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 :host-context(.phone.light){--sa-text:#27394b;--sa-muted:#596d80;--sa-line:#d3dee7;--sa-blue:#2d72a8;--sa-cyan:#286e99;--sa-card:#f8fafb;--sa-chip:#f1f5f8;--sa-panel:#f8fafb;--sa-section-surface:transparent;--sa-card-surface:#f8fafb}
-.shb-ausc-layout{width:100%;max-width:1480px;margin:0 auto;padding:16px!important;font-size:16px;line-height:1.6;color:var(--sa-text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.shb-ausc-layout{width:100%;max-width:1480px;margin:0 auto;padding:0!important;font-size:16px;line-height:1.6;color:var(--sa-text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 .shb-ausc-layout :not(svg):not(svg *){font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important}
 .shb-ausc-layout :is(p,li){font-size:16px;line-height:1.6;overflow-wrap:anywhere}
 .shb-ausc-layout :is(h1,h2,h3,h4,strong){line-height:1.3}
