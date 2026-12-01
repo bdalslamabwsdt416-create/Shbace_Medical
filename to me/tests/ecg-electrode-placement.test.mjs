@@ -90,5 +90,5 @@ test("APK ECG source uses the same stable selected-electrode marker treatment",(
  assert.match(apkStyles,/#point-labels \.body-marker:is\(:hover,:focus,:focus-visible,:active\)\{[\s\S]*outline:0!important/);
  assert.match(apkStyles,/#point-labels \.body-marker:is\(:hover,:focus-visible\)::after\{[\s\S]*content:none!important/);
  const active=apkStyles.slice(apkStyles.indexOf("ECG electrode selection parity:"));
- assert.match(active,/#point-labels \.body-marker\.active\{[\s\S]*transform:translate\(-50%,-50%\)!important;[\s\S]*color:#a8e6bc!important;[\s\S]*text-shadow:/);
+ assert.match(active,/#point-labels \.body-marker\.active\s*\{[\s\S]*transform:translate\(-50%,-50%\)!important;[\s\S]*color:#a8e6bc!important;[\s\S]*text-shadow:/);
 });
