@@ -523,7 +523,7 @@
     function failed(){
      if(settled)return;settled=true;if(timer)clearTimeout(timer);
      n.onload=null;n.onerror=null;if(n.parentNode)n.parentNode.removeChild(n);
-     if(attempt<1){console.warn('shb-boot: retrying '+src+' after a load failure');exec(attempt+1);}
+     if(attempt<3){console.warn('shb-boot: retrying '+src+' after a load failure');setTimeout(function(){exec(attempt+1)},1500*(attempt+1));}
      else fatalBoot(src);
     }
     n.onload=function(){
@@ -532,7 +532,7 @@
      setTimeout(next,0);
     };
     n.onerror=failed;
-    timer=setTimeout(failed,25000);
+    timer=setTimeout(failed,60000);
     if(attempt){
      var retryURL=new URL(src,document.baseURI);
      retryURL.searchParams.set('__shbace_reload',String(Date.now()));
