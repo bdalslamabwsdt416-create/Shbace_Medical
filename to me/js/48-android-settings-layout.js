@@ -81,9 +81,15 @@
     if (!card) return;
     var enabled = startupSplashIsEnabled(), button = card.querySelector('[data-shb-splash-toggle]');
     var state = card.querySelector('.shb-splash-state'), status = card.querySelector('.shb-splash-status');
-    if (button) { button.setAttribute('aria-checked', String(enabled)); button.setAttribute('aria-label', enabled ? 'Startup splash on' : 'Startup splash off'); }
-    if (state) state.textContent = enabled ? 'ON' : 'OFF';
-    if (status) status.textContent = enabled ? 'The branded splash appears when the app opens.' : 'The splash is skipped. A short SHBACE transition opens Home on the next launch.';
+    var checked = String(enabled), label = enabled ? 'Startup splash on' : 'Startup splash off';
+    var stateText = enabled ? 'ON' : 'OFF';
+    var statusText = enabled ? 'The branded splash appears when the app opens.' : 'The splash is skipped. A short SHBACE transition opens Home on the next launch.';
+    if (button) {
+      if (button.getAttribute('aria-checked') !== checked) button.setAttribute('aria-checked', checked);
+      if (button.getAttribute('aria-label') !== label) button.setAttribute('aria-label', label);
+    }
+    if (state && state.textContent !== stateText) state.textContent = stateText;
+    if (status && status.textContent !== statusText) status.textContent = statusText;
   }
   function ensureStartupSplashSetting(zone) {
     if (!zone) return;
