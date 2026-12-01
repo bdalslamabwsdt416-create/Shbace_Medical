@@ -209,15 +209,18 @@ test("exam planner uses a neutral status when no date is configured", () => {
   assert.match(androidV13, /'Not enough study days'\?'warn':'neutral'/);
 });
 
-test("quiz confirmation and start actions remain inside a sticky, non-fixed scroll footer", () => {
-  assert.match(appFeatures, /class="qcd-confirm"/);
-  assert.match(appFeatures, /id="qcd-apply" class="btn qcd-apply" onclick="qcApplyDraft\(\)"/);
-  assert.match(appFeatures, /id="qcd-start" class="btn primary block" onclick="qzStart\(\)"/);
-  assert.match(lateCss, /\.phone \.app-scroll \.qcd-confirm\{position:sticky;bottom:0;/);
-  assert.match(lateCss, /\.phone\.light \.app-scroll \.qcd-confirm\{background:#f4f7fb/);
-  assert.match(lateCss, /\.app-scroll\{flex:1 1 auto;min-height:0;overflow-y:auto/);
+test("quiz uses one auto-saving Start action in a sticky footer flush with bottom navigation", () => {
+  assert.match(appFeatures, /class="qcd-start-wrap"/);
+  assert.doesNotMatch(appFeatures, /qcd-confirm|qcd-apply|qcd-status|Confirm my choices|Settings are saved/);
+  assert.match(appFeatures, /id="qcd-start" class="btn primary block" onclick="qzStart\\(\\)"/);
+  assert.match(appFeatures, /function qcdCommitDraft\\(\\)[\\s\\S]*QC=qzClone\\(QCD\\);qcSave\\(\\)/);
+  assert.match(appFeatures, /window\\.qzStart=function\\(\\)[\\s\\S]*if\\(!qcdCommitDraft\\(\\)\\)/);
+  assert.match(lateCss, /\\.phone \\.app-scroll \\.qcd-start-wrap\\{position:sticky;bottom:0;z-index:4;margin:0!important;padding:0!important/);
+  assert.match(lateCss, /\\.phone \\.app-scroll \\.qcd-start-wrap #qcd-start\\{display:flex;width:100%;min-height:56px;margin:0!important\\}/);
+  assert.match(lateCss, /\\.phone\\.light \\.app-scroll \\.qcd-start-wrap\\{background:#f4f7fb/);
+  assert.match(lateCss, /\\.phone \\.app-scroll:has\\(\\.qcd-start-wrap\\)\\{padding-bottom:0!important\\}/);
+  assert.match(lateCss, /\\.app-scroll\\{flex:1 1 auto;min-height:0;overflow-y:auto/);
 });
-
 test("question topics expand into the question page and collapse back, except with reduced motion", () => {
   assert.match(appFeatures, /data-topic-spec="\$\{qs\.spec\}" data-topic-id="\$\{id\}"/);
   assert.match(motion, /topicPending&&page==='questions'&&last==='topics'/);
