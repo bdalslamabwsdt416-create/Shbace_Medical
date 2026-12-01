@@ -41,3 +41,10 @@ for (const source of sources) {
     assert.match(source.css, /measurement-case-vignette\[hidden\]/);
   });
 }
+
+
+for (const source of sources) {
+  test(source.name + " has no references to removed calibration-note elements", () => {
+    assert.doesNotMatch(source.js, /measurement-(?:speed|gain)-note/);
+  });
+}
