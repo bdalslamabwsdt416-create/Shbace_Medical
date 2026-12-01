@@ -18,17 +18,34 @@ const LEAD_INFO = {
   V6:  {type:'Unipolar chest lead', angle:'Left lateral', positive:'V6', negative:'Wilson central terminal', refs:['RA','LA','LL'], region:'lateral', territory:'Lateral view', area:'Left ventricular lateral side (college anatomical relation)', note:'V6 is placed at the left midaxillary line, horizontally level with V4 and V5.'}
 };
 
+// Landmarks use the thorax manifest's Three.js frame: negative X is the patient's right in a front view,
+// positive X is the patient's left; Y tracks the intercostal level. Markers are projected onto the real skin
+// surface, while the transparent skin lets learners see the rib cage behind the correctly placed electrodes.
+const PRECORDIAL_MODEL_COORDS = Object.freeze({
+  fourthIntercostalY: -.13,
+  // Calibrated against the actual anterior rib mesh at the left midclavicular line:
+  // V4 sits in the visible gap between ribs 5 and 6, not on rib 5.
+  fifthIntercostalY: -.645,
+  rightSternalX: -.28,
+  leftSternalX: .28,
+  leftMidclavicularX: .83,
+  leftAnteriorAxillaryX: 1.125, // model's anterior axillary-line landmark
+  leftMidaxillaryX: 1.42
+});
+const midpointCoordinate = (a,b) => (a+b)/2;
+
 const ELECTRODES = [
   {id:'ra',code:'RA',name:'Right arm',position:'Right upper limb; torso-equivalent placement may be used only when clinically appropriate and documented',system:'heart',x:-.83,y:.68},
   {id:'la',code:'LA',name:'Left arm',position:'Left upper limb; torso-equivalent placement may be used only when clinically appropriate and documented',system:'heart',x:.83,y:.68},
   {id:'rl',code:'RL',name:'Right leg',position:'Right lower limb; commonly used as the ground/reference electrode (shown on the torso here only as a schematic equivalent)',system:'heart',x:-.72,y:-1.02},
   {id:'ll',code:'LL',name:'Left leg',position:'Left lower limb; contributes to the limb leads (shown on the torso here only as a schematic equivalent)',system:'heart',x:.72,y:-1.02},
-  {id:'v1',code:'V1',name:'V1',position:'4th intercostal space, right sternal border',system:'heart',x:-.22,y:-.13},
-  {id:'v2',code:'V2',name:'V2',position:'4th intercostal space, left sternal border',system:'heart',x:.22,y:-.13},
-  {id:'v3',code:'V3',name:'V3',position:'Midway between V2 and V4',system:'heart',x:.50,y:-.4025},
-  {id:'v4',code:'V4',name:'V4',position:'5th intercostal space, left midclavicular line',system:'heart',x:.78,y:-.675},
-  {id:'v5',code:'V5',name:'V5',position:'Left anterior axillary line, horizontally level with V4',system:'heart',x:1.18,y:-.675},
-  {id:'v6',code:'V6',name:'V6',position:'Left midaxillary line, horizontally level with V4 and V5',system:'heart',x:1.48,y:-.675}
+  // Coordinates follow the same thorax-model frame as the Android implementation.
+  {id:'v1',code:'V1',name:'V1',position:'4th intercostal space, right sternal border',system:'heart',x:PRECORDIAL_MODEL_COORDS.rightSternalX,y:PRECORDIAL_MODEL_COORDS.fourthIntercostalY},
+  {id:'v2',code:'V2',name:'V2',position:'4th intercostal space, left sternal border',system:'heart',x:PRECORDIAL_MODEL_COORDS.leftSternalX,y:PRECORDIAL_MODEL_COORDS.fourthIntercostalY},
+  {id:'v3',code:'V3',name:'V3',position:'Midway between V2 and V4',system:'heart',x:midpointCoordinate(PRECORDIAL_MODEL_COORDS.leftSternalX,PRECORDIAL_MODEL_COORDS.leftMidclavicularX),y:midpointCoordinate(PRECORDIAL_MODEL_COORDS.fourthIntercostalY,PRECORDIAL_MODEL_COORDS.fifthIntercostalY)},
+  {id:'v4',code:'V4',name:'V4',position:'5th intercostal space, left midclavicular line',system:'heart',x:PRECORDIAL_MODEL_COORDS.leftMidclavicularX,y:PRECORDIAL_MODEL_COORDS.fifthIntercostalY},
+  {id:'v5',code:'V5',name:'V5',position:'Left anterior axillary line, horizontally level with V4 and V6',system:'heart',x:PRECORDIAL_MODEL_COORDS.leftAnteriorAxillaryX,y:PRECORDIAL_MODEL_COORDS.fifthIntercostalY},
+  {id:'v6',code:'V6',name:'V6',position:'5th intercostal space, left midaxillary line, horizontally level with V4 and V5',system:'heart',x:PRECORDIAL_MODEL_COORDS.leftMidaxillaryX,y:PRECORDIAL_MODEL_COORDS.fifthIntercostalY}
 ];
 
 const METHOD_DATA = {
@@ -184,7 +201,7 @@ export function initECGFoundationLab(options={}) {
     loadingEl.hidden=false;
     $('#ecg-thorax-status').textContent='Downloading the shared 3D thorax model…';
     try {
-      const {ThoraxScene}=await import('./scene.js?v=lead-lab-3');
+      const {ThoraxScene}=await import('./scene.js?v=lead-lab-4');
       thorax=new ThoraxScene($('#ecg-thorax-view'),$('#ecg-thorax-points'),{
         onPoint:id=>renderElectrode(id),
         onView:view=>{$('#ecg-thorax-view-label').textContent=view==='back'?'BACK VIEW':'FRONT VIEW';},
