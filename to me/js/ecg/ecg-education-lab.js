@@ -23,11 +23,13 @@ const LEAD_INFO = {
 // surface, while the transparent skin lets learners see the rib cage behind the correctly placed electrodes.
 const PRECORDIAL_MODEL_COORDS = Object.freeze({
   fourthIntercostalY: -.13,
-  fifthIntercostalY: -.38,
+  // Calibrated against the actual anterior rib mesh at the left midclavicular line:
+  // V4 sits in the visible gap between ribs 5 and 6, not on rib 5.
+  fifthIntercostalY: -.645,
   rightSternalX: -.28,
   leftSternalX: .28,
   leftMidclavicularX: .83,
-  leftAnteriorAxillaryX: 1.125, // model midpoint between V4 and V6
+  leftAnteriorAxillaryX: 1.125, // model's anterior axillary-line landmark
   leftMidaxillaryX: 1.42
 });
 const midpointCoordinate = (a,b) => (a+b)/2;
@@ -45,8 +47,9 @@ const ELECTRODES = [
   {id:'v2',code:'V2',name:'V2',position:'4th intercostal space, left sternal border',placement:'precordial',system:'heart',x:PRECORDIAL_MODEL_COORDS.leftSternalX,y:PRECORDIAL_MODEL_COORDS.fourthIntercostalY},
   {id:'v3',code:'V3',name:'V3',position:'Midway between V2 and V4',placement:'precordial',system:'heart',x:midpointCoordinate(PRECORDIAL_MODEL_COORDS.leftSternalX,PRECORDIAL_MODEL_COORDS.leftMidclavicularX),y:midpointCoordinate(PRECORDIAL_MODEL_COORDS.fourthIntercostalY,PRECORDIAL_MODEL_COORDS.fifthIntercostalY)},
   // V4–V6 share one horizontal level: midclavicular → anterior axillary → midaxillary.
+  // V3 remains the true midpoint between V2 and the anatomically calibrated V4 point.
   {id:'v4',code:'V4',name:'V4',position:'5th intercostal space, left midclavicular line',placement:'precordial',system:'heart',x:PRECORDIAL_MODEL_COORDS.leftMidclavicularX,y:PRECORDIAL_MODEL_COORDS.fifthIntercostalY},
-  {id:'v5',code:'V5',name:'V5',position:'Midway between V4 and V6 on their shared 5th-intercostal horizontal level (anterior axillary region)',placement:'precordial',system:'heart',x:PRECORDIAL_MODEL_COORDS.leftAnteriorAxillaryX,y:PRECORDIAL_MODEL_COORDS.fifthIntercostalY},
+  {id:'v5',code:'V5',name:'V5',position:'Left anterior axillary line, horizontally level with V4 and V6',placement:'precordial',system:'heart',x:PRECORDIAL_MODEL_COORDS.leftAnteriorAxillaryX,y:PRECORDIAL_MODEL_COORDS.fifthIntercostalY},
   {id:'v6',code:'V6',name:'V6',position:'5th intercostal space, left midaxillary line, horizontally level with V4 and V5',placement:'precordial',system:'heart',x:PRECORDIAL_MODEL_COORDS.leftMidaxillaryX,y:PRECORDIAL_MODEL_COORDS.fifthIntercostalY}
 ];
 

@@ -1,9 +1,27 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 const read=(path)=>readFileSync(new URL(path,import.meta.url),"utf8");
 const lab=read("../js/ecg/ecg-education-lab.js"),scene=read("../js/ecg/scene.js"),template=read("../js/ecg/template.html");
 const manifest=JSON.parse(read("../../for ApK/android-content/ecg/assets/models/thorax.json"));
+const anatomyManifest=JSON.parse(read("../../for ApK/ecg-source/assets/models/thorax.json"));
+const anatomyChunksDir=new URL("../../for ApK/ecg-source/assets/models/chunks/",import.meta.url);
+const anatomyChunks=readdirSync(anatomyChunksDir).filter(name=>/^thorax\.bin\.part\d+$/.test(name)).sort();
+const anatomyBytes=Buffer.concat(anatomyChunks.map(name=>readFileSync(new URL(name,anatomyChunksDir))));
+const boneMesh=anatomyManifest.meshes.find(mesh=>mesh.name==="bones");
+assert.ok(boneMesh,"actual thorax bone mesh manifest exists");
+assert.equal(anatomyBytes.length,anatomyManifest.bytes,"all model chunks reconstruct the exact thorax mesh");
+function nearestAnteriorBoneVertexDistance(x,y){
+ let nearest=Infinity;
+ const start=boneMesh.positionOffset,end=start+boneMesh.positionCount*4;
+ for(let offset=start;offset<end;offset+=12){
+  const px=anatomyBytes.readFloatLE(offset);
+  const py=anatomyBytes.readFloatLE(offset+4);
+  const pz=anatomyBytes.readFloatLE(offset+8);
+  if(Math.abs(px-x)<=.035&&pz>.45)nearest=Math.min(nearest,Math.abs(py-y));
+ }
+ return nearest;
+}
 const apkStyles=read("../../for ApK/ecg-source/css/styles.css");
 function electrode(id){const block=lab.match(new RegExp("\\{id:'"+id+"'[^}]*\\}"));assert.ok(block,"electrode "+id+" exists");return block[0]}
 const landmarkBlock=lab.match(/const PRECORDIAL_MODEL_COORDS = Object.freeze\(\{([\s\S]*?)\}\);/);
@@ -39,7 +57,7 @@ test("precordial electrode definitions retain standard landmarks and relationshi
  assert.match(electrode("v1"),/4th intercostal space, right sternal border/);
  assert.match(electrode("v2"),/4th intercostal space, left sternal border/);
  assert.match(electrode("v4"),/5th intercostal space, left midclavicular line/);
- assert.match(electrode("v5"),/Midway between V4 and V6 on their shared 5th-intercostal horizontal level/);
+ assert.match(electrode("v5"),/Left anterior axillary line, horizontally level with V4 and V6/);
  assert.match(electrode("v6"),/5th intercostal space, left midaxillary line, horizontally level with V4 and V5/);
  assert.ok(Math.abs(coord("v3","x")-(coord("v2","x")+coord("v4","x"))/2)<1e-9);
  assert.ok(Math.abs(coord("v3","y")-(coord("v2","y")+coord("v4","y"))/2)<1e-9);
@@ -59,7 +77,10 @@ test("precordial electrode definitions retain standard landmarks and relationshi
  assert.equal(coord("v4","x"),.83);
  assert.equal(coord("v5","x"),1.125);
  assert.equal(coord("v6","x"),1.42);
- assert.equal(coord("v4","y"),-.38);
+ assert.equal(coord("v4","y"),-.645);
+ assert.equal(coord("v3","y"),(coord("v2","y")+coord("v4","y"))/2);
+ assert.equal(coord("v5","y"),coord("v4","y"));
+ assert.equal(coord("v6","y"),coord("v4","y"));
 });
 test("all ten labels are directly on the model without a V6 leader-line exception",()=>{
  assert.match(lab,/points:ELECTRODES\.map\(p=>\(\{\.\.\.p\}\)\)/);
@@ -91,4 +112,29 @@ test("APK ECG source uses the same stable selected-electrode marker treatment",(
  assert.match(apkStyles,/#point-labels \.body-marker:is\(:hover,:focus-visible\)::after\{[\s\S]*content:none!important/);
  const active=apkStyles.slice(apkStyles.indexOf("ECG electrode selection parity:"));
  assert.match(active,/#point-labels \.body-marker\.active\s*\{[\s\S]*color:#a8e6bc!important;[\s\S]*transform:translate\(-50%,-50%\)!important;[\s\S]*text-shadow:/);
+});
+
+
+test("visible 3D rib mesh confirms V4 is inside the 5th intercostal gap, not on rib 5",()=>{
+ const x=coord("v4","x"),y=coord("v4","y");
+ const yValues=[];
+ for(let offset=boneMesh.positionOffset;offset<boneMesh.positionOffset+boneMesh.positionCount*4;offset+=12){
+  const px=anatomyBytes.readFloatLE(offset),py=anatomyBytes.readFloatLE(offset+4),pz=anatomyBytes.readFloatLE(offset+8);
+  if(Math.abs(px-x)<=.035&&pz>.45&&py>-.95&&py<-.30)yValues.push(py);
+ }
+ const ribSixBand=yValues.filter(value=>value<-.68);
+ const ribFiveBand=yValues.filter(value=>value>-.60);
+ assert.ok(ribSixBand.length>0&&ribFiveBand.length>0,"both adjacent rib surfaces are present at the left midclavicular line");
+ const ribSixSuperiorEdge=Math.max(...ribSixBand);
+ const ribFiveInferiorEdge=Math.min(...ribFiveBand);
+ const visibleGapCenter=(ribSixSuperiorEdge+ribFiveInferiorEdge)/2;
+ assert.ok(Math.abs(y-visibleGapCenter)<.025,"V4 is centered in the visible gap between rib 5 and rib 6");
+ assert.ok(nearestAnteriorBoneVertexDistance(x,y)>.045,"V4 is not sitting on a rib surface");
+});
+
+test("V3 is the visible V2–V4 midpoint and V5–V6 remain level with V4",()=>{
+ const v3Distance=nearestAnteriorBoneVertexDistance(coord("v3","x"),coord("v3","y"));
+ assert.ok(v3Distance<.025,"V3 midpoint lies directly over the intended visible rib landmark on the model");
+ assert.equal(coord("v5","y"),coord("v4","y"),"V5 follows the clinical horizontal level of V4");
+ assert.equal(coord("v6","y"),coord("v4","y"),"V6 follows the clinical horizontal level of V4");
 });

@@ -1,4 +1,4 @@
-﻿import {initECGFoundationLab} from './ecg-education-lab.js?v=ecg-ui-electrode-placement-2';
+﻿import {initECGFoundationLab} from './ecg-education-lab.js?v=ecg-ui-rib-gap-placement-3';
 import {initECGChangesLab} from './ecg-changes-lab.js?v=ecg-sweep-lead-sync-2';
 import {initRhythms} from './rhythm-ui.js?v=ecg-ui-copy-repair-1';
 import {initClinicalExpansion} from './ecg-clinical-expansion.js?v=ecg-case-library-clarified-1';
