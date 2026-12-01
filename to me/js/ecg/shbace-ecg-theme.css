@@ -522,3 +522,41 @@ body.app-mode #phoneContent>.screen.app-shell>.app-scroll:has(.shb-ecg-route){wi
   text-shadow:0 0 3px rgba(255,255,255,.95),0 0 8px rgba(91,218,255,.9),0 0 13px rgba(68,187,255,.55)!important;
   transition:color .16s ease,text-shadow .16s ease,border-color .16s ease!important;
 }
+
+
+/* Heart-rate practice: keep New attached to the heading, not beside the helper paragraph. */
+.shb-ecg-root .ecg-foundation-card-head.hr-practice-header{
+  display:block!important;
+  padding:16px 16px 13px!important;
+}
+.shb-ecg-root .hr-practice-copy{width:100%;min-width:0}
+.shb-ecg-root .hr-practice-title-row{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:10px;min-width:0;
+}
+.shb-ecg-root .hr-practice-title-row h3{
+  flex:1 1 210px;min-width:0;line-height:1.2;
+}
+.shb-ecg-root .hr-practice-title-row .hr-new-button{
+  display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;
+  gap:7px;margin-left:auto;min-width:78px;min-height:38px;padding:8px 14px!important;
+  border:1px solid rgba(91,190,242,.72)!important;border-radius:999px!important;
+  background:linear-gradient(145deg,#174b70,#0b2d4b)!important;
+  color:#d9f2ff!important;font-size:12px!important;font-weight:750!important;
+  letter-spacing:.1px!important;box-shadow:0 5px 15px rgba(0,0,0,.18)!important;
+  white-space:nowrap;
+}
+.shb-ecg-root .hr-practice-title-row .hr-new-button svg{
+  width:15px;height:15px;flex:none;fill:none;stroke:currentColor;
+  stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;
+}
+.shb-ecg-root .hr-practice-title-row .hr-new-button:hover{
+  background:linear-gradient(145deg,#21658e,#104167)!important;
+  transform:translateY(-1px);
+}
+.shb-ecg-root .hr-practice-title-row .hr-new-button:focus-visible{
+  outline:2px solid #81d9ff!important;outline-offset:3px;
+}
+.shb-ecg-root .hr-practice-copy>p{
+  width:100%;margin:6px 0 0!important;line-height:1.55!important;
+}
