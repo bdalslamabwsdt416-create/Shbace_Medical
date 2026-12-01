@@ -1,4 +1,4 @@
-﻿import {initECGFoundationLab} from './ecg-education-lab.js?v=shb-lead-lab-5';
+﻿import {initECGFoundationLab} from './ecg-education-lab.js?v=shb-lead-lab-6';
 import {initECGChangesLab} from './ecg-changes-lab.js?v=ecg-sweep-lead-sync-4';
 import {initRhythms} from './rhythm-ui.js?v=ecg-fix-1';
 import {initClinicalExpansion} from './ecg-clinical-expansion.js?v=ecg-case-library-clarified-1';
