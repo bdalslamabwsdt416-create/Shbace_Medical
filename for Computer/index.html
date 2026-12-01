@@ -482,7 +482,14 @@
   panel.id='shb-boot-failure';
   panel.setAttribute('role','alert');
   panel.style.cssText='position:fixed;z-index:2147483647;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;background:#071321;color:#f4f8ff;font:16px system-ui;text-align:center';
-  panel.innerHTML='<h2 style="margin:0">Shbace Medical could not finish loading</h2><p style="max-width:520px;line-height:1.6">A required app component did not load. Your saved answers and progress have not been changed. Check your connection, then try again.</p><button type="button" style="border:0;border-radius:12px;padding:13px 24px;background:#1d9bf0;color:white;font-weight:700" onclick="location.reload()">Retry loading</button>';
+  var offlineNow=(navigator.onLine===false);
+  panel.innerHTML='<h2 style="margin:0">Shbace Medical could not finish loading</h2><p style="max-width:520px;line-height:1.6">'+(offlineNow?'The offline package on this device is incomplete. Connect to the internet once, then tap Retry. Your saved answers and progress have not been changed.':'A required app component did not load. Your saved answers and progress have not been changed. Tap Retry to repair the missing files.')+'</p><small style="max-width:520px;opacity:.55;word-break:break-all">'+String(src).replace(/[<>&"]/g,'')+'</small><button type="button" id="shb-boot-retry" style="border:0;border-radius:12px;padding:13px 24px;background:#1d9bf0;color:white;font-weight:700">Retry loading</button>';
+  var rb=panel.querySelector('#shb-boot-retry');
+  rb.onclick=function(){
+   rb.disabled=true;rb.textContent=navigator.onLine===false?'Waiting for internet…':'Repairing…';
+   var go2=function(){location.reload()};
+   try{Promise.resolve(window.shbaceRepairNow&&window.shbaceRepairNow()).then(go2,go2)}catch(e){go2()}
+  };
   document.body.appendChild(panel);
  }
  /* Fetch every deferred module in parallel, but keep execution ordered below.
