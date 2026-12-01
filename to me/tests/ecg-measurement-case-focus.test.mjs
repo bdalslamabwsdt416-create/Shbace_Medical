@@ -6,7 +6,7 @@ import test from "node:test";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const read = path => readFileSync(resolve(root, path), "utf8");
-const apkRoot = resolve(root, "../../for ApK/ecg-source");
+const apkRoot = resolve(root, "../for ApK/ecg-source");
 const readApk = path => readFileSync(resolve(apkRoot, path), "utf8");
 
 const sources = [
