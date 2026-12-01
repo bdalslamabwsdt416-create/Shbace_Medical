@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 const read=(path)=>readFileSync(new URL(path,import.meta.url),"utf8");
 const lab=read("../js/ecg/ecg-education-lab.js"),scene=read("../js/ecg/scene.js"),template=read("../js/ecg/template.html");
 const manifest=JSON.parse(read("../../for ApK/android-content/ecg/assets/models/thorax.json"));
+const apkStyles=read("../../for ApK/ecg-source/css/styles.css");
 function electrode(id){const block=lab.match(new RegExp("\\{id:'"+id+"'[^}]*\\}"));assert.ok(block,"electrode "+id+" exists");return block[0]}
 const landmarkBlock=lab.match(/const PRECORDIAL_MODEL_COORDS = Object.freeze\(\{([\s\S]*?)\}\);/);
 assert.ok(landmarkBlock,"precordial model landmark constants exist");
@@ -82,4 +83,12 @@ test("front thorax view is level with the transverse plane so V4–V6 project to
  assert.match(scene,/camera\.position\.set\(0,y,this\.options\.distance\|\|7\.5\)/,"reset view returns to a level anatomical view");
  assert.equal(coord("v4","y"),coord("v5","y"));
  assert.equal(coord("v5","y"),coord("v6","y"));
+});
+
+
+test("APK ECG source uses the same stable selected-electrode marker treatment",()=>{
+ assert.match(apkStyles,/#point-labels \.body-marker:is\(:hover,:focus,:focus-visible,:active\)\{[\s\S]*outline:0!important/);
+ assert.match(apkStyles,/#point-labels \.body-marker:is\(:hover,:focus-visible\)::after\{[\s\S]*content:none!important/);
+ const active=apkStyles.slice(apkStyles.indexOf("ECG electrode selection parity:"));
+ assert.match(active,/#point-labels \.body-marker\.active\{[\s\S]*transform:translate\(-50%,-50%\)!important;[\s\S]*color:#a8e6bc!important;[\s\S]*text-shadow:/);
 });
