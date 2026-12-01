@@ -61,6 +61,9 @@ test("precordial electrode definitions retain standard landmarks and relationshi
 });
 test("all ten labels are directly on the model without a V6 leader-line exception",()=>{
  assert.match(lab,/points:ELECTRODES\.map\(p=>\(\{\.\.\.p\}\)\)/);
+ assert.ok(manifest.meshes.some(mesh=>mesh.name==="skin"),"thorax skin surface mesh is present");
+ assert.ok(manifest.meshes.some(mesh=>mesh.name==="bones"),"thorax rib-cage/bone mesh is present for anatomical context");
+ assert.match(scene,/this\.ray\.intersectObject\(this\.meshes\.skin\)/,"precordial electrode markers project onto the actual skin surface");
  assert.match(lab,/labelsOnModel:true,strictSurfacePoints:true/);
  assert.match(scene,/this\.options\.strictSurfacePoints&&!p\.schematicFallback/);
  assert.match(scene,/const onModel=Boolean\(this\.options\.labelsOnModel\)/);
