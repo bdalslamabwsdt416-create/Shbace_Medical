@@ -41,8 +41,8 @@ test("precordial positions follow the standard chest landmarks and V3 is midway 
   assert.match(electrode("v4"), /5th intercostal space, left midclavicular line/);
   assert.match(electrode("v5"), /horizontally level with V4/);
   assert.match(electrode("v6"), /horizontally level with V4 and V5/);
-  assert.equal(coord("v3", "x"), (coord("v2", "x") + coord("v4", "x")) / 2);
-  assert.equal(coord("v3", "y"), (coord("v2", "y") + coord("v4", "y")) / 2);
+  assert.ok(Math.abs(coord("v3", "x") - (coord("v2", "x") + coord("v4", "x")) / 2) < 1e-9, "V3 is the horizontal midpoint of V2 and V4");
+  assert.ok(Math.abs(coord("v3", "y") - (coord("v2", "y") + coord("v4", "y")) / 2) < 1e-9, "V3 is the vertical midpoint of V2 and V4");
   assert.equal(coord("v4", "y"), coord("v5", "y"));
   assert.equal(coord("v4", "y"), coord("v6", "y"));
 });
