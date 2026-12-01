@@ -323,7 +323,6 @@
   style.id = 'shb-android-auscultation-page-styles';
   style.textContent = `
     .phone .shb-ausc-pack-page{min-height:calc(100dvh - 58px);padding:16px;box-sizing:border-box;background:radial-gradient(ellipse at 50% 4%,rgba(31,129,205,.16),transparent 48%),linear-gradient(160deg,#07172b,#06111f 75%);color:#eaf4ff}
-    .phone .screen.app-shell:has(.shb-ausc-pack-page.is-library) .app-scroll{margin-left:-16px;margin-right:-16px}
     .phone .shb-ausc-pack-page.is-library{padding:0}
     .phone .shb-ausc-pack-gate{--gate-card:rgba(13,34,56,.78);position:relative;isolation:isolate;max-width:620px;min-height:430px;margin:28px auto;padding:30px 24px 26px;overflow:hidden;border:1px solid rgba(112,184,236,.22);border-radius:28px;background:radial-gradient(ellipse at 50% 0%,rgba(46,144,223,.2),transparent 48%),linear-gradient(145deg,rgba(17,48,76,.9),rgba(7,22,39,.96));box-shadow:0 22px 60px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(18px);text-align:center}
     .phone .shb-ausc-pack-gate:before{content:"";position:absolute;z-index:-1;inset:auto -32% -64% 24%;height:78%;border-radius:50%;background:radial-gradient(ellipse,rgba(52,157,230,.14),transparent 70%);pointer-events:none}
