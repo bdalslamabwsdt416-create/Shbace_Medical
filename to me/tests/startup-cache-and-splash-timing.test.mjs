@@ -148,7 +148,9 @@ test("Splash portal transition remains short and app rendering waits for all scr
   assert.ok(total <= 900, "Splash -> Onboarding keeps its existing sub-0.9-second portal");
   const splashBlock = block(portal, "window.shbPortalSplash=function(overlay,finish){", " };");
   assert.match(splashBlock, /destinationIsHome=typeof mode!=='undefined'&&mode==='app'/);
-  const homeBranch = splashBlock.split("if(destinationIsHome){")[1]?.split("}")[0] || "";
+  const homeStart = splashBlock.indexOf("if(destinationIsHome){");
+  const homeEnd = splashBlock.indexOf("/* First run / replay", homeStart);
+  const homeBranch = homeStart >= 0 && homeEnd > homeStart ? splashBlock.slice(homeStart, homeEnd) : "";
   assert.ok(homeBranch.includes("return portal({out:overlay,holdDest:true,marksBusy:false,swap});"),
     "Splash -> Home uses the shared default portal with no faster override");
   assert.doesNotMatch(homeBranch, /T:|ease:/, "Home inherits the exact Onboarding -> Home timing and easing");
