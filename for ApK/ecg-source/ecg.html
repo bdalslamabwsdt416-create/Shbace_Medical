@@ -404,7 +404,18 @@
 </section>
 <section id="panel-measurement" role="tabpanel" aria-labelledby="tab-measurement" hidden>
   <section class="ecg-foundation-card ecg-hr-section" data-content-tier="college">
-  <div class="ecg-foundation-card-head"><div><h3>Calculate heart rate — four methods</h3><p>Practise on an unsolved ECG paper. Use New for a different randomized tracing, then calculate the rate yourself.</p></div><div class="hr-practice-head-actions"><span class="model-tag">ACTIVE RECALL</span><button type="button" id="hr-method-new" class="hr-new-button">New</button></div></div>
+  <div class="ecg-foundation-card-head hr-practice-header">
+    <div class="hr-practice-copy">
+      <div class="hr-practice-title-row">
+        <h3>Calculate heart rate — four methods</h3>
+        <button type="button" id="hr-method-new" class="hr-new-button" aria-label="Generate a new randomized ECG tracing">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 7v5h-5"/><path d="M20 12a8 8 0 1 1-2.35-5.65L20 12"/></svg>
+          <span>New</span>
+        </button>
+      </div>
+      <p>Practise on an unsolved ECG paper. Use New for a different randomized tracing, then calculate the rate yourself.</p>
+    </div>
+  </div>
   <div class="hr-method-grid" id="hr-method-grid" role="group" aria-label="Choose a heart-rate calculation method"></div>
   <div class="hr-learning-body">
     <span class="hr-method-tag" id="hr-method-tag">REGULAR RHYTHM</span>
