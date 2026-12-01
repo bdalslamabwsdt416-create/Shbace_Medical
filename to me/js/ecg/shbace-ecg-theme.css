@@ -560,3 +560,15 @@ body.app-mode #phoneContent>.screen.app-shell>.app-scroll:has(.shb-ecg-route){wi
 .shb-ecg-root .hr-practice-copy>p{
   width:100%;margin:6px 0 0!important;line-height:1.55!important;
 }
+
+
+/* ECG electrode buttons: suppress legacy cream focus/hover badges and ring.
+   The selected state is communicated by the electrode glyph glow above only. */
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker:is(:hover,:focus,:focus-visible,:active){
+  outline:0!important;
+  outline-offset:0!important;
+}
+#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main #ecg-thorax-points .body-marker:is(:hover,:focus-visible)::after{
+  content:none!important;
+  display:none!important;
+}
