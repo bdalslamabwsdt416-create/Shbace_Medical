@@ -98,3 +98,10 @@ test("Heart-rate practice New control is aligned with its title and keeps the ra
  assert.ok(theme.includes(".hr-practice-title-row .hr-new-button")&&theme.includes("border-radius:999px!important"),"runtime uses the pill-shaped New control");
  assert.ok(theme.includes(".hr-practice-title-row .hr-new-button svg")&&theme.includes("stroke:currentColor"),"runtime styles the refresh icon");
 });
+
+
+test("ECG electrode pointer/focus states never restore the legacy pale ring or hover badge",()=>{
+ assert.match(theme,/#shbEcgOriginalRoot#shbEcgOriginalRoot \.ecg-main #ecg-thorax-points \.body-marker:is\(:hover,:focus,:focus-visible,:active\)\{[\s\S]*outline:0!important;[\s\S]*outline-offset:0!important/);
+ assert.match(theme,/#shbEcgOriginalRoot#shbEcgOriginalRoot \.ecg-main #ecg-thorax-points \.body-marker:is\(:hover,:focus-visible\)::after\{[\s\S]*content:none!important;[\s\S]*display:none!important/);
+ assert.match(theme,/\.body-marker\.electrode-focused\s*\{[\s\S]*color:#a8e6bc!important;[\s\S]*text-shadow:/);
+});
