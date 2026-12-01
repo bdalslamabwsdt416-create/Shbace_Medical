@@ -143,13 +143,13 @@ test("The build manifest covers the complete copied package and validates the bo
 });
 
 test("Splash uses shared Home portal timing and keeps the faster first-run Onboarding transition", () => {
-  const defaults = portal.match(/const rm=reduce\\(\\),T=rm\\?\\{out:(\\d+),hold:(\\d+),in:(\\d+)\\}:\\(cfg\\.T\\|\\|\\{out:(\\d+),hold:(\\d+),in:(\\d+)\\}\\),EZ=cfg\\.ease\\|\\|EASE;/);
+  const defaults = portal.match(/const rm=reduce\(\),T=rm\?\{out:(\d+),hold:(\d+),in:(\d+)\}:\(cfg\.T\|\|\{out:(\d+),hold:(\d+),in:(\d+)\}\),EZ=cfg\.ease\|\|EASE;/);
   assert.ok(defaults, "shared portal timing defaults exist");
   const timing = defaults.slice(4).map(Number);
   assert.deepEqual(timing, [520, 60, 760]);
   assert.equal(timing.reduce((sum, value) => sum + value, 0), 1340);
 
-  const splashPortal = block(portal, "window.shbPortalSplash=function(overlay,finish){", "\\n };");
+  const splashPortal = block(portal, "window.shbPortalSplash=function(overlay,finish){", "\n };");
   assert.match(splashPortal, /destinationIsHome=typeof mode!=='undefined'&&mode==='app'/);
   const homeStart = splashPortal.indexOf("if(destinationIsHome){");
   const onboardingStart = splashPortal.indexOf("/* First run / replay", homeStart);
@@ -158,9 +158,9 @@ test("Splash uses shared Home portal timing and keeps the faster first-run Onboa
   assert.ok(homeBranch.includes("return portal({out:overlay,holdDest:true,marksBusy:false,appEntry:true,swap});"));
   assert.doesNotMatch(homeBranch, /T:|ease:/, "Home inherits Onboarding -> Home timing and easing");
   const onboardingBranch = splashPortal.slice(onboardingStart);
-  assert.match(onboardingBranch, /T:\\{out:320,hold:50,in:480\\}/,
+  assert.match(onboardingBranch, /T:\{out:320,hold:50,in:480\}/,
     "Splash -> Onboarding retains its faster sub-0.9-second timing");
-  assert.match(onboardingBranch, /ease:'cubic-bezier\\(\\.45,\\.05,\\.25,1\\)'/);
+  assert.match(onboardingBranch, /ease:'cubic-bezier\(\.45,\.05,\.25,1\)'/);
 
   assert.match(app, /const SPLASH_DURATION_MS=7000/);
   assert.match(app, /SPLASH_FADE_MS=.*\?420:1340/);
