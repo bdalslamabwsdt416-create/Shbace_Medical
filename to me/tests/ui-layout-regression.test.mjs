@@ -22,7 +22,7 @@ test("ECG route content uses the full app canvas without inherited gutters",()=>
  assert.match(theme,/#phoneContent \.shb-ecg-route>\.backb\{[\s\S]*position:relative!important/);
 });
 test("ECG lessons use an interactive summary card rather than a frame around the expanded lesson",()=>{
- assert.match(theme,/details\.cell-ap-module\{[\s\S]*border:0!important;[\s\S]*overflow:visible!important/);
+ assert.match(theme,/details\.cell-ap-module\{[\s\S]*overflow:visible!important;[\s\S]*border:0!important/);
  assert.match(theme,/details\.cell-ap-module>summary\{[\s\S]*border:1px solid[\s\S]*border-radius:15px/);
  assert.match(theme,/details\.cell-ap-module>summary>em\{[\s\S]*background:linear-gradient/);
  assert.match(theme,/details\.cell-ap-module\[open\]>:not\(summary\)\{[\s\S]*padding-inline:12px!important/);
