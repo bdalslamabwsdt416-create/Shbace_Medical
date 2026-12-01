@@ -5,7 +5,28 @@ const read=(path)=>readFileSync(new URL(path,import.meta.url),"utf8");
 const lab=read("../js/ecg/ecg-education-lab.js"),scene=read("../js/ecg/scene.js"),template=read("../js/ecg/template.html");
 const manifest=JSON.parse(read("../../for ApK/android-content/ecg/assets/models/thorax.json"));
 function electrode(id){const block=lab.match(new RegExp("\\{id:'"+id+"'[^}]*\\}"));assert.ok(block,"electrode "+id+" exists");return block[0]}
-function coord(id,axis){const found=electrode(id).match(new RegExp("\\b"+axis+":(-?(?:\\d+(?:\\.\\d*)?|\\.\\d+))"));assert.ok(found,id+" has "+axis+" coordinate");return Number(found[1])}
+const landmarkBlock=lab.match(/const PRECORDIAL_MODEL_COORDS = Object.freeze\(\{([\s\S]*?)\}\);/);
+assert.ok(landmarkBlock,"precordial model landmark constants exist");
+const precordialConstants=Object.fromEntries([...landmarkBlock[1].matchAll(/([A-Za-z]\w*):\s*(-?(?:\d+(?:\.\d*)?|\.\d+))/g)].map(m=>[m[1],Number(m[2])]));
+function coord(id,axis){
+ const item=electrode(id),key=axis+":",start=item.indexOf(key);
+ assert.ok(start>=0,id+" has "+axis+" coordinate");
+ const begin=start+key.length;let depth=0,end=begin;
+ for(;end<item.length;end++){
+  const ch=item[end];
+  if(ch==="(")depth++;
+  else if(ch===")")depth--;
+  else if((ch===","||ch==="}")&&depth===0)break;
+ }
+ const expression=item.slice(begin,end).trim();
+ const direct=expression.match(/^PRECORDIAL_MODEL_COORDS\.(\w+)$/);
+ if(direct){assert.ok(direct[1] in precordialConstants,"known landmark "+direct[1]);return precordialConstants[direct[1]];}
+ const midpoint=expression.match(/^midpointCoordinate\(PRECORDIAL_MODEL_COORDS\.(\w+),PRECORDIAL_MODEL_COORDS\.(\w+)\)$/);
+ if(midpoint){assert.ok(midpoint[1] in precordialConstants&&midpoint[2] in precordialConstants,"known midpoint landmarks");return (precordialConstants[midpoint[1]]+precordialConstants[midpoint[2]])/2;}
+ const numeric=expression.match(/^-?(?:\d+(?:\.\d*)?|\.\d+)$/);
+ assert.ok(numeric,id+" has a supported "+axis+" coordinate expression");
+ return Number(numeric[0]);
+}
 test("limb electrode reminders stay selectable on the shared thorax model",()=>{
  for(const id of ["ra","la","rl","ll"]){const item=electrode(id);assert.match(item,/placement:'limb'/);assert.match(item,/schematicFallback:true/);assert.match(item,/Schematic .* marker/);assert.match(item,/\bx:-?(?:\d|\.)/);assert.match(item,/\by:-?(?:\d|\.)/)}
  assert.match(template,/RA, LA, RL and LL are shown as schematic limb-electrode reminders/);
