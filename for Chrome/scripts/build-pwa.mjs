@@ -224,6 +224,10 @@ const packageMeta = JSON.parse(readFileSync(join(root, "package.json"), "utf8"))
 const expectedCacheName = "shbace-chrome-offline-v1.3.4";
 const swSource = readFileSync(join(root, "sw.js"), "utf8");
 const offlineSetupSource = readFileSync(join(root, "js/29-offline-setup.js"), "utf8");
+const indexSource = readFileSync(join(root, "index.html"), "utf8");
+if (!indexSource.includes(expectedCacheName)) {
+  fail("index.html (loadQuestionBank) must use the same cache name as sw.js and js/29-offline-setup.js: " + expectedCacheName);
+}
 if (packageMeta.version !== pwaVersion.version) fail("package.json and pwa-version.json must declare the same release");
 if (!swSource.includes(expectedCacheName) || !offlineSetupSource.includes(expectedCacheName)) {
   fail("Service Worker and offline installer must retain the stable package cache namespace " + expectedCacheName + " across releases; rotating it forces a full offline download.");
@@ -242,7 +246,7 @@ for (const dir of requiredDirs) {
 /* Package the single canonical analytics client from the To Me source; do not fork its implementation. */
 const sharedAnalyticsSource = join(root, "../to me/js/54-usage-analytics.js");
 if (!existsSync(sharedAnalyticsSource) || !statSync(sharedAnalyticsSource).isFile()) {
-  fail("The canonical shared Basic Usage Analytics client is missing");
+  fail("The canonical analytics client ../to me/js/54-usage-analytics.js is missing. In Vercel enable 'Include source files outside of the Root Directory' for this project.");
 }
 copyFileSync(sharedAnalyticsSource, join(output, "js/54-usage-analytics.js"));
 
