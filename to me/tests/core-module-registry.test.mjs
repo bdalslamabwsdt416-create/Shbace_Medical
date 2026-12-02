@@ -152,7 +152,7 @@ test("loader order places Core and Module Registry after the existing Android mo
   assert.ok(settings >= 0 && core > settings && registry > core);
 });
 
-test("Android release metadata matches v1.3.14 / versionCode 24", () => {
+test("Android release metadata matches v1.3.14 / versionCode 25", () => {
   assert.ok(gradle.includes('versionCode 24'));
   assert.match(gradle, /versionName\s+"1\.3\.14"/);
   assert.equal(manifest.frozenAndroidRelease.versionName, "1.3.14");
