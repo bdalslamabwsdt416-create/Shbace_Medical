@@ -38,21 +38,25 @@ test("the original Palestine page inline JavaScript parses without rewriting the
   assert.doesNotThrow(() => new vm.Script(scripts[0][2], { filename: "original-palestine-page.js" }));
 });
 
-test("the app loads the original HTML file locally in a full-screen iframe", () => {
+test("the app loads the original HTML file in a viewport-filling iframe, not a flex-sized strip", () => {
   assert.match(adapter, /palestine-source\/shbace-palestine-page-v4\.html/);
   assert.match(adapter, /<iframe id="shbPalIframe"/);
   assert.match(adapter, /child\.PalPage\.open\(\)/);
   assert.match(adapter, /function returnToSubjects/);
   assert.doesNotMatch(adapter, /shb-pal-city-grid|THE BLESSED LAND/);
-  assert.match(styles, /#phoneContent\.shb-palestine-active/);
-  assert.match(styles, /\.shb-pal-embed iframe\{display:block;width:100%;height:100%/);
+  assert.match(styles, /#phoneContent\.shb-palestine-active\{\s*position:relative!important;display:block!important/);
+  assert.match(styles, /\.shb-pal-embed iframe\{\s*position:absolute!important;inset:0!important;display:block!important/);
 });
 
-test("the original drawer flag badge opens Palestine directly", () => {
-  assert.match(drawer, /class="pal-badge" id="palOpen"/);
-  assert.match(drawer, /clipPath id="cb"/);
+test("Palestine is a labeled item in the drawer, not an oversized badge in the brand header", () => {
+  assert.match(drawer, /class="dr-top2"/);
+  assert.match(drawer, /class="di shb-pal-entry" type="button" dir="rtl"/);
+  assert.match(drawer, /class="pal-entry-mark" aria-hidden="true"/);
+  assert.match(drawer, /<span>فلسطين<\/span>/);
   assert.match(drawer, /onclick="window\.PalPage&&window\.PalPage\.open\(\)"/);
-  assert.match(styles, /\.pal-badge::before/);
+  assert.doesNotMatch(drawer, /<button class="pal-badge" id="palOpen"/);
+  assert.match(styles, /\.drawer button\.di\.shb-pal-entry/);
+  assert.match(styles, /\.drawer \.pal-entry-mark:before/);
   assert.match(styles, /@keyframes palspin/);
   assert.match(styles, /@keyframes palpulse/);
 });
