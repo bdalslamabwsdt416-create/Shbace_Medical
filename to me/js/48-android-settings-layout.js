@@ -55,6 +55,15 @@
       '.shb-apk-update-card .shb-apk-download{width:100%;min-height:44px;margin-top:8px}',
       '.shb-apk-update-card .shb-apk-note{font-size:10px;line-height:1.5;color:var(--muted,#91a9c2)}',
       '.shb-apk-update-card .shb-apk-download[hidden]{display:none!important}',
+      '.shb-apk-update-card .shb-apk-progress{margin:10px 0 4px;padding:9px 10px;border:1px solid rgba(105,178,225,.22);border-radius:13px;background:rgba(7,25,45,.5)}',
+      '.shb-apk-update-card .shb-apk-progress[hidden]{display:none!important}',
+      '.shb-apk-update-card .shb-apk-progress-track{height:9px;overflow:hidden;border-radius:99px;background:rgba(100,130,160,.25)}',
+      '.shb-apk-update-card .shb-apk-progress-fill{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#2f8bff,#52d4ff);transition:width .18s ease}',
+      '.shb-apk-update-card .shb-apk-progress-label{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:10px;color:var(--muted,#91a9c2);font-variant-numeric:tabular-nums}',
+      '.shb-apk-update-card .shb-apk-install{width:100%;min-height:44px;margin-top:8px}',
+      '.shb-apk-update-card .shb-apk-install[hidden]{display:none!important}',
+      '.phone.light .shb-apk-update-card .shb-apk-progress{background:rgba(235,246,255,.8);border-color:#d0e0ef}',
+      '.phone.light .shb-apk-update-card .shb-apk-progress-label{color:#607891}',
       '.shb-startup-splash-setting .shb-startup-splash-row{display:flex;align-items:center;justify-content:space-between;gap:12px}',
       '.shb-startup-splash-setting .shb-startup-splash-copy{min-width:0;flex:1}',
       '.shb-startup-splash-setting h3{margin:0 0 5px;font-size:14px;font-weight:850}',
@@ -277,6 +286,124 @@
     if (status) status.textContent = String(message || '');
   }
 
+  var apkDownloadPoller = null;
+  function formatApkBytes(value) {
+    var bytes = Math.max(0, Number(value) || 0);
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+  function renderApkDownloadState(card, state) {
+    var progress = card.querySelector('.shb-apk-progress');
+    var fill = card.querySelector('.shb-apk-progress-fill');
+    var percentLabel = card.querySelector('.shb-apk-progress-percent');
+    var byteLabel = card.querySelector('.shb-apk-progress-bytes');
+    var download = card.querySelector('[data-shb-apk-download]');
+    var install = card.querySelector('[data-shb-apk-install]');
+    if (!progress || !fill || !percentLabel || !byteLabel) return;
+    progress.hidden = false;
+    var received = Number(state.downloadedBytes) || 0;
+    var total = Number(state.totalBytes) || 0;
+    var known = total > 0;
+    var percent = state.status === 'completed' ? 100 :
+      (known ? Math.max(0, Math.min(99, Math.floor(received * 100 / total))) : 0);
+    fill.style.width = percent + '%';
+    progress.setAttribute('aria-valuenow', String(percent));
+    progress.setAttribute('aria-valuetext', known ? percent + '%' : formatApkBytes(received) + ' downloaded');
+    percentLabel.textContent = known ? percent + '%' : 'Downloading';
+    byteLabel.textContent = known ? formatApkBytes(received) + ' / ' + formatApkBytes(total) : formatApkBytes(received);
+    if (state.status === 'downloading') {
+      if (download) { download.disabled = true; download.textContent = 'Downloading APK…'; }
+      setApkStatus(card, 'Downloading the update securely inside SHBACE Medical. Keep the app open until it finishes.');
+      return;
+    }
+    if (state.status === 'completed') {
+      if (download) { download.hidden = true; download.disabled = false; download.textContent = 'Download APK update'; }
+      if (install) install.hidden = false;
+      setApkStatus(card, 'Download complete. Opening the Android installer…');
+      if (card.getAttribute('data-shb-apk-install-attempted') !== '1') {
+        card.setAttribute('data-shb-apk-install-attempted', '1');
+        installDownloadedApk(card);
+      }
+      return;
+    }
+    if (state.status === 'failed') {
+      if (download) { download.disabled = false; download.textContent = 'Retry APK download'; }
+      setApkStatus(card, state.error || 'The APK download failed. Check the connection and retry.');
+    }
+  }
+  // The Android installer is launched only after the private APK download is complete and verified.
+  function installDownloadedApk(card) {
+    var install = card.querySelector('[data-shb-apk-install]');
+    try {
+      var opened = window.ShbaceNative.installApkUpdate() === true;
+      if (opened) {
+        setApkStatus(card, 'Android package installer opened. Review the version and confirm installation there.');
+      } else {
+        var diagnostic = '';
+        try {
+          var rawState = window.ShbaceNative.getApkUpdateDownloadState();
+          var installState = typeof rawState === 'string' ? JSON.parse(rawState) : rawState;
+          diagnostic = installState && String(installState.error || '');
+        } catch (ignored) {}
+        if (diagnostic) {
+          setApkStatus(card, diagnostic);
+        } else {
+          setApkStatus(card, 'Android needs permission to install updates from SHBACE Medical. Allow installs for this app, return here, then tap Install downloaded update.');
+        }
+        if (install) install.hidden = false;
+      }
+    } catch (error) {
+      setApkStatus(card, 'The APK is downloaded, but Android could not open its installer. Tap Install downloaded update to retry.');
+      if (install) install.hidden = false;
+    }
+  }
+  function watchApkDownload(card) {
+    if (apkDownloadPoller) window.clearInterval(apkDownloadPoller);
+    apkDownloadPoller = window.setInterval(function () {
+      if (!card || !card.isConnected) {
+        window.clearInterval(apkDownloadPoller); apkDownloadPoller = null; return;
+      }
+      try {
+        var raw = window.ShbaceNative.getApkUpdateDownloadState();
+        var state = typeof raw === 'string' ? JSON.parse(raw) : raw;
+        if (!state || typeof state !== 'object') throw new Error('Invalid native download status.');
+        renderApkDownloadState(card, state);
+        if (state.status === 'completed' || state.status === 'failed') {
+          window.clearInterval(apkDownloadPoller); apkDownloadPoller = null;
+        }
+      } catch (error) {
+        window.clearInterval(apkDownloadPoller); apkDownloadPoller = null;
+        var download = card.querySelector('[data-shb-apk-download]');
+        if (download) { download.disabled = false; download.textContent = 'Retry APK download'; }
+        setApkStatus(card, 'Could not read APK download progress from Android. Reopen Settings and retry.');
+      }
+    }, 450);
+  }
+  function startApkDownload(card) {
+    var url = card.getAttribute('data-shb-apk-download-url') || '';
+    var download = card.querySelector('[data-shb-apk-download]');
+    var install = card.querySelector('[data-shb-apk-install]');
+    var progress = card.querySelector('.shb-apk-progress');
+    if (!url || !window.ShbaceNative || typeof window.ShbaceNative.startApkUpdateDownload !== 'function') {
+      setApkStatus(card, 'In-app APK download is not available in this installed build. Update the app using the current official method.');
+      return;
+    }
+    if (download) { download.disabled = true; download.textContent = 'Starting download…'; }
+    if (install) install.hidden = true;
+    if (progress) progress.hidden = false;
+    card.removeAttribute('data-shb-apk-install-attempted');
+    try {
+      var started = window.ShbaceNative.startApkUpdateDownload(url) === true;
+      if (!started) throw new Error('Android could not start the download.');
+      setApkStatus(card, 'Connecting to the official SHBACE release…');
+      watchApkDownload(card);
+    } catch (error) {
+      if (download) { download.disabled = false; download.textContent = 'Retry APK download'; }
+      setApkStatus(card, String(error && error.message || 'Could not start the APK download.'));
+    }
+  }
+
   async function checkForApkUpdate(card) {
     var check = card.querySelector('[data-shb-apk-check]');
     var download = card.querySelector('[data-shb-apk-download]');
@@ -293,6 +420,11 @@
     check.disabled = true;
     check.textContent = 'Checking…';
     download.hidden = true;
+    var oldProgress = card.querySelector('.shb-apk-progress');
+    var oldInstall = card.querySelector('[data-shb-apk-install]');
+    if (oldProgress) oldProgress.hidden = true;
+    if (oldInstall) oldInstall.hidden = true;
+    card.removeAttribute('data-shb-apk-install-attempted');
     card.removeAttribute('data-shb-apk-download-url');
     setApkStatus(card, 'Installed version: ' + current.name + '. Checking GitHub Releases…');
 
@@ -356,7 +488,7 @@
       title.textContent = 'SHBACE Medical app';
       var description = document.createElement('p');
       description.className = 'meta';
-      description.textContent = 'Check the latest published Android APK version.';
+      description.textContent = 'Check and download the latest published Android APK without leaving the app.';
       var status = document.createElement('p');
       status.className = 'meta shb-apk-status';
       status.setAttribute('role', 'status');
@@ -372,26 +504,51 @@
       download.textContent = 'Download APK update';
       download.setAttribute('data-shb-apk-download', '1');
       download.hidden = true;
+      var progress = document.createElement('div');
+      progress.className = 'shb-apk-progress';
+      progress.hidden = true;
+      progress.setAttribute('role', 'progressbar');
+      progress.setAttribute('aria-label', 'APK download progress');
+      progress.setAttribute('aria-valuemin', '0');
+      progress.setAttribute('aria-valuemax', '100');
+      progress.setAttribute('aria-valuenow', '0');
+      var track = document.createElement('div');
+      track.className = 'shb-apk-progress-track';
+      var fill = document.createElement('span');
+      fill.className = 'shb-apk-progress-fill';
+      track.appendChild(fill);
+      var progressLabel = document.createElement('div');
+      progressLabel.className = 'shb-apk-progress-label';
+      var percent = document.createElement('b');
+      percent.className = 'shb-apk-progress-percent';
+      percent.textContent = '0%';
+      var bytes = document.createElement('span');
+      bytes.className = 'shb-apk-progress-bytes';
+      bytes.textContent = '0 B';
+      progressLabel.appendChild(percent);
+      progressLabel.appendChild(bytes);
+      progress.appendChild(track);
+      progress.appendChild(progressLabel);
+      var install = document.createElement('button');
+      install.type = 'button';
+      install.className = 'btn primary shb-apk-install';
+      install.textContent = 'Install downloaded update';
+      install.setAttribute('data-shb-apk-install', '1');
+      install.hidden = true;
       var note = document.createElement('p');
       note.className = 'meta shb-apk-note';
-      note.textContent = 'A new APK is downloaded through your browser. Android will ask you to confirm installation; the app does not install updates silently. Keep the same app installed so your local study data remains in place.';
+      note.textContent = 'The APK is downloaded inside SHBACE Medical. When it finishes, Android opens its system installation confirmation. The app never installs an update silently. Keep the same app installed to preserve your local study data.';
       card.appendChild(title);
       card.appendChild(description);
       card.appendChild(status);
       card.appendChild(check);
       card.appendChild(download);
+      card.appendChild(progress);
+      card.appendChild(install);
       card.appendChild(note);
       check.addEventListener('click', function () { checkForApkUpdate(card); });
-      download.addEventListener('click', function () {
-        var url = card.getAttribute('data-shb-apk-download-url') || '';
-        var opened = false;
-        try { opened = window.ShbaceNative.openExternalUrl(url) === true; } catch (e) {}
-        if (!opened) {
-          setApkStatus(card, 'Could not open the official GitHub download link. Check your internet connection and try again.');
-        } else {
-          setApkStatus(card, 'Opened the official APK download page. Follow Android’s installation prompt when the download finishes.');
-        }
-      });
+      download.addEventListener('click', function () { startApkDownload(card); });
+      install.addEventListener('click', function () { installDownloadedApk(card); });
     }
     if (items.lastElementChild !== card) items.appendChild(card);
     var current = installedApkVersion();

@@ -6,6 +6,9 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
@@ -13,6 +16,7 @@ import android.print.PrintAttributes;
 import android.print.PrintDocumentAdapter;
 import android.print.PrintManager;
 import android.provider.MediaStore;
+import android.provider.Settings;
 import android.util.Base64;
 import android.util.Log;
 import android.webkit.JavascriptInterface;
@@ -23,7 +27,12 @@ import android.widget.Toast;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.Arrays;
 import java.util.UUID;
+import org.json.JSONObject;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
@@ -53,12 +62,246 @@ final class ShbaceNative {
     private final WebView speechWebView;
     private final AtomicLong speechSequence = new AtomicLong(0L);
 
+    // In-app APK updater state. The APK is kept in private app storage and exposed to the
+    // Android package installer only through the existing FileProvider.
+    private final Object apkUpdateLock = new Object();
+    private volatile String apkDownloadStatus = "idle";
+    private volatile String apkDownloadError = "";
+    private volatile long apkDownloadedBytes = 0L;
+    private volatile long apkTotalBytes = -1L;
+    private volatile File apkUpdateFile = null;
+    private volatile boolean apkDownloadRunning = false;
+
     ShbaceNative(Activity activity, WebView webView) {
         this.activity = activity;
         this.speechWebView = webView;
         this.remoteContent = new RemoteContentManager(activity, webView);
         this.auscultationPacks = new AuscultationPackManager(activity, webView);
         this.ecgPacks = new EcgPackManager(activity, webView);
+    }
+
+
+    /** Start a verified GitHub release APK download directly inside the app. */
+    @JavascriptInterface
+    public boolean startApkUpdateDownload(final String rawUrl) {
+        if (!isTrustedApkReleaseUrl(rawUrl)) {
+            apkDownloadStatus = "failed";
+            apkDownloadError = "The APK URL is not an official SHBACE release asset.";
+            return false;
+        }
+        synchronized (apkUpdateLock) {
+            if (apkDownloadRunning) return true;
+            apkDownloadRunning = true;
+            apkDownloadStatus = "downloading";
+            apkDownloadError = "";
+            apkDownloadedBytes = 0L;
+            apkTotalBytes = -1L;
+        }
+        Thread worker = new Thread(new Runnable() {
+            @Override public void run() {
+                downloadApkUpdate(rawUrl);
+            }
+        }, "ShbaceApkUpdateDownload");
+        worker.setDaemon(true);
+        worker.start();
+        return true;
+    }
+
+    @JavascriptInterface
+    public String getApkUpdateDownloadState() {
+        try {
+            JSONObject state = new JSONObject();
+            state.put("status", apkDownloadStatus);
+            state.put("downloadedBytes", apkDownloadedBytes);
+            state.put("totalBytes", apkTotalBytes);
+            int percent = apkDownloadStatus.equals("completed") ? 100 :
+                    (apkTotalBytes > 0L ? (int) Math.min(99L, apkDownloadedBytes * 100L / apkTotalBytes) : -1);
+            state.put("percent", percent);
+            state.put("error", apkDownloadError);
+            state.put("fileName", "app-release.apk");
+            return state.toString();
+        } catch (Throwable error) {
+            return "{\"status\":\"failed\",\"error\":\"Could not read APK download state\"}";
+        }
+    }
+
+    /** Launch the Android system package installer for the downloaded APK. */
+    @JavascriptInterface
+    public boolean installApkUpdate() {
+        final File apk = apkUpdateFile != null ? apkUpdateFile :
+                new File(new File(activity.getFilesDir(), "apk-updates"), "app-release.apk");
+        if (!apk.isFile() || apk.length() <= 0L || !"completed".equals(apkDownloadStatus)) {
+            return false;
+        }
+        if (!isCompatibleApkUpdate(apk)) {
+            apkDownloadError = "The downloaded APK does not match the installed SHBACE Medical package and signing certificate. It was not opened.";
+            Log.e(TAG, apkDownloadError);
+            return false;
+        }
+        if (Build.VERSION.SDK_INT >= 26 && !activity.getPackageManager().canRequestPackageInstalls()) {
+            activity.runOnUiThread(new Runnable() {
+                @Override public void run() {
+                    try {
+                        Intent settings = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                                Uri.parse("package:" + activity.getPackageName()));
+                        activity.startActivity(settings);
+                    } catch (Throwable error) {
+                        Log.e(TAG, "Could not open unknown-app install permission settings", error);
+                        toast("Allow SHBACE Medical to install APK updates in Android settings");
+                    }
+                }
+            });
+            return false;
+        }
+        activity.runOnUiThread(new Runnable() {
+            @Override public void run() {
+                try {
+                    Uri apkUri = androidx.core.content.FileProvider.getUriForFile(
+                            activity, activity.getPackageName() + ".fileprovider", apk);
+                    Intent install = new Intent(Intent.ACTION_VIEW);
+                    install.setDataAndType(apkUri, "application/vnd.android.package-archive");
+                    install.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    install.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    activity.startActivity(install);
+                } catch (Throwable error) {
+                    Log.e(TAG, "Could not launch Android APK installer", error);
+                    toast("Android could not open the downloaded APK installer");
+                }
+            }
+        });
+        return true;
+    }
+
+    /** Ensure the downloaded APK can update this exact installed app without replacing its identity. */
+    @SuppressWarnings("deprecation")
+    private boolean isCompatibleApkUpdate(File apk) {
+        try {
+            PackageManager pm = activity.getPackageManager();
+            PackageInfo installed = pm.getPackageInfo(activity.getPackageName(), PackageManager.GET_SIGNATURES);
+            PackageInfo candidate = pm.getPackageArchiveInfo(apk.getAbsolutePath(), PackageManager.GET_SIGNATURES);
+            if (candidate == null || !activity.getPackageName().equals(candidate.packageName)) return false;
+            Signature[] installedSignatures = installed.signatures;
+            Signature[] candidateSignatures = candidate.signatures;
+            if (installedSignatures == null || candidateSignatures == null ||
+                    installedSignatures.length == 0 ||
+                    installedSignatures.length != candidateSignatures.length) return false;
+            boolean[] matched = new boolean[candidateSignatures.length];
+            for (Signature current : installedSignatures) {
+                boolean found = false;
+                for (int i = 0; i < candidateSignatures.length; i++) {
+                    if (!matched[i] && Arrays.equals(current.toByteArray(), candidateSignatures[i].toByteArray())) {
+                        matched[i] = true;
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found) return false;
+            }
+            return true;
+        } catch (Throwable error) {
+            Log.e(TAG, "Could not verify APK package identity and signing certificate", error);
+            return false;
+        }
+    }
+
+    private boolean isTrustedApkReleaseUrl(String rawUrl) {
+        try {
+            if (rawUrl == null) return false;
+            Uri uri = Uri.parse(rawUrl);
+            String host = uri.getHost();
+            String path = uri.getPath();
+            return "https".equalsIgnoreCase(uri.getScheme()) &&
+                    "github.com".equalsIgnoreCase(host) &&
+                    path != null &&
+                    path.matches("^/bdalslamabwsdt416-create/Shbace_Medical/releases/download/android-v[0-9]+\\.[0-9]+\\.[0-9]+/app-release\\.apk$");
+        } catch (Throwable error) {
+            return false;
+        }
+    }
+
+    private void downloadApkUpdate(String rawUrl) {
+        HttpURLConnection connection = null;
+        InputStream input = null;
+        FileOutputStream output = null;
+        File partial = null;
+        try {
+            URL url = new URL(rawUrl);
+            connection = (HttpURLConnection) url.openConnection();
+            connection.setInstanceFollowRedirects(true);
+            connection.setConnectTimeout(20000);
+            connection.setReadTimeout(30000);
+            connection.setRequestProperty("User-Agent", "SHBACE-Medical-Android-Updater");
+            connection.setRequestProperty("Accept", "application/vnd.android.package-archive, application/octet-stream");
+            int response = connection.getResponseCode();
+            if (response != HttpURLConnection.HTTP_OK) {
+                throw new IllegalStateException("GitHub APK server returned HTTP " + response + ".");
+            }
+            String finalHost = connection.getURL().getHost();
+            if (finalHost == null || !(
+                    "github.com".equalsIgnoreCase(finalHost) ||
+                    "release-assets.githubusercontent.com".equalsIgnoreCase(finalHost) ||
+                    "objects.githubusercontent.com".equalsIgnoreCase(finalHost))) {
+                throw new SecurityException("The APK download redirected to an untrusted host.");
+            }
+            long total = connection.getContentLengthLong();
+            if (total > 0L && total > 160L * 1024L * 1024L) {
+                throw new IllegalStateException("The APK file is larger than the allowed download size.");
+            }
+            apkTotalBytes = total > 0L ? total : -1L;
+
+            File directory = new File(activity.getFilesDir(), "apk-updates");
+            if (!directory.exists() && !directory.mkdirs()) {
+                throw new IllegalStateException("Could not create the private APK update folder.");
+            }
+            partial = new File(directory, "app-release.apk.part");
+            File completed = new File(directory, "app-release.apk");
+            if (partial.exists() && !partial.delete()) {
+                throw new IllegalStateException("Could not clear the previous partial APK download.");
+            }
+            input = connection.getInputStream();
+            output = new FileOutputStream(partial, false);
+            byte[] buffer = new byte[64 * 1024];
+            int count;
+            long received = 0L;
+            while ((count = input.read(buffer)) != -1) {
+                if (count == 0) continue;
+                received += count;
+                if (received > 160L * 1024L * 1024L) {
+                    throw new IllegalStateException("The APK file is larger than the allowed download size.");
+                }
+                output.write(buffer, 0, count);
+                apkDownloadedBytes = received;
+            }
+            output.flush();
+            output.getFD().sync();
+            output.close();
+            output = null;
+            input.close();
+            input = null;
+            if (received <= 0L || (apkTotalBytes > 0L && received != apkTotalBytes)) {
+                throw new IllegalStateException("The APK download ended before the complete file was received.");
+            }
+            if (completed.exists() && !completed.delete()) {
+                throw new IllegalStateException("Could not replace the previous downloaded APK.");
+            }
+            if (!partial.renameTo(completed)) {
+                throw new IllegalStateException("Could not finalize the APK download.");
+            }
+            apkUpdateFile = completed;
+            apkDownloadedBytes = received;
+            apkTotalBytes = received;
+            apkDownloadStatus = "completed";
+        } catch (Throwable error) {
+            apkDownloadError = error.getMessage() == null ? "APK download failed." : error.getMessage();
+            apkDownloadStatus = "failed";
+            Log.e(TAG, "In-app APK download failed", error);
+            try { if (partial != null && partial.exists()) partial.delete(); } catch (Throwable ignored) {}
+        } finally {
+            try { if (input != null) input.close(); } catch (Throwable ignored) {}
+            try { if (output != null) output.close(); } catch (Throwable ignored) {}
+            try { if (connection != null) connection.disconnect(); } catch (Throwable ignored) {}
+            synchronized (apkUpdateLock) { apkDownloadRunning = false; }
+        }
     }
 
     /** Open only official GitHub HTTPS pages/assets in the user's external browser. */

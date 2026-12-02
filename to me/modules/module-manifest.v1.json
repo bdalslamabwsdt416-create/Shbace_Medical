@@ -245,6 +245,22 @@
       "scope": "android",
       "source": "js/09-app-features-v6.js;js/36-exam-planner-settings-smartreview.js",
       "note": "Goals/streaks exist; unified achievement engine remains."
+    },
+    {
+      "id": "palestine-page",
+      "name": "Palestine Page",
+      "status": "implemented",
+      "scope": "android",
+      "source": "palestine-source/shbace-palestine-page-v4.html;js/57-palestine-page.js;js/07-returning-student-migration.js;css/bundle-late.css;sw.js",
+      "capabilities": [
+        "original-html-preserved",
+        "original-interactive-map-and-city-sheets",
+        "drawer-original-flag-badge",
+        "direct-in-app-navigation",
+        "original-shbace-heart-animation",
+        "offline-verified-page-asset"
+      ],
+      "note": "The standalone original HTML is bundled unchanged and displayed inside the app through a same-origin iframe; a separate adapter integrates its back action and the existing SHBACE dedication heart."
     }
   ]
 }

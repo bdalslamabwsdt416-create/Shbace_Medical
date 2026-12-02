@@ -92,7 +92,8 @@ self.addEventListener('activate', event => {
    and is saved locally after a successful response. */
 async function localFirst(request) {
   const cache = await caches.open(CACHE_NAME);
-  const isNav = request.mode === 'navigate';
+  /* A nested iframe document must receive its own cached HTML, not the top-level app shell. */
+  const isNav = request.mode === 'navigate' && request.destination !== 'iframe';
   const requestUrl = new URL(request.url);
   const exactVersionedAsset = VERSIONED_ASSETS.has(requestUrl.pathname) && requestUrl.searchParams.has('v');
   const hit = isNav

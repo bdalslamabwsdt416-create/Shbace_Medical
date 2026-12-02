@@ -1559,7 +1559,7 @@ html.shb-android-ime-open .phone::after{display:none!important}
 .ab2-ded-entry .ded-mys{text-align:center;margin:2px 0 4px}.ab2-ded-entry .ded-open{margin-top:12px}
 /* mystery popup */
 .ded-gate{animation:dgFade .24s ease both}.ded-gate.out{opacity:0;transition:opacity .2s ease}
-.ded-gate.leaving .xsheet{opacity:0;transform:translateY(-50%) scale(1.05);transition:opacity .3s ease,transform .3s ease}
+.ded-gate.leaving .xsheet{opacity:0;transform:translate(-50%,-50%) scale(1.05);transition:opacity .3s ease,transform .3s ease}
 .ded-gate.leaving .xbk{opacity:0;transition:opacity .3s ease}
 .ded-gate .xbk{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:rgba(2,8,22,.7)}
 .ded-gate .xsheet{text-align:center;padding:26px 20px 20px;border-color:rgba(103,207,240,.42);
@@ -1579,8 +1579,8 @@ html.shb-android-ime-open .phone::after{display:none!important}
 .phone.light .ded-gate .xsheet h3,.phone.light .ded-gate .dg-m,.phone.light .ded-gate .dg-rel{color:#1b314c!important}
 .phone.light .ded-gate .dg-w{color:#4a6a8e!important}
 .phone.light .ded-gate .dg-no{background:#f5f8fb!important;color:#314c67!important;border-color:#d5e0eb!important}
-@keyframes dgFade{from{opacity:0}to{opacity:1}}@keyframes dgPop{from{opacity:0;transform:translateY(-46%) scale(.96)}to{opacity:1;transform:translateY(-50%) scale(1)}}
-@keyframes dgSwap{from{opacity:0;transform:translateY(-48%) scale(.98)}to{opacity:1;transform:translateY(-50%) scale(1)}}
+@keyframes dgFade{from{opacity:0}to{opacity:1}}@keyframes dgPop{from{opacity:0;transform:translate(-50%,-46%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes dgSwap{from{opacity:0;transform:translate(-50%,-48%) scale(.98)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 /* cinematic flash */
 .ded-flash{position:absolute;inset:0;z-index:99990;pointer-events:all;opacity:0;overflow:hidden;border-radius:inherit;background:radial-gradient(120% 90% at 50% 50%,rgba(6,28,72,.55),rgba(1,6,20,.94))}
 .ded-flash i{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;margin:-75% 0 0 -75%;border-radius:50%;background:radial-gradient(circle,rgba(103,207,240,.46) 0%,rgba(54,140,255,.3) 18%,rgba(20,90,255,.14) 40%,rgba(10,40,140,0) 68%);mix-blend-mode:screen;opacity:0}
@@ -2685,3 +2685,99 @@ body.eb-bank-mode .qcard.nl-clean .qacts .qa{direction:ltr}
 .phone .app-scroll .qcd-start-wrap #qcd-start{display:flex;width:100%;min-height:56px;margin:0!important}
 .phone .app-scroll:has(.qcd-start-wrap){padding-bottom:0!important}
 .phone.light .app-scroll .qcd-start-wrap{background:#f4f7fb;border-color:#cbd7e4;box-shadow:0 -10px 20px rgba(33,64,98,.08)}
+
+
+/* Original Palestine badge from shbace-palestine-page-v4.html.
+   The original SVG and badge classes are reused in the drawer; tapping opens the page directly. */
+.pal-badge{
+  position:relative;width:50px;height:50px;border:0;padding:0;border-radius:50%;
+  background:none;cursor:pointer;flex:none;margin-top:15px;
+  -webkit-tap-highlight-color:transparent;
+}
+.pal-badge::before{
+  content:"";position:absolute;inset:-3px;border-radius:50%;
+  background:conic-gradient(#ce1126,#fff,#007a3d,#ce1126);
+  animation:palspin 6s linear infinite;
+}
+.pal-badge::after{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  animation:palpulse 2.6s ease-out infinite;
+}
+.pal-badge svg{
+  position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);
+  border-radius:50%;z-index:1;display:block;
+}
+.pal-badge:focus-visible{outline:2px solid #8edcff;outline-offset:5px}
+@keyframes palspin{to{transform:rotate(360deg)}}
+@keyframes palpulse{
+  0%{box-shadow:0 0 0 0 rgba(206,17,38,.6)}
+  70%,100%{box-shadow:0 0 0 14px rgba(206,17,38,0)}
+}
+.phone.light .pal-badge{filter:drop-shadow(0 2px 4px rgba(20,40,60,.28))}
+
+.shb-pal-page{position:relative;max-width:100%;padding:4px 2px 120px;overflow-x:hidden}
+.shb-pal-page *{box-sizing:border-box;min-width:0}
+.shb-pal-back{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:42px;margin:2px 0 16px;border:1px solid rgba(100,175,230,.25);border-radius:13px;background:rgba(33,91,145,.14);color:#a9d7f3;font:700 12px system-ui;cursor:pointer}
+.shb-pal-hero{display:flex;direction:ltr;align-items:center;justify-content:center;gap:12px;margin:8px 0 14px;padding:12px 2px 14px}
+.shb-pal-heart{position:relative;display:grid;place-items:center;flex:0 0 auto;width:clamp(60px,19vw,84px)}
+.shb-pal-heading{flex:1 1 auto;min-width:0;text-align:right;direction:rtl}
+.shb-pal-heading h1{margin:0;color:#e8f4ff;font-family:'Noto Naskh Arabic','Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;font-size:clamp(27px,8vw,36px);font-weight:950;line-height:1.22;letter-spacing:0;text-shadow:0 0 14px rgba(103,207,240,.22)}
+.shb-pal-heading p{margin:4px 0 0;color:#9fd9f4;font-family:'Noto Naskh Arabic','Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;font-size:clamp(17px,5vw,21px);font-weight:750;line-height:1.45}
+.shb-pal-flag-scene{position:relative;margin:0 auto 18px;max-width:560px;overflow:hidden;border:1px solid rgba(103,207,240,.34);border-radius:20px;background:linear-gradient(135deg,#0b2140,#102d50);box-shadow:0 14px 32px rgba(0,0,0,.24)}
+.shb-pal-flag-scene canvas{display:block;width:100%;height:auto;aspect-ratio:3.2/1}
+.shb-pal-flag-caption{position:absolute;inset:auto 12px 9px;text-align:center;color:#e8f4ff;font-size:10px;font-weight:800;letter-spacing:.13em;text-shadow:0 2px 7px #001}
+.shb-pal-intro{margin:0 0 14px;padding:16px;border:1px solid rgba(100,175,230,.23);border-radius:18px;background:linear-gradient(145deg,rgba(24,65,108,.42),rgba(6,23,47,.58));}
+.shb-pal-kicker{margin:0 0 6px;color:#78d4f4;font-size:10px;font-weight:900;letter-spacing:.18em}
+.shb-pal-intro h2{margin:0 0 8px;color:#e9f4ff;font-size:19px;font-weight:900;line-height:1.45}
+.shb-pal-intro p{margin:0;color:#bed0e2;font-size:13px;line-height:1.9;text-align:right;direction:rtl}
+.shb-pal-section-title{margin:22px 2px 10px;color:#c8e7f8;font-size:16px;font-weight:900;text-align:right;direction:rtl}
+.shb-pal-city-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.shb-pal-city{min-height:98px;padding:13px 12px;border:1px solid rgba(100,175,230,.22);border-radius:15px;background:linear-gradient(150deg,rgba(24,65,108,.34),rgba(6,23,47,.52));text-align:right;direction:rtl}
+.shb-pal-city b{display:block;margin-bottom:5px;color:#8fe0fa;font-size:14px;font-weight:900}
+.shb-pal-city span{display:block;color:#b5c9dc;font-size:11px;line-height:1.65}
+.shb-pal-note{margin:16px 0 0;padding:14px;border-inline-start:3px solid #ce1126;border-radius:12px;background:rgba(206,17,38,.08);color:#d8e9f6;font-size:12px;line-height:1.85;text-align:right;direction:rtl}
+.phone.light .shb-pal-heading h1,.phone.light .shb-pal-intro h2{color:#173c5b}
+.phone.light .shb-pal-heading p{color:#216c91}
+.phone.light .shb-pal-intro,.phone.light .shb-pal-city{background:linear-gradient(145deg,rgba(231,244,253,.95),rgba(242,248,253,.95));border-color:#cfdfec}
+.phone.light .shb-pal-intro p,.phone.light .shb-pal-city span{color:#456078}
+.phone.light .shb-pal-section-title{color:#244a68}
+.phone.light .shb-pal-note{color:#354e64;background:rgba(206,17,38,.06)}
+@media(max-width:360px){
+ .pal-badge{width:50px;height:50px;margin-top:15px}
+ .shb-pal-hero{gap:7px}
+ .shb-pal-heart{width:52px}
+ .shb-pal-heading h1{font-size:26px}
+ .shb-pal-heading p{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ .pal-badge:before,.pal-badge:after{animation:none!important}
+}
+
+
+/* Full-screen host for the untouched original Palestine HTML page. */
+#phoneContent.shb-palestine-active{
+  display:flex!important;flex-direction:column!important;
+  width:100%!important;height:100%!important;min-height:100%!important;
+  overflow:hidden!important;
+}
+#phoneContent.shb-palestine-active>.device-status{display:none!important}
+#phoneContent.shb-palestine-active>.screen{
+  display:flex!important;flex:1 1 auto!important;
+  width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;zoom:1!important;
+}
+#phoneContent.shb-palestine-active>.screen>.app-nav{display:none!important}
+#phoneContent.shb-palestine-active>.screen>.shb-pal-embed{
+  position:relative;display:block;flex:1 1 auto;width:100%;height:100%;min-height:0;
+  margin:0;padding:0;overflow:hidden;background:#07120e;
+}
+.shb-pal-embed iframe{display:block;width:100%;height:100%;min-height:0;border:0;background:#07120e}
+.shb-pal-frame-error{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:100%;height:100%;min-height:260px;padding:28px;text-align:center;
+  background:linear-gradient(160deg,#07120e,#0e231b);color:#f4ecd8;
+  font-family:system-ui,sans-serif
+}
+.shb-pal-frame-error h2{margin:0 0 12px;color:#d9a93f;font-size:22px}
+.shb-pal-frame-error p{margin:0 0 20px;max-width:360px;line-height:1.8;color:#e6dfcb;font-size:14px}
+.shb-pal-frame-error button{min-height:44px;padding:10px 20px;border:1px solid #d9a93f;border-radius:22px;background:#123b2b;color:#f4ecd8;font-weight:800}

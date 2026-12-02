@@ -35,17 +35,17 @@ function sorted(values) {
 }
 
 function scanJavaScriptCalls(sources, interfaceName) {
-  const calls = new Set();
+  const calls = new Map();
   const direct = new RegExp(
     "(?:window\\s*\\.\\s*)?" + interfaceName + "\\s*\\.\\s*([A-Za-z_$][\\w$]*)", "g"
   );
   const aliasDeclaration = new RegExp(
     "\\b(?:var|let|const)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*=\\s*(?:window\\s*\\.\\s*)?" +
-      interfaceName + "\\b", "g"
+      interfaceName + "\\b(?!\\s*\\.)", "g"
   );
 
   for (const source of sources) {
-    for (const match of source.content.matchAll(direct)) calls.add(match[1]);
+    for (const match of source.content.matchAll(direct)) calls.set(match[1], source.path);
 
     // Resolve aliases only in the source file where they are declared.
     for (const declaration of source.content.matchAll(aliasDeclaration)) {
@@ -53,10 +53,10 @@ function scanJavaScriptCalls(sources, interfaceName) {
       const aliasCalls = new RegExp(
         "\\b" + alias + "\\s*\\.\\s*([A-Za-z_$][\\w$]*)", "g"
       );
-      for (const match of source.content.matchAll(aliasCalls)) calls.add(match[1]);
+      for (const match of source.content.matchAll(aliasCalls)) calls.set(match[1], source.path);
     }
   }
-  return sorted(calls);
+  return calls;
 }
 
 const jsSources = [
@@ -126,10 +126,10 @@ test("JavaScript call sites use only methods in the corresponding approved bridg
   for (const entry of contract.interfaces) {
     const actualCalls = scanJavaScriptCalls(jsSources, entry.name);
     const allowedCalls = new Set(entry.methods.map((method) => method.name));
-    for (const method of actualCalls) {
+    for (const [method, sourcePath] of actualCalls) {
       assert.ok(
         allowedCalls.has(method),
-        "uncontracted JavaScript call: " + entry.name + "." + method
+        "uncontracted JavaScript call: " + entry.name + "." + method + " in " + sourcePath
       );
     }
   }

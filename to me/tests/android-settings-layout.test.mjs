@@ -90,7 +90,10 @@ test("APK release checker compares the installed APK to the public latest releas
   assert.match(layout, /resolveReleaseApkUrl/);
   assert.match(layout, /findReleaseApkAsset/);
   assert.match(layout, /assets_url/);
-  assert.match(layout, /openExternalUrl/);
+  assert.match(layout, /startApkUpdateDownload/);
+  assert.match(layout, /getApkUpdateDownloadState/);
+  assert.match(layout, /installApkUpdate/);
+  assert.doesNotMatch(layout, /openExternalUrl/);
   assert.match(layout, /data-shb-apk-check/);
   assert.match(layout, /shb-apk-update-card/);
 });
