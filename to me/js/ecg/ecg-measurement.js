@@ -322,11 +322,18 @@ if (root) {
     copy.textContent=String(text||'').trim();
     panel.hidden=!copy.textContent;
   }
+  function setMeasurementInstructions(instruction,hint,fallbackHint){
+    const instructionNode=$('#measurement-task-instruction');
+    const calculationNode=$('#measurement-calculation-instruction');
+    const instructionText=String(instruction||'').trim();
+    const calculationText=String(hint||fallbackHint||'').trim();
+    if(instructionNode){instructionNode.textContent=instructionText;instructionNode.hidden=!instructionText;}
+    if(calculationNode){calculationNode.textContent=calculationText;calculationNode.hidden=!calculationText;}
+  }
   function setExercise(config){
     setClinicalCaseVignette('');
     challenge.exercise=config;
-    $('#measurement-task-instruction').textContent=config.instruction;
-    $('#measurement-calculation-instruction').textContent=config.hint||'Count the ECG grid yourself. Enter every requested measurement and complete the calculation before checking.';
+    setMeasurementInstructions(config.instruction,config.hint,'Count the ECG grid yourself. Enter every requested measurement and complete the calculation before checking.');
     renderExerciseFields(config);
   }
 
@@ -479,15 +486,14 @@ if (root) {
       config.solution='RR '+v.rrSquares+' × '+ms+' = '+v.rrMs+' ms; HR = '+Math.round(60000/v.rrMs)+' bpm. PR '+v.prSquares+' × '+ms+' = '+v.prMs+' ms. QRS '+v.qrsSquares+' × '+ms+' = '+v.qrsMs+' ms. QT '+v.qtSquares+' × '+ms+' = '+v.qtMs+' ms. QTc Bazett = '+Math.round(bazett)+' ms.';
     }
     challenge.exercise=config;
-    $('#measurement-task-instruction').textContent=config.instruction;
-    $('#measurement-calculation-instruction').textContent=config.hint;
+    setMeasurementInstructions(config.instruction,config.hint);
     renderExerciseFields(config);
   }
 
   function buildClinicalCaseExercise(){
     const c=challenge.caseDef,v=c.values,g=challenge.gain,speed=challenge.speed,unit=challenge.smallMs;
     setClinicalCaseVignette(c.patient);
-    const config={instruction:'',hint:'Count the tracing first. Enter the primary measurements; the derived conversions appear underneath automatically.',fields:[],measurementFields:[],interpretationFields:[],expected:{},tolerances:{},calculations:[],solution:'',caseReport:''};
+    const config={instruction:'',hint:'',fields:[],measurementFields:[],interpretationFields:[],expected:{},tolerances:{},calculations:[],solution:'',caseReport:''};
     const add=(id,label,placeholder,expected,tolerance=.1,step='1')=>{
       const field=numberField(id,label,placeholder,step,tolerance);
       config.fields.push(field);config.measurementFields.push(field);
@@ -569,7 +575,6 @@ if (root) {
     const correctDdx=CASE_DDX_OPTIONS[c.ddxCorrect]||[c.ddxCorrect,c.ddxList[0]];
     const ddxOptions=[{value:c.ddxCorrect,label:correctDdx[1]},...c.ddxList.map((label,index)=>({value:'alternative-'+index,label})).filter(option=>option.label!==correctDdx[1])];
     addSelect('measurement-case-ddx','Choose the closest differential diagnosis',ddxOptions,c.ddxCorrect);
-    config.instruction='Measure only the primary values requested. Enter the grid-square count or vertical displacement; the corresponding ms, bpm or mV value is calculated beneath it. You will interpret the ECG in the next stage.';
     const ageReference=c.ageId?PEDIATRIC_AGES.find(item=>item.id===c.ageId):null;
     const pediatricReferenceText=ageReference?['Paediatric reference ('+ageReference.label+'): HR '+ageReference.hrRange+' bpm','QRS axis '+ageReference.axis,ageReference.prUpper!=null?'PR upper reference '+ageReference.prUpper+' ms':null,ageReference.qrsUpper!=null?'QRS upper reference '+ageReference.qrsUpper+' ms':null].filter(Boolean).join(' · ')+'. Apply age- and heart-rate-appropriate ranges; these are teaching references, not stand-alone diagnostic cut-offs.':'';
     config.solution=formulas.join(' ');
@@ -586,8 +591,7 @@ if (root) {
       'Clinical reasoning reminder: The ECG pattern supports a diagnosis; it must be interpreted with history, examination, laboratory results and prior tracings where relevant. This is a synthetic teaching case, not a real patient diagnosis.';
     challenge.exercise=config;
     challenge.clinicalStage='measurements';
-    $('#measurement-task-instruction').textContent=config.instruction;
-    $('#measurement-calculation-instruction').textContent=config.hint;
+    setMeasurementInstructions(config.instruction,config.hint);
     $('#measurement-task-stage').textContent='STAGE 1 / MEASUREMENTS & CALCULATIONS';
     $('#measurement-interpretation-instruction').textContent=trainingMode==='mixed'
       ?'First decide whether the tracing is normal or abnormal. Then select the most likely diagnosis and the closest differential diagnosis.'
