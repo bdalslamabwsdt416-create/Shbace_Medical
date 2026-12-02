@@ -391,12 +391,12 @@ if (!existsSync(palestineHtmlPath) || !statSync(palestineHtmlPath).isFile()) {
 }
 const palestineHtml = readFileSync(palestineHtmlPath, "utf8");
 for (const id of ["palOpen", "palPage", "flagCv", "map", "roots", "cities", "palBack", "sheetBg", "sheet"]) {
-  if (!new RegExp('\\\\bid=["\\\\']' + id + '["\\\\']').test(palestineHtml)) {
+  if (!palestineHtml.includes('id="' + id + '"') && !palestineHtml.includes("id='" + id + "'")) {
     fail("The original Palestine page is missing required element #" + id);
   }
 }
-const palestineInlineScripts = [...palestineHtml.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
-  .filter(match => !/\\bsrc\\s*=/i.test(match[1]) && match[2].trim());
+const palestineInlineScripts = [...palestineHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+  .filter(match => !/\bsrc\s*=/i.test(match[1]) && match[2].trim());
 if (!palestineInlineScripts.length) fail("The original Palestine page has no inline application script.");
 for (let i = 0; i < palestineInlineScripts.length; i++) {
   try {
