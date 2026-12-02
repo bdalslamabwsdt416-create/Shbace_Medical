@@ -266,7 +266,12 @@ window.specialtiesView=function(){if(currentBank)return systemPage();return type
 window.topicsView=function(){if(currentBank)return topicPage();return typeof priorTopics==='function'?priorTopics.apply(this,arguments):'';};
 var coreBack=window.navBack;
 window.navBack=function(){
- if(currentBank&&appPage==='specialties'){currentBank='';currentSystem='';B.setActiveBank('all');if(typeof window.__shbSetPedCollection==='function')window.__shbSetPedCollection('');else window.__SHB_PED_COLLECTION__='';appPage='subjects';renderAppDemo();return;}
+ if(currentBank&&appPage==='specialties'){
+  currentBank='';currentSystem='';B.setActiveBank('all');
+  if(typeof window.openPediatricCollections==='function'){window.openPediatricCollections();return;}
+  if(typeof window.__shbSetPedCollection==='function')window.__shbSetPedCollection('');else window.__SHB_PED_COLLECTION__='';
+  appPage='specialties';renderAppDemo();return;
+ }
  return typeof coreBack==='function'?coreBack.apply(this,arguments):undefined;
 };
 function ensureStudyToolBanks(){
