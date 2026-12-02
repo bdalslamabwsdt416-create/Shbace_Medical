@@ -39,7 +39,7 @@ window.navBack=function(){
 addEventListener('popstate',function(e){
  try{
   const st=e&&e.state;
-  if(st&&st.p==='specialties'&&!st.c&&typeof window.openPediatricCollections==='function'){
+  if(st&&st.p==='specialties'&&!st.c&&!st.__shbacePickerRestored&&typeof window.openPediatricCollections==='function'){
    window.__SHB_PED_COLLECTION__='';
    window.openPediatricCollections();
   }
