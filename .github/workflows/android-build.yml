@@ -235,11 +235,12 @@ jobs:
           AAPT="$ANDROID_HOME/build-tools/36.0.0/aapt"
           PERMISSIONS=$("$AAPT" dump permissions "$APK")
           printf '%s\\n' "$PERMISSIONS"
-          for permission in android.permission.SCHEDULE_EXACT_ALARM android.permission.POST_NOTIFICATIONS android.permission.RECEIVE_BOOT_COMPLETED; do
+          for permission in android.permission.SCHEDULE_EXACT_ALARM android.permission.POST_NOTIFICATIONS android.permission.RECEIVE_BOOT_COMPLETED android.permission.REQUEST_INSTALL_PACKAGES; do
             grep -Fq "$permission" <<< "$PERMISSIONS" || { echo "Missing permission: $permission"; exit 1; }
           done
           if grep -Fq android.permission.USE_EXACT_ALARM <<< "$PERMISSIONS"; then echo "Unexpected USE_EXACT_ALARM"; exit 1; fi
           "$AAPT" dump xmltree "$APK" AndroidManifest.xml | grep -Fq LocalNotificationRestoreReceiver
+          "$AAPT" dump xmltree "$APK" AndroidManifest.xml | grep -Fq ApkInstallStatusReceiver
           BADGING=$("$AAPT" dump badging "$APK")
           grep -Fq "name='com.shbace.medical'" <<< "$BADGING" || { echo "Unexpected Android application ID"; exit 1; }
           grep -Fq "versionCode='24' versionName='1.3.14'" <<< "$BADGING" || { echo "Unexpected Android version metadata"; exit 1; }
@@ -293,7 +294,8 @@ jobs:
             -f tag_name="$TAG" \
             -f target_commitish="$GITHUB_SHA" \
             -f name="SHBACE Medical Android v${VERSION_NAME}" \
-            -f body="Signed Android APK release for SHBACE Medical v${VERSION_NAME}. Install this as an update over the existing app; keep the same package ID and signing certificate.\n\nSHBACE_UPDATE_REVISION=20261202.1" \
+            -f body="Signed Android APK release for SHBACE Medical v${VERSION_NAME}. Install this as an update over the existing app; keep the same package ID and signing certificate.
+SHBACE_UPDATE_REVISION=20261202.1" \
             -F draft=false \
             -F prerelease=false \
             -f make_latest=true)"
