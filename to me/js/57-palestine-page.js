@@ -24,7 +24,7 @@
       <div class="rs shb-pal-page">
         <button type="button" class="shb-pal-back" onclick="window.PalPage.close()" aria-label="العودة إلى الصفحة الرئيسية">← العودة إلى الصفحة الرئيسية</button>
         <header class="shb-pal-hero" dir="ltr">
-          <span class="shb-pal-heart" aria-hidden="true"><img src="${HEART}" alt="" width="400" height="563" decoding="sync"></span>
+          <span class="ded-heartwrap shb-pal-heart" aria-hidden="true"><img class="ded-heart" src="${HEART}" alt="" width="400" height="563" decoding="sync"></span>
           <div class="shb-pal-heading" dir="rtl">
             <h1>فلسطين</h1>
             <p>الأرض المباركة</p>
