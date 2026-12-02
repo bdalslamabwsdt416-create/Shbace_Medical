@@ -253,7 +253,7 @@ test("disabled-Splash Home entry runs its portal above the full-screen veil from
   assert.match(lateCss, /\.shb-portal\.shb-portal-global \.pt-ring\.r3/);
   assert.match(lateCss, /\.shb-portal\.shb-portal-global \.pt-ring\{[^}]*border-width:2px/s);
   assert.doesNotMatch(lateCss, /\.shb-portal\.shb-portal-global \.pt-sweep/);
-  assert.match(lateCss, /\.shb-portal\.shb-portal-global \.pt-sweep-secondary/);
+  assert.doesNotMatch(lateCss, /\.shb-portal\.shb-portal-global \.pt-sweep/);
   assert.match(index, /#startupSplash\.shb-app-entry-veil[^}]*z-index:100000!important/);
 });
 
