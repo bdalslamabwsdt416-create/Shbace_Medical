@@ -56,10 +56,19 @@ test("the Palestine badge remains beside the app icon at the top of the drawer",
   assert.match(drawer, /class="pal-badge" id="palOpen"/);
   assert.match(drawer, /onclick="window\.PalPage&&window\.PalPage\.open\(\)"/);
   assert.doesNotMatch(drawer, /shb-pal-entry|SPECIAL PROJECT/);
-  assert.match(styles, /\.drawer \.dr-top2\{\s*display:flex;align-items:center/);
-  assert.match(styles, /padding:14px 26px 14px 16px/);
-  assert.match(styles, /\.drawer \.dr-top2 \.pal-badge\{/);
-  assert.match(styles, /margin:0!important;transform:translateY\(-2px\)/);
+  assert.match(adapter, /installHostPresentation\(\)/);
+  assert.ok(adapter.includes('padding:12px 38px 12px 22px!important'));
+  assert.ok(adapter.includes('transform:translateY(-6px)!important'));
+  assert.ok(adapter.includes('padding-right:32px!important'));
+  assert.match(adapter, /#phoneContent\.shb-palestine-active[^']*background:transparent!important/);
+});
+
+test("the Palestine page blends with the existing SHBACE app background", () => {
+  assert.match(adapter, /html,body\{background:transparent!important;background-color:transparent!important\}/);
+  assert.match(adapter, /#palPage\{background:radial-gradient/);
+  assert.ok(adapter.includes('rgba(7,18,14,.68)'));
+  assert.ok(adapter.includes('rgba(14,35,27,.72) 50%'));
+  assert.match(adapter, /\.shb-pal-embed iframe\{background:transparent!important\}/);
 });
 
 test("the original SHBACE dedication heart is inserted beside the Palestine heading", () => {

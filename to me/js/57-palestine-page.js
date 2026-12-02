@@ -8,6 +8,22 @@
   if (window.__SHBACE_PALESTINE_PAGE_V2__) return;
   window.__SHBACE_PALESTINE_PAGE_V2__ = true;
 
+  /* Keep the flag aligned with the app logo and let the SHBACE backdrop show
+     softly through the original Palestine page instead of hiding it completely. */
+  function installHostPresentation() {
+    if (document.getElementById('shb-pal-host-presentation-v1')) return;
+    var style = document.createElement('style');
+    style.id = 'shb-pal-host-presentation-v1';
+    style.textContent = [
+      '.phone .drawer .dr-top2{display:flex!important;align-items:center!important;gap:12px!important;min-height:82px!important;padding:12px 38px 12px 22px!important;box-sizing:border-box!important}',
+      '.phone .drawer .dr-top2 .pal-badge{position:relative!important;align-self:center!important;width:50px!important;height:50px!important;flex:0 0 50px!important;margin:0!important;transform:translateY(-6px)!important}',
+      '@media(max-width:360px){.phone .drawer .dr-top2{gap:10px!important;padding-right:32px!important;padding-left:18px!important}.phone .drawer .dr-top2 .pal-badge{width:46px!important;height:46px!important;flex-basis:46px!important;transform:translateY(-5px)!important}}',
+      '#phoneContent.shb-palestine-active,#phoneContent.shb-palestine-active>.screen,#phoneContent.shb-palestine-active>.screen>.shb-pal-embed,.shb-pal-embed iframe{background:transparent!important}'
+    ].join('');
+    document.head.appendChild(style);
+  }
+  installHostPresentation();
+
   var SOURCE_URL = 'palestine-source/shbace-palestine-page-v4.html?v=fd20199ff038';
   var HEART_URL = '/assets/img/dfebea1a8921.png';
   var activeFrame = null;
@@ -91,7 +107,10 @@
       '@keyframes heartBeat{0%,100%{transform:scale(1)}14%{transform:scale(1.1)}28%{transform:scale(1)}42%{transform:scale(1.07)}56%{transform:scale(1)}}' +
       '@keyframes heartBreath{0%,100%{opacity:.45;transform:scale(.94)}50%{opacity:.8;transform:scale(1.06)}}' +
       '@keyframes heartFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}' +
-      '@media(prefers-reduced-motion:reduce){.hero .ded-heart,.hero .ded-heartwrap,.hero .ded-heartwrap:before{animation:none!important}}';
+      '@media(prefers-reduced-motion:reduce){.hero .ded-heart,.hero .ded-heartwrap,.hero .ded-heartwrap:before{animation:none!important}}' +
+      'html,body{background:transparent!important;background-color:transparent!important}' +
+      'body{min-height:100%}' +
+      '#palPage{background:radial-gradient(90% 40% at 50% 0,rgba(206,17,38,.24),transparent 70%),radial-gradient(90% 40% at 50% 100%,rgba(0,122,61,.28),transparent 70%),linear-gradient(rgba(7,18,14,.68),rgba(14,35,27,.72) 50%,rgba(7,18,14,.68))!important}';
     doc.head.appendChild(style);
     return true;
   }
