@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فلسطين – Shbace Medical</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Amiri:wght@400;700&family=Cairo:wght@600&display=swap" rel="stylesheet">
+<style>
+/* ===== 1) CSS ===== */
+:root{--ink:#07120e;--ink2:#0e231b;--red:#ce1126;--green:#007a3d;--gold:#d9a93f;--paper:#f4ecd8;--dark:#1d1a14;
+--hd:'Aref Ruqaa','Amiri',serif;--tx:'Amiri',serif;--ui:'Cairo',system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#07120e;font-family:var(--ui)}
+
+/* الأيقونة (نفسها) */
+.pal-badge{position:relative;width:50px;height:50px;border:0;padding:0;border-radius:50%;background:none;cursor:pointer;flex:none}
+.pal-badge::before{content:"";position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(var(--red),#fff,var(--green),var(--red));animation:palspin 6s linear infinite}
+.pal-badge::after{content:"";position:absolute;inset:0;border-radius:50%;animation:palpulse 2.6s ease-out infinite}
+.pal-badge svg{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);border-radius:50%;z-index:1}
+@keyframes palspin{to{transform:rotate(360deg)}}
+@keyframes palpulse{0%{box-shadow:0 0 0 0 rgba(206,17,38,.6)}70%,100%{box-shadow:0 0 0 14px rgba(206,17,38,0)}}
+/* مكان قلبك (صورة القلب + الخط) بجانب الأيقونة */
+.heart-slot{width:140px;height:64px;flex:none}
+
+#palPage{position:fixed;inset:0;z-index:9999;overflow-y:auto;overscroll-behavior:contain;color:var(--paper);
+background:radial-gradient(90% 40% at 50% 0,rgba(206,17,38,.28),transparent 70%),radial-gradient(90% 40% at 50% 100%,rgba(0,122,61,.35),transparent 70%),linear-gradient(var(--ink),var(--ink2) 50%,var(--ink));
+opacity:0;visibility:hidden;transform:translateY(30px);transition:.4s}
+#palPage.open{opacity:1;visibility:visible;transform:none}
+#palBack{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;z-index:10001;display:none;align-items:center;gap:6px;
+font:600 15px var(--ui);color:var(--paper);background:rgba(7,18,14,.85);backdrop-filter:blur(8px);border:1px solid var(--gold);border-radius:22px;padding:9px 16px}
+#palPage.open~#palBack{display:flex}
+.tz{height:12px;background:repeating-linear-gradient(90deg,var(--red) 0 8px,var(--paper) 8px 12px,var(--green) 12px 20px,var(--paper) 20px 24px);opacity:.85}
+
+.hero{text-align:center;padding:calc(env(safe-area-inset-top,0px) + 62px) 22px 22px}
+.hero canvas{width:330px;max-width:90%;height:auto;aspect-ratio:330/220;filter:drop-shadow(0 14px 20px rgba(0,0,0,.5))}
+.hero h1{font:700 84px/1.1 var(--hd);margin:0;text-shadow:0 0 36px rgba(217,169,63,.5)}
+.hero .sub{font:400 24px/1.9 var(--tx);color:var(--gold)}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+
+.sec{padding:30px 20px 4px}
+.sec h2{font:700 34px var(--hd);margin:0 0 10px;color:var(--gold)}
+.sec p{font:400 19px/2 var(--tx);margin:0 0 12px;color:#e6dfcb}
+
+/* أرض الأنبياء */
+.pro{margin:22px 20px 0;padding:22px 18px 18px;border-radius:24px;background:linear-gradient(160deg,rgba(244,236,216,.1),rgba(244,236,216,.04));border:1px solid rgba(244,236,216,.35);border-top:6px solid #f4ecd8}
+.pro h2{font:700 32px var(--hd);margin:0 0 8px;color:#f4ecd8;text-align:center}
+.pro p{font:400 19px/2 var(--tx);margin:0 0 10px;color:#e6dfcb}
+.route{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:12px 0}
+.route i{font:700 16px var(--tx);font-style:normal;background:rgba(0,122,61,.4);border:1px solid var(--gold);border-radius:18px;padding:5px 12px}
+.route b{color:var(--gold);font:700 20px var(--ui)}
+.ayah{background:var(--paper);color:var(--dark);border-radius:18px;padding:16px 14px;text-align:center;border:2px solid var(--gold);margin:8px 0 12px}
+.ayah q{display:block;quotes:none;font:700 21px/2.1 var(--tx);color:#14502d;word-spacing:normal;letter-spacing:0;text-align:center}
+.ayah small{display:block;margin-top:4px;font:600 14px var(--ui);color:#7a6a3a}
+.stack{display:grid;gap:12px;padding:14px 20px 0}
+.stack>div{border-radius:0 16px 16px 0;padding:10px 16px 12px;border-right:6px solid;background:rgba(244,236,216,.07)}
+.stack b{display:block;font:700 26px var(--hd);margin-bottom:2px}
+.stack span{font:400 18px/1.95 var(--tx);color:#e2dac4}
+.s2{border-color:var(--red)}.s2 b{color:#ff6a79}
+.s3{border-color:#111;box-shadow:inset -1px 0 0 #555}.s3 b{color:#fff}
+.s4{border-color:var(--green)}.s4 b{color:#4fd391}
+
+/* الخريطة */
+.map{background:rgba(244,236,216,.05);border:1px solid rgba(217,169,63,.45);border-radius:24px;padding:8px}
+.map svg{width:100%;height:auto;display:block}
+.map text{font-family:var(--ui);font-weight:600;font-size:13px;fill:var(--paper);paint-order:stroke;stroke:#06140e;stroke-width:3px;stroke-linejoin:round}
+.map text.root{font-size:16px;fill:var(--gold);font-weight:700;stroke-width:3.5px}
+.map text.water{fill:#9cc7f0;font-weight:400;font-style:italic;stroke-width:2px}
+.map g[data-i]{cursor:pointer}
+
+/* الشعر */
+.poem{margin:30px 20px 0;padding:28px 20px;border-radius:26px;background:var(--paper);color:var(--dark);text-align:center;position:relative}
+.poem::before,.poem::after{content:"";position:absolute;left:14px;right:14px;height:6px;background:repeating-linear-gradient(90deg,var(--red) 0 8px,transparent 8px 14px,var(--green) 14px 22px,transparent 22px 28px)}
+.poem::before{top:8px}.poem::after{bottom:8px}
+.poem h3{font:700 30px var(--hd);margin:8px 0 12px;color:var(--red)}
+.poem p{font:700 21px/2.2 var(--tx);margin:0}
+.poem .gap{display:block;height:8px}
+
+/* المدن */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.city{position:relative;background:var(--paper);color:var(--dark);border:0;border-radius:22px 22px 22px 6px;padding:16px 10px 14px;text-align:center;cursor:pointer;font:inherit;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.city:active{transform:scale(.97)}
+.city svg{width:60px;height:60px;fill:none;stroke:var(--green);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.city h3{font:700 26px var(--hd);margin:4px 0 2px}
+.city .s{font:400 15px/1.6 var(--tx);color:#5b5444}
+.city.root{background:linear-gradient(160deg,#f7e6b4,#e9c767);box-shadow:0 0 0 2px var(--gold),0 10px 26px rgba(217,169,63,.35)}
+.city.root svg{stroke:#7a2b00}
+.city.root .s{color:#5a4a1a}
+
+#sheetBg{position:fixed;inset:0;z-index:10002;background:rgba(0,0,0,.6);opacity:0;visibility:hidden;transition:.3s}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:10003;max-height:82%;overflow-y:auto;overscroll-behavior:contain;background:var(--paper);color:var(--dark);border-radius:28px 28px 0 0;padding:12px 22px calc(env(safe-area-inset-bottom,0px) + 28px);text-align:center;transform:translateY(105%);transition:transform .4s}
+#sheetBg.on{opacity:1;visibility:visible}#sheet.on{transform:none}
+#sheet .grab{width:46px;height:5px;border-radius:3px;background:#bdb293;margin:0 auto 12px}
+#sheet svg{width:84px;height:84px;fill:none;stroke:var(--green);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#sheet h3{font:700 38px var(--hd);margin:2px 0;color:var(--red)}
+#sheet .k{font:700 18px var(--tx);color:var(--green);margin-bottom:8px}
+#sheet p{font:400 19px/2 var(--tx);margin:0 0 10px;text-align:right}
+#sheet h4{font:700 24px var(--hd);margin:8px 0 6px;color:var(--green);text-align:right}
+.fam{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.fam i{font:700 17px var(--tx);font-style:normal;background:#e7dcc0;border-radius:16px;padding:3px 12px}
+.fam i.me{background:var(--green);color:#fff}
+
+/* الزيتون والتراث */
+.olive-div{display:block;width:78%;max-width:300px;height:36px;margin:6px auto 0}
+.verses{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 14px;margin:0 -20px;-webkit-overflow-scrolling:touch}
+.verses::-webkit-scrollbar{display:none}
+.verse{flex:0 0 86%;scroll-snap-align:center;background:var(--paper);color:var(--dark);border-radius:20px;padding:18px 16px;text-align:center;border:2px solid var(--gold);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.verse q{display:block;quotes:none;font:700 21px/2.1 var(--tx);color:#14502d;word-spacing:normal;letter-spacing:0;text-align:center}
+.verse small{display:block;margin-top:6px;font:600 14px var(--ui);color:#7a6a3a}
+.tree{background:rgba(244,236,216,.07);border-right:5px solid var(--green);border-radius:0 16px 16px 0;padding:10px 16px;margin-bottom:12px}
+.tree b{font:700 24px var(--hd);display:block;color:var(--paper)}
+.tree span{font:400 18px/1.95 var(--tx);color:#d8d0ba}
+.ay{background:rgba(244,236,216,.1);border-right:3px solid var(--gold);border-radius:0 12px 12px 0;padding:8px 14px;margin:8px 0}
+.ay q{display:block;quotes:none;font:700 20px/2.1 var(--tx);color:#f3e3a6;word-spacing:normal;letter-spacing:0;text-align:center}
+.ay small{display:block;font:600 13px var(--ui);color:#c9b98a;text-align:center}
+.tree>span{display:block}
+.herit{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.herit div{background:var(--paper);color:var(--dark);border-radius:16px;padding:12px 10px;text-align:center}
+.herit b{display:block;font:700 22px var(--hd);color:var(--green);margin-bottom:2px}
+.herit span{font:400 15.5px/1.7 var(--tx);color:#4d4637}
+
+.sign{text-align:center;padding:34px 20px 54px}
+.sign .nm{font:700 30px/1.5 var(--hd);color:var(--gold)}
+.sign .rl{font:400 17px/1.9 var(--tx);color:#d8d0ba}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ===== 2) الأيقونة (نفسها، تفتح الصفحة) + مكان القلب بجانبها ===== -->
+<div style="padding:30px;display:flex;gap:14px;align-items:center;color:#fff">
+  <button class="pal-badge" id="palOpen" aria-label="فلسطين">
+    <svg viewBox="0 0 100 100"><defs><clipPath id="cb"><circle cx="50" cy="50" r="50"/></clipPath></defs>
+    <g clip-path="url(#cb)"><rect width="100" height="34" fill="#111"/><rect y="33" width="100" height="34" fill="#fff"/><rect y="66" width="100" height="34" fill="#007a3d"/><path d="M0 0L52 50 0 100z" fill="#ce1126"/></g></svg>
+  </button>
+  <!-- ضع هنا صورة القلب والخط بتاعتك: <img src="..." style="width:100%;height:100%;object-fit:contain"> -->
+  <div class="heart-slot" id="heartSlot"></div>
+</div>
+
+<!-- ===== 3) الصفحة ===== -->
+<div id="palPage" role="dialog" aria-label="فلسطين">
+  <div class="tz"></div>
+  <header class="hero">
+    <canvas id="flagCv" aria-label="علم فلسطين"></canvas>
+    <h1>فلسطين</h1>
+    <div class="sub">الأرضُ المباركة</div>
+  </header>
+  <div class="tz"></div>
+
+  <section class="sec rv">
+    <h2>من هي فلسطين؟</h2>
+    <p>فلسطين أرضٌ على الساحل الشرقي للبحر المتوسط، تمتد من البحر غرباً إلى نهر الأردن شرقاً، ومن الجليل شمالاً إلى النقب جنوباً. هنا التقت الحضارات، وعلى ترابها نشأت بعض أقدم المدن في العالم.</p>
+    <p>على ساحلها موانئ عريقة مثل غزة ويافا وعكا وعسقلان، وفي قلبها جبال القدس ونابلس والخليل المكسوّة بأشجار الزيتون، وفي شمالها يعلو الجليل بخضرته، وفي جنوبها يمتد النقب الواسع، وفي شرقها غور الأردن وفيه البحر الميت، أخفض نقطة على سطح اليابسة، على نحو أربعمئة وثلاثين متراً تحت مستوى سطح البحر.</p>
+    <p>وفي أريحا آثار مدينة مأهولة منذ أكثر من عشرة آلاف عام، فهي من أقدم مدن الأرض. وسكن فلسطين الكنعانيون قبل آلاف السنين، وبنوا فيها مدناً ما زالت أسماؤها معروفة إلى اليوم.</p>
+    <p>وشعبها معروف بالكرم والصبر والتعلّق بالعلم، وببيته المفتوح للضيف وإن قلّ ما فيه. وهي اليوم في قلب كل فلسطيني، أينما كان، مهما بعُد عنها.</p>
+  </section>
+
+  <div class="pro rv">
+    <h2>أرض الأنبياء</h2>
+    <p>سار على أرض فلسطين أنبياء كثيرون، منهم إبراهيم وإسحاق ويعقوب وداود وسليمان وزكريا ويحيى وعيسى عليهم السلام. وفيها كانت المعجزة التي ربطت بين مكة والقدس:</p>
+    <div class="route"><i>المسجد الحرام</i><b>←</b><i>المسجد الأقصى</i><b>←</b><i>السماوات العلا</i></div>
+    <div class="ayah"><q>﴿سُبْحَانَ الَّذِي أَسْرَىٰ بِعَبْدِهِ لَيْلًا مِّنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ الْأَقْصَى الَّذِي بَارَكْنَا حَوْلَهُ لِنُرِيَهُ مِنْ آيَاتِنَا ۚ إِنَّهُ هُوَ السَّمِيعُ الْبَصِيرُ﴾</q><small>سورة الإسراء – الآية ١</small></div>
+    <p>في ليلة الإسراء والمعراج أُسري بنبينا محمد ﷺ من المسجد الحرام في مكة إلى المسجد الأقصى في القدس، وصلّى هناك بالأنبياء إماماً، ثم عُرج به من بيت المقدس إلى السماوات العلا، وفُرضت في تلك الليلة الصلوات الخمس.</p>
+    <p style="margin:0">ولهذا كان الأقصى أولى القبلتين، وثالث المساجد التي تُشدّ إليها الرحال، والأرض التي بارك الله حولها.</p>
+  </div>
+
+  <div class="stack">
+    <div class="s2 rv"><b>أرض الشهداء</b><span>ارتوت هذه الأرض بدماء أبنائها من رجال ونساء وأطفال، ومن أطباء وطلاب ومعلمين، ولكل واحد منهم اسمٌ يُحفظ وحكايةٌ تُروى للأجيال. يرفع أهلها رؤوسهم بهم، ويقولون إنهم لم يموتوا، فقد قال الله تعالى:</span>
+      <div class="ay"><q>﴿وَلَا تَحْسَبَنَّ الَّذِينَ قُتِلُوا فِي سَبِيلِ اللَّهِ أَمْوَاتًا ۚ بَلْ أَحْيَاءٌ عِندَ رَبِّهِمْ يُرْزَقُونَ﴾</q><small>سورة آل عمران – الآية ١٦٩</small></div></div>
+    <div class="s3 rv"><b>أرض المقاومة</b><span>لم يساوم أهل فلسطين على أرضهم، ويقاومون جيلاً بعد جيل بالثبات في الأرض وبالعلم وبالكلمة وبكل ما يستطيعون دفاعاً عن حقهم. وهم على يقين أن الأرض لا تُنسى، وأن الحق لا يسقط بمرور الزمن، وأن العودة حلمٌ يتوارثه الأبناء عن الآباء.</span></div>
+    <div class="s4 rv"><b>أرض الصمود</b><span>يبنون الحياة من تحت الركام: أمٌّ تزرع شجرة زيتون جديدة مكان التي اقتُلعت، وطالبٌ يذاكر على ضوء شمعة، وطبيبٌ يداوي الجرحى في أقسى الظروف. يثبتون في أرضهم مهما اشتد الحصار وطال الليل، موقنين بوعد الله للصابرين:</span>
+      <div class="ay"><q>﴿وَلَنَبْلُوَنَّكُم بِشَيْءٍ مِّنَ الْخَوْفِ وَالْجُوعِ وَنَقْصٍ مِّنَ الْأَمْوَالِ وَالْأَنفُسِ وَالثَّمَرَاتِ ۗ وَبَشِّرِ الصَّابِرِينَ﴾</q><small>سورة البقرة – الآية ١٥٥</small></div></div>
+  </div>
+
+  <section class="sec rv">
+    <h2>خريطة فلسطين</h2>
+    <p>من البحر إلى النهر، ومن الجليل إلى النقب:</p>
+    <div class="map"><svg id="map" viewBox="0 0 470 1056"></svg></div>
+  </section>
+
+  <div class="poem rv">
+    <h3>إلى فلسطين</h3>
+    <p>
+    يا أرضَ زيتونٍ تباركَ ظلُّها<br>ومشى على أطيانِها الأنبياءْ<span class="gap"></span>
+    وسقى الشهيدُ ترابَها من روحِهِ<br>فسما على أعتابِها الإباءْ<span class="gap"></span>
+    في المجدلِ الموجُ الحزينُ يحرسُنا<br>وفي سمسمٍ بيتٌ ينتظرُ اللقاءْ<span class="gap"></span>
+    والقدسُ تفتحُ للعائدينَ جراحَها<br>وتقولُ: صبراً، للصبورِ البقاءْ<span class="gap"></span>
+    سنظلُّ نحملُ في القلوبِ ترابَكِ<br>حتى يُزهرَ في الديارِ الرجاءْ
+    </p>
+  </div>
+
+  <section class="sec rv">
+    <h2>جذوري</h2>
+    <div class="grid" id="roots"></div>
+  </section>
+
+  <section class="sec rv">
+    <h2>مدنٌ لكلٍّ منها حكاية</h2>
+    <div class="grid" id="cities"></div>
+  </section>
+
+  <section class="sec">
+    <h2 class="rv">شجرة الزيتون</h2>
+    <svg class="olive-div" viewBox="0 0 300 40"></svg>
+    <div class="tree rv"><b>شجرة مباركة</b>
+      <span>الزيتون شجرة مباركة ذكرها الله في كتابه وأقسم بها، فقال:</span>
+      <div class="ay"><q>﴿وَالتِّينِ وَالزَّيْتُونِ ۝ وَطُورِ سِينِينَ﴾</q><small>سورة التين – الآيتان ١ و ٢</small></div>
+      <span>وفي سورة النور جاء زيتها مثلاً لنور الله:</span>
+      <div class="ay"><q>﴿يُوقَدُ مِن شَجَرَةٍ مُّبَارَكَةٍ زَيْتُونَةٍ لَّا شَرْقِيَّةٍ وَلَا غَرْبِيَّةٍ يَكَادُ زَيْتُهَا يُضِيءُ وَلَوْ لَمْ تَمْسَسْهُ نَارٌ﴾</q><small>سورة النور – الآية ٣٥</small></div>
+    </div>
+    <div class="tree rv"><b>أقدم شجرة</b><span>في قرية الولجة جنوب غرب القدس شجرة تُعرف بـ«شجرة البدوي» أو «أم الزيتون»، تقدّر الأبحاث عمرها بين ثلاثة آلاف وخمسة آلاف وخمسمئة عام، فهي من أقدم أشجار الزيتون في العالم. يغطي ظلّها نحو مئتين وخمسين متراً مربعاً، ويبلغ ارتفاعها نحو ثلاثة عشر متراً، وما زالت تُثمر حتى اليوم.</span></div>
+    <div class="tree rv"><b>حلاوة الزيت</b>
+      <span>زيتها ذهبيّ الصفاء، يسبق حلاوتَه مرارةٌ لطيفة تبقى على اللسان، ويقول صاحبها إن زيت الولجة يغلو عن غيره بأربعة إلى خمسة أضعاف. وقد امتنّ الله علينا بهذه الشجرة فقال:</span>
+      <div class="ay"><q>﴿وَشَجَرَةً تَخْرُجُ مِن طُورِ سَيْنَاءَ تَنبُتُ بِالدُّهْنِ وَصِبْغٍ لِّلْآكِلِينَ﴾</q><small>سورة المؤمنون – الآية ٢٠</small></div>
+      <span>ويحلو الزيت على الخبز مع الزعتر أو الدقّة، فطوراً بسيطاً على سفرة كل بيت.</span>
+    </div>
+  </section>
+
+  <section class="sec rv">
+    <h2>من عاداتنا الحميدة</h2>
+    <div class="herit">
+      <div><b>إكرام الضيف</b><span>بيت الفلسطيني مفتوح للضيف، ويقدّم له أفضل ما عنده وإن قلّ ما في بيته.</span></div>
+      <div><b>العونة</b><span>يتعاون الأهل والجيران في قطاف الزيتون وبناء البيوت، بلا أجر ولا مِنّة.</span></div>
+      <div><b>الفزعة والنخوة</b><span>إذا استنجد بهم أحد لبّوا قبل أن يُكمل كلامه.</span></div>
+      <div><b>إصلاح ذات البين</b><span>يجتمع الكبار والوجهاء ليصلحوا بين المتخاصمين ويطفئوا الخلاف قبل أن يكبر.</span></div>
+      <div><b>صلة الرحم</b><span>زيارة الأقارب والسؤال عنهم، والوقوف معهم في الفرح والعزاء.</span></div>
+      <div><b>احترام الكبير</b><span>للكبير مكانه في المجلس، يُسمع رأيه ويُستشار في أمور العائلة.</span></div>
+    </div>
+  </section>
+
+  <div class="sign">
+    <div class="nm">عبد السلام محمد عبد السلام أبو سعدة</div>
+    <div class="rl">طالب في السنة الخامسة بكلية الطب – جامعة طرابلس<br>مشروع طالب طب فلسطيني</div>
+  </div>
+  <div class="tz"></div>
+</div>
+
+<button id="palBack" aria-label="رجوع"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>رجوع</button>
+<div id="sheetBg"></div>
+<div id="sheet"></div>
+
+<script>
+/* ===== 4) JS ===== */
+(function(){
+
+/* ---- فاصل غصن الزيتون ---- */
+Array.prototype.forEach.call(document.querySelectorAll('.olive-div'),function(sv){
+ var s='<path d="M6 20C60 8 110 32 150 20S240 8 294 20" fill="none" stroke="#d9a93f" stroke-width="2" stroke-linecap="round"/>';
+ for(var x=26;x<=280;x+=26){var y=20+(x<150?-4:4)*Math.sin(x/20);
+  [-1,1].forEach(function(d){s+='<ellipse cx="'+x+'" cy="'+(y+d*7).toFixed(1)+'" rx="10" ry="3.4" transform="rotate('+(d*-35)+' '+x+' '+(y+d*7).toFixed(1)+')" fill="'+(d>0?'#007a3d':'#2fae6a')+'"/>'})}
+ sv.innerHTML=s});
+
+/* ---- العلم: قماش ساتان بدون سارية ---- */
+var flagRun=false,flagFrame=null;
+(function(){
+var cv=document.getElementById('flagCv');if(!cv||!cv.getContext)return;
+var cx=cv.getContext('2d'),S=2,LW=330,LH=220;cv.width=LW*S;cv.height=LH*S;
+var FW=290,FH=145,PX=20,PY=36;
+var of=document.createElement('canvas');of.width=FW;of.height=FH;var o=of.getContext('2d'),h=FH/3;
+function band(y,c1,c2){var g=o.createLinearGradient(0,y,0,y+h);g.addColorStop(0,c1);g.addColorStop(1,c2);o.fillStyle=g;o.fillRect(0,y,FW,h+1)}
+band(0,'#262626','#050505');band(h,'#ffffff','#e3e1d8');band(2*h,'#0c9a52','#00692f');
+var rg=o.createLinearGradient(0,0,FW/3,0);rg.addColorStop(0,'#c3101f');rg.addColorStop(1,'#ea2e42');
+o.fillStyle=rg;o.beginPath();o.moveTo(0,0);o.lineTo(FW/3,FH/2);o.lineTo(0,FH);o.closePath();o.fill();
+/* نسيج القماش */
+o.globalAlpha=.07;o.strokeStyle='#000';o.lineWidth=1;
+for(var i=-FH;i<FW;i+=3){o.beginPath();o.moveTo(i,0);o.lineTo(i+FH,FH);o.stroke()}
+o.globalAlpha=1;
+function frame(t){
+ cx.setTransform(S,0,0,S,0,0);cx.clearRect(0,0,LW,LH);
+ for(var x=0;x<FW;x+=2){
+  var k=x/FW,amp=15*Math.pow(k,.85),p1=x*0.04-t*2.4,p2=x*0.115-t*3.9;
+  var y=amp*Math.sin(p1)+1.8*k*Math.sin(p2),sl=0.9*Math.cos(p1)*k+0.25*k*Math.cos(p2);
+  var dh=FH*(1-0.04*Math.abs(Math.sin(p1))*k),dy=PY+y+(FH-dh)/2;
+  cx.drawImage(of,x,0,2,FH,PX+x,dy,2.8,dh);
+  if(sl>0){cx.fillStyle='rgba(255,255,255,'+(0.2*sl+0.5*Math.pow(sl,5)).toFixed(3)+')'}
+  else{cx.fillStyle='rgba(0,0,0,'+(-0.4*sl).toFixed(3)+')'}
+  cx.fillRect(PX+x,dy,2.8,dh);
+ }
+}
+var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+flagFrame=function(){if(!flagRun)return;frame(performance.now()/1000);if(!calm)requestAnimationFrame(flagFrame)};
+frame(1.2);
+})();
+
+/* ---- بيانات المدن (النص يظهر عند الضغط) ---- */
+var C=[
+["المجدل","عسقلان… ذروة الشام","من جذوري","المجدل هي مدينة عسقلان الفلسطينية على ساحل المتوسط شمال غزة، من أقدم مدن فلسطين وأكبرها، قامت قرب ميناء عسقلان القديم الذي يعود إلى العصر الكنعاني. فتحها المسلمون على يد عمرو بن العاص، وينسب إلى عبد الله بن عمر قوله إن ذروة الشام عسقلان.<br><br>كانت مدينة عامرة: بيارات الحمضيات وكروم العنب والتين، وسوق كبير، وصناعة للغزل والنسيج بلغ عدد أنوالها نحو 800 نول عام 1945. فيها مسجد المجدل الذي بناه الأمير سيف الدين سلار سنة 700 هـ، ومدارس للبنين والبنات، وعيادات ومستوصف. وبلغ سكانها نحو عشرة آلاف نسمة في منتصف الأربعينات.<br><br>في أكتوبر 1948 تعرضت المدينة للقصف البحري والجوي، وسقطت في أواخر أكتوبر وبداية نوفمبر، فهُجّر أهلها ولجأ معظمهم إلى قطاع غزة ومخيماته.","M22 54V22h20v32M18 22h28M26 22v-8h12v8M28 34h8M28 44h8M12 56h40",'<h4>من عائلات المجدل</h4><div class="fam"><i class="me">العلول</i><i>المدهون</i><i>أبو شرخ</i><i>زقوت</i><i>نتيل</i><i>قداس</i><i>دهمان</i><i>رضوان</i><i>حجازي</i><i>حمدونة</i><i>لبد</i></div>'],
+["سمسم","قرية أبو سعدة وأهلها","من جذوري","سمسم قرية فلسطينية على السهل الساحلي، على بعد نحو 15 كم شمال شرق غزة، وكان وادي سمسم يمر بجنوبها. فيها بئر وبركة وبساتين وبستان زيتون في شمالها، ويُرجَّح أن اسمها من السمسم الذي زُرع في أرضها.<br><br>كان أهلها فلاحين: عاشوا من الزراعة وتربية المواشي، فزرعوا القمح والشعير والذرة والسمسم والزيتون والحمضيات، وعمل بعض شبانها في يافا وغزة. بيوتها من الطوب والحجارة، وفي وسطها مسجد ومدرسة ابتدائية للذكور أُسست عام 1934. بلغ عدد سكانها نحو 1,300 نسمة عام 1945.<br><br>هُجِّر أهلها في مايو 1948، فلجأ معظمهم إلى قطاع غزة ومخيماته، وبعضهم إلى الخليل. ومن أبنائها الشيخ سليمان عبد القادر (أبو علي) أحد قادة ثورة 1936.","M32 8c10 8 12 24 0 46-12-22-10-38 0-46zM32 18v30M26 28h.1M38 28h.1M26 38h.1M38 38h.1M32 24h.1M32 34h.1",'<h4>من عائلات القرية</h4><div class="fam"><i class="me">أبو سعدة</i><i>شعبان</i><i>زملط</i><i>عزيز</i><i>زيد</i><i>موسى</i><i>عوض</i><i>عواد</i><i>عفانة</i><i>عابد</i><i>عيسى</i><i>أبو عون</i><i>المجدلاوي</i><i>الشيخ</i><i>كساب</i></div>'],
+["القدس","قبة الصخرة تتلألأ فوق المدينة","مدينة الأقصى","القدس من أقدم مدن الدنيا، فيها المسجد الأقصى أولى القبلتين وثالث الحرمين، وقبة الصخرة. أسوارها الحجرية وأزقتها وأسواقها القديمة تجعلها مدينة لا تشبه غيرها، وهي قلب فلسطين.","M12 50h40M16 50V38h32v12M20 38c0-10 6-16 12-16s12 6 12 16M32 22v-6M29 16h6",""],
+["غزة","ميناء وبحر وصمود لا ينكسر","مدينة البحر والصبر","غزة على ساحل المتوسط من أقدم موانئ العالم. عُرفت بالتجارة والصيد والخزف، وأهلها يشتهرون بالتحمل والإصرار على الحياة والتعلم في أصعب الظروف.","M10 42h44l-6 10H16zM32 42V12l14 24H32M32 22L20 38h12",""],
+["يافا","عروس البحر وبرتقالها الشهير","مدينة البرتقال والفنار","يافا ميناء قديم على البحر، اشتهرت ببرتقالها «الشموطي» الذي سافر إلى العالم. بيوتها الحجرية وفنارها وأزقتها المطلة على الموج تحفظ ذاكرة أهلها.","M32 22a16 16 0 1 0 .1 0M32 22c0-6 4-9 9-10-1 5-4 9-9 10",""],
+["حيفا","جبل الكرمل يعانق البحر","مدينة الجبل والميناء","حيفا تتدرج من البحر إلى قمة الكرمل، فيها ميناء كبير وحدائق وبيوت على السفح. تجمع الناس على اختلافهم، وعُرفت بالأدب والثقافة.","M4 46L24 20l12 16 8-8 16 18zM4 55q7-6 14 0t14 0 14 0 14 0",""],
+["نابلس","عاصمة الصابون والكنافة","مدينة الصابون والكنافة","نابلس بين جبلي جرزيم وعيبال، اشتهرت بالصابون الذي يُصنع من زيت الزيتون، وبالكنافة النابلسية التي صارت رمز الحلوى الفلسطينية.","M14 24h36a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V28a4 4 0 0 1 4-4zM22 35h20M28 30h8",""],
+["الخليل","كروم العنب وزجاجٌ ملوّن","مدينة العنب والزجاج","الخليل من أكبر مدن الضفة، تشتهر بكروم العنب والفخار والزجاج المنفوخ يدوياً، وفيها الحرم الإبراهيمي. أهلها معروفون بالنشاط التجاري والحرف القديمة.","M32 18c0-5 3-8 8-8M20 26a6 6 0 1 0 .1 0M32 26a6 6 0 1 0 .1 0M44 26a6 6 0 1 0 .1 0M26 38a6 6 0 1 0 .1 0M38 38a6 6 0 1 0 .1 0M32 50a6 6 0 1 0 .1 0",""],
+["عكا","أسوار صمدت أمام البحر","مدينة الأسوار","عكا مدينة قديمة محاطة بالأسوار على البحر، فيها خانات وأسواق وحمامات تاريخية. صمدت عبر القرون أمام الغزاة، وما تزال تحتفظ بروحها القديمة.","M12 52V26h8v-6h6v6h12v-6h6v6h8v26zM27 52V42a5 5 0 0 1 10 0v10",""],
+["أريحا","أقدم مدينة مأهولة","مدينة النخيل","أريحا واحة خضراء في أخفض نقطة على الأرض، وتُعد من أقدم المدن المأهولة في التاريخ. مناخها دافئ شتاءً، وتشتهر بالنخيل والموز والحمضيات.","M32 56V28M32 28c-8-2-14 2-18 8M32 28c8-2 14 2 18 8M32 28c-6-8-4-14 0-18M32 28c6-8 4-14 0-18",""]
+];
+var sh=document.getElementById('sheet'),bg=document.getElementById('sheetBg');
+function ic(i){return '<svg viewBox="0 0 64 64"><path d="'+C[i][4]+'"/></svg>'}
+function mk(i,root){var b=document.createElement('button');b.className='city'+(root?' root':'');
+ b.innerHTML=ic(i)+'<h3>'+C[i][0]+'</h3><div class="s">'+C[i][1]+'</div>';
+ b.onclick=function(){openSheet(i)};return b}
+var gr=document.getElementById('roots'),gc=document.getElementById('cities');
+C.forEach(function(c,i){(i<2?gr:gc).appendChild(mk(i,i<2))});
+function openSheet(i){var c=C[i];
+ sh.innerHTML='<div class="grab"></div>'+ic(i)+'<h3>'+c[0]+'</h3><div class="k">'+c[2]+'</div><p>'+c[3]+'</p>'+c[5];
+ sh.scrollTop=0;sh.classList.add('on');bg.classList.add('on')}
+function closeSheet(){sh.classList.remove('on');bg.classList.remove('on')}
+bg.addEventListener('click',closeSheet);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()});
+var sy=0,dy=0,drag=false;
+sh.addEventListener('touchstart',function(e){sy=e.touches[0].clientY;dy=0;drag=sh.scrollTop<=0},{passive:true});
+sh.addEventListener('touchmove',function(e){if(!drag)return;dy=e.touches[0].clientY-sy;if(dy>0){sh.style.transition='none';sh.style.transform='translateY('+dy+'px)'}},{passive:true});
+sh.addEventListener('touchend',function(){sh.style.transition='';sh.style.transform='';if(drag&&dy>70)closeSheet();drag=false;dy=0});
+
+/* ---- الخريطة: إحداثيات حقيقية ---- */
+var LON0=33.95,LAT0=33.40,KX=221.8,KY=260,PAD=14;
+function X(lo){return +((lo-LON0)*KX+PAD).toFixed(1)}
+function Y(la){return +((LAT0-la)*KY+PAD).toFixed(1)}
+function pth(a){return 'M'+a.map(function(p){return X(p[1])+' '+Y(p[0])}).join('L')+'Z'}
+var LAND=[[33.09,35.10],[32.93,35.07],[32.86,35.03],[32.83,34.96],[32.70,34.93],[32.55,34.90],[32.40,34.86],[32.20,34.80],[32.05,34.75],[31.90,34.70],[31.80,34.64],[31.66,34.55],[31.59,34.52],[31.52,34.44],[31.42,34.33],[31.33,34.24],[31.22,34.22],[31.23,34.27],[30.88,34.40],[30.50,34.52],[30.00,34.72],[29.50,34.90],[29.55,34.97],[29.90,35.00],[30.40,35.13],[30.80,35.28],[31.05,35.42],[31.30,35.48],[31.55,35.50],[31.77,35.54],[32.00,35.55],[32.30,35.56],[32.55,35.55],[32.69,35.57],[32.72,35.64],[32.88,35.66],[33.00,35.64],[33.12,35.65],[33.25,35.66],[33.28,35.58],[33.18,35.50],[33.12,35.40],[33.09,35.28]];
+var GAZA=[[31.59,34.52],[31.57,34.57],[31.45,34.49],[31.35,34.40],[31.26,34.30],[31.23,34.27],[31.22,34.22],[31.33,34.24],[31.42,34.33],[31.52,34.44]];
+var TIB=[[32.70,35.58],[32.74,35.64],[32.83,35.66],[32.90,35.63],[32.89,35.55],[32.83,35.50],[32.74,35.53]];
+var DEAD=[[31.78,35.50],[31.62,35.54],[31.40,35.54],[31.20,35.50],[31.05,35.46],[31.06,35.38],[31.25,35.38],[31.50,35.40],[31.72,35.44]];
+var JOR=[[32.69,35.57],[32.55,35.555],[32.30,35.56],[32.00,35.555],[31.78,35.54]];
+var P=[["عكا",32.93,35.08,-8,4,'end',8],["حيفا",32.82,34.99,-8,4,'end',5],["صفد",32.96,35.50,-8,4,'end',-1],["طبريا",32.79,35.53,-8,4,'end',-1],
+["الناصرة",32.70,35.30,8,4,'start',-1],["جنين",32.46,35.30,8,4,'start',-1],["طولكرم",32.31,35.03,-8,4,'end',-1],["نابلس",32.22,35.26,8,4,'start',6],
+["يافا",32.05,34.75,-8,4,'end',4],["اللد",31.95,34.89,-8,4,'end',-1],["رام الله",31.90,35.20,-8,4,'end',-1],["القدس",31.78,35.22,8,6,'start',2],
+["أريحا",31.86,35.46,8,4,'start',9],["الخليل",31.53,35.10,8,4,'start',7],["غزة",31.52,34.45,-9,5,'end',3],["خان يونس",31.34,34.30,-8,3,'end',-1],
+["رفح",31.29,34.25,-8,9,'end',-1],["بئر السبع",31.25,34.79,8,4,'start',-1],["أم الرشراش",29.55,34.95,8,4,'start',-1]];
+var R=[["المجدل",31.666,34.555,13,-5,0],["سمسم",31.567,34.607,13,6,1]];
+function t(x,y,s,cls,anc,tr){return '<text x="'+x+'" y="'+y+'"'+(cls?' class="'+cls+'"':'')+(anc?' text-anchor="'+anc+'"':'')+(tr?' transform="'+tr+'"':'')+'>'+s+'</text>'}
+var m='<defs><linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d2d4a"/><stop offset="1" stop-color="#0a1f33"/></linearGradient>'
++'<linearGradient id="lnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d8a4e"/><stop offset=".55" stop-color="#2d7a47"/><stop offset="1" stop-color="#8c7a3c"/></linearGradient>'
++'<filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
++'<rect width="470" height="1056" rx="18" fill="url(#sea)"/>'
++'<path d="'+pth(LAND)+'" fill="url(#lnd)" stroke="#d9a93f" stroke-width="2.4" stroke-linejoin="round"/>'
++'<path d="'+pth(GAZA)+'" fill="#d9a93f" fill-opacity=".28" stroke="#f1cf7a" stroke-width="1.6" stroke-linejoin="round"/>'
++'<path d="M'+JOR.map(function(p){return X(p[1])+' '+Y(p[0])}).join('L')+'" fill="none" stroke="#5aa8e8" stroke-width="2.2" stroke-linecap="round"/>'
++'<path d="'+pth(TIB)+'" fill="#2b6cb0" stroke="#7bb6ee" stroke-width="1.4" stroke-linejoin="round"/>'
++'<path d="'+pth(DEAD)+'" fill="#2b6cb0" stroke="#7bb6ee" stroke-width="1.4" stroke-linejoin="round"/>'
++t(110,250,'البحر الأبيض المتوسط','water','middle')
++t(X(35.50)+6,Y(32.80)+4,'بحيرة طبريا','water','start').replace('<text','<text style="font-size:11px"')
++t(385,Y(31.40)+4,'البحر الميت','water','start').replace('<text','<text style="font-size:11px"')
++t(406,330,'نهر الأردن','water','middle','rotate(90 406 330)').replace('<text','<text style="font-size:11px"')
++t(X(34.95),Y(30.55),'النقب','water','middle').replace('<text','<text style="font-size:20px;opacity:.55"');
+P.forEach(function(c){var x=X(c[2]),y=Y(c[1]),has=c[6]>=0;
+ m+='<g'+(has?' data-i="'+c[6]+'"':'')+'><circle cx="'+x+'" cy="'+y+'" r="3.4" fill="#fff" stroke="#007a3d" stroke-width="1.6"/>'+(has?'<circle cx="'+x+'" cy="'+y+'" r="14" fill="transparent"/>':'')+t(x+c[3],y+c[4],c[0],'',c[5])+'</g>'});
+R.forEach(function(c){var x=X(c[2]),y=Y(c[1]);
+ m+='<g data-i="'+c[5]+'"><circle cx="'+x+'" cy="'+y+'" r="6" fill="#d9a93f" opacity=".7"><animate attributeName="r" values="6;17" dur="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="2.2s" repeatCount="indefinite"/></circle>'
+ +'<circle cx="'+x+'" cy="'+y+'" r="5" fill="#ce1126" stroke="#f6d77c" stroke-width="2" filter="url(#glow)"/><circle cx="'+x+'" cy="'+y+'" r="16" fill="transparent"/>'+t(x+c[3],y+c[4],c[0],'root','start')+'</g>'});
+var mp=document.getElementById('map');mp.innerHTML=m;
+Array.prototype.forEach.call(mp.querySelectorAll('g[data-i]'),function(g){g.addEventListener('click',function(){openSheet(+g.getAttribute('data-i'))})});
+
+/* ---- ظهور تدريجي أثناء التمرير (يعاد عند كل فتح) ---- */
+var io=null;
+function reveal(){
+ var rv=document.querySelectorAll('#palPage .rv');
+ Array.prototype.forEach.call(rv,function(el){el.classList.remove('in')});
+ if(io)io.disconnect();
+ if('IntersectionObserver' in window){io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  Array.prototype.forEach.call(rv,function(el){io.observe(el)})}
+ else{Array.prototype.forEach.call(rv,function(el){el.classList.add('in')})}}
+
+/* ---- فتح وإغلاق الصفحة ---- */
+var p=document.getElementById('palPage'),bk=document.getElementById('palBack');
+function show(){p.classList.add('open');p.scrollTop=0;reveal();flagRun=true;if(flagFrame)flagFrame();try{history.pushState({pal:1},'')}catch(e){}}
+function hide(fromPop){if(!p.classList.contains('open'))return;closeSheet();p.classList.remove('open');flagRun=false;if(!fromPop){try{history.back()}catch(e){}}}
+document.getElementById('palOpen').onclick=show;bk.onclick=function(){hide(false)};
+window.addEventListener('popstate',function(){hide(true)});
+/* للدمج في التطبيق: استدع window.PalPage.open() من علم القائمة الجانبية */
+window.PalPage={open:show,close:function(){hide(false)}};
+})();
+</script>
+</body>
+</html>
