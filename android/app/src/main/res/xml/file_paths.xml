@@ -3,4 +3,5 @@
     <external-path name="my_images" path="." />
     <cache-path name="my_cache_images" path="." />
     <files-path name="shbace_remote_content" path="shbace-remote-content/versions/" />
+    <files-path name="apk_updates" path="apk-updates/" />
 </paths>
