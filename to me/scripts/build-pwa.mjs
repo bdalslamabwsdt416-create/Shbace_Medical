@@ -18,6 +18,7 @@ const root = process.cwd();
 const output = join(root, "www");
 const requiredFiles = [
   "index.html",
+  "palestine-source/shbace-palestine-page-v4.html",
   "admin/usage.html",
   "server/analytics/pwa-event.js",
   "server/analytics/android-event.js",
@@ -110,7 +111,7 @@ const requiredFiles = [
 ];
 const requiredDirs = ["css", "js", "data", "admin"];
 const imageDirs = ["img", "img1", "img2"];
-const optionalDirs = ["fonts", "audio", "media", "videos", "documents"];
+const optionalDirs = ["fonts", "audio", "media", "videos", "documents", "palestine-source"];
 
 function fail(message) {
   console.error(`PWA BUILD ERROR: ${message}`);
@@ -381,6 +382,29 @@ function listOutputFiles(dir) {
 }
 
 const scanFiles = listOutputFiles(output).filter(file => /\.(?:html|css|js|json|webmanifest)$/i.test(file));
+
+/* The complete original Palestine page is a required, self-contained in-app asset.
+   Its source is copied unchanged and its inline JavaScript is syntax-checked here. */
+const palestineHtmlPath = join(output, "palestine-source/shbace-palestine-page-v4.html");
+if (!existsSync(palestineHtmlPath) || !statSync(palestineHtmlPath).isFile()) {
+  fail("The complete original Palestine page is missing from the PWA output.");
+}
+const palestineHtml = readFileSync(palestineHtmlPath, "utf8");
+for (const id of ["palOpen", "palPage", "flagCv", "map", "roots", "cities", "palBack", "sheetBg", "sheet"]) {
+  if (!new RegExp('\\\\bid=["\\\\']' + id + '["\\\\']').test(palestineHtml)) {
+    fail("The original Palestine page is missing required element #" + id);
+  }
+}
+const palestineInlineScripts = [...palestineHtml.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
+  .filter(match => !/\\bsrc\\s*=/i.test(match[1]) && match[2].trim());
+if (!palestineInlineScripts.length) fail("The original Palestine page has no inline application script.");
+for (let i = 0; i < palestineInlineScripts.length; i++) {
+  try {
+    new Script(palestineInlineScripts[i][2], { filename: "palestine-source:inline-script-" + (i + 1) + ".js" });
+  } catch (error) {
+    fail("Original Palestine page JavaScript syntax check failed: " + error.message);
+  }
+}
 const missingAssets = new Set();
 const referencedAssets = new Set();
 for (const file of scanFiles) {
