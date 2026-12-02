@@ -69,6 +69,16 @@ function createHistoryHarness() {
     requestAnimationFrame(fn) { fn(); },
     setTimeout(fn) { fn(); }
   };
+  Object.defineProperty(window, "renderAppDemo", {
+    configurable: true,
+    get() { return context.renderAppDemo; },
+    set(value) { context.renderAppDemo = value; }
+  });
+  Object.defineProperty(window, "renderSlide", {
+    configurable: true,
+    get() { return context.renderSlide; },
+    set(value) { context.renderSlide = value; }
+  });
   window.openPediatricCollections = function () {
     window.__SHB_PED_COLLECTION__ = "";
     context.appPage = "specialties";
