@@ -127,13 +127,13 @@ addEventListener('popstate',function(e){
  if(pickerReturn&&typeof window.openPediatricCollections==='function'){
   /* Reset every bank adapter before the collection-picker renderer runs. */
   st.__shbacePickerRestored=true;
-  try{window.openPediatricCollections();}catch(_){ra();}
+  try{window.openPediatricCollections();}catch(_){if(typeof window.renderAppDemo==='function')window.renderAppDemo();else ra();}
  }else{
   if(Object.prototype.hasOwnProperty.call(st,'c')&&typeof window.__shbSetPedCollection==='function'){
    try{window.__shbSetPedCollection(st.c);}catch(_){}
   }
-  if(mode==='preview')rs();
-  else if(mode==='app')ra();
+  if(mode==='preview'){if(typeof window.renderSlide==='function')window.renderSlide();else rs();}
+  else if(mode==='app'){if(typeof window.renderAppDemo==='function')window.renderAppDemo();else ra();}
  }
  restoreScroll(st.scroll);
  setTimeout(function(){restoringPop=false;},140);
