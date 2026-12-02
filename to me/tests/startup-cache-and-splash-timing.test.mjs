@@ -149,14 +149,19 @@ test("Splash uses shared Home portal timing and keeps the faster first-run Onboa
   assert.deepEqual(timing, [520, 60, 760]);
   assert.equal(timing.reduce((sum, value) => sum + value, 0), 1340);
 
-  const splashPortal = block(portal, "window.shbPortalSplash=function(overlay,finish){", "\n };");
+  const splashPortal = block(portal, "window.shbPortalSplash=function(overlay,finish,options){", "\n };");
   assert.match(splashPortal, /destinationIsHome=typeof mode!=='undefined'&&mode==='app'/);
   const homeStart = splashPortal.indexOf("if(destinationIsHome){");
   const onboardingStart = splashPortal.indexOf("/* First run / replay", homeStart);
   const homeBranch = homeStart >= 0 && onboardingStart > homeStart ? splashPortal.slice(homeStart, onboardingStart) : "";
   assert.ok(homeBranch.includes("appEntry:true"), "Splash -> Home retains the app-entry event");
   assert.ok(homeBranch.includes("return portal({out:overlay,holdDest:true,marksBusy:false,appEntry:true,swap});"));
-  assert.doesNotMatch(homeBranch, /T:|ease:/, "Home inherits Onboarding -> Home timing and easing");
+  const standardHomeBranch = homeBranch.slice(homeBranch.indexOf("return portal({out:overlay,holdDest:true,marksBusy:false,appEntry:true,swap});"));
+  assert.doesNotMatch(standardHomeBranch, /T:|ease:/, "regular Splash -> Home keeps the shared Onboarding -> Home timing and easing");
+  const disabledHomeBranch = homeBranch.slice(0, homeBranch.indexOf("return portal({out:overlay,holdDest:true,marksBusy:false,appEntry:true,swap});"));
+  assert.match(disabledHomeBranch, /options&&options\.globalLayer/);
+  assert.match(disabledHomeBranch, /globalLayer:true,T:\{out:760,hold:100,in:1240\}/);
+  assert.match(disabledHomeBranch, /ease:'cubic-bezier\(\.2,\.76,\.18,1\)'/);
   const onboardingBranch = splashPortal.slice(onboardingStart);
   assert.match(onboardingBranch, /T:\{out:320,hold:50,in:480\}/,
     "Splash -> Onboarding retains its faster sub-0.9-second timing");
@@ -182,7 +187,7 @@ test("Splash uses shared Home portal timing and keeps the faster first-run Onboa
   assert.match(app, /const SPLASH_ENABLED_KEY='shbace_startup_splash_enabled_v1'/);
   assert.match(app, /function startupSplashEnabled\(\)\{try\{return localStorage\.getItem\(SPLASH_ENABLED_KEY\)!=='0'\}/);
   assert.match(app, /function splashHolding\(\)[\s\S]*!el\.classList\.contains\('shb-app-entry-veil'\)/);
-  assert.match(app, /window\.shbPortalSplash&&window\.shbPortalSplash\(entryVeil,finish\)/);
+  assert.match(app, /window\.shbPortalSplash&&window\.shbPortalSplash\(entryVeil,finish,\{globalLayer:true\}\)/);
   assert.match(index, /localStorage\.getItem\('shbace_startup_splash_enabled_v1'\)==='0'/);
   assert.match(index, /document\.documentElement\.classList\.add\('shb-splash-disabled'\)/);
   assert.match(index, /el\.classList\.add\('shb-app-entry-veil'\)/);
@@ -218,4 +223,21 @@ test("Installer requests persistent origin storage before reading install state"
   assert.ok(updater.includes("return await navigator.storage.persist()"));
   const boot = block(updater, "async function boot()", "function kick()");
   assert.ok(boot.indexOf("await requestPersistentStorage();") < boot.indexOf("var rec="));
+});
+
+
+test("disabled-Splash Home entry runs its portal above the full-screen veil from frame one", () => {
+  const noSplashRoute = block(app, "if(!overlay){", "/* The splash plays once per app launch session.");
+  assert.match(noSplashRoute, /shbPortalSplash\(entryVeil,finish,\{globalLayer:true\}\)/);
+
+  assert.match(portal, /cfg\.globalLayer\?'shb-portal shb-portal-global':'shb-portal'/);
+  assert.match(portal, /cfg\.globalLayer&&document\.body\?document\.body:phone/);
+  assert.match(portal, /class="pt-ring r3"/);
+  assert.match(portal, /class="pt-sweep pt-sweep-secondary"/);
+  assert.match(portal, /duration:T\.out\+T\.in\*\.62,delay:310/);
+
+  assert.match(lateCss, /\.shb-portal\.shb-portal-global\{[^}]*position:fixed!important[^}]*z-index:100001!important/s);
+  assert.match(lateCss, /\.shb-portal\.shb-portal-global \.pt-ring\.r3/);
+  assert.match(lateCss, /\.shb-portal\.shb-portal-global \.pt-sweep-secondary/);
+  assert.match(index, /#startupSplash\.shb-app-entry-veil[^}]*z-index:100000!important/);
 });
