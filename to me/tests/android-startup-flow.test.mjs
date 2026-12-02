@@ -221,12 +221,14 @@ test("quiz uses one auto-saving Start action in a sticky footer flush with botto
   assert.match(lateCss, /\.phone \.app-scroll:has\(\.qcd-start-wrap\)\{padding-bottom:0!important\}/);
   assert.match(lateCss, /\.app-scroll\{flex:1 1 auto;min-height:0;overflow-y:auto/);
 });
-test("question topics expand into the question page and collapse back, except with reduced motion", () => {
-  assert.match(appFeatures, /data-topic-spec="\$\{qs\.spec\}" data-topic-id="\$\{id\}"/);
-  assert.match(motion, /topicPending&&page==='questions'&&last==='topics'/);
-  assert.match(motion, /topicOrigin&&page==='topics'&&last==='questions'/);
-  assert.match(motion, /matchMedia\('\(prefers-reduced-motion: reduce\)'\)/);
-  assert.match(motion, /duration:420/);
+test("question topics use the standard gentle fade/slide transition without a stretched card morph", () => {
+  assert.match(appFeatures, /data-topic-spec="\\$\\{qs\\.spec\\}" data-topic-id="\\$\\{id\\}"/);
+  assert.doesNotMatch(motion, /topicPending|topicOrigin|pg-topic-card|scale\\(/);
+  assert.match(motion, /matchMedia\\('\\(prefers-reduced-motion: reduce\\)'\\)/);
+  assert.match(motion, /pg-in-r/);
+  assert.match(motion, /pg-in-l/);
+  assert.match(motion, /pg-out-l/);
+  assert.match(motion, /pg-out-r/);
 });
 
 test("answer feedback is revealed within its scroll container without a page jump", () => {
