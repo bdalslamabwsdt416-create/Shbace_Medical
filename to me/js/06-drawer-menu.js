@@ -150,6 +150,71 @@ document.addEventListener('click',function(event){
   event.preventDefault();
 },true);
 
+function drawerPalestineMarkup(){
+  return '<button type="button" class="shb-pal-badge" data-shb-open-palestine aria-label="فلسطين — الأرض المباركة" title="فلسطين — الأرض المباركة">'+
+    '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="shbPalBadgeClip"><circle cx="50" cy="50" r="49"/></clipPath></defs>'+
+    '<g clip-path="url(#shbPalBadgeClip)"><rect width="100" height="34" fill="#111"/><rect y="33" width="100" height="34" fill="#fff"/><rect y="66" width="100" height="34" fill="#007a3d"/><path d="M0 0L52 50 0 100z" fill="#ce1126"/></g></svg></button>';
+}
+function installDrawerPalestineStyles(){
+  if(document.getElementById('shb-palestine-drawer-styles'))return;
+  var style=document.createElement('style');style.id='shb-palestine-drawer-styles';
+  style.textContent=[
+    '.phone .drawer .shb-pal-badge{position:relative;display:inline-grid;place-items:center;width:48px;height:48px;min-width:48px;flex:0 0 48px;margin:0 0 0 auto;padding:0;border:0;border-radius:50%;background:transparent;overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent}',
+    '.phone .drawer .shb-pal-badge:before{content:"";position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(#ce1126,#fff,#007a3d,#ce1126);animation:shbPalSpin 6s linear infinite}',
+    '.phone .drawer .shb-pal-badge:after{content:"";position:absolute;inset:0;border-radius:50%;animation:shbPalPulse 2.6s ease-out infinite;pointer-events:none}',
+    '.phone .drawer .shb-pal-badge svg{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);display:block;border-radius:50%;z-index:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}',
+    '.phone .drawer .shb-drawer-brand-row{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:11px!important;min-height:70px;margin:0 6px 8px!important;padding:10px 8px!important;box-sizing:border-box}',
+    '.phone .drawer .shb-drawer-brand-row>b{min-width:0;flex:1 1 auto;line-height:1.25}',
+    '.phone .drawer .shb-drawer-brand-row>.shb-drawer-brand-icon{width:46px;height:46px;flex:0 0 46px;object-fit:cover;border-radius:13px;border:1px solid rgba(103,207,240,.3)}',
+    '.phone .drawer .shb-drawer-brand-row .shb-pal-badge{margin-left:auto}',
+    '.phone .drawer .dr-top .shb-pal-badge{margin-left:auto}',
+    '@keyframes shbPalSpin{to{transform:rotate(360deg)}}',
+    '@keyframes shbPalPulse{0%{box-shadow:0 0 0 0 rgba(206,17,38,.55)}70%,100%{box-shadow:0 0 0 13px rgba(206,17,38,0)}}',
+    '@media(prefers-reduced-motion:reduce){.phone .drawer .shb-pal-badge:before,.phone .drawer .shb-pal-badge:after{animation:none!important}}'
+  ].join('');
+  document.head.appendChild(style);
+}
+function ensureDrawerPalestine(d){
+  if(!d)return false;
+  installDrawerPalestineStyles();
+  var badge=d.querySelector('[data-shb-open-palestine]');
+  if(badge)return true;
+  badge=document.createElement('button');
+  badge.type='button';badge.className='shb-pal-badge';
+  badge.setAttribute('data-shb-open-palestine','');
+  badge.setAttribute('aria-label','فلسطين — الأرض المباركة');
+  badge.setAttribute('title','فلسطين — الأرض المباركة');
+  badge.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="shbPalBadgeClip"><circle cx="50" cy="50" r="49"/></clipPath></defs><g clip-path="url(#shbPalBadgeClip)"><rect width="100" height="34" fill="#111"/><rect y="33" width="100" height="34" fill="#fff"/><rect y="66" width="100" height="34" fill="#007a3d"/><path d="M0 0L52 50 0 100z" fill="#ce1126"/></g></svg>';
+  var legacy=d.querySelector('.dr2-flag');
+  if(legacy){
+    legacy.replaceWith(badge);
+    var legacyHeader=badge.closest('.dr-top');
+    if(legacyHeader)legacyHeader.classList.add('shb-drawer-brand-row');
+    return true;
+  }
+  var brand=d.querySelector('.dr-top,.drawer-brand,.brand-small');
+  if(!brand)return false;
+  brand.classList.add('shb-drawer-brand-row');
+  if(!brand.querySelector('img')){
+    var logo=document.createElement('img');
+    logo.className='shb-drawer-brand-icon';
+    try{logo.src=typeof ICON_SRC!=='undefined'?ICON_SRC:''}catch(e){}
+    logo.alt='Shbace Medical';
+    if(logo.src)brand.insertBefore(logo,brand.firstChild);
+  }
+  brand.appendChild(badge);
+  return true;
+}
+document.addEventListener('click',function(event){
+  var badge=event.target&&event.target.closest?event.target.closest('[data-shb-open-palestine]'):null;
+  if(!badge)return;
+  event.preventDefault();
+  event.stopPropagation();
+  toggleDrawer(false);
+  if(typeof window.openPalestinePage==='function')window.openPalestinePage();
+  else console.warn('Palestine page bridge is not ready yet');
+},true);
+
 function toggleDrawer(f){
  const ph=document.querySelector('.phone');
  if(!ph)return;
@@ -160,6 +225,7 @@ function toggleDrawer(f){
  }
  /* Run on every open/close, not only initial creation: recover stale drawers too. */
  ensureDrawerAuscultation(d);
+ ensureDrawerPalestine(d);
  if(!d)return;
  const o=f===undefined?!d.classList.contains('open'):f;
  d.classList.toggle('open',o);
