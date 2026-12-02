@@ -292,7 +292,7 @@ jobs:
           fi
 
           RELEASE_BODY="Signed Android APK release for SHBACE Medical v${VERSION_NAME}. Install this as an update over the existing app; keep the same package ID and signing certificate.
-SHBACE_UPDATE_REVISION=20261202.1"
+          SHBACE_UPDATE_REVISION=20261202.1"
           RELEASE_JSON="$(gh api --method POST "repos/${GITHUB_REPOSITORY}/releases" \
             -f tag_name="$TAG" \
             -f target_commitish="$GITHUB_SHA" \
