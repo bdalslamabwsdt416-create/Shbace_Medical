@@ -245,6 +245,19 @@
       "scope": "android",
       "source": "js/09-app-features-v6.js;js/36-exam-planner-settings-smartreview.js",
       "note": "Goals/streaks exist; unified achievement engine remains."
+    },
+    {
+      "id": "palestine-page",
+      "name": "Palestine Page",
+      "status": "implemented",
+      "scope": "android",
+      "source": "js/57-palestine-page.js;js/07-returning-student-migration.js",
+      "capabilities": [
+        "offline-local-page",
+        "drawer-entry-badge",
+        "animated-flag-canvas",
+        "reused-heart-animation"
+      ]
     }
   ]
 }
