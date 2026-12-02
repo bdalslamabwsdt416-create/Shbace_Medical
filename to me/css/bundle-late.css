@@ -2687,26 +2687,34 @@ body.eb-bank-mode .qcard.nl-clean .qacts .qa{direction:ltr}
 .phone.light .app-scroll .qcd-start-wrap{background:#f4f7fb;border-color:#cbd7e4;box-shadow:0 -10px 20px rgba(33,64,98,.08)}
 
 
-/* Palestine entry badge and page — isolated from existing app pages */
-.shb-pal-badge{
-  position:relative;display:block;flex:none;width:46px;height:46px;margin:15px 0 0;padding:0;
-  border:0;border-radius:50%;background:transparent;cursor:pointer;
-  filter:drop-shadow(0 2px 5px rgba(0,0,0,.42));-webkit-tap-highlight-color:transparent;
+/* Original Palestine badge from shbace-palestine-page-v4.html.
+   The original SVG and badge classes are reused in the drawer; tapping opens the page directly. */
+.pal-badge{
+  position:relative;width:50px;height:50px;border:0;padding:0;border-radius:50%;
+  background:none;cursor:pointer;flex:none;margin-top:15px;
+  -webkit-tap-highlight-color:transparent;
 }
-.shb-pal-badge:before{
+.pal-badge::before{
   content:"";position:absolute;inset:-3px;border-radius:50%;
   background:conic-gradient(#ce1126,#fff,#007a3d,#ce1126);
-  animation:shbPalBadgeSpin 6s linear infinite;
+  animation:palspin 6s linear infinite;
 }
-.shb-pal-badge:after{
+.pal-badge::after{
   content:"";position:absolute;inset:0;border-radius:50%;
-  animation:shbPalBadgePulse 2.6s ease-out infinite;
+  animation:palpulse 2.6s ease-out infinite;
 }
-.shb-pal-badge svg{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);border-radius:50%;z-index:1;display:block}
-.shb-pal-badge:focus-visible{outline:2px solid #8edcff;outline-offset:5px}
-@keyframes shbPalBadgeSpin{to{transform:rotate(360deg)}}
-@keyframes shbPalBadgePulse{0%{box-shadow:0 0 0 0 rgba(206,17,38,.58)}70%,100%{box-shadow:0 0 0 13px rgba(206,17,38,0)}}
-.phone.light .shb-pal-badge{filter:drop-shadow(0 2px 4px rgba(20,40,60,.28))}
+.pal-badge svg{
+  position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);
+  border-radius:50%;z-index:1;display:block;
+}
+.pal-badge:focus-visible{outline:2px solid #8edcff;outline-offset:5px}
+@keyframes palspin{to{transform:rotate(360deg)}}
+@keyframes palpulse{
+  0%{box-shadow:0 0 0 0 rgba(206,17,38,.6)}
+  70%,100%{box-shadow:0 0 0 14px rgba(206,17,38,0)}
+}
+.phone.light .pal-badge{filter:drop-shadow(0 2px 4px rgba(20,40,60,.28))}
+
 .shb-pal-page{position:relative;max-width:100%;padding:4px 2px 120px;overflow-x:hidden}
 .shb-pal-page *{box-sizing:border-box;min-width:0}
 .shb-pal-back{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:42px;margin:2px 0 16px;border:1px solid rgba(100,175,230,.25);border-radius:13px;background:rgba(33,91,145,.14);color:#a9d7f3;font:700 12px system-ui;cursor:pointer}
@@ -2735,12 +2743,12 @@ body.eb-bank-mode .qcard.nl-clean .qacts .qa{direction:ltr}
 .phone.light .shb-pal-section-title{color:#244a68}
 .phone.light .shb-pal-note{color:#354e64;background:rgba(206,17,38,.06)}
 @media(max-width:360px){
- .shb-pal-badge{width:42px;height:42px;margin-top:17px}
+ .pal-badge{width:50px;height:50px;margin-top:15px}
  .shb-pal-hero{gap:7px}
  .shb-pal-heart{width:52px}
  .shb-pal-heading h1{font-size:26px}
  .shb-pal-heading p{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){
- .shb-pal-badge:before,.shb-pal-badge:after{animation:none!important}
+ .pal-badge:before,.pal-badge:after{animation:none!important}
 }
