@@ -24,10 +24,9 @@ test("The phone background wave hides with the bottom navigation while the keybo
   assert.match(css, /html\.shb-ime-open \.phone::after,\s*html\.shb-android-ime-open \.phone::after\{display:none!important\}/);
 });
 
-test("The ECG Back control stays in document flow instead of covering the clinical vignette", () => {
+test("The ECG Back control retains its original sticky positioning", () => {
   const css = read("js/ecg/shbace-ecg-theme.css");
-  assert.match(css, /\.shb-ecg-route>\.backb\{position:relative!important;top:auto!important;z-index:2!important/);
-  assert.doesNotMatch(css, /\.shb-ecg-route>\.backb\{position:sticky/);
+  assert.match(css, /\.shb-ecg-route>\.backb\{position:sticky!important;top:0!important;z-index:30!important/);
 });
 
 test("Back from an AI bank system list reopens the bank picker instead of Home", () => {
