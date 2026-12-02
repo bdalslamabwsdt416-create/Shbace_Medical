@@ -341,4 +341,29 @@ window.renderAppDemo=function(){
  return result;
 };
 if(String(appPage).indexOf('ai08')===0||String(appPage).indexOf('clinical')===0){appPage='specialties';currentBank='';B.setActiveBank('all');}
+
+/* The picker is a real history destination; clear AI-bank-local state whenever it is restored. */
+var baseOpenPediatricCollections=window.openPediatricCollections;
+if(typeof baseOpenPediatricCollections==='function')window.openPediatricCollections=function(){
+ currentBank='';currentSystem='';B.setActiveBank('all');
+ return baseOpenPediatricCollections.apply(this,arguments);
+};
+
+/* For a selected collection, Back pops the existing entry instead of rendering
+   that previous route as a new entry. This prevents the next Back from reopening
+   the bank screen that was just left. */
+var legacyCollectionNavBack=window.navBack;
+function collectionOverlayOpen(){
+ var drawer=document.getElementById('drawer');
+ return !!((drawer&&drawer.classList.contains('open'))||
+  document.getElementById('cfwrap')||document.querySelector('.npx-ask')||
+  document.querySelector('.qd-sheet.on'));
+}
+window.navBack=function(){
+ /* Overlays always get the first Back press; only then may a bank route pop history. */
+ if(collectionOverlayOpen())return typeof legacyCollectionNavBack==='function'?legacyCollectionNavBack.apply(this,arguments):undefined;
+ var selected=String(window.__SHB_PED_COLLECTION__||'');
+ if(selected&&typeof window.__SHBACE_HISTORY_BACK__==='function'&&window.__SHBACE_HISTORY_BACK__())return;
+ return typeof legacyCollectionNavBack==='function'?legacyCollectionNavBack.apply(this,arguments):undefined;
+};
 })();
