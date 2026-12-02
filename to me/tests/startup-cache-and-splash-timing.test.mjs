@@ -161,8 +161,15 @@ test("Splash uses shared Home portal timing and keeps the faster first-run Onboa
   assert.doesNotMatch(standardHomeBranch, /T:|ease:/, "regular Splash -> Home keeps the shared Onboarding -> Home timing and easing");
   const disabledHomeBranch = homeBranch.slice(0, homeBranch.indexOf("return portal({out:overlay,holdDest:true,marksBusy:false,appEntry:true,swap});"));
   assert.match(disabledHomeBranch, /options&&options\.globalLayer/);
-  assert.match(disabledHomeBranch, /globalLayer:true,T:\{out:760,hold:100,in:1240\}/);
-  assert.match(disabledHomeBranch, /ease:'cubic-bezier\(\.2,\.76,\.18,1\)'/);
+  assert.match(disabledHomeBranch, /globalLayer:true,T:\{out:1100,hold:650,in:2100\}/);
+  assert.match(disabledHomeBranch, /ease:'cubic-bezier\(\.16,\.78,\.18,1\)'/);
+  assert.equal(1100 + 650 + 2100, 3850,
+    "disabled-Splash Home portal holds a deliberate cinematic duration of about 3.85 seconds");
+  assert.match(portal, /const ringDuration=T\.out\+T\.hold\+T\.in\*\.82/);
+  assert.match(portal, /delay:340/);
+  assert.match(portal, /delay:680/);
+  assert.match(portal, /delay:220/);
+  assert.match(portal, /delay:760/);
   const onboardingBranch = splashPortal.slice(onboardingStart);
   assert.match(onboardingBranch, /T:\{out:320,hold:50,in:480\}/,
     "Splash -> Onboarding retains its faster sub-0.9-second timing");
