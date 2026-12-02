@@ -223,7 +223,8 @@ test("quiz uses one auto-saving Start action in a sticky footer flush with botto
 });
 test("question topics use the standard gentle fade/slide transition without a stretched card morph", () => {
   assert.match(appFeatures, /data-topic-spec="\\$\\{qs\\.spec\\}" data-topic-id="\\$\\{id\\}"/);
-  assert.doesNotMatch(motion, /topicPending|topicOrigin|pg-topic-card|scale\\(/);
+  assert.doesNotMatch(motion, /topicPending|topicOrigin|pg-topic-card/);
+  assert.equal(motion.includes('scale('), false);
   assert.match(motion, /matchMedia\\('\\(prefers-reduced-motion: reduce\\)'\\)/);
   assert.match(motion, /pg-in-r/);
   assert.match(motion, /pg-in-l/);
