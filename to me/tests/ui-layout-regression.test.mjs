@@ -15,13 +15,22 @@ test("splash backdrop uses atmospheric CSS only and cannot duplicate the poster"
 test("Study Timer welcome group is raised while its overlay remains full-card",()=>{
  assert.match(layout,/\.rs\.tm \.tm-intro \.ti-in\{[\s\S]*translateY\(clamp\(-100px,-7vh,-56px\)\)/);
 });
-test("ECG and auscultation inherit the shared app-page side inset",()=>{
- assert.doesNotMatch(theme,/body\.app-mode #phoneContent>\.screen\.app-shell:has\(\.shb-ecg-route\)\{[^}]*padding-(?:left|right):0!important/);
- assert.match(theme,/\.app-scroll:has\(\.shb-ecg-route\)\{[\s\S]*max-width:none!important;[\s\S]*padding-left:0!important/);
- assert.match(theme,/#shbEcgOriginalRoot#shbEcgOriginalRoot \.ecg-main\{[\s\S]*padding:10px 0 30px!important/);
- assert.match(theme,/#phoneContent \.shb-ecg-route>\.backb\{position:sticky!important;top:0!important;z-index:30!important;[\s\S]*margin:10px 0 16px!important/);
- assert.doesNotMatch(auscultationLibrary,/\.app-scroll\{margin-left:-16px;margin-right:-16px/);
- assert.match(auscultation,/\.shb-ausc-layout\{width:100%;max-width:1480px;margin:0 auto;padding:0!important/);
+test("all app pages use the wide frame while ECG restores its original full-width route",()=>{
+ assert.ok(layout.includes("body.app-mode #phoneContent>.screen.app-shell{"));
+ assert.ok(layout.includes("body.app-mode #phoneContent>.screen.app-shell>.app-scroll{"));
+ assert.ok(layout.includes("max-width:none!important;"));
+ assert.ok(layout.includes("padding-left:0!important;"));
+ assert.ok(layout.includes("padding-right:0!important;"));
+ assert.ok(layout.includes("body.app-mode #phoneContent>.screen.app-shell>.app-scroll>.rs{"));
+ assert.ok(layout.includes("padding-left:12px!important;"));
+ assert.ok(layout.includes("padding-right:12px!important;"));
+ assert.ok(theme.includes("body.app-mode #phoneContent>.screen.app-shell:has(.shb-ecg-route){padding-left:0!important;padding-right:0!important}"));
+ assert.ok(theme.includes("#phoneContent .shb-ecg-route{display:block!important;width:100%!important;max-width:none!important;"));
+ assert.ok(theme.includes("margin:10px 12px 16px!important"));
+ assert.ok(theme.includes("#shbEcgOriginalRoot#shbEcgOriginalRoot .ecg-main{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:10px 12px 30px!important"));
+ assert.ok(!auscultationLibrary.includes(".app-scroll{margin-left:-16px;margin-right:-16px"));
+ assert.ok(auscultationLibrary.includes(".phone .shb-ausc-pack-page.is-library{padding:0}"));
+ assert.ok(auscultation.includes(".shb-ausc-layout{width:100%;max-width:1480px;margin:0 auto;padding:8px 10px 22px"));
 });
 test("ECG thorax exposes true front, back and side model views",()=>{
  for(const view of ["front","back","side"])assert.match(ecgTemplate,new RegExp('data-thorax-view="'+view+'"'));

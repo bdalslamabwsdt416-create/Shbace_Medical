@@ -15,3 +15,28 @@
 .rs.tm .tm-intro .ti-in{
   transform:translateY(clamp(-100px,-7vh,-56px))!important;
 }
+
+
+/* SHBACE global wide app frame.
+   Match the original ECG canvas width across Home, Quiz, Question Bank and all .rs pages.
+   Individual page content retains a small 12px inner gutter; ECG/Auscultation keep their own internal spacing. */
+body.app-mode #phoneContent>.screen.app-shell{
+  padding-left:0!important;
+  padding-right:0!important;
+}
+body.app-mode #phoneContent>.screen.app-shell>.app-scroll{
+  width:100%!important;
+  max-width:none!important;
+  margin-inline:0!important;
+  padding-left:0!important;
+  padding-right:0!important;
+  box-sizing:border-box!important;
+}
+body.app-mode #phoneContent>.screen.app-shell>.app-scroll>.rs{
+  width:100%!important;
+  max-width:none!important;
+  margin-inline:0!important;
+  padding-left:12px!important;
+  padding-right:12px!important;
+  box-sizing:border-box!important;
+}
