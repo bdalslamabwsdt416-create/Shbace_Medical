@@ -234,7 +234,7 @@ test("disabled-Splash Home entry runs its portal above the full-screen veil from
   assert.match(portal, /cfg\.globalLayer&&document\.body\?document\.body:phone/);
   assert.match(portal, /class="pt-ring r3"/);
   assert.match(portal, /class="pt-sweep pt-sweep-secondary"/);
-  assert.match(portal, /duration:T\.out\+T\.in\*\.62,delay:310/);
+  assert.match(portal, /const ringDuration=T\.out\+T\.in\*\.62;[\s\S]*?r3\.animate\([\s\S]*?delay:310/);
 
   assert.match(lateCss, /\.shb-portal\.shb-portal-global\{[^}]*position:fixed!important[^}]*z-index:100001!important/s);
   assert.match(lateCss, /\.shb-portal\.shb-portal-global \.pt-ring\.r3/);
