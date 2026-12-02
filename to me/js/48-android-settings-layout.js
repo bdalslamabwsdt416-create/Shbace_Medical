@@ -332,6 +332,7 @@
       setApkStatus(card, state.error || 'The APK download failed. Check the connection and retry.');
     }
   }
+  // The Android installer is launched only after the private APK download is complete and verified.
   function installDownloadedApk(card) {
     var install = card.querySelector('[data-shb-apk-install]');
     try {
