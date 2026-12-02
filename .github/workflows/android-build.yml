@@ -252,7 +252,8 @@ jobs:
           APK="app/build/outputs/apk/release/app-release.apk"
 
           # Verify the signed Release APK ships the exact original Palestine page and its integration.
-          PALESTINE_SOURCE="to me/palestine-source/shbace-palestine-page-v4.html"
+          PALESTINE_SOURCE="../to me/palestine-source/shbace-palestine-page-v4.html"
+          test -f "$PALESTINE_SOURCE"
           PALESTINE_RUNTIME="assets/public/palestine-source/shbace-palestine-page-v4.html"
           unzip -p "$APK" "$PALESTINE_RUNTIME" > "$RUNNER_TEMP/palestine-release-runtime.html"
           cmp -s "$PALESTINE_SOURCE" "$RUNNER_TEMP/palestine-release-runtime.html" || {
