@@ -2754,24 +2754,67 @@ body.eb-bank-mode .qcard.nl-clean .qacts .qa{direction:ltr}
 }
 
 
-/* Full-screen host for the untouched original Palestine HTML page. */
+/* Palestine is a full-screen route. Explicit viewport heights prevent the
+   iframe and its flex ancestors from shrinking to the hero's intrinsic height. */
 #phoneContent.shb-palestine-active{
-  display:flex!important;flex-direction:column!important;
-  width:100%!important;height:100%!important;min-height:100%!important;
-  overflow:hidden!important;
+  position:absolute!important;inset:0!important;
+  display:block!important;width:100%!important;
+  height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
+  overflow:hidden!important;background:#07120e!important;z-index:60!important;
 }
 #phoneContent.shb-palestine-active>.device-status{display:none!important}
 #phoneContent.shb-palestine-active>.screen{
-  display:flex!important;flex:1 1 auto!important;
-  width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;
-  margin:0!important;padding:0!important;overflow:hidden!important;zoom:1!important;
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;
+  background:#07120e!important;zoom:1!important;
 }
 #phoneContent.shb-palestine-active>.screen>.app-nav{display:none!important}
 #phoneContent.shb-palestine-active>.screen>.shb-pal-embed{
-  position:relative;display:block;flex:1 1 auto;width:100%;height:100%;min-height:0;
-  margin:0;padding:0;overflow:hidden;background:#07120e;
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;
+  background:#07120e!important;z-index:10!important;
 }
-.shb-pal-embed iframe{display:block;width:100%;height:100%;min-height:0;border:0;background:#07120e}
+.shb-pal-embed iframe{
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;min-height:100dvh!important;max-height:100dvh!important;
+  margin:0!important;padding:0!important;border:0!important;
+  background:#07120e!important;z-index:1!important;
+}
+
+/* Keep the original flag badge in the app-brand header row, vertically aligned
+   with the SHBACE icon and inset from the drawer's right edge. */
+.drawer .dr-top2{
+  display:flex;align-items:center;justify-content:flex-start;gap:12px;
+  box-sizing:border-box;width:100%;min-height:82px;
+  padding:14px 26px 14px 16px;border-bottom:1px solid #263a51;
+}
+.drawer .dr2-ic{
+  display:block;width:44px;height:44px;flex:none;border-radius:13px;
+  object-fit:cover;border:1px solid #2f5a55;
+}
+.drawer .dr2-t{
+  display:flex;flex:1 1 auto;min-width:0;
+  flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;
+}
+.drawer .dr2-t b{display:block;font-size:17px;letter-spacing:-.03em;color:#edf4fb}
+.drawer .dr2-v{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:28px;width:max-content;padding:2px 8px;border-radius:20px;
+  background:#d9a93f;color:#1d1a14;font-size:11px;font-weight:900;
+}
+.drawer .dr2-t small{font-size:11px;letter-spacing:.12em;color:#9aadc1}
+.drawer .dr-top2 .pal-badge{
+  position:relative;display:block;align-self:center;
+  width:50px;height:50px;flex:0 0 50px;
+  margin:0!important;transform:translateY(-2px);
+}
+@media(max-width:360px){
+  .drawer .dr-top2{gap:8px;padding-right:22px}
+  .drawer .dr2-ic{width:40px;height:40px}
+  .drawer .dr-top2 .pal-badge{width:46px;height:46px;flex-basis:46px}
+}
 .shb-pal-frame-error{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   width:100%;height:100%;min-height:260px;padding:28px;text-align:center;

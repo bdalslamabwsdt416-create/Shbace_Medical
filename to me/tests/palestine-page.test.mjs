@@ -38,23 +38,28 @@ test("the original Palestine page inline JavaScript parses without rewriting the
   assert.doesNotThrow(() => new vm.Script(scripts[0][2], { filename: "original-palestine-page.js" }));
 });
 
-test("the app loads the original HTML file locally in a full-screen iframe", () => {
+test("the original Palestine HTML fills the full viewport and hides the app below it", () => {
   assert.match(adapter, /palestine-source\/shbace-palestine-page-v4\.html/);
   assert.match(adapter, /<iframe id="shbPalIframe"/);
   assert.match(adapter, /child\.PalPage\.open\(\)/);
   assert.match(adapter, /function returnToSubjects/);
   assert.doesNotMatch(adapter, /shb-pal-city-grid|THE BLESSED LAND/);
-  assert.match(styles, /#phoneContent\.shb-palestine-active/);
-  assert.match(styles, /\.shb-pal-embed iframe\{display:block;width:100%;height:100%/);
+  assert.match(styles, /#phoneContent\.shb-palestine-active\{\s*position:absolute!important;inset:0!important/);
+  assert.match(styles, /height:100dvh!important;min-height:100dvh!important/);
+  assert.match(styles, /\.screen>\.shb-pal-embed\{\s*position:absolute!important;inset:0!important/);
+  assert.match(styles, /\.shb-pal-embed iframe\{\s*position:absolute!important;inset:0!important/);
+  assert.match(styles, /z-index:60!important/);
 });
 
-test("the original drawer flag badge opens Palestine directly", () => {
+test("the Palestine badge remains beside the app icon at the top of the drawer", () => {
+  assert.match(drawer, /class="dr-top2"/);
   assert.match(drawer, /class="pal-badge" id="palOpen"/);
-  assert.match(drawer, /clipPath id="cb"/);
   assert.match(drawer, /onclick="window\.PalPage&&window\.PalPage\.open\(\)"/);
-  assert.match(styles, /\.pal-badge::before/);
-  assert.match(styles, /@keyframes palspin/);
-  assert.match(styles, /@keyframes palpulse/);
+  assert.doesNotMatch(drawer, /shb-pal-entry|SPECIAL PROJECT/);
+  assert.match(styles, /\.drawer \.dr-top2\{\s*display:flex;align-items:center/);
+  assert.match(styles, /padding:14px 26px 14px 16px/);
+  assert.match(styles, /\.drawer \.dr-top2 \.pal-badge\{/);
+  assert.match(styles, /margin:0!important;transform:translateY\(-2px\)/);
 });
 
 test("the original SHBACE dedication heart is inserted beside the Palestine heading", () => {
