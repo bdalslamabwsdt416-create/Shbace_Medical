@@ -227,7 +227,7 @@ test("Installer requests persistent origin storage before reading install state"
 
 
 test("disabled-Splash Home entry runs its portal above the full-screen veil from frame one", () => {
-  const noSplashRoute = block(app, "if(!overlay){", "/* The splash plays once per app launch session.");
+  const noSplashRoute = block(app, "if(!overlay){", "/* The splash plays once per app launch session;");
   assert.match(noSplashRoute, /shbPortalSplash\(entryVeil,finish,\{globalLayer:true\}\)/);
 
   assert.match(portal, /cfg\.globalLayer\?'shb-portal shb-portal-global':'shb-portal'/);
