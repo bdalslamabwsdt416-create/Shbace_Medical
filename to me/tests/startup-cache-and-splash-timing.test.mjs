@@ -14,6 +14,7 @@ const coreCss = read("../css/bundle-core.css");
 const build = read("../scripts/build-pwa.mjs");
 const pkg = JSON.parse(read("../package.json"));
 const pwa = JSON.parse(read("../pwa-version.json"));
+const androidWorkflow = read("../../.github/workflows/android-build.yml");
 
 function block(source, start, end) {
   const from = source.indexOf(start);
@@ -240,4 +241,12 @@ test("disabled-Splash Home entry runs its portal above the full-screen veil from
   assert.match(lateCss, /\.shb-portal\.shb-portal-global \.pt-ring\.r3/);
   assert.match(lateCss, /\.shb-portal\.shb-portal-global \.pt-sweep-secondary/);
   assert.match(index, /#startupSplash\.shb-app-entry-veil[^}]*z-index:100000!important/);
+});
+
+
+test("manual Android v1.3.14 republishing requires an explicit workflow confirmation", () => {
+  assert.match(androidWorkflow, /workflow_dispatch:\s+inputs:\s+republish_android_v1_3_14:[\s\S]*?type: boolean[\s\S]*?default: false/);
+  assert.match(androidWorkflow, /REPUBLISH_ANDROID_V1_3_14:\s*\$\{\{ inputs\.republish_android_v1_3_14 \}\}/);
+  assert.match(androidWorkflow, /GITHUB_EVENT_NAME:-\}.*workflow_dispatch[\s\S]*?REPUBLISH_ANDROID_V1_3_14:-false.*true/);
+  assert.match(androidWorkflow, /github\.ref == 'refs\/heads\/main'/);
 });
