@@ -24,6 +24,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicLong;
 
 /**
  * Two things a plain Android WebView cannot do on its own, exposed to the page as window.ShbaceNative:
@@ -49,9 +50,12 @@ final class ShbaceNative {
     private final AuscultationPackManager auscultationPacks;
     private final EcgPackManager ecgPacks;
     private WebView printView;            // kept alive until the print job has been handed to the PrintManager
+    private final WebView speechWebView;
+    private final AtomicLong speechSequence = new AtomicLong(0L);
 
     ShbaceNative(Activity activity, WebView webView) {
         this.activity = activity;
+        this.speechWebView = webView;
         this.remoteContent = new RemoteContentManager(activity, webView);
         this.auscultationPacks = new AuscultationPackManager(activity, webView);
         this.ecgPacks = new EcgPackManager(activity, webView);
@@ -192,21 +196,28 @@ final class ShbaceNative {
     }
 
     @JavascriptInterface
-    public void speakText(final String text, final String language, final float rate) {
-        if (text == null || text.trim().length() == 0) return;
+    public String speakText(final String text, final String language, final float rate) {
+        if (text == null || text.trim().length() == 0) return "";
+        final String requestId = "shbace-question-" + speechSequence.incrementAndGet();
         activity.runOnUiThread(new Runnable() {
             @Override public void run() {
                 try {
                     pendingSpeech = text;
+                    pendingSpeechId = requestId;
                     pendingLanguage = (language == null || language.length() == 0) ? "en-US" : language;
                     pendingRate = Math.max(0.65f, Math.min(1.4f, rate));
                     if (tts == null) {
                         tts = new android.speech.tts.TextToSpeech(activity, status -> {
                             if (status == android.speech.tts.TextToSpeech.SUCCESS) {
                                 ttsReady = true;
+                                installTtsProgressListener();
                                 speakPending();
                             } else {
                                 ttsReady = false;
+                                String failedId = pendingSpeechId;
+                                pendingSpeech = null;
+                                pendingSpeechId = null;
+                                if (failedId != null) notifySpeechState(failedId, false);
                                 toast("Speech engine is not available");
                             }
                         });
@@ -215,18 +226,28 @@ final class ShbaceNative {
                     }
                 } catch (Throwable t) {
                     Log.e(TAG, "Text to speech failed", t);
+                    String failedId = pendingSpeechId;
+                    pendingSpeech = null;
+                    pendingSpeechId = null;
+                    if (failedId != null) notifySpeechState(failedId, false);
                     toast("Could not read this question aloud");
                 }
             }
         });
+        return requestId;
     }
 
     @JavascriptInterface
     public void stopSpeaking() {
         activity.runOnUiThread(new Runnable() {
             @Override public void run() {
-                try { if (tts != null) tts.stop(); pendingSpeech = null; }
+                String stoppedId = activeSpeechId != null ? activeSpeechId : pendingSpeechId;
+                activeSpeechId = null;
+                pendingSpeechId = null;
+                pendingSpeech = null;
+                try { if (tts != null) tts.stop(); }
                 catch (Throwable t) { Log.w(TAG, "TTS stop failed", t); }
+                if (stoppedId != null) notifySpeechState(stoppedId, false);
             }
         });
     }
@@ -234,11 +255,55 @@ final class ShbaceNative {
     private android.speech.tts.TextToSpeech tts;
     private boolean ttsReady = false;
     private String pendingSpeech = null;
+    private String pendingSpeechId = null;
+    private String activeSpeechId = null;
     private String pendingLanguage = "en-US";
     private float pendingRate = 1f;
 
+    private void installTtsProgressListener() {
+        if (tts == null) return;
+        tts.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() {
+            @Override public void onStart(String utteranceId) {
+                dispatchSpeechCallback(utteranceId, true);
+            }
+            @Override public void onDone(String utteranceId) {
+                dispatchSpeechCallback(utteranceId, false);
+            }
+            @Override public void onError(String utteranceId) {
+                dispatchSpeechCallback(utteranceId, false);
+            }
+            @Override public void onStop(String utteranceId, boolean interrupted) {
+                dispatchSpeechCallback(utteranceId, false);
+            }
+        });
+    }
+
+    private void dispatchSpeechCallback(final String utteranceId, final boolean speaking) {
+        activity.runOnUiThread(new Runnable() {
+            @Override public void run() {
+                if (utteranceId == null || !utteranceId.equals(activeSpeechId)) return;
+                if (!speaking) activeSpeechId = null;
+                notifySpeechState(utteranceId, speaking);
+            }
+        });
+    }
+
+    private void notifySpeechState(final String utteranceId, final boolean speaking) {
+        if (utteranceId == null || speechWebView == null) return;
+        speechWebView.post(new Runnable() {
+            @Override public void run() {
+                String js = "window.dispatchEvent(new CustomEvent('shbace-speech-state',{detail:{speaking:"
+                        + speaking + ",utteranceId:'" + utteranceId + "'}}));";
+                try { speechWebView.evaluateJavascript(js, null); }
+                catch (Throwable t) { Log.w(TAG, "Could not notify speech state", t); }
+            }
+        });
+    }
+
     private void speakPending() {
         if (tts == null || !ttsReady || pendingSpeech == null) return;
+        String utteranceId = pendingSpeechId;
+        String text = pendingSpeech;
         try {
             java.util.Locale locale = java.util.Locale.forLanguageTag(pendingLanguage);
             tts.setLanguage(locale);
@@ -261,10 +326,21 @@ final class ShbaceNative {
                 }
                 if (chosen != null) tts.setVoice(chosen);
             }
-            tts.speak(pendingSpeech, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "shbace-question");
+            if (utteranceId == null) throw new IllegalStateException("Missing speech request ID");
+            activeSpeechId = utteranceId;
             pendingSpeech = null;
+            pendingSpeechId = null;
+            int result = tts.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, utteranceId);
+            if (result == android.speech.tts.TextToSpeech.ERROR) {
+                activeSpeechId = null;
+                notifySpeechState(utteranceId, false);
+            }
         } catch (Throwable t) {
             Log.e(TAG, "Could not start speech", t);
+            activeSpeechId = null;
+            pendingSpeech = null;
+            pendingSpeechId = null;
+            if (utteranceId != null) notifySpeechState(utteranceId, false);
             toast("Could not read this question aloud");
         }
     }

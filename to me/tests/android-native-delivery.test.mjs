@@ -47,7 +47,7 @@ test("remote navigation and pages are declarative and Android-only", () => {
 
 test("Android 1.3.14 remains an in-place update over the existing installed app", () => {
   assert.match(androidGradle, /applicationId "com\.shbace\.medical"/);
-  assert.match(androidGradle, /versionCode 23/);
+  assert.match(androidGradle, /versionCode 24/);
   assert.match(androidGradle, /versionName "1\.3\.14"/);
   assert.match(androidGradle, /sourceSets[\s\S]*for ApK\/native/);
 });
