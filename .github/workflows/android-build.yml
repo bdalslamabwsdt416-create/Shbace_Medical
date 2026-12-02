@@ -69,6 +69,12 @@ on:
       - 'scripts/**'
       - '.github/workflows/android-build.yml'
   workflow_dispatch:
+    inputs:
+      republish_android_v1_3_14:
+        description: "Explicitly replace the published Android v1.3.14 APK with the newly signed build"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -257,6 +263,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+          REPUBLISH_ANDROID_V1_3_14: ${{ inputs.republish_android_v1_3_14 }}
         shell: bash
         run: |
           set -euo pipefail
@@ -271,7 +278,8 @@ jobs:
             if { [[ "$VERSION_NAME" == "1.3.11" && "${COMMIT_MESSAGE:-}" == *"[republish-android-v1.3.11]"* ]]; } ||
                { [[ "$VERSION_NAME" == "1.3.12" && "${COMMIT_MESSAGE:-}" == *"[republish-android-v1.3.12]"* ]]; } ||
                { [[ "$VERSION_NAME" == "1.3.13" && "${COMMIT_MESSAGE:-}" == *"[republish-android-v1.3.13]"* ]]; } ||
-               { [[ "$VERSION_NAME" == "1.3.14" && "${COMMIT_MESSAGE:-}" == *"[republish-android-v1.3.14]"* ]]; }; then
+               { [[ "$VERSION_NAME" == "1.3.14" && "${COMMIT_MESSAGE:-}" == *"[republish-android-v1.3.14]"* ]]; } ||
+               { [[ "$VERSION_NAME" == "1.3.14" && "${GITHUB_EVENT_NAME:-}" == "workflow_dispatch" && "${REPUBLISH_ANDROID_V1_3_14:-false}" == "true" ]]; }; then
               echo "::notice::Replacing ${TAG} with the explicitly authorized corrected signed APK."
               gh release delete "$TAG" --yes --cleanup-tag
             else
