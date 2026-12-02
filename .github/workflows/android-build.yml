@@ -29,6 +29,7 @@ on:
       - fix/vercel-production-api-paths-20261122
       - fix/bank09-topics-tts-motion-1.3.14-20261202
       - fix/premium-disabled-splash-portal-1.3.14-20261202
+      - feat/in-app-apk-update-palestine-window-fix-20261202
     paths:
       - 'android/**'
       - 'for ApK/native/**'
@@ -197,7 +198,7 @@ jobs:
           retention-days: 90
 
       - name: Prepare Release signing key
-        if: success() && (github.ref == 'refs/heads/work/android-enhancements-20261111' || github.ref == 'refs/heads/work/android-v1.3-planner-navigation-20261111' || github.ref == 'refs/heads/work/android-notifications-fix-20261111' || github.ref == 'refs/heads/work/android-qtools-persistence-20261112' || github.ref == 'refs/heads/android/unified-to-me-20261117' || github.ref == 'refs/heads/fix/bank09-topics-tts-motion-1.3.14-20261202' || github.ref == 'refs/heads/fix/premium-disabled-splash-portal-1.3.14-20261202' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/integrate/for-apk-main-20261119' || github.ref == 'refs/heads/android/universal-remote-control-1.3.7' || github.ref == 'refs/heads/android/settings-layout-1.3.8' || github.ref == 'refs/heads/android/apk-update-checker-1.3.9' || (github.event_name == 'pull_request' && (github.head_ref == 'android-ota-engine-upgrade' || github.head_ref == 'fix/android-apk-updater-1.3.11' || github.head_ref == 'release/android-1.3.13-integration-20261201' || github.head_ref == 'fix/android-v1.3.13-ecg-auscultation-20261202' || github.head_ref == 'fix/bank09-topics-tts-motion-1.3.14-20261202' || github.head_ref == 'fix/premium-disabled-splash-portal-1.3.14-20261202')))
+        if: success() && (github.ref == 'refs/heads/work/android-enhancements-20261111' || github.ref == 'refs/heads/work/android-v1.3-planner-navigation-20261111' || github.ref == 'refs/heads/work/android-notifications-fix-20261111' || github.ref == 'refs/heads/work/android-qtools-persistence-20261112' || github.ref == 'refs/heads/android/unified-to-me-20261117' || github.ref == 'refs/heads/fix/bank09-topics-tts-motion-1.3.14-20261202' || github.ref == 'refs/heads/fix/premium-disabled-splash-portal-1.3.14-20261202' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/integrate/for-apk-main-20261119' || github.ref == 'refs/heads/android/universal-remote-control-1.3.7' || github.ref == 'refs/heads/android/settings-layout-1.3.8' || github.ref == 'refs/heads/android/apk-update-checker-1.3.9' || (github.event_name == 'pull_request' && (github.head_ref == 'android-ota-engine-upgrade' || github.head_ref == 'fix/android-apk-updater-1.3.11' || github.head_ref == 'release/android-1.3.13-integration-20261201' || github.head_ref == 'fix/android-v1.3.13-ecg-auscultation-20261202' || github.head_ref == 'fix/bank09-topics-tts-motion-1.3.14-20261202' || github.head_ref == 'fix/premium-disabled-splash-portal-1.3.14-20261202' || github.head_ref == 'feat/in-app-apk-update-palestine-window-fix-20261202')))
         id: release-signing
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -226,7 +227,7 @@ jobs:
           echo "ready=true" >> "$GITHUB_OUTPUT"
 
       - name: Build signed Release APK
-        if: success() && steps.release-signing.outputs.ready == 'true' && (github.ref == 'refs/heads/work/android-enhancements-20261111' || github.ref == 'refs/heads/work/android-v1.3-planner-navigation-20261111' || github.ref == 'refs/heads/work/android-notifications-fix-20261111' || github.ref == 'refs/heads/work/android-qtools-persistence-20261112' || github.ref == 'refs/heads/android/unified-to-me-20261117' || github.ref == 'refs/heads/fix/bank09-topics-tts-motion-1.3.14-20261202' || github.ref == 'refs/heads/fix/premium-disabled-splash-portal-1.3.14-20261202' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/integrate/for-apk-main-20261119' || github.ref == 'refs/heads/android/universal-remote-control-1.3.7' || github.ref == 'refs/heads/android/settings-layout-1.3.8' || github.ref == 'refs/heads/android/apk-update-checker-1.3.9' || (github.event_name == 'pull_request' && (github.head_ref == 'android-ota-engine-upgrade' || github.head_ref == 'fix/android-apk-updater-1.3.11' || github.head_ref == 'release/android-1.3.13-integration-20261201' || github.head_ref == 'fix/android-v1.3.13-ecg-auscultation-20261202' || github.head_ref == 'fix/bank09-topics-tts-motion-1.3.14-20261202' || github.head_ref == 'fix/premium-disabled-splash-portal-1.3.14-20261202')))
+        if: success() && steps.release-signing.outputs.ready == 'true' && (github.ref == 'refs/heads/work/android-enhancements-20261111' || github.ref == 'refs/heads/work/android-v1.3-planner-navigation-20261111' || github.ref == 'refs/heads/work/android-notifications-fix-20261111' || github.ref == 'refs/heads/work/android-qtools-persistence-20261112' || github.ref == 'refs/heads/android/unified-to-me-20261117' || github.ref == 'refs/heads/fix/bank09-topics-tts-motion-1.3.14-20261202' || github.ref == 'refs/heads/fix/premium-disabled-splash-portal-1.3.14-20261202' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/integrate/for-apk-main-20261119' || github.ref == 'refs/heads/android/universal-remote-control-1.3.7' || github.ref == 'refs/heads/android/settings-layout-1.3.8' || github.ref == 'refs/heads/android/apk-update-checker-1.3.9' || (github.event_name == 'pull_request' && (github.head_ref == 'android-ota-engine-upgrade' || github.head_ref == 'fix/android-apk-updater-1.3.11' || github.head_ref == 'release/android-1.3.13-integration-20261201' || github.head_ref == 'fix/android-v1.3.13-ecg-auscultation-20261202' || github.head_ref == 'fix/bank09-topics-tts-motion-1.3.14-20261202' || github.head_ref == 'fix/premium-disabled-splash-portal-1.3.14-20261202' || github.head_ref == 'feat/in-app-apk-update-palestine-window-fix-20261202')))
         working-directory: android
         run: |
           chmod +x gradlew
@@ -235,11 +236,12 @@ jobs:
           AAPT="$ANDROID_HOME/build-tools/36.0.0/aapt"
           PERMISSIONS=$("$AAPT" dump permissions "$APK")
           printf '%s\\n' "$PERMISSIONS"
-          for permission in android.permission.SCHEDULE_EXACT_ALARM android.permission.POST_NOTIFICATIONS android.permission.RECEIVE_BOOT_COMPLETED; do
+          for permission in android.permission.SCHEDULE_EXACT_ALARM android.permission.POST_NOTIFICATIONS android.permission.RECEIVE_BOOT_COMPLETED android.permission.REQUEST_INSTALL_PACKAGES; do
             grep -Fq "$permission" <<< "$PERMISSIONS" || { echo "Missing permission: $permission"; exit 1; }
           done
           if grep -Fq android.permission.USE_EXACT_ALARM <<< "$PERMISSIONS"; then echo "Unexpected USE_EXACT_ALARM"; exit 1; fi
           "$AAPT" dump xmltree "$APK" AndroidManifest.xml | grep -Fq LocalNotificationRestoreReceiver
+          "$AAPT" dump xmltree "$APK" AndroidManifest.xml | grep -Fq ApkInstallStatusReceiver
           BADGING=$("$AAPT" dump badging "$APK")
           grep -Fq "name='com.shbace.medical'" <<< "$BADGING" || { echo "Unexpected Android application ID"; exit 1; }
           grep -Fq "versionCode='24' versionName='1.3.14'" <<< "$BADGING" || { echo "Unexpected Android version metadata"; exit 1; }
@@ -248,7 +250,7 @@ jobs:
           grep -Fq "certificate SHA-256 digest: 8412e14418309829ca3d2432643672508ff5d6e9f00b727a3ce9654745a53337" <<< "$SIGNATURE_INFO" || { echo "Release signing certificate changed; refusing to publish an incompatible update"; exit 1; }
 
       - name: Upload signed Release APK candidate
-        if: success() && steps.release-signing.outputs.ready == 'true' && (github.ref == 'refs/heads/android/unified-to-me-20261117' || github.ref == 'refs/heads/fix/bank09-topics-tts-motion-1.3.14-20261202' || github.ref == 'refs/heads/fix/premium-disabled-splash-portal-1.3.14-20261202' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/integrate/for-apk-main-20261119' || github.ref == 'refs/heads/android/universal-remote-control-1.3.7' || github.ref == 'refs/heads/android/settings-layout-1.3.8' || github.ref == 'refs/heads/android/apk-update-checker-1.3.9' || (github.event_name == 'pull_request' && (github.head_ref == 'android-ota-engine-upgrade' || github.head_ref == 'fix/android-apk-updater-1.3.11' || github.head_ref == 'release/android-1.3.13-integration-20261201' || github.head_ref == 'fix/android-v1.3.13-ecg-auscultation-20261202' || github.head_ref == 'fix/bank09-topics-tts-motion-1.3.14-20261202' || github.head_ref == 'fix/premium-disabled-splash-portal-1.3.14-20261202')))
+        if: success() && steps.release-signing.outputs.ready == 'true' && (github.ref == 'refs/heads/android/unified-to-me-20261117' || github.ref == 'refs/heads/fix/bank09-topics-tts-motion-1.3.14-20261202' || github.ref == 'refs/heads/fix/premium-disabled-splash-portal-1.3.14-20261202' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/integrate/for-apk-main-20261119' || github.ref == 'refs/heads/android/universal-remote-control-1.3.7' || github.ref == 'refs/heads/android/settings-layout-1.3.8' || github.ref == 'refs/heads/android/apk-update-checker-1.3.9' || (github.event_name == 'pull_request' && (github.head_ref == 'android-ota-engine-upgrade' || github.head_ref == 'fix/android-apk-updater-1.3.11' || github.head_ref == 'release/android-1.3.13-integration-20261201' || github.head_ref == 'fix/android-v1.3.13-ecg-auscultation-20261202' || github.head_ref == 'fix/bank09-topics-tts-motion-1.3.14-20261202' || github.head_ref == 'fix/premium-disabled-splash-portal-1.3.14-20261202' || github.head_ref == 'feat/in-app-apk-update-palestine-window-fix-20261202')))
         uses: actions/upload-artifact@v4
         with:
           name: SHBACE-Medical-Android-v1.3.14-release-candidate
@@ -289,11 +291,13 @@ jobs:
             fi
           fi
 
+          RELEASE_BODY="Signed Android APK release for SHBACE Medical v${VERSION_NAME}. Install this as an update over the existing app; keep the same package ID and signing certificate.
+          SHBACE_UPDATE_REVISION=20261202.1"
           RELEASE_JSON="$(gh api --method POST "repos/${GITHUB_REPOSITORY}/releases" \
             -f tag_name="$TAG" \
             -f target_commitish="$GITHUB_SHA" \
             -f name="SHBACE Medical Android v${VERSION_NAME}" \
-            -f body="Signed Android APK release for SHBACE Medical v${VERSION_NAME}. Install this as an update over the existing app; keep the same package ID and signing certificate." \
+            -f body="$RELEASE_BODY" \
             -F draft=false \
             -F prerelease=false \
             -f make_latest=true)"

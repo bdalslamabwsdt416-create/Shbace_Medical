@@ -18,7 +18,9 @@ test("the shared window layer loads after the app's base and layout styles", () 
 });
 
 test("centered dialogs, bottom sheets and native dialogs share the app window frame", () => {
-  assert.match(windows, /\.xsheet\s*\{[\s\S]*?width:\s*min\(620px,calc\(100% - 28px\)\)/);
+  assert.match(windows, /\.xsheet\s*\{[\s\S]*?width:\s*min\(620px,calc\(100vw - 28px\)\)/);
+  assert.match(windows, /\.xsheet\s*\{[\s\S]*?max-width:\s*calc\(100vw - 28px\)/);
+  assert.match(windows, /\.xsheet\s*\{[\s\S]*?box-sizing:\s*border-box/);
   assert.match(windows, /\.h7-pane\s*\{[\s\S]*?border-radius:\s*var\(--shb-window-radius\) var\(--shb-window-radius\) 0 0/);
   assert.match(windows, /dialog::backdrop\s*\{[\s\S]*?background:\s*var\(--shb-window-backdrop\)/);
   assert.match(windows, /--shb-window-surface:\s*#0f1d30/);

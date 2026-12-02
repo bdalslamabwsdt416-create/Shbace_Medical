@@ -1,11 +1,16 @@
 package com.shbace.medical;
 
 import android.app.Activity;
+import android.app.PendingIntent;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageInstaller;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
@@ -13,17 +18,28 @@ import android.print.PrintAttributes;
 import android.print.PrintDocumentAdapter;
 import android.print.PrintManager;
 import android.provider.MediaStore;
+import android.provider.Settings;
 import android.util.Base64;
 import android.util.Log;
+import org.json.JSONObject;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
 
 import java.io.File;
+import java.io.BufferedInputStream;
+import java.io.FileInputStream;
+import java.io.InputStream;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.security.MessageDigest;
 import java.util.UUID;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
@@ -44,6 +60,11 @@ final class ShbaceNative {
     private static final String ANALYTICS_ID_KEY = "install_id";
     // Public origin only. Fill this after the hosting domain is approved; never put a secret here.
     private static final String ANALYTICS_API_BASE_URL = "https://shbacemedical-www.vercel.app";
+    private static final String APK_UPDATE_PREFS = "shbace_apk_update_v1";
+    private static final String APK_UPDATE_REVISION = "20261202.1";
+    private static final String APK_UPDATE_PACKAGE = "com.shbace.medical";
+    private static final String APK_UPDATE_CERT_SHA256 =
+            "8412e14418309829ca3d2432643672508ff5d6e9f00b727a3ce9654745a53337";
 
     private final Activity activity;
     private final RemoteContentManager remoteContent;
@@ -52,10 +73,29 @@ final class ShbaceNative {
     private WebView printView;            // kept alive until the print job has been handed to the PrintManager
     private final WebView speechWebView;
     private final AtomicLong speechSequence = new AtomicLong(0L);
+    private final SharedPreferences apkUpdatePrefs;
+    private final ExecutorService apkDownloadExecutor = Executors.newSingleThreadExecutor();
+    private final ExecutorService apkInstallExecutor = Executors.newSingleThreadExecutor();
+    private final AtomicBoolean apkDownloadRunning = new AtomicBoolean(false);
+    private final AtomicBoolean apkInstallRunning = new AtomicBoolean(false);
+    private volatile boolean apkDownloadCancelled = false;
+    private volatile HttpURLConnection apkDownloadConnection;
 
     ShbaceNative(Activity activity, WebView webView) {
         this.activity = activity;
         this.speechWebView = webView;
+        this.apkUpdatePrefs = activity.getSharedPreferences(APK_UPDATE_PREFS, Context.MODE_PRIVATE);
+        String savedDownloadState = apkUpdatePrefs.getString("status", "idle");
+        if ("pending".equals(savedDownloadState) || "running".equals(savedDownloadState)) {
+            apkUpdatePrefs.edit().putString("status", "paused")
+                    .putString("reason", "Previous download paused. Tap Download to resume.")
+                    .apply();
+        }
+        if ("preparing".equals(apkUpdatePrefs.getString("install_state", "idle"))) {
+            apkUpdatePrefs.edit().putString("install_state", "failed")
+                    .putString("reason", "The previous installation did not complete. Tap Install update to retry.")
+                    .apply();
+        }
         this.remoteContent = new RemoteContentManager(activity, webView);
         this.auscultationPacks = new AuscultationPackManager(activity, webView);
         this.ecgPacks = new EcgPackManager(activity, webView);
@@ -435,10 +475,332 @@ final class ShbaceNative {
             String name = p.versionName == null ? "unknown" : p.versionName;
             String model = Build.MANUFACTURER + " " + Build.MODEL;
             return "Package: " + activity.getPackageName() + "\nVersion: " + name + " (" + code + ")" +
+                    "\nUpdater revision: " + APK_UPDATE_REVISION +
                     "\nAndroid: " + Build.VERSION.RELEASE + " · API " + Build.VERSION.SDK_INT +
                     "\nDevice: " + model + "\nBuild: " +
                     (((activity.getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) ? "debug" : "release");
         } catch (Throwable t) { return "Package: " + activity.getPackageName() + "\nAndroid API: " + Build.VERSION.SDK_INT; }
+    }
+
+
+    // In-app APK updater. The download stays in app-private storage and never opens a browser.
+    @JavascriptInterface
+    public boolean startApkUpdateDownload(String rawUrl) {
+        if (!isApprovedApkReleaseUrl(rawUrl) || apkDownloadRunning.get()) return false;
+        try {
+            File target = apkUpdateFile();
+            File partial = new File(target.getParentFile(), target.getName() + ".part");
+            String oldUrl = apkUpdatePrefs.getString("url", "");
+            if (!rawUrl.equals(oldUrl)) {
+                if (partial.exists()) partial.delete();
+                if (target.exists()) target.delete();
+            }
+            if (target.isFile() && target.length() > 0 &&
+                    "success".equals(apkUpdatePrefs.getString("status", ""))) return true;
+            if (!apkDownloadRunning.compareAndSet(false, true)) return false;
+            apkDownloadCancelled = false;
+            apkUpdatePrefs.edit().putString("url", rawUrl).putString("status", "pending")
+                    .putString("reason", "").putLong("downloaded", partial.isFile() ? partial.length() : 0L)
+                    .putLong("total", -1L).putString("path", target.getAbsolutePath()).apply();
+            apkDownloadExecutor.execute(new Runnable() {
+                @Override public void run() { downloadApkUpdate(rawUrl); }
+            });
+            return true;
+        } catch (Throwable t) {
+            apkDownloadRunning.set(false);
+            Log.e(TAG, "Could not queue APK update download", t);
+            return false;
+        }
+    }
+
+    @JavascriptInterface
+    public String getApkUpdateDownloadStatus() {
+        try {
+            File target = apkUpdateFile();
+            String state = apkUpdatePrefs.getString("status", "idle");
+            long downloaded = apkUpdatePrefs.getLong("downloaded", 0L);
+            long total = apkUpdatePrefs.getLong("total", -1L);
+            if ("success".equals(state) && (!target.isFile() || target.length() <= 0L)) {
+                state = "failed";
+            }
+            if ("success".equals(state)) downloaded = target.length();
+            if ("success".equals(state) && total <= 0L) total = downloaded;
+            int percent = total > 0L ? (int) Math.min(100L, (downloaded * 100L) / total) : -1;
+            JSONObject result = new JSONObject();
+            result.put("status", state);
+            result.put("downloaded", downloaded);
+            result.put("total", total);
+            result.put("percent", percent);
+            result.put("reason", apkUpdatePrefs.getString("reason", ""));
+            result.put("installState", apkUpdatePrefs.getString("install_state", "idle"));
+            result.put("hasFile", target.isFile() && target.length() > 0L);
+            return result.toString();
+        } catch (Throwable t) {
+            Log.w(TAG, "Could not read APK updater state", t);
+            return "{\"status\":\"failed\",\"downloaded\":0,\"total\":-1,\"percent\":-1,\"reason\":\"Update status unavailable\"}";
+        }
+    }
+
+    @JavascriptInterface
+    public boolean cancelApkUpdateDownload() {
+        if (!apkDownloadRunning.get()) return false;
+        apkDownloadCancelled = true;
+        HttpURLConnection connection = apkDownloadConnection;
+        if (connection != null) {
+            try { connection.disconnect(); } catch (Throwable ignored) {}
+        }
+        return true;
+    }
+
+    @JavascriptInterface
+    public String installApkUpdate() {
+        try {
+            File apk = apkUpdateFile();
+            if (!apk.isFile() || apk.length() <= 0L ||
+                    !"success".equals(apkUpdatePrefs.getString("status", ""))) return "not_downloaded";
+            String installState = apkUpdatePrefs.getString("install_state", "idle");
+            if ("awaiting_user".equals(installState)) return "awaiting_confirmation";
+            if (!apkInstallRunning.compareAndSet(false, true)) return "busy";
+
+            PackageManager pm = activity.getPackageManager();
+            if (Build.VERSION.SDK_INT >= 26 && !pm.canRequestPackageInstalls()) {
+                apkInstallRunning.set(false);
+                activity.runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        try {
+                            Intent settings = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                                    Uri.parse("package:" + activity.getPackageName()));
+                            activity.startActivity(settings);
+                        } catch (Throwable t) {
+                            Log.e(TAG, "Could not open install permission settings", t);
+                            toast("Enable permission to install unknown apps for SHBACE Medical");
+                        }
+                    }
+                });
+                return "permission";
+            }
+
+            String validation = validateApkUpdate(apk);
+            if (!"ok".equals(validation)) {
+                apkInstallRunning.set(false);
+                return validation;
+            }
+            apkUpdatePrefs.edit().putString("install_state", "preparing").apply();
+            apkInstallExecutor.execute(new Runnable() {
+                @Override public void run() { commitApkUpdate(apk); }
+            });
+            return "started";
+        } catch (Throwable t) {
+            apkInstallRunning.set(false);
+            Log.e(TAG, "Could not start APK update installation", t);
+            return "failed";
+        }
+    }
+
+    private boolean isApprovedApkReleaseUrl(String rawUrl) {
+        try {
+            if (rawUrl == null || rawUrl.length() == 0) return false;
+            Uri uri = Uri.parse(rawUrl);
+            return "https".equalsIgnoreCase(uri.getScheme()) &&
+                    "github.com".equalsIgnoreCase(uri.getHost()) &&
+                    uri.getPort() == -1 && uri.getUserInfo() == null &&
+                    uri.getQuery() == null && uri.getFragment() == null &&
+                    uri.getPath() != null &&
+                    uri.getPath().matches("/bdalslamabwsdt416-create/Shbace_Medical/releases/download/android-v[0-9]+\\.[0-9]+\\.[0-9]+/app-release\\.apk");
+        } catch (Throwable ignored) { return false; }
+    }
+
+    private boolean isApprovedGithubAssetRedirect(String rawUrl) {
+        try {
+            Uri uri = Uri.parse(rawUrl);
+            String host = uri.getHost();
+            return "https".equalsIgnoreCase(uri.getScheme()) && host != null &&
+                    ("github.com".equalsIgnoreCase(host) ||
+                     host.toLowerCase(java.util.Locale.US).endsWith(".githubusercontent.com"));
+        } catch (Throwable ignored) { return false; }
+    }
+
+    private File apkUpdateFile() throws Exception {
+        File dir = activity.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+        if (dir == null) dir = new File(activity.getFilesDir(), "downloads");
+        if (!dir.exists() && !dir.mkdirs()) throw new IllegalStateException("Cannot create app download folder");
+        return new File(dir, "shbace-medical-update.apk");
+    }
+
+    private void downloadApkUpdate(String rawUrl) {
+        HttpURLConnection connection = null;
+        try {
+            File target = apkUpdateFile();
+            File partial = new File(target.getParentFile(), target.getName() + ".part");
+            long offset = partial.isFile() ? partial.length() : 0L;
+            URL requestUrl = new URL(rawUrl);
+            connection = (HttpURLConnection) requestUrl.openConnection();
+            connection.setInstanceFollowRedirects(true);
+            connection.setConnectTimeout(20000);
+            connection.setReadTimeout(30000);
+            connection.setUseCaches(false);
+            connection.setRequestMethod("GET");
+            connection.setRequestProperty("Accept", "application/vnd.android.package-archive, application/octet-stream");
+            connection.setRequestProperty("User-Agent", "SHBACE-Medical-Android-Updater");
+            if (offset > 0L) connection.setRequestProperty("Range", "bytes=" + offset + "-");
+            apkDownloadConnection = connection;
+
+            int responseCode = connection.getResponseCode();
+            if (!isApprovedGithubAssetRedirect(connection.getURL().toString())) {
+                throw new java.io.IOException("The APK download redirected to an unapproved host");
+            }
+            if (responseCode != HttpURLConnection.HTTP_OK && responseCode != HttpURLConnection.HTTP_PARTIAL) {
+                throw new java.io.IOException("APK server returned HTTP " + responseCode);
+            }
+            boolean append = responseCode == HttpURLConnection.HTTP_PARTIAL && offset > 0L;
+            if (!append) offset = 0L;
+
+            long total = -1L;
+            int contentLength = connection.getContentLength();
+            if (contentLength >= 0) total = offset + (long) contentLength;
+            String contentRange = connection.getHeaderField("Content-Range");
+            if (contentRange != null) {
+                int slash = contentRange.lastIndexOf('/');
+                if (slash >= 0 && slash + 1 < contentRange.length()) {
+                    try {
+                        long parsed = Long.parseLong(contentRange.substring(slash + 1).trim());
+                        if (parsed > 0L) total = parsed;
+                    } catch (NumberFormatException ignored) {}
+                }
+            }
+
+            updateApkDownloadState("running", offset, total, "");
+            byte[] buffer = new byte[64 * 1024];
+            long downloaded = offset;
+            long lastUpdate = 0L;
+            try (InputStream input = new BufferedInputStream(connection.getInputStream());
+                 FileOutputStream output = new FileOutputStream(partial, append)) {
+                int count;
+                while ((count = input.read(buffer)) != -1) {
+                    if (apkDownloadCancelled || Thread.currentThread().isInterrupted()) {
+                        throw new java.io.IOException("Download cancelled");
+                    }
+                    output.write(buffer, 0, count);
+                    downloaded += count;
+                    long now = android.os.SystemClock.elapsedRealtime();
+                    if (now - lastUpdate >= 250L) {
+                        updateApkDownloadState("running", downloaded, total, "");
+                        lastUpdate = now;
+                    }
+                }
+                output.flush();
+                output.getFD().sync();
+            }
+            if (downloaded <= 0L || (total > 0L && downloaded != total)) {
+                throw new java.io.IOException("The downloaded APK is incomplete");
+            }
+            if (target.exists() && !target.delete()) throw new java.io.IOException("Could not replace the previous APK file");
+            if (!partial.renameTo(target)) {
+                try (InputStream input = new FileInputStream(partial);
+                     FileOutputStream output = new FileOutputStream(target, false)) {
+                    int count;
+                    while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
+                    output.flush();
+                    output.getFD().sync();
+                }
+                if (!partial.delete()) Log.w(TAG, "Could not remove completed APK partial file");
+            }
+            updateApkDownloadState("success", target.length(), target.length(), "");
+        } catch (Throwable t) {
+            boolean cancelled = apkDownloadCancelled;
+            Log.e(TAG, "APK update download failed", t);
+            String message = cancelled ? "Download cancelled. Tap Download to resume." :
+                    "Download failed. Check your connection and try again.";
+            long partialBytes = 0L;
+            try { partialBytes = apkUpdatePartialFile().length(); } catch (Throwable ignored) {}
+            updateApkDownloadState(cancelled ? "cancelled" : "failed", partialBytes, -1L, message);
+        } finally {
+            if (connection != null) {
+                try { connection.disconnect(); } catch (Throwable ignored) {}
+            }
+            apkDownloadConnection = null;
+            apkDownloadRunning.set(false);
+            apkDownloadCancelled = false;
+        }
+    }
+
+    private File apkUpdatePartialFile() throws Exception {
+        File target = apkUpdateFile();
+        return new File(target.getParentFile(), target.getName() + ".part");
+    }
+
+    private void updateApkDownloadState(String state, long downloaded, long total, String reason) {
+        apkUpdatePrefs.edit().putString("status", state).putLong("downloaded", Math.max(0L, downloaded))
+                .putLong("total", total).putString("reason", reason == null ? "" : reason).apply();
+    }
+
+    private String validateApkUpdate(File apk) {
+        try {
+            PackageManager pm = activity.getPackageManager();
+            int flags = Build.VERSION.SDK_INT >= 28
+                    ? PackageManager.GET_SIGNING_CERTIFICATES : PackageManager.GET_SIGNATURES;
+            PackageInfo archive = pm.getPackageArchiveInfo(apk.getAbsolutePath(), flags);
+            if (archive == null || !APK_UPDATE_PACKAGE.equals(archive.packageName)) return "invalid_package";
+            long incomingCode = Build.VERSION.SDK_INT >= 28 ? archive.getLongVersionCode() : archive.versionCode;
+            PackageInfo installed = pm.getPackageInfo(activity.getPackageName(), 0);
+            long installedCode = Build.VERSION.SDK_INT >= 28 ? installed.getLongVersionCode() : installed.versionCode;
+            if (incomingCode < installedCode) return "older_version";
+            Signature[] signatures = null;
+            if (Build.VERSION.SDK_INT >= 28 && archive.signingInfo != null) {
+                signatures = archive.signingInfo.getApkContentsSigners();
+            } else if (archive.signatures != null) {
+                signatures = archive.signatures;
+            }
+            if (signatures == null || signatures.length == 0) return "invalid_signature";
+            boolean trusted = false;
+            for (Signature signature : signatures) {
+                byte[] digest = MessageDigest.getInstance("SHA-256").digest(signature.toByteArray());
+                StringBuilder hex = new StringBuilder();
+                for (byte value : digest) hex.append(String.format(java.util.Locale.US, "%02x", value & 0xff));
+                if (APK_UPDATE_CERT_SHA256.equals(hex.toString())) { trusted = true; break; }
+            }
+            return trusted ? "ok" : "invalid_signature";
+        } catch (Throwable t) {
+            Log.e(TAG, "APK update validation failed", t);
+            return "invalid_apk";
+        }
+    }
+
+    private void commitApkUpdate(File apk) {
+        PackageInstaller.Session session = null;
+        try {
+            PackageInstaller installer = activity.getPackageManager().getPackageInstaller();
+            PackageInstaller.SessionParams params = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
+            params.setSize(apk.length());
+            if (Build.VERSION.SDK_INT >= 31) params.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_REQUIRED);
+            int sessionId = installer.createSession(params);
+            session = installer.openSession(sessionId);
+            try (InputStream input = new BufferedInputStream(new FileInputStream(apk));
+                 OutputStream output = session.openWrite("base.apk", 0L, apk.length())) {
+                byte[] buffer = new byte[64 * 1024];
+                int count;
+                while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
+                output.flush();
+                session.fsync(output);
+            }
+            Intent callback = new Intent(activity, ApkInstallStatusReceiver.class);
+            callback.setAction(APK_UPDATE_PACKAGE + ".APK_INSTALL_STATUS");
+            int pendingFlags = PendingIntent.FLAG_UPDATE_CURRENT;
+            if (Build.VERSION.SDK_INT >= 31) pendingFlags |= PendingIntent.FLAG_MUTABLE;
+            PendingIntent pending = PendingIntent.getBroadcast(activity, sessionId, callback, pendingFlags);
+            session.commit(pending.getIntentSender());
+            apkUpdatePrefs.edit().putString("install_state", "awaiting_user").apply();
+        } catch (Throwable t) {
+            Log.e(TAG, "Could not stage APK update installation", t);
+            apkUpdatePrefs.edit().putString("install_state", "failed").putString("reason",
+                    "Android could not prepare the update installer. You can retry.").apply();
+            toast("Could not prepare the SHBACE update installer");
+        } finally {
+            if (session != null) {
+                try { session.close(); } catch (Throwable ignored) {}
+            }
+            apkInstallRunning.set(false);
+        }
     }
 
     // Android-only remote learning-content bridge. All files remain in private app storage.
@@ -529,6 +891,9 @@ final class ShbaceNative {
         try { remoteContent.shutdown(); } catch (Throwable ignored) {}
         try { auscultationPacks.shutdown(); } catch (Throwable ignored) {}
         try { ecgPacks.shutdown(); } catch (Throwable ignored) {}
+        try { cancelApkUpdateDownload(); } catch (Throwable ignored) {}
+        try { apkDownloadExecutor.shutdownNow(); } catch (Throwable ignored) {}
+        try { apkInstallExecutor.shutdownNow(); } catch (Throwable ignored) {}
         try { if (tts != null) { tts.stop(); tts.shutdown(); tts = null; ttsReady = false; } }
         catch (Throwable ignored) {}
         try { activity.getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); }
