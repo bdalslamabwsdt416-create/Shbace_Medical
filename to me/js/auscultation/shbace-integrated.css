@@ -618,3 +618,40 @@
 .shb-ausc-layout #point-labels .body-marker[hidden]{
   display:none!important;
 }
+
+
+/* SHBACE Medical · mobile selected-listening-point layout: no outer frame, readable inset. */
+@media(max-width:540px){
+ .shb-ausc-layout .viewer-card.library-viewer,
+ .shb-ausc-layout .library-viewer{
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+ }
+ .shb-ausc-layout .selected-callout{
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:16px 18px 18px!important;
+  gap:6px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+ }
+ .shb-ausc-layout .selected-callout #active-point-position{
+  display:block;
+  padding:0!important;
+  font-size:14px!important;
+  line-height:1.55!important;
+  overflow-wrap:anywhere;
+ }
+ :host-context(.phone.light) .shb-ausc-layout .viewer-card.library-viewer,
+ :host-context(.phone.light) .shb-ausc-layout .library-viewer{
+  border:0!important;
+  box-shadow:none!important;
+ }
+}
