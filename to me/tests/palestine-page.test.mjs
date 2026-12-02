@@ -18,7 +18,7 @@ const sw = readFileSync(resolve(root, "sw.js"), "utf8");
 
 test("the deployed Palestine adapter reference is cache-busted", () => {
   assert.ok(indexHtml.includes('js/57-palestine-page.js?v=palestine-page-20261203-1'));
-  assert.match(adapter, /palestine-source\\/shbace-palestine-page-v4\\.html/);
+  assert.ok(adapter.includes("palestine-source/shbace-palestine-page-v4.html"));
 });
 
 test("the complete original Palestine HTML and its interactive sections are present", () => {
