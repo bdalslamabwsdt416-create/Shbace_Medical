@@ -132,7 +132,7 @@
   function drawerAuscultationMarkup() {
     return '<section class="shb-ausc-menu" data-shb-auscultation-menu="1">' +
       '<button type="button" class="shb-ausc-parent" data-shb-ausc-toggle aria-expanded="false" aria-controls="shbAuscultationSubmenu">' +
-        '<span class="shb-ausc-parent-main"><svg class="shb-ausc-parent-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"/><path d="M12 12c-1.8-4.8-6.8-6.1-8.4-2.3-1.6 3.8 1.3 8.1 5.3 8.1 1.8 0 3.1-1.1 3.1-2.9"/><path d="M12 12c1.8-4.8 6.8-6.1 8.4-2.3 1.6 3.8-1.3 8.1-5.3 8.1-1.8 0-3.1-1.1-3.1-2.9"/></svg><span>Auscultation Library</span></span>' +
+        '<span class="shb-ausc-parent-main"><svg class="shb-ausc-parent-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4" cy="4" r="1.4"/><circle cx="20" cy="4" r="1.4"/><path d="M6 5.5v2.5a6 6 0 0 0 12 0V5.5"/><path d="M12 14v2a4 4 0 0 0 8 0v-1"/><circle cx="20" cy="13" r="2"/></svg><span>Auscultation Library</span></span>' +
         '<svg class="shb-ausc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>' +
       '</button>' +
       '<div class="shb-ausc-children" id="shbAuscultationSubmenu" role="list" hidden>' +
