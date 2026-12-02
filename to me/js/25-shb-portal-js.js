@@ -39,9 +39,9 @@
   };
   try{
    ov=document.createElement('div');ov.className=cfg.globalLayer?'shb-portal shb-portal-global':'shb-portal';ov.setAttribute('aria-hidden','true');
-   ov.innerHTML='<i class="pt-vig"></i><i class="pt-core"></i><i class="pt-ring"></i><i class="pt-ring r2"></i><i class="pt-ring r3"></i><i class="pt-sweep"></i><i class="pt-sweep pt-sweep-secondary"></i>';
+   ov.innerHTML='<i class="pt-vig"></i><i class="pt-core"></i><i class="pt-ring"></i><i class="pt-ring r2"></i>'+(cfg.globalLayer?'<i class="pt-ring r3"></i>':'')+'<i class="pt-sweep"></i>'+(cfg.globalLayer?'<i class="pt-sweep pt-sweep-secondary"></i>':'');
    (cfg.globalLayer&&document.body?document.body:phone).appendChild(ov);
-   const q=s=>ov.querySelector(s);core=q('.pt-core');r1=q('.pt-ring');r2=q('.pt-ring.r2');r3=q('.pt-ring.r3');vig=q('.pt-vig');sw=q('.pt-sweep:not(.pt-sweep-secondary)');sw2=q('.pt-sweep-secondary');
+   const q=s=>ov.querySelector(s);core=q('.pt-core');r1=q('.pt-ring');r2=q('.pt-ring.r2');r3=q('.pt-ring.r3');vig=q('.pt-vig');sw=q('.pt-sweep');sw2=q('.pt-sweep-secondary');
    hint(outEl,true);hint(pc,true);                    /* own compositor layers before the first frame: no re-raster, no flicker while scaling/fading */
    const fo={duration:T.out,easing:EZ,fill:'forwards'};
    /* Phase 1: the outgoing layer pulls back (soft zoom-in + fade) while the portal blooms visibly above it. */
@@ -49,14 +49,21 @@
    if(cfg.holdDest&&outEl!==pc)pc.animate([{opacity:0},{opacity:0}],{duration:T.out+T.hold+400,fill:'forwards'});
    ov.animate([{opacity:0},{opacity:1}],{duration:T.out*.8,easing:SOFT,fill:'forwards'});
    if(!rm){
-    core.animate([{opacity:0,transform:'scale(.16)'},{opacity:1,transform:cfg.globalLayer?'scale(1.12)':'scale(1)'}],{duration:T.out+T.hold,easing:EZ,fill:'forwards'});
+    core.animate([{opacity:0,transform:cfg.globalLayer?'scale(.16)':'scale(.2)'},{opacity:1,transform:cfg.globalLayer?'scale(1.12)':'scale(1)'}],{duration:T.out+T.hold,easing:EZ,fill:'forwards'});
     vig.animate([{opacity:0},{opacity:1}],{duration:T.out,easing:SOFT,fill:'forwards'});
-    const ringDuration=T.out+T.in*.62;
-    r1.animate([{opacity:.92,transform:'scale(.28)'},{opacity:0,transform:'scale(3.15)'}],{duration:ringDuration,easing:EZ,fill:'forwards'});
-    r2.animate([{opacity:0,transform:'scale(.24)'},{opacity:.82,transform:'scale(.78)',offset:.3},{opacity:0,transform:'scale(2.65)'}],{duration:ringDuration,delay:150,easing:EZ,fill:'forwards'});
-    r3.animate([{opacity:0,transform:'scale(.2)'},{opacity:.72,transform:'scale(.68)',offset:.32},{opacity:0,transform:'scale(2.25)'}],{duration:ringDuration,delay:310,easing:EZ,fill:'forwards'});
-    sw.animate([{opacity:0,transform:'translateX(-65%)'},{opacity:.95,offset:.42},{opacity:0,transform:'translateX(310%)'}],{duration:T.out+T.in*.72,delay:35,easing:SOFT,fill:'forwards'});
-    sw2.animate([{opacity:0,transform:'translateX(-90%)'},{opacity:.58,offset:.42},{opacity:0,transform:'translateX(360%)'}],{duration:T.out+T.in*.7,delay:310,easing:SOFT,fill:'forwards'});
+    if(cfg.globalLayer){
+     const ringDuration=T.out+T.in*.62;
+     r1.animate([{opacity:.92,transform:'scale(.28)'},{opacity:0,transform:'scale(3.15)'}],{duration:ringDuration,easing:EZ,fill:'forwards'});
+     r2.animate([{opacity:0,transform:'scale(.24)'},{opacity:.82,transform:'scale(.78)',offset:.3},{opacity:0,transform:'scale(2.65)'}],{duration:ringDuration,delay:150,easing:EZ,fill:'forwards'});
+     r3.animate([{opacity:0,transform:'scale(.2)'},{opacity:.72,transform:'scale(.68)',offset:.32},{opacity:0,transform:'scale(2.25)'}],{duration:ringDuration,delay:310,easing:EZ,fill:'forwards'});
+     sw.animate([{opacity:0,transform:'translateX(-65%)'},{opacity:.95,offset:.42},{opacity:0,transform:'translateX(310%)'}],{duration:T.out+T.in*.72,delay:35,easing:SOFT,fill:'forwards'});
+     sw2.animate([{opacity:0,transform:'translateX(-90%)'},{opacity:.58,offset:.42},{opacity:0,transform:'translateX(360%)'}],{duration:T.out+T.in*.7,delay:310,easing:SOFT,fill:'forwards'});
+    }else{
+     /* Preserve the original Onboarding and enabled-Splash portal motion exactly. */
+     r1.animate([{opacity:.95,transform:'scale(.35)'},{opacity:0,transform:'scale(3.1)'}],{duration:T.out+T.in*.6,easing:EZ,fill:'forwards'});
+     r2.animate([{opacity:0,transform:'scale(.3)'},{opacity:.8,transform:'scale(.9)',offset:.3},{opacity:0,transform:'scale(2.4)'}],{duration:T.out+T.in*.6,delay:90,easing:EZ,fill:'forwards'});
+     sw.animate([{opacity:0,transform:'translateX(-60%)'},{opacity:.9,offset:.4},{opacity:0,transform:'translateX(300%)'}],{duration:T.out+T.in*.7,easing:SOFT,fill:'forwards'});
+    }
    }
    /* the swap runs two painted frames AFTER the light reached its peak, so the heavy build never freezes a half-drawn bloom */
    t1=setTimeout(()=>{requestAnimationFrame(()=>requestAnimationFrame(emerge));setTimeout(emerge,120)},T.out+T.hold);
