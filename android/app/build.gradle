@@ -24,6 +24,7 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         // IMPORTANT: when updating an app that is already installed / published, versionCode MUST be higher than the old one.
         // Reminder permissions and reboot-rescheduling update; same original applicationId and release key.
+        // Keep 1.3.14 republish at the currently installed versionCode 24; preserve same-code in-place update.
         versionCode 24
         versionName "1.3.14"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
