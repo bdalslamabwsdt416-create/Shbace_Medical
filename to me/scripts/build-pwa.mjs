@@ -110,7 +110,7 @@ const requiredFiles = [
 ];
 const requiredDirs = ["css", "js", "data", "admin"];
 const imageDirs = ["img", "img1", "img2"];
-const optionalDirs = ["fonts", "audio", "media", "videos", "documents"];
+const optionalDirs = ["fonts", "audio", "media", "videos", "documents", "pages"];
 
 function fail(message) {
   console.error(`PWA BUILD ERROR: ${message}`);
