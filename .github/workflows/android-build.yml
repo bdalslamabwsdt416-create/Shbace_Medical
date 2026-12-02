@@ -352,3 +352,5 @@ jobs:
 
 # Trigger Android validation build for ECG UI fixes (no application source changes).
 # Explicit one-time v1.3.14 republish: PR #156 adds the in-app native APK updater; retain versionName/versionCode.
+
+# One-time signed v1.3.14 republish request; the merge commit title carries the workflow authorization marker.
