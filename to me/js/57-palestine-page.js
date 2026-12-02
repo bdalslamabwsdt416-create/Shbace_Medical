@@ -59,6 +59,7 @@
 
     var copy = doc.createElement('div');
     copy.className = 'shb-pal-title-copy';
+    hero.insertBefore(row, title);
     copy.appendChild(title);
     copy.appendChild(subtitle);
 
@@ -77,8 +78,6 @@
 
     row.appendChild(heartWrap);
     row.appendChild(copy);
-    hero.insertBefore(row, title);
-
     var style = doc.createElement('style');
     style.id = 'shb-pal-original-heart-integration';
     style.textContent =
