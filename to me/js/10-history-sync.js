@@ -7,6 +7,7 @@ let last='';
 let sequence=0;
 let stack=[];
 let scrollSaveQueued=false;
+let restoringPop=false;
 
 const marker='__shbaceHistory';
 const collection=()=>String(window.__SHB_PED_COLLECTION__||'');
@@ -33,6 +34,7 @@ function makeState(){
  return {__shbaceHistory:1,id:++sequence,m:mode,s:slide,p:appPage,c:collection(),scroll:readScroll()};
 }
 function saveCurrentScroll(){
+ if(restoringPop)return;
  try{
   const current=history.state;
   const top=stack[stack.length-1];
@@ -66,8 +68,7 @@ function snap(replace){
    last=k;
    return;
   }
-  if(k===last){saveCurrentScroll();return;}
-  saveCurrentScroll();
+  if(k===last)return;
   const next=makeState();
   history.pushState(next,'');
   stack.push(next);
@@ -101,9 +102,9 @@ window.__SHBACE_HISTORY_BACK__=function(){
 };
 
 const rs=renderSlide;
-renderSlide=function(){rs.apply(this,arguments);snap();};
+renderSlide=function(){saveCurrentScroll();rs.apply(this,arguments);snap();};
 const ra=renderAppDemo;
-renderAppDemo=function(){ra.apply(this,arguments);snap();};
+renderAppDemo=function(){saveCurrentScroll();ra.apply(this,arguments);snap();};
 
 addEventListener('scroll',queueScrollSave,{passive:true,capture:true});
 if(document&&document.addEventListener)document.addEventListener('scroll',queueScrollSave,{passive:true,capture:true});
@@ -120,6 +121,7 @@ addEventListener('popstate',function(e){
  appPage=st.p;
  if(Object.prototype.hasOwnProperty.call(st,'c'))window.__SHB_PED_COLLECTION__=st.c;
  last=key();
+ restoringPop=true;
  try{setModeUI();}catch(_){}
  const pickerReturn=mode==='app'&&appPage==='specialties'&&!String(st.c||'');
  if(pickerReturn&&typeof window.openPediatricCollections==='function'){
@@ -134,5 +136,6 @@ addEventListener('popstate',function(e){
   else if(mode==='app')ra();
  }
  restoreScroll(st.scroll);
+ setTimeout(function(){restoringPop=false;},140);
 });
 })();
