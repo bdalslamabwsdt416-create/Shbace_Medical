@@ -161,15 +161,19 @@ test("Splash uses shared Home portal timing and keeps the faster first-run Onboa
   assert.doesNotMatch(standardHomeBranch, /T:|ease:/, "regular Splash -> Home keeps the shared Onboarding -> Home timing and easing");
   const disabledHomeBranch = homeBranch.slice(0, homeBranch.indexOf("return portal({out:overlay,holdDest:true,marksBusy:false,appEntry:true,swap});"));
   assert.match(disabledHomeBranch, /options&&options\.globalLayer/);
-  assert.match(disabledHomeBranch, /globalLayer:true,T:\{out:1100,hold:650,in:2100\}/);
+  assert.match(disabledHomeBranch, /globalLayer:true,T:\{out:1100,hold:800,in:2100\}/);
   assert.match(disabledHomeBranch, /ease:'cubic-bezier\(\.16,\.78,\.18,1\)'/);
-  assert.equal(1100 + 650 + 2100, 3850,
-    "disabled-Splash Home portal holds a deliberate cinematic duration of about 3.85 seconds");
+  assert.equal(1100 + 800 + 2100, 4000,
+    "disabled-Splash Home portal has an exact 4.00-second animation timeline");
   assert.match(portal, /const ringDuration=T\.out\+T\.hold\+T\.in\*\.82/);
   assert.match(portal, /delay:340/);
   assert.match(portal, /delay:680/);
-  assert.match(portal, /delay:220/);
-  assert.match(portal, /delay:760/);
+  assert.match(portal, /\{opacity:1,transform:'scale\(\.24\)'\}/);
+  assert.match(portal, /\{opacity:\.98,transform:'scale\(\.8\)'/);
+  assert.match(portal, /delay:340/);
+  assert.match(portal, /delay:680/);
+  assert.doesNotMatch(portal, /pt-sweep-secondary|sw2/);
+  assert.match(portal, /cfg\.globalLayer\?'':'<i class="pt-sweep"><\/i>'/);
   const onboardingBranch = splashPortal.slice(onboardingStart);
   assert.match(onboardingBranch, /T:\{out:320,hold:50,in:480\}/,
     "Splash -> Onboarding retains its faster sub-0.9-second timing");
@@ -241,12 +245,15 @@ test("disabled-Splash Home entry runs its portal above the full-screen veil from
   assert.match(portal, /cfg\.globalLayer\?'shb-portal shb-portal-global':'shb-portal'/);
   assert.match(portal, /cfg\.globalLayer&&document\.body\?document\.body:phone/);
   assert.match(portal, /class="pt-ring r3"/);
-  assert.match(portal, /class="pt-sweep pt-sweep-secondary"/);
+  assert.doesNotMatch(portal, /pt-sweep-secondary/);
+  assert.match(portal, /cfg\.globalLayer\?'':'<i class="pt-sweep"><\/i>'/);
   assert.match(portal, /const ringDuration=T\.out\+T\.hold\+T\.in\*\.82;[\s\S]*?r3\.animate\([\s\S]*?delay:680/);
 
   assert.match(lateCss, /\.shb-portal\.shb-portal-global\{[^}]*position:fixed!important[^}]*z-index:100001!important/s);
   assert.match(lateCss, /\.shb-portal\.shb-portal-global \.pt-ring\.r3/);
-  assert.match(lateCss, /\.shb-portal\.shb-portal-global \.pt-sweep-secondary/);
+  assert.match(lateCss, /\.shb-portal\.shb-portal-global \.pt-ring\{[^}]*border-width:2px/s);
+  assert.doesNotMatch(lateCss, /\.shb-portal\.shb-portal-global \.pt-sweep/);
+  assert.doesNotMatch(lateCss, /\.shb-portal\.shb-portal-global \.pt-sweep/);
   assert.match(index, /#startupSplash\.shb-app-entry-veil[^}]*z-index:100000!important/);
 });
 
