@@ -397,7 +397,7 @@ function launchExperience(){
     const finish=()=>{if(entryVeil.isConnected)entryVeil.remove()};
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
      let transitioned=false;
-     try{transitioned=!!(window.shbPortalSplash&&window.shbPortalSplash(entryVeil,finish))}catch(e){}
+     try{transitioned=!!(window.shbPortalSplash&&window.shbPortalSplash(entryVeil,finish,{globalLayer:true}))}catch(e){}
      if(!transitioned){finish();try{window.dispatchEvent(new Event('shb-app-entered'))}catch(e){}}
     }));
    }else if(entryVeil&&entryVeil.isConnected)entryVeil.remove();
