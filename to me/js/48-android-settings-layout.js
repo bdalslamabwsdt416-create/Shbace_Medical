@@ -481,7 +481,8 @@
       var match = tag.match(/^android-v(\d+\.\d+\.\d+)$/);
       if (!match) throw new Error('The latest release does not contain a valid SHBACE Android version tag.');
       var latest = match[1];
-      var revisionMatch = String(release.body || '').match(/^\s*SHBACE_UPDATE_REVISION=([0-9]+(?:\.[0-9]+)*)\s*$/m);
+      var releaseBody = String(release.body || '').replace(/\\n/g, '\n');
+      var revisionMatch = releaseBody.match(/^\s*SHBACE_UPDATE_REVISION=([0-9]+(?:\.[0-9]+)*)\s*$/m);
       var latestRevision = revisionMatch ? revisionMatch[1] : '0';
       var comparison = compareVersions(latest, current.name);
       if (comparison === null) throw new Error('Could not compare the installed and published app versions.');
