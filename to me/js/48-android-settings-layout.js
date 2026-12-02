@@ -339,7 +339,17 @@
       if (opened) {
         setApkStatus(card, 'Android package installer opened. Review the version and confirm installation there.');
       } else {
-        setApkStatus(card, 'Android needs permission to install updates from SHBACE Medical. Allow installs for this app, return here, then tap Install downloaded update.');
+        var diagnostic = '';
+        try {
+          var rawState = window.ShbaceNative.getApkUpdateDownloadState();
+          var installState = typeof rawState === 'string' ? JSON.parse(rawState) : rawState;
+          diagnostic = installState && String(installState.error || '');
+        } catch (ignored) {}
+        if (diagnostic) {
+          setApkStatus(card, diagnostic);
+        } else {
+          setApkStatus(card, 'Android needs permission to install updates from SHBACE Medical. Allow installs for this app, return here, then tap Install downloaded update.');
+        }
         if (install) install.hidden = false;
       }
     } catch (error) {
