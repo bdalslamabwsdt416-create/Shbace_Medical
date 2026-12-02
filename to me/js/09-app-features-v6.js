@@ -622,11 +622,39 @@ function topicIconMarkup(sp,n,id){
 function topicIcon(sp,n,id){return topicIconMarkup(sp,n,id);}
 
 
-function topicCards(){const sp=REAL.spec[qs.spec]||{topics:[]};
- let lastSy=null;return sp.topics.map(([id,n,c,sy])=>{const l=QB.filter(q=>q.topic===id);const done=answeredCount(l);const p=pct(done,l.length);let hd='';if(sy&&sy!==lastSy){lastSy=sy;hd=`<div class="soon-h">${esc(sy)}</div>`}return hd+`<div class="card sc tpc" data-topic-spec="${qs.spec}" data-topic-id="${id}" onclick="openTopic('${qs.spec}',${id})">${topicIcon(qs.spec,n,id)}<div class="tpc-tx"><h3>${esc(n)}</h3><div class="meta">${c} questions${done?` · ${done} answered`:''}</div><div class="bar"><span style="width:${p}%"></span></div></div><span class="chev">›</span></div>`}).join('')}
-topicsView=function(){const sp=REAL.spec[qs.spec]||{q:0,topics:[]};
- return `${appHeader(SPEC_NAME[qs.spec]||'Topics')}<div class="rs"><h1>${SPEC_NAME[qs.spec]||'Topics'}</h1><p class="sub">${sp.topics.length} topics · ${sp.q} questions</p>
- <button type="button" class="btn primary block allq" onclick="openTopic('${qs.spec}',0)">All questions →</button><div id="topicList">${topicCards()}</div></div>`};
+/* Topics are stored in one specialty index, but external banks own their own topic IDs.
+   * Filter the visible rows by the selected collection so visiting Bank 09 cannot leak its headings
+   * or counts into the Al-Joaki collection. This is display-only; it never rewrites QB or progress. */
+function topicRowsForCurrentCollection(sp){
+ const selected=String(window.__SHB_PED_COLLECTION__||'');
+ const scoped=!!selected&&selected!=='all';
+ return (sp.topics||[]).map(function(row){
+  const id=Number(row[0]);
+  const questions=QB.filter(function(q){
+   return q&&q.spec===qs.spec&&Number(q.topic)===id&&(!scoped||bankOf(q)===selected);
+  });
+  return {row:row,questions:questions};
+ }).filter(function(entry){return !scoped||entry.questions.length>0;});
+}
+function topicCards(){
+ const sp=REAL.spec[qs.spec]||{topics:[]};
+ const rows=topicRowsForCurrentCollection(sp);
+ let lastSy=null;
+ return rows.map(function(entry){
+  const row=entry.row,id=row[0],n=row[1],sy=row[3],list=entry.questions;
+  const done=answeredCount(list),p=pct(done,list.length);
+  let hd='';
+  if(sy&&sy!==lastSy){lastSy=sy;hd='<div class="soon-h">'+esc(sy)+'</div>'}
+  return hd+`<div class="card sc tpc" data-topic-spec="${qs.spec}" data-topic-id="${id}" onclick="openTopic('${qs.spec}',${id})">${topicIcon(qs.spec,n,id)}<div class="tpc-tx"><h3>${esc(n)}</h3><div class="meta">${list.length} questions${done?' · '+done+' answered':''}</div><div class="bar"><span style="width:${p}%"></span></div></div><span class="chev">›</span></div>`;
+ }).join('');
+}
+topicsView=function(){
+ const sp=REAL.spec[qs.spec]||{q:0,topics:[]};
+ const rows=topicRowsForCurrentCollection(sp);
+ const totalQuestions=rows.reduce(function(total,entry){return total+entry.questions.length;},0);
+ return `${appHeader(SPEC_NAME[qs.spec]||'Topics')}<div class="rs"><h1>${SPEC_NAME[qs.spec]||'Topics'}</h1><p class="sub">${rows.length} topics · ${totalQuestions} questions</p>
+ <button type="button" class="btn primary block allq" onclick="openTopic('${qs.spec}',0)">All questions →</button><div id="topicList">${topicCards()}</div></div>`;
+};
 let gq='',gBank='all',gSpec='all',gTag='all',gSrc='all',gTopic='all',gSys='all',gSort='bank',gLim=40,gIdx=null,gTmr=null;
 /* ---- Unit 2: search engine (display/query only; question data is never modified) ---- */
 const AR_MARKS='\\u064B-\\u065F\\u0670\\u0640';
