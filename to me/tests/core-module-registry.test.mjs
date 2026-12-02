@@ -155,8 +155,8 @@ test("loader order places Core and Module Registry after the existing Android mo
 test("Android release metadata matches v1.3.15 / versionCode 25", () => {
   assert.ok(gradle.includes('versionCode 25'));
   assert.match(gradle, /versionName\s+"1.3.15"/);
-  assert.equal(manifest.frozenAndroidRelease.versionName, "1.3.14");
-  assert.equal(manifest.frozenAndroidRelease.versionCode, 24);
+  assert.equal(manifest.frozenAndroidRelease.versionName, "1.3.15");
+  assert.equal(manifest.frozenAndroidRelease.versionCode, 25);
 });
 
 test("module manifest covers the blueprint without overstating unfinished engines", () => {
