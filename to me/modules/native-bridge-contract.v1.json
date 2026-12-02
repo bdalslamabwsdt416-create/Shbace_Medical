@@ -9,24 +9,9 @@
       "purpose": "Explicit Android capabilities exposed to the local application WebView.",
       "methods": [
         {
-          "name": "getAuscultationFileSize",
-          "capability": "offline-auscultation-read",
-          "purpose": "Return the verified size of one file in an independently installed Heart or Lung pack."
-        },
-        {
-          "name": "getAuscultationPackState",
-          "capability": "offline-auscultation-metadata",
-          "purpose": "Read installed/download status for one independent auscultation pack."
-        },
-        {
-          "name": "readAuscultationFileBase64Chunk",
-          "capability": "offline-auscultation-read",
-          "purpose": "Read a bounded Base64 chunk from a verified file in an installed auscultation pack."
-        },
-        {
-          "name": "startAuscultationPackDownload",
-          "capability": "offline-auscultation-download",
-          "purpose": "Start a verified, independent download of the selected Heart or Lung content package."
+          "name": "cancelApkUpdateDownload",
+          "capability": "apk-update-download",
+          "purpose": "Cancel the current in-app APK download while retaining a partial file that can be resumed."
         },
         {
           "name": "copyText",
@@ -44,9 +29,34 @@
           "purpose": "Return or create a random per-install UUID stored in the dedicated analytics SharedPreferences file."
         },
         {
+          "name": "getApkUpdateDownloadStatus",
+          "capability": "apk-update-download-progress",
+          "purpose": "Read native download bytes, total size, percentage, file availability and installer state for the in-app update card."
+        },
+        {
+          "name": "getAuscultationFileSize",
+          "capability": "offline-auscultation-read",
+          "purpose": "Return the verified size of one file in an independently installed Heart or Lung pack."
+        },
+        {
+          "name": "getAuscultationPackState",
+          "capability": "offline-auscultation-metadata",
+          "purpose": "Read installed/download status for one independent auscultation pack."
+        },
+        {
           "name": "getDeviceInfo",
           "capability": "diagnostics",
           "purpose": "Return limited package, build, Android and device information."
+        },
+        {
+          "name": "getEcgFileSize",
+          "capability": "offline-ecg-read",
+          "purpose": "Return the verified size of one file in the installed complete ECG package."
+        },
+        {
+          "name": "getEcgPackState",
+          "capability": "offline-ecg-metadata",
+          "purpose": "Read the installed/download state of the single complete ECG package."
         },
         {
           "name": "getRemoteContentManifest",
@@ -62,6 +72,11 @@
           "name": "haptic",
           "capability": "haptics",
           "purpose": "Request one of the bounded application vibration patterns."
+        },
+        {
+          "name": "installApkUpdate",
+          "capability": "apk-update-install",
+          "purpose": "Validate the downloaded APK package, version and release signing certificate, then launch Android's user-confirmed PackageInstaller flow."
         },
         {
           "name": "keepScreenOn",
@@ -82,6 +97,16 @@
           "name": "printHtml",
           "capability": "document-print",
           "purpose": "Render supplied HTML in the native print flow."
+        },
+        {
+          "name": "readAuscultationFileBase64Chunk",
+          "capability": "offline-auscultation-read",
+          "purpose": "Read a bounded Base64 chunk from a verified file in an installed auscultation pack."
+        },
+        {
+          "name": "readEcgFileBase64Chunk",
+          "capability": "offline-ecg-read",
+          "purpose": "Read a bounded Base64 chunk from a verified file in the installed ECG package."
         },
         {
           "name": "readRemoteContentBase64",
@@ -114,6 +139,21 @@
           "purpose": "Speak supplied text through Android TextToSpeech."
         },
         {
+          "name": "startApkUpdateDownload",
+          "capability": "apk-update-download",
+          "purpose": "Download the approved SHBACE GitHub Release APK into app-private storage with resumable native progress."
+        },
+        {
+          "name": "startAuscultationPackDownload",
+          "capability": "offline-auscultation-download",
+          "purpose": "Start a verified, independent download of the selected Heart or Lung content package."
+        },
+        {
+          "name": "startEcgPackDownload",
+          "capability": "offline-ecg-download",
+          "purpose": "Start the single verified download and atomic installation of the complete ECG data and media package."
+        },
+        {
           "name": "startRemoteContentRollback",
           "capability": "remote-content-rollback",
           "purpose": "Request rollback to the previously retained remote-content package."
@@ -137,26 +177,6 @@
           "name": "updateStudyTimer",
           "capability": "study-timer-service",
           "purpose": "Update the native foreground study-timer service state."
-        },
-        {
-          "name": "getEcgFileSize",
-          "capability": "offline-ecg-read",
-          "purpose": "Return the verified size of one file in the installed complete ECG package."
-        },
-        {
-          "name": "getEcgPackState",
-          "capability": "offline-ecg-metadata",
-          "purpose": "Read the installed/download state of the single complete ECG package."
-        },
-        {
-          "name": "readEcgFileBase64Chunk",
-          "capability": "offline-ecg-read",
-          "purpose": "Read a bounded Base64 chunk from a verified file in the installed ECG package."
-        },
-        {
-          "name": "startEcgPackDownload",
-          "capability": "offline-ecg-download",
-          "purpose": "Start the single verified download and atomic installation of the complete ECG data and media package."
         }
       ]
     },
