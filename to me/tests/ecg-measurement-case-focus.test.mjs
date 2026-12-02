@@ -26,12 +26,15 @@ const sources = [
 
 for (const source of sources) {
   test(source.name + " keeps case context separate, visible and readable", () => {
+    assert.match(source.html, /class="measurement-challenge-selector"[^>]*data-content-tier="shared"/);
     assert.match(source.html, /id="measurement-case-vignette"/);
     assert.match(source.html, /id="measurement-case-vignette-text"/);
     assert.ok(source.html.indexOf('id="measurement-case-vignette"') < source.html.indexOf('id="measurement-task-instruction"'));
     assert.doesNotMatch(source.html, /class="measurement-strip-note"/);
     assert.match(source.js, /setClinicalCaseVignette\(c\.patient\)/);
-    assert.match(source.js, /config\.instruction='Measure only the primary values requested/);
+    assert.doesNotMatch(source.js, /Measure only the primary values requested/);
+    assert.doesNotMatch(source.js, /Count the tracing first/);
+    assert.match(source.js, /setMeasurementInstructions\(config\.instruction,config\.hint\)/);
     assert.doesNotMatch(source.js, /config\.instruction=c\.patient/);
     assert.doesNotMatch(source.js, /config\.hint='At '\+speed\+' mm\/s/);
     assert.match(source.css, /measurement-case-vignette>p/);
