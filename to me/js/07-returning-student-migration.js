@@ -11,10 +11,13 @@ function toggleDrawer(f){const ph=document.querySelector('.phone');let d=documen
 if(!d){ph.insertAdjacentHTML('beforeend','<div id="drawerBk" class="drawer-bk" onclick="toggleDrawer(false)"></div><aside id="drawer" class="drawer" aria-label="Main menu"></aside>');d=document.getElementById('drawer')}
 const o=f===undefined?!d.classList.contains('open'):f;
 if(o){const act=({specialties:'subjects',topics:'subjects',quizrun:'quiz',quizresult:'quiz'})[appPage]||appPage;
-d.innerHTML=`<div class="dr-top2"><img class="dr2-ic" src="${ICON_SRC}" alt=""><div class="dr2-t"><b>Shbace Medical</b><span class="dr2-v">03</span><small>MEDICAL QUESTION BANK</small></div><button class="pal-badge" id="palOpen" type="button" aria-label="فلسطين" title="فلسطين" onclick="window.PalPage&&window.PalPage.open()">
-<svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="cb"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#cb)"><rect width="100" height="34" fill="#111"/><rect y="33" width="100" height="34" fill="#fff"/><rect y="66" width="100" height="34" fill="#007a3d"/><path d="M0 0L52 50 0 100z" fill="#ce1126"/></g></svg>
-</button></div>
+d.innerHTML=`<div class="dr-top2"><img class="dr2-ic" src="${ICON_SRC}" alt=""><div class="dr2-t"><b>Shbace Medical</b><span class="dr2-v">03</span><small>MEDICAL QUESTION BANK</small></div></div>
 <div class="dr-me" role="button" tabindex="0" onclick="appPage='grade';renderAppDemo();toggleDrawer(false)" style="cursor:pointer"><div><span style="color:#edf4fb">${selectedGrade?'Grade '+selectedGrade:'Your study'}</span><span>36% complete</span></div><div class="bar"><i></i></div></div>
-<div class="dr-body">${DR2.map(([g,a])=>`<div class="dl">${g}</div>${a.filter(x=>x[0]!=='Reported questions'||REPORT_ERROR_ENABLED).map(([n,p,ic,nb])=>`<button class="di${act===p?' active':''}${p?'':' soon'}" onclick="${p?`appPage='${p}';renderAppDemo();`:''}toggleDrawer(false)">${J(ic)}<span>${n}</span>${nb?`<span class="nb hot">${nb}</span>`:''}</button>`).join('')}`).join('')}</div>
+<div class="dr-body">${DR2.map(([g,a])=>`<div class="dl">${g}</div>${a.filter(x=>x[0]!=='Reported questions'||REPORT_ERROR_ENABLED).map(([n,p,ic,nb])=>`<button class="di${act===p?' active':''}${p?'':' soon'}" onclick="${p?`appPage='${p}';renderAppDemo();`:''}toggleDrawer(false)">${J(ic)}<span>${n}</span>${nb?`<span class="nb hot">${nb}</span>`:''}</button>`).join('')}`).join('')}
+<div class="dl">SPECIAL PROJECT</div>
+<button class="di shb-pal-entry" type="button" dir="rtl" aria-label="فلسطين" onclick="window.PalPage&&window.PalPage.open()">
+<span class="pal-entry-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><clipPath id="cb"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#cb)"><rect width="100" height="34" fill="#111"/><rect y="33" width="100" height="34" fill="#fff"/><rect y="66" width="100" height="34" fill="#007a3d"/><path d="M0 0L52 50 0 100z" fill="#ce1126"/></g></svg></span><span>فلسطين</span>
+</button>
+</div>
 <div class="dr-foot"><b>${ownerName}</b><br><span style="color:#8fc6ff">5th-Year Medical Student · University of Tripoli</span><br>${ownerLine}</div>`}
 d.classList.toggle('open',o);document.getElementById('drawerBk').classList.toggle('show',o)}
