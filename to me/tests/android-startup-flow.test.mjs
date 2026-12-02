@@ -225,7 +225,7 @@ test("question topics use the standard gentle fade/slide transition without a st
   assert.ok(appFeatures.includes('data-topic-spec="${qs.spec}" data-topic-id="${id}"'));
   assert.doesNotMatch(motion, /topicPending|topicOrigin|pg-topic-card/);
   assert.equal(motion.includes('scale('), false);
-  assert.match(motion, /matchMedia\\('\\(prefers-reduced-motion: reduce\\)'\\)/);
+  assert.ok(motion.includes("matchMedia('(prefers-reduced-motion: reduce)')"));
   assert.match(motion, /pg-in-r/);
   assert.match(motion, /pg-in-l/);
   assert.match(motion, /pg-out-l/);
