@@ -34,6 +34,10 @@
                 android:value="User-started Study Timer with an ongoing elapsed-time notification" />
         </service>
 
+        <receiver
+            android:name=".ApkInstallStatusReceiver"
+            android:exported="false" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -53,4 +57,6 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />                  <!-- haptic feedback on taps -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />  <!-- user-granted exact scheduling for daily study reminders on Android 12+ -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
 </manifest>
