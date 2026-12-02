@@ -87,8 +87,8 @@ test("Palestine page is local, offline-packaged and opens inside the native app"
 
 test("Dedication confirmation animations preserve both horizontal and vertical centering", () => {
   assert.match(lateCss, /\.ded-gate\.leaving \.xsheet\{[^}]*translate\(-50%,-50%\)/);
-  assert.match(lateCss, /@keyframes dgPop\{[^}]*translate\(-50%,-46%\)[^}]*translate\(-50%,-50%\)/);
-  assert.match(lateCss, /@keyframes dgSwap\{[^}]*translate\(-50%,-48%\)[^}]*translate\(-50%,-50%\)/);
+  assert.match(lateCss, /@keyframes dgPop\{from\{[^}]*translate\(-50%,-46%\)[^}]*\}to\{[^}]*translate\(-50%,-50%\)/);
+  assert.match(lateCss, /@keyframes dgSwap\{from\{[^}]*translate\(-50%,-48%\)[^}]*\}to\{[^}]*translate\(-50%,-50%\)/);
   assert.match(windowCss, /box-sizing: border-box/);
   assert.match(windowCss, /width: min\(620px,calc\(100vw - 28px\)\)/);
 });
