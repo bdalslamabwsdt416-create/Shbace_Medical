@@ -244,36 +244,112 @@
     if (navigator.share) navigator.share({ title: 'Shbace Medical question', text: text }).catch(function () {});
     else copyText(text);
   }
+  var activeReadButton = null;
+  var activeNativeSpeechId = '';
+  var activeBrowserUtterance = null;
+  function setReadAloudButton(button, speaking) {
+    if (!button) return;
+    var label = speaking ? 'Stop reading' : 'Read aloud';
+    var span = button.querySelector('span');
+    if (span) span.textContent = label;
+    button.setAttribute('aria-label', speaking ? 'Stop reading' : 'Read question aloud');
+    button.setAttribute('aria-pressed', String(!!speaking));
+    button.dataset.shbSpeaking = speaking ? 'true' : 'false';
+    button.classList.toggle('is-speaking', !!speaking);
+  }
+  function resetReadAloudButton() {
+    setReadAloudButton(activeReadButton, false);
+    activeReadButton = null;
+    activeNativeSpeechId = '';
+    activeBrowserUtterance = null;
+  }
+  function stopCurrentReadAloud(stopNative) {
+    var shouldStopNative = !!(activeReadButton || activeNativeSpeechId);
+    if (stopNative && shouldStopNative) {
+      try { if (window.ShbaceNative && window.ShbaceNative.stopSpeaking) window.ShbaceNative.stopSpeaking(); } catch (_) {}
+    }
+    if (activeBrowserUtterance) {
+      try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
+    }
+    resetReadAloudButton();
+  }
+  window.addEventListener('shbace-speech-state', function (event) {
+    var detail = event && event.detail || {};
+    var eventId = String(detail.utteranceId || '');
+    var speaking = detail.speaking === true;
+    /* Ignore a late completion callback from a previous utterance after a new one began. */
+    if (eventId && activeNativeSpeechId && eventId !== activeNativeSpeechId) return;
+    if (speaking) {
+      if (activeReadButton && activeReadButton.isConnected) setReadAloudButton(activeReadButton, true);
+      return;
+    }
+    if (!eventId || !activeNativeSpeechId || eventId === activeNativeSpeechId) resetReadAloudButton();
+  });
   function speak(text, card, button) {
     if (!prefs.readAloud || !text) return;
-    /* Chrome PWA uses the unified language-aware engine, which prefers a clear male voice
-       and toggles the same control between Play and Stop. Native Android keeps its bridge. */
+    /* Chrome PWA owns its unified Web Speech state machine. */
     if (window.__SHBACE_CHROME_PWA__ && typeof window.__shbUnifiedToggleQuestionReadAloud === 'function') {
+      activeReadButton = null;
+      activeNativeSpeechId = '';
+      activeBrowserUtterance = null;
       window.__shbUnifiedToggleQuestionReadAloud(card, text, button);
       return;
     }
     var rates = { slow: 0.82, normal: 0.92, fast: 1.08 };
-    try {
-      if (window.ShbaceNative && window.ShbaceNative.speakText) {
-        window.ShbaceNative.speakText(text, 'en-US', rates[prefs.readingSpeed] || 1);
+    if (window.ShbaceNative && window.ShbaceNative.speakText) {
+      if (activeReadButton === button) {
+        stopCurrentReadAloud(true);
         return;
       }
-    } catch (_) {}
+      if (activeReadButton) stopCurrentReadAloud(true);
+      activeReadButton = button;
+      setReadAloudButton(button, true);
+      try {
+        activeNativeSpeechId = String(window.ShbaceNative.speakText(text, 'en-US', rates[prefs.readingSpeed] || 1) || '');
+        if (!activeNativeSpeechId) resetReadAloudButton();
+        return;
+      } catch (_) {
+        resetReadAloudButton();
+      }
+    }
     try {
-      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) { toast('Speech is not available on this device'); return; }
+      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
+        toast('Speech is not available on this device');
+        resetReadAloudButton();
+        return;
+      }
+      if (activeReadButton === button) {
+        stopCurrentReadAloud(false);
+        return;
+      }
+      if (activeReadButton) stopCurrentReadAloud(false);
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
       u.rate = rates[prefs.readingSpeed] || 0.92;
       u.pitch = 0.96;
       u.volume = 1;
       var voices = window.speechSynthesis.getVoices() || [];
-      var maleNames = /\b(david|mark|guy|james|daniel|alex|fred|thomas|tom|george|oliver|ryan|aaron|jason|matthew|andrew|brian|arthur|liam|nathan|john|michael|christopher|eric|peter|paul|stephen|richard|william|henry|bruce)\b/i;
+      var maleNames = /\\b(david|mark|guy|james|daniel|alex|fred|thomas|tom|george|oliver|ryan|aaron|jason|matthew|andrew|brian|arthur|liam|nathan|john|michael|christopher|eric|peter|paul|stephen|richard|william|henry|bruce)\\b/i;
       var voice = voices.find(function (v) { return maleNames.test(String(v.name || '')) && /^en/i.test(v.lang); }) ||
         voices.find(function (v) { return /^en-US$/i.test(v.lang); }) ||
         voices.find(function (v) { return /^en/i.test(v.lang); });
       if (voice) u.voice = voice;
+      activeReadButton = button;
+      activeBrowserUtterance = u;
+      u.onstart = function () {
+        if (activeBrowserUtterance === u && activeReadButton === button) setReadAloudButton(button, true);
+      };
+      u.onend = function () {
+        if (activeBrowserUtterance === u) resetReadAloudButton();
+      };
+      u.onerror = function () {
+        if (activeBrowserUtterance === u) resetReadAloudButton();
+      };
       window.speechSynthesis.speak(u);
-    } catch (_) { toast('Speech is not available on this device'); }
+    } catch (_) {
+      resetReadAloudButton();
+      toast('Speech is not available on this device');
+    }
   }
   function mountPlanner() {
     var root = document.querySelector('#phoneContent .rs');
@@ -714,6 +790,7 @@
     // every Android feature on each small DOM change.
     var questionToolsQueued = false;
     new MutationObserver(function (records) {
+      if (activeReadButton && !activeReadButton.isConnected) stopCurrentReadAloud(true);
       var relevant = records.some(function (record) {
         var target = record.target;
         if (target && target.nodeType === 1) {
@@ -853,6 +930,7 @@
       var k = prefBtn.getAttribute('data-shb-pref');
       prefs[k] = !prefs[k]; savePrefs();
       if (k === 'autoTheme') applyTheme();
+      if (k === 'readAloud' && !prefs.readAloud) stopCurrentReadAloud(true);
       if (k === 'keepScreenOn') screenAwake();
       if (k === 'examCountdown') {
         if (prefs.examCountdown) {
@@ -924,7 +1002,7 @@
   }, true);
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {
-      try { if (prefs.readAloud) window.ShbaceNative.stopSpeaking(); } catch (_) {}
+      stopCurrentReadAloud(true);
       try { if (window.ShbaceNative.keepScreenOn) window.ShbaceNative.keepScreenOn(false); } catch (_) {}
     } else {
       applyTheme(); screenAwake(); nativeTimerSync();
