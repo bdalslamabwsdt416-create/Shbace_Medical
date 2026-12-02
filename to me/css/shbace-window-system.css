@@ -42,7 +42,9 @@ body.light,
 .xsheet {
   left: 50%;
   right: auto;
-  width: min(620px,calc(100% - 28px));
+  box-sizing: border-box;
+  width: min(620px,calc(100vw - 28px));
+  max-width: calc(100vw - 28px);
   max-height: min(86dvh,720px);
   overflow: auto;
   overscroll-behavior: contain;
