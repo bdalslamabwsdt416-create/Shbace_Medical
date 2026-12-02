@@ -1559,7 +1559,7 @@ html.shb-android-ime-open .phone::after{display:none!important}
 .ab2-ded-entry .ded-mys{text-align:center;margin:2px 0 4px}.ab2-ded-entry .ded-open{margin-top:12px}
 /* mystery popup */
 .ded-gate{animation:dgFade .24s ease both}.ded-gate.out{opacity:0;transition:opacity .2s ease}
-.ded-gate.leaving .xsheet{opacity:0;transform:translateY(-50%) scale(1.05);transition:opacity .3s ease,transform .3s ease}
+.ded-gate.leaving .xsheet{opacity:0;transform:translate(-50%,-50%) scale(1.05);transition:opacity .3s ease,transform .3s ease}
 .ded-gate.leaving .xbk{opacity:0;transition:opacity .3s ease}
 .ded-gate .xbk{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:rgba(2,8,22,.7)}
 .ded-gate .xsheet{text-align:center;padding:26px 20px 20px;border-color:rgba(103,207,240,.42);
@@ -1579,8 +1579,8 @@ html.shb-android-ime-open .phone::after{display:none!important}
 .phone.light .ded-gate .xsheet h3,.phone.light .ded-gate .dg-m,.phone.light .ded-gate .dg-rel{color:#1b314c!important}
 .phone.light .ded-gate .dg-w{color:#4a6a8e!important}
 .phone.light .ded-gate .dg-no{background:#f5f8fb!important;color:#314c67!important;border-color:#d5e0eb!important}
-@keyframes dgFade{from{opacity:0}to{opacity:1}}@keyframes dgPop{from{opacity:0;transform:translateY(-46%) scale(.96)}to{opacity:1;transform:translateY(-50%) scale(1)}}
-@keyframes dgSwap{from{opacity:0;transform:translateY(-48%) scale(.98)}to{opacity:1;transform:translateY(-50%) scale(1)}}
+@keyframes dgFade{from{opacity:0}to{opacity:1}}@keyframes dgPop{from{opacity:0;transform:translate(-50%,-46%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes dgSwap{from{opacity:0;transform:translate(-50%,-48%) scale(.98)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 /* cinematic flash */
 .ded-flash{position:absolute;inset:0;z-index:99990;pointer-events:all;opacity:0;overflow:hidden;border-radius:inherit;background:radial-gradient(120% 90% at 50% 50%,rgba(6,28,72,.55),rgba(1,6,20,.94))}
 .ded-flash i{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;margin:-75% 0 0 -75%;border-radius:50%;background:radial-gradient(circle,rgba(103,207,240,.46) 0%,rgba(54,140,255,.3) 18%,rgba(20,90,255,.14) 40%,rgba(10,40,140,0) 68%);mix-blend-mode:screen;opacity:0}
