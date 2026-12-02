@@ -78,7 +78,7 @@ function doctorSystemsView(){
   const list=doctorQuestions().filter(q=>q.spec===s[0]);
   return {id:s[0],label:s[1],image:s[2],count:list.length,topics:new Set(list.map(q=>q.topic)).size,answered:typeof answeredCount==='function'?answeredCount(list):0};
  });
- const available=rows.filter(x=>x.count>0),soon=rows.filter(x=>x.count===0),total=doctorQuestions().length;
+ const available=rows.filter(x=>x.count>0),soon=rows.filter(x=>x.count===0&&x.id!=='urology'),total=doctorQuestions().length;
  const cards=available.map(s=>{const progress=s.count?Math.round(s.answered*100/s.count):0;
   return `<div class="card sc spc ped-system-card" onclick="openSpec('${s.id}')">${sysIcon(s.image,'lg')}<div class="spc-tx"><h3>${escHtml(s.label)}</h3><div class="meta"><b>${s.count}</b> questions · <b>${s.topics}</b> topics</div><div class="bar"><span style="width:${progress}%"></span></div></div><span class="chev">›</span></div>`;
  }).join('');
