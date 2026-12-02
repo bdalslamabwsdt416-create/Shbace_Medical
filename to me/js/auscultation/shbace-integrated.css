@@ -254,8 +254,6 @@
 .shb-ausc-layout :is(button,[role=button],summary,select,input){min-width:0;font-size:15px}
 .shb-ausc-layout :is(button,[role=button]){min-height:42px;border-radius:12px}
 .shb-ausc-layout :is(.library-viewer,.browser-card){min-width:0;max-width:100%;border:1px solid var(--sa-line);border-radius:16px;background:var(--sa-card);color:var(--sa-text);box-shadow:0 5px 18px rgba(8,25,45,.08)}
-/* The anatomy/player column reads as an open workspace, not a boxed card. */
-.shb-ausc-layout .viewer-card.library-viewer{border:0!important;border-radius:0!important;box-shadow:none!important;}
 .shb-ausc-layout .selected-callout{box-sizing:border-box!important;width:100%;max-width:none!important;margin:0!important;padding:16px 18px 18px!important;gap:6px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;}
 .shb-ausc-layout .selected-callout .small-eyebrow{font-size:12px!important}
 .shb-ausc-layout .selected-callout strong{font-size:16px!important}
@@ -654,4 +652,5 @@
   border:0!important;
   box-shadow:none!important;
  }
+ :host-context(.phone.light) .shb-ausc-layout .selected-callout{background:transparent!important;border:0!important;}
 }
