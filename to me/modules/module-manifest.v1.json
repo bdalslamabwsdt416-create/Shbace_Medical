@@ -5,7 +5,7 @@
   "frozenAndroidRelease": {
     "applicationId": "com.shbace.medical",
     "versionName": "1.3.14",
-    "versionCode": 23
+    "versionCode": 24
   },
   "lifecycle": "inventory-only; executable modules are registered by local code and are never remote-loaded",
   "modules": [
