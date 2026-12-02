@@ -250,6 +250,24 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon --stacktrace :app:assembleRelease
           APK="app/build/outputs/apk/release/app-release.apk"
+
+          # Verify the signed Release APK ships the exact original Palestine page and its integration.
+          PALESTINE_SOURCE="to me/palestine-source/shbace-palestine-page-v4.html"
+          PALESTINE_RUNTIME="assets/public/palestine-source/shbace-palestine-page-v4.html"
+          unzip -p "$APK" "$PALESTINE_RUNTIME" > "$RUNNER_TEMP/palestine-release-runtime.html"
+          cmp -s "$PALESTINE_SOURCE" "$RUNNER_TEMP/palestine-release-runtime.html" || {
+            echo "The signed Release APK Palestine HTML differs from the supplied original source."
+            exit 1
+          }
+          for file in "to me/js/57-palestine-page.js" "to me/js/07-returning-student-migration.js" "to me/css/bundle-late.css" "to me/sw.js"; do
+            relative="${file#to me/}"
+            unzip -p "$APK" "assets/public/$relative" > "$RUNNER_TEMP/palestine-release-runtime"
+            cmp -s "$file" "$RUNNER_TEMP/palestine-release-runtime" || {
+              echo "Signed Release APK Palestine integration differs from verified source: $relative"
+              exit 1
+            }
+          done
+          echo "Signed Release APK contains the exact original Palestine HTML and integration assets."
           AAPT="$ANDROID_HOME/build-tools/36.0.0/aapt"
           PERMISSIONS=$("$AAPT" dump permissions "$APK")
           printf '%s\\n' "$PERMISSIONS"
