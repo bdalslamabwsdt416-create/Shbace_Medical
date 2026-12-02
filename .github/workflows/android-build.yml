@@ -175,13 +175,13 @@ jobs:
           APK="android/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
           for file in "to me"/js/ecg/*.js; do
-            relative="${file#../to me/}"
+            relative="${file#to me/}"
             unzip -p "$APK" "assets/public/$relative" > "$RUNNER_TEMP/ecg-runtime.js"
             cmp -s "$file" "$RUNNER_TEMP/ecg-runtime.js" || { echo "APK ECG JavaScript differs from verified source: $relative"; exit 1; }
             node --input-type=module --check < "$RUNNER_TEMP/ecg-runtime.js"
           done
           for file in "to me"/js/ecg/*.css; do
-            relative="${file#../to me/}"
+            relative="${file#to me/}"
             unzip -p "$APK" "assets/public/$relative" > "$RUNNER_TEMP/ecg-runtime.css"
             cmp -s "$file" "$RUNNER_TEMP/ecg-runtime.css" || { echo "APK ECG stylesheet differs from verified source: $relative"; exit 1; }
           done
