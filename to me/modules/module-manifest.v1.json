@@ -251,13 +251,16 @@
       "name": "Palestine Page",
       "status": "implemented",
       "scope": "android",
-      "source": "js/57-palestine-page.js;js/07-returning-student-migration.js",
+      "source": "palestine-source/shbace-palestine-page-v4.html;js/57-palestine-page.js;js/07-returning-student-migration.js;css/bundle-late.css;sw.js",
       "capabilities": [
-        "offline-local-page",
-        "drawer-entry-badge",
-        "animated-flag-canvas",
-        "reused-heart-animation"
-      ]
+        "original-html-preserved",
+        "original-interactive-map-and-city-sheets",
+        "drawer-original-flag-badge",
+        "direct-in-app-navigation",
+        "original-shbace-heart-animation",
+        "offline-verified-page-asset"
+      ],
+      "note": "The standalone original HTML is bundled unchanged and displayed inside the app through a same-origin iframe; a separate adapter integrates its back action and the existing SHBACE dedication heart."
     }
   ]
 }
