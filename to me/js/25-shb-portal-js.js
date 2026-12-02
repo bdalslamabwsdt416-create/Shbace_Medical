@@ -18,7 +18,7 @@
   busy=true;
   const rm=reduce(),T=rm?{out:160,hold:0,in:260}:(cfg.T||{out:520,hold:60,in:760}),EZ=cfg.ease||EASE;
   const outEl=cfg.out||pc;
-  let ov=null,finished=false,swapped=false,t1=0,t2=0,core,r1,r2,r3,vig,sw,sw2;
+  let ov=null,finished=false,swapped=false,t1=0,t2=0,core,r1,r2,r3,vig,sw;
   const hint=(el,on)=>{try{if(el&&el.style)el.style.willChange=on?'transform,opacity':''}catch(e){}};
   const cleanup=()=>{if(finished)return;finished=true;clearTimeout(t1);clearTimeout(t2);try{ov&&ov.remove()}catch(e){}busy=false;if(cfg.marksBusy)window.__xfBusy=false;try{pc.getAnimations().forEach(a=>a.cancel())}catch(e){}try{pc.style.opacity=''}catch(e){}hint(pc,false);hint(outEl,false);if(cfg.appEntry){try{window.dispatchEvent(new Event('shb-app-entered'))}catch(e){}}};
   /* Phase 2 (hidden under the light at its brightest): build the destination, then let it emerge from the light. The destination stays hidden by an inline
@@ -39,9 +39,9 @@
   };
   try{
    ov=document.createElement('div');ov.className=cfg.globalLayer?'shb-portal shb-portal-global':'shb-portal';ov.setAttribute('aria-hidden','true');
-   ov.innerHTML='<i class="pt-vig"></i><i class="pt-core"></i><i class="pt-ring"></i><i class="pt-ring r2"></i>'+(cfg.globalLayer?'<i class="pt-ring r3"></i>':'')+'<i class="pt-sweep"></i>'+(cfg.globalLayer?'<i class="pt-sweep pt-sweep-secondary"></i>':'');
+   ov.innerHTML='<i class="pt-vig"></i><i class="pt-core"></i><i class="pt-ring"></i><i class="pt-ring r2"></i>'+(cfg.globalLayer?'<i class="pt-ring r3"></i>':'')+(cfg.globalLayer?'':'<i class="pt-sweep"></i>');
    (cfg.globalLayer&&document.body?document.body:phone).appendChild(ov);
-   const q=s=>ov.querySelector(s);core=q('.pt-core');r1=q('.pt-ring');r2=q('.pt-ring.r2');r3=q('.pt-ring.r3');vig=q('.pt-vig');sw=q('.pt-sweep');sw2=q('.pt-sweep-secondary');
+   const q=s=>ov.querySelector(s);core=q('.pt-core');r1=q('.pt-ring');r2=q('.pt-ring.r2');r3=q('.pt-ring.r3');vig=q('.pt-vig');sw=q('.pt-sweep');
    hint(outEl,true);hint(pc,true);                    /* own compositor layers before the first frame: no re-raster, no flicker while scaling/fading */
    const fo={duration:T.out,easing:EZ,fill:'forwards'};
    /* Phase 1: the outgoing layer pulls back (soft zoom-in + fade) while the portal blooms visibly above it. */
@@ -52,14 +52,12 @@
     core.animate([{opacity:0,transform:cfg.globalLayer?'scale(.16)':'scale(.2)'},{opacity:1,transform:cfg.globalLayer?'scale(1.12)':'scale(1)'}],{duration:T.out+T.hold,easing:EZ,fill:'forwards'});
     vig.animate([{opacity:0},{opacity:1}],{duration:T.out,easing:SOFT,fill:'forwards'});
     if(cfg.globalLayer){
-     /* The disabled-Splash route is intentionally more cinematic: three readable ripple waves,
-        then two separate light sweeps. Keep the portal at its brightest while Home is prepared. */
+     /* Disabled-Splash uses three brighter, staggered ripple circles only—no sweep-line overlays.
+        Hold the central glow while Home is prepared. */
      const ringDuration=T.out+T.hold+T.in*.82;
-     r1.animate([{opacity:.96,transform:'scale(.22)'},{opacity:.9,offset:.18},{opacity:0,transform:'scale(3.35)'}],{duration:ringDuration,easing:EZ,fill:'forwards'});
-     r2.animate([{opacity:0,transform:'scale(.2)'},{opacity:.84,transform:'scale(.72)',offset:.3},{opacity:0,transform:'scale(2.95)'}],{duration:ringDuration,delay:340,easing:EZ,fill:'forwards'});
-     r3.animate([{opacity:0,transform:'scale(.16)'},{opacity:.76,transform:'scale(.64)',offset:.34},{opacity:0,transform:'scale(2.5)'}],{duration:ringDuration,delay:680,easing:EZ,fill:'forwards'});
-     sw.animate([{opacity:0,transform:'translateX(-70%)'},{opacity:.98,offset:.38},{opacity:0,transform:'translateX(320%)'}],{duration:ringDuration*.88,delay:220,easing:SOFT,fill:'forwards'});
-     sw2.animate([{opacity:0,transform:'translateX(-95%)'},{opacity:.72,offset:.4},{opacity:0,transform:'translateX(370%)'}],{duration:ringDuration*.82,delay:760,easing:SOFT,fill:'forwards'});
+     r1.animate([{opacity:1,transform:'scale(.24)'},{opacity:.98,offset:.18},{opacity:0,transform:'scale(3.35)'}],{duration:ringDuration,easing:EZ,fill:'forwards'});
+     r2.animate([{opacity:0,transform:'scale(.22)'},{opacity:.98,transform:'scale(.8)',offset:.3},{opacity:0,transform:'scale(2.95)'}],{duration:ringDuration,delay:340,easing:EZ,fill:'forwards'});
+     r3.animate([{opacity:0,transform:'scale(.2)'},{opacity:.94,transform:'scale(.72)',offset:.34},{opacity:0,transform:'scale(2.5)'}],{duration:ringDuration,delay:680,easing:EZ,fill:'forwards'});
     }else{
      /* Preserve the original Onboarding and enabled-Splash portal motion exactly. */
      r1.animate([{opacity:.95,transform:'scale(.35)'},{opacity:0,transform:'scale(3.1)'}],{duration:T.out+T.in*.6,easing:EZ,fill:'forwards'});
@@ -90,7 +88,7 @@
   const swap=()=>{try{finish()}catch(e){}};
   if(destinationIsHome){
    /* Splash disabled: lift the portal out of the phone stacking context so it is visible above the entry veil from frame one. */
-   if(options&&options.globalLayer)return portal({out:overlay,holdDest:true,marksBusy:false,appEntry:true,globalLayer:true,T:{out:1100,hold:650,in:2100},ease:'cubic-bezier(.16,.78,.18,1)',swap});
+   if(options&&options.globalLayer)return portal({out:overlay,holdDest:true,marksBusy:false,appEntry:true,globalLayer:true,T:{out:1100,hold:800,in:2100},ease:'cubic-bezier(.16,.78,.18,1)',swap});
    /* Regular Splash -> Home and Onboarding -> Home keep their original shared timing and containment. */
    return portal({out:overlay,holdDest:true,marksBusy:false,appEntry:true,swap});
   }
