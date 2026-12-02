@@ -302,7 +302,7 @@ test("Heart and Lung render natively inside Shbace without a Medara page iframe"
   assert.match(page, /size:'24.0 MB'/);
   assert.match(page, /size:'28.6 MB'/);
   assert.match(page, /data-shb-pack-download=/);
-  assert.match(page, /shbace-integrated\\.css\\?v=7/);
+  assert.match(page, /shbace-integrated\.css\?v=7/);
   assert.match(lungRuntime, /ctx\.lineWidth=2\.2;ctx\.lineCap='round'/);
   assert.match(integratedCss, /--wave-bg:#EEF3F9/);
   assert.match(integratedCss, /--wave-played:#1F5FA8/);
