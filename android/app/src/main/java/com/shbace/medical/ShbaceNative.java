@@ -91,6 +91,11 @@ final class ShbaceNative {
                     .putString("reason", "Previous download paused. Tap Download to resume.")
                     .apply();
         }
+        if ("preparing".equals(apkUpdatePrefs.getString("install_state", "idle"))) {
+            apkUpdatePrefs.edit().putString("install_state", "failed")
+                    .putString("reason", "The previous installation did not complete. Tap Install update to retry.")
+                    .apply();
+        }
         this.remoteContent = new RemoteContentManager(activity, webView);
         this.auscultationPacks = new AuscultationPackManager(activity, webView);
         this.ecgPacks = new EcgPackManager(activity, webView);
