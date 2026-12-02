@@ -158,3 +158,5 @@
     }
   };
 })();
+
+// Keep this page isolated from the shared native bridge and all student-data stores.
