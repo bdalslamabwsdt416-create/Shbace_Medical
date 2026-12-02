@@ -6,6 +6,9 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
@@ -27,6 +30,7 @@ import java.io.OutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.Arrays;
 import java.util.UUID;
 import org.json.JSONObject;
 import java.util.concurrent.atomic.AtomicLong;
@@ -129,6 +133,11 @@ final class ShbaceNative {
         if (!apk.isFile() || apk.length() <= 0L || !"completed".equals(apkDownloadStatus)) {
             return false;
         }
+        if (!isCompatibleApkUpdate(apk)) {
+            apkDownloadError = "The downloaded APK does not match the installed SHBACE Medical package and signing certificate. It was not opened.";
+            Log.e(TAG, apkDownloadError);
+            return false;
+        }
         if (Build.VERSION.SDK_INT >= 26 && !activity.getPackageManager().canRequestPackageInstalls()) {
             activity.runOnUiThread(new Runnable() {
                 @Override public void run() {
@@ -161,6 +170,38 @@ final class ShbaceNative {
             }
         });
         return true;
+    }
+
+    /** Ensure the downloaded APK can update this exact installed app without replacing its identity. */
+    @SuppressWarnings("deprecation")
+    private boolean isCompatibleApkUpdate(File apk) {
+        try {
+            PackageManager pm = activity.getPackageManager();
+            PackageInfo installed = pm.getPackageInfo(activity.getPackageName(), PackageManager.GET_SIGNATURES);
+            PackageInfo candidate = pm.getPackageArchiveInfo(apk.getAbsolutePath(), PackageManager.GET_SIGNATURES);
+            if (candidate == null || !activity.getPackageName().equals(candidate.packageName)) return false;
+            Signature[] installedSignatures = installed.signatures;
+            Signature[] candidateSignatures = candidate.signatures;
+            if (installedSignatures == null || candidateSignatures == null ||
+                    installedSignatures.length == 0 ||
+                    installedSignatures.length != candidateSignatures.length) return false;
+            boolean[] matched = new boolean[candidateSignatures.length];
+            for (Signature current : installedSignatures) {
+                boolean found = false;
+                for (int i = 0; i < candidateSignatures.length; i++) {
+                    if (!matched[i] && Arrays.equals(current.toByteArray(), candidateSignatures[i].toByteArray())) {
+                        matched[i] = true;
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found) return false;
+            }
+            return true;
+        } catch (Throwable error) {
+            Log.e(TAG, "Could not verify APK package identity and signing certificate", error);
+            return false;
+        }
     }
 
     private boolean isTrustedApkReleaseUrl(String rawUrl) {
