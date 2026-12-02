@@ -163,7 +163,7 @@ function installDrawerPalestineStyles(){
     '.phone .drawer .shb-pal-badge:before{content:"";position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(#ce1126,#fff,#007a3d,#ce1126);animation:shbPalSpin 6s linear infinite}',
     '.phone .drawer .shb-pal-badge:after{content:"";position:absolute;inset:0;border-radius:50%;animation:shbPalPulse 2.6s ease-out infinite;pointer-events:none}',
     '.phone .drawer .shb-pal-badge svg{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);display:block;border-radius:50%;z-index:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}',
-    '.phone .drawer .shb-drawer-brand-row{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:11px!important;min-height:70px;margin:0 6px 8px!important;padding:10px 8px!important;box-sizing:border-box}',
+    '.phone .drawer .shb-drawer-brand-row{display:flex!important;flex-direction:row!important;direction:ltr!important;align-items:center!important;justify-content:space-between!important;gap:11px!important;min-height:70px;margin:0 6px 8px!important;padding:10px 8px!important;box-sizing:border-box}',
     '.phone .drawer .shb-drawer-brand-row>b{min-width:0;flex:1 1 auto;line-height:1.25}',
     '.phone .drawer .shb-drawer-brand-row>.shb-drawer-brand-icon{width:46px;height:46px;flex:0 0 46px;object-fit:cover;border-radius:13px;border:1px solid rgba(103,207,240,.3)}',
     '.phone .drawer .shb-drawer-brand-row .shb-pal-badge{margin-left:auto}',
