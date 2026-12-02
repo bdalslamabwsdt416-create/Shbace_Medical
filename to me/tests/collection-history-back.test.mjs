@@ -147,6 +147,8 @@ test("bank Back uses browser history and clears AI-bank-local state when the pic
   const ai = read("js/43-ai-bank-engine-adapter.js");
   const backWrapper = ai.slice(ai.lastIndexOf("var legacyCollectionNavBack="));
   assert.match(backWrapper, /selected&&typeof window\.__SHBACE_HISTORY_BACK__==='function'&&window\.__SHBACE_HISTORY_BACK__\(\)/);
+  assert.match(backWrapper, /if\(collectionOverlayOpen\(\)\)return typeof legacyCollectionNavBack/);
+  assert.match(backWrapper, /function collectionOverlayOpen\(\)/);
   assert.match(ai, /var baseOpenPediatricCollections=window\.openPediatricCollections/);
   assert.match(ai, /currentBank='';currentSystem='';B\.setActiveBank\('all'\)/);
   const integration = read("js/41-collections-integration.js");
