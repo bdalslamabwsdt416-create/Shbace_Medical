@@ -706,8 +706,9 @@ final class ShbaceNative {
             Log.e(TAG, "APK update download failed", t);
             String message = cancelled ? "Download cancelled. Tap Download to resume." :
                     "Download failed. Check your connection and try again.";
-            updateApkDownloadState(cancelled ? "cancelled" : "failed",
-                    new FileQuietly(apkUpdatePrefs.getString("path", "")).length(), -1L, message);
+            long partialBytes = 0L;
+            try { partialBytes = apkUpdatePartialFile().length(); } catch (Throwable ignored) {}
+            updateApkDownloadState(cancelled ? "cancelled" : "failed", partialBytes, -1L, message);
         } finally {
             if (connection != null) {
                 try { connection.disconnect(); } catch (Throwable ignored) {}
@@ -718,8 +719,9 @@ final class ShbaceNative {
         }
     }
 
-    private static final class FileQuietly extends File {
-        FileQuietly(String path) { super(path == null ? "" : path); }
+    private File apkUpdatePartialFile() throws Exception {
+        File target = apkUpdateFile();
+        return new File(target.getParentFile(), target.getName() + ".part");
     }
 
     private void updateApkDownloadState(String state, long downloaded, long total, String reason) {
