@@ -2754,40 +2754,36 @@ body.eb-bank-mode .qcard.nl-clean .qacts .qa{direction:ltr}
 }
 
 
-/* Palestine opens as a true full-screen page inside the app.
-   The original page scrolls inside its iframe; this host must not inherit the
-   app screen's flex/min-content height or reveal the home background below it. */
+/* Palestine takes over the complete phone-content viewport. Every ancestor
+   has an explicit box, so the iframe cannot collapse to a flex intrinsic height. */
 #phoneContent.shb-palestine-active{
-  position:relative!important;display:block!important;
-  width:100%!important;height:100%!important;min-height:100vh!important;
-  overflow:hidden!important;
-}
-@supports (height:100dvh){
-  #phoneContent.shb-palestine-active{min-height:100dvh!important}
+  position:absolute!important;inset:0!important;
+  display:block!important;width:100%!important;height:100%!important;min-height:0!important;
+  overflow:hidden!important;background:#07120e!important;z-index:60!important;
 }
 #phoneContent.shb-palestine-active>.device-status{display:none!important}
 #phoneContent.shb-palestine-active>.screen{
-  position:static!important;display:block!important;flex:none!important;
-  width:100%!important;height:0!important;min-height:0!important;max-height:none!important;
-  margin:0!important;padding:0!important;overflow:visible!important;zoom:1!important;
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;zoom:1!important;
 }
 #phoneContent.shb-palestine-active>.screen>.app-nav{display:none!important}
 #phoneContent.shb-palestine-active>.screen>.shb-pal-embed{
-  position:absolute!important;inset:0!important;display:block!important;flex:none!important;
-  width:100%!important;height:100%!important;min-height:100%!important;
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;min-height:0!important;
   margin:0!important;padding:0!important;overflow:hidden!important;background:#07120e!important;
-  z-index:2!important;
 }
 .shb-pal-embed iframe{
   position:absolute!important;inset:0!important;display:block!important;
-  width:100%!important;height:100%!important;min-height:100%!important;
+  width:100%!important;height:100%!important;min-height:0!important;
   margin:0!important;padding:0!important;border:0!important;background:#07120e!important;
 }
 
-/* Give the drawer's brand header its own layout; Palestine is a separate menu row below. */
+/* Keep the Palestine flag on the same centered header line as the app icon.
+   Right padding and a small inline-end gap keep the badge off the drawer edge. */
 .drawer .dr-top2{
   display:flex;align-items:center;gap:12px;
-  padding:18px 16px 14px;border-bottom:1px solid #263a51;
+  padding:14px 18px 14px 16px;border-bottom:1px solid #263a51;
 }
 .drawer .dr2-ic{
   display:block;width:44px;height:44px;flex:none;border-radius:13px;
@@ -2801,32 +2797,13 @@ body.eb-bank-mode .qcard.nl-clean .qacts .qa{direction:ltr}
   background:#d9a93f;color:#1d1a14;font-size:11px;font-weight:900;
 }
 .drawer .dr2-t small{font-size:11px;letter-spacing:.12em;color:#9aadc1}
-.drawer button.di.shb-pal-entry{
-  direction:rtl;text-align:right;justify-content:flex-start;
-  gap:12px;margin-top:2px;color:#edf4fb;
-  background:linear-gradient(100deg,rgba(0,122,61,.12),rgba(206,17,38,.08));
-  border-color:rgba(217,169,63,.25);
+.drawer .dr-top2 .pal-badge{
+  position:relative;display:block;align-self:center;
+  width:50px;height:50px;flex:none;
+  margin:0 8px 0 0!important;
+  transform:translateY(-1px);
 }
-.drawer .pal-entry-mark{
-  position:relative;display:inline-block;width:32px;height:32px;flex:none;
-  border-radius:50%;isolation:isolate;
-}
-.drawer .pal-entry-mark:before{
-  content:"";position:absolute;inset:-2px;border-radius:50%;
-  background:conic-gradient(#ce1126,#fff,#007a3d,#ce1126);
-  animation:palspin 6s linear infinite;
-}
-.drawer .pal-entry-mark:after{
-  content:"";position:absolute;inset:0;border-radius:50%;
-  animation:palpulse 2.6s ease-out infinite;
-}
-.drawer .pal-entry-mark svg{
-  position:absolute;inset:1px;width:calc(100% - 2px);height:calc(100% - 2px);
-  border-radius:50%;z-index:1;display:block;
-}
-@media(prefers-reduced-motion:reduce){
-  .drawer .pal-entry-mark:before,.drawer .pal-entry-mark:after{animation:none!important}
-}
+
 .shb-pal-frame-error{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   width:100%;height:100%;min-height:260px;padding:28px;text-align:center;
