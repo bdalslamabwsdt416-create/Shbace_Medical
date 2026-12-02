@@ -27,7 +27,7 @@ test("Urology is hidden only from Al-Joaki Other systems and remains available t
 });
 
 test("Topic navigation uses the standard fade/slide rather than stretching a cloned topic card", () => {
-  assert.doesNotMatch(motion, /topicPending|topicOrigin|pg-topic-card|cloneNode\(true\)/);
+  assert.doesNotMatch(motion, /topicPending|topicOrigin|pg-topic-card|overlay\.animate/);
   assert.doesNotMatch(motion, /scale\([^)]*(?:sx|sy|tw|th)/);
   assert.match(motion, /pg-in-r/);
   assert.match(motion, /pg-out-l/);
