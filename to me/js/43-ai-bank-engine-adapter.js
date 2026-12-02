@@ -353,7 +353,15 @@ if(typeof baseOpenPediatricCollections==='function')window.openPediatricCollecti
    that previous route as a new entry. This prevents the next Back from reopening
    the bank screen that was just left. */
 var legacyCollectionNavBack=window.navBack;
+function collectionOverlayOpen(){
+ var drawer=document.getElementById('drawer');
+ return !!((drawer&&drawer.classList.contains('open'))||
+  document.getElementById('cfwrap')||document.querySelector('.npx-ask')||
+  document.querySelector('.qd-sheet.on'));
+}
 window.navBack=function(){
+ /* Overlays always get the first Back press; only then may a bank route pop history. */
+ if(collectionOverlayOpen())return typeof legacyCollectionNavBack==='function'?legacyCollectionNavBack.apply(this,arguments):undefined;
  var selected=String(window.__SHB_PED_COLLECTION__||'');
  if(selected&&typeof window.__SHBACE_HISTORY_BACK__==='function'&&window.__SHBACE_HISTORY_BACK__())return;
  return typeof legacyCollectionNavBack==='function'?legacyCollectionNavBack.apply(this,arguments):undefined;
