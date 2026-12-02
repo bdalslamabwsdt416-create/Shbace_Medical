@@ -8,12 +8,18 @@ import vm from "node:vm";
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..");
 const sourcePath = resolve(root, "palestine-source/shbace-palestine-page-v4.html");
+const indexHtml = readFileSync(resolve(root, "index.html"), "utf8");
 const originalHtml = readFileSync(sourcePath, "utf8");
 const adapter = readFileSync(resolve(root, "js/57-palestine-page.js"), "utf8");
 const drawer = readFileSync(resolve(root, "js/07-returning-student-migration.js"), "utf8");
 const styles = readFileSync(resolve(root, "css/bundle-late.css"), "utf8");
 const builder = readFileSync(resolve(root, "scripts/build-pwa.mjs"), "utf8");
 const sw = readFileSync(resolve(root, "sw.js"), "utf8");
+
+test("the deployed Palestine adapter reference is cache-busted", () => {
+  assert.match(indexHtml, /js\\/57-palestine-page\\.js\\?v=palestine-page-20261203-1/);
+  assert.match(adapter, /palestine-page-20261203-1/);
+});
 
 test("the complete original Palestine HTML and its interactive sections are present", () => {
   assert.ok(originalHtml.length > 30000, "the uploaded full page must not be replaced by a short demo");
