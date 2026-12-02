@@ -41,7 +41,7 @@ function scanJavaScriptCalls(sources, interfaceName) {
   );
   const aliasDeclaration = new RegExp(
     "\\b(?:var|let|const)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*=\\s*(?:window\\s*\\.\\s*)?" +
-      interfaceName + "\\b", "g"
+      interfaceName + "\\b(?!\\s*\\.)", "g"
   );
 
   for (const source of sources) {
