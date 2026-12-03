@@ -135,13 +135,20 @@ function drawerAuscultationMarkup(){
 function ensureDrawerAuscultation(d){
   if(!d||!drawerIsNativeAndroid())return false;
   installDrawerAuscultationStyles();
-  var body=d.querySelector('.dr-body')||d;
-  if(body.querySelector('[data-shb-auscultation-menu]'))return true;
+  var body=d.querySelector('.dr-body');
+  if(body&&body.querySelector('[data-shb-auscultation-menu]'))return true;
+  if(!body&&d.querySelector('[data-shb-auscultation-menu]'))return true;
   var markup=drawerAuscultationMarkup();
   if(!markup)return false;
-  /* Recover a drawer created before the native or Chrome library bridge was ready. */
-  body.insertAdjacentHTML('afterbegin',markup);
-  return !!body.querySelector('[data-shb-auscultation-menu]');
+  /* New drawers keep library entries in .dr-body so ECG can be inserted after Auscultation.
+     A legacy/stale native drawer without that wrapper keeps the original under-brand recovery. */
+  if(body)body.insertAdjacentHTML('afterbegin',markup);
+  else{
+    var brand=d.querySelector('.brand-small');
+    if(brand)brand.insertAdjacentHTML('afterend',markup);
+    else d.insertAdjacentHTML('afterbegin',markup);
+  }
+  return !!d.querySelector('[data-shb-auscultation-menu]');
 }
 document.addEventListener('click',function(event){
   const toggle=event.target&&event.target.closest?event.target.closest('[data-shb-ausc-toggle]'):null;
