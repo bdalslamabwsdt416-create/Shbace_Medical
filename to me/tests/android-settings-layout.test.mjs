@@ -11,11 +11,14 @@ const layout = readFileSync(resolve(root, "js/48-android-settings-layout.js"), "
 const remote = readFileSync(resolve(root, "js/45-android-remote-content.js"), "utf8");
 const index = readFileSync(resolve(root, "index.html"), "utf8");
 
-test("settings layout is restricted to the real native Android APK", () => {
+test("shared settings layout supports both Chrome PWA and the native Android APK", () => {
   assert.match(layout, /getPlatform\(\) === 'android'/);
   assert.match(layout, /isNativePlatform\(\)/);
   assert.match(layout, /window\.ShbaceNative/);
-  assert.match(layout, /if \(!isAndroidNative\(\)\) return/);
+  assert.match(layout, /function isChromePwa\(\)/);
+  assert.match(layout, /var IS_ANDROID_NATIVE = isAndroidNative\(\)/);
+  assert.match(layout, /var IS_CHROME_PWA = isChromePwa\(\)/);
+  assert.match(layout, /if \(!IS_ANDROID_NATIVE && !IS_CHROME_PWA\) return/);
 });
 
 test("settings layout keeps every existing setting family and unknown cards", () => {
@@ -188,4 +191,12 @@ test("Android release automation only replaces the frozen v1.3.11 APK on the exp
   assert.ok(step.indexOf("already exists") < step.indexOf("gh release upload"));
   assert.doesNotMatch(step, /--clobber/);
   assert.match(workflow, /github\.head_ref == 'fix\/android-apk-updater-1\.3\.11'/);
+});
+
+
+test("Chrome PWA receives the shared splash toggle but never the Android APK installer card", () => {
+  assert.match(layout, /ensureStartupSplashSetting\(state\.zones\.experience\)/);
+  assert.match(layout, /if \(IS_ANDROID_NATIVE\) ensureAppUpdateCard\(state\.zones\.updates\)/);
+  assert.match(layout, /IS_NATIVE_ANDROID[\s\S]*Check for a new APK version/);
+  assert.match(layout, /Check for PWA updates and refresh learning content/);
 });
