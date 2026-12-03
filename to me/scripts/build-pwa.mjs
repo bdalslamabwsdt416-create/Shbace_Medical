@@ -244,9 +244,10 @@ const expectedCacheName = "shbace-chrome-offline-v1.3.10.37";
 const swSource = readFileSync(join(root, "sw.js"), "utf8");
 const offlineSetupSource = readFileSync(join(root, "js/29-offline-setup.js"), "utf8");
 if (packageMeta.version !== pwaVersion.version) fail("package.json and pwa-version.json must declare the same release");
-const libraryManagerPath = html.indexOf("js/58-chrome-library-packs.js");
-const auscultationPath = html.indexOf("js/55-android-auscultation-library.js");
-const ecgLibraryPath = html.indexOf("js/56-android-ecg-library.js");
+const indexSourceForLibraryOrder = readFileSync(join(root, "index.html"), "utf8");
+const libraryManagerPath = indexSourceForLibraryOrder.indexOf("js/58-chrome-library-packs.js");
+const auscultationPath = indexSourceForLibraryOrder.indexOf("js/55-android-auscultation-library.js");
+const ecgLibraryPath = indexSourceForLibraryOrder.indexOf("js/56-android-ecg-library.js");
 if (libraryManagerPath < 0 || auscultationPath < 0 || ecgLibraryPath < 0 ||
     libraryManagerPath > auscultationPath || libraryManagerPath > ecgLibraryPath) {
   fail("Chrome's offline library package manager must load before the ECG and auscultation libraries.");
