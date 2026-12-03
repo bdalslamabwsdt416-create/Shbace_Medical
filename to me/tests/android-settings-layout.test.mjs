@@ -197,6 +197,6 @@ test("Android release automation only replaces the frozen v1.3.11 APK on the exp
 test("Chrome PWA receives the shared splash toggle but never the Android APK installer card", () => {
   assert.match(layout, /ensureStartupSplashSetting\(state\.zones\.experience\)/);
   assert.match(layout, /if \(IS_ANDROID_NATIVE\) ensureAppUpdateCard\(state\.zones\.updates\)/);
-  assert.match(layout, /IS_NATIVE_ANDROID[\s\S]*Check for a new APK version/);
+  assert.match(layout, /IS_ANDROID_NATIVE[\s\S]*Check for a new APK version/);
   assert.match(layout, /Check for PWA updates and refresh learning content/);
 });
