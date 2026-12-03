@@ -1,6 +1,6 @@
-/* SHBACE Medical · Android Settings Layout v1
- * Android APK only. Keeps every existing setting control and store intact;
- * this module only groups the existing DOM nodes into a predictable order.
+/* SHBACE Medical · Shared Settings Layout v1
+ * Reuses the existing controls and preference stores on Chrome PWA and native APK.
+ * APK installation UI remains restricted to the native Android host.
  */
 (function () {
   'use strict';
