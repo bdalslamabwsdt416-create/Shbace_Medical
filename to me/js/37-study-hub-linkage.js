@@ -153,7 +153,14 @@ if(prev){
     if(entering&&window.__qs){window.__qs.view='all';window.__qs.lim=Math.max(30,(window.__qs.idx||0)+12)}
     var r=prev.apply(this,arguments);inject();
     if(entering&&window.__qs&&window.__qs.idx>0){
-      try{var cards=document.querySelectorAll('#qbBody .qcard'),c=cards[window.__qs.idx];if(c)setTimeout(function(){c.scrollIntoView({block:'start'})},60)}catch(_){}
+      try{
+        var targetIndex=window.__qs.idx;
+        requestAnimationFrame(function(){requestAnimationFrame(function(){
+          if(appPage!=='questions'||!window.__qs||window.__qs.idx!==targetIndex)return;
+          var cards=document.querySelectorAll('#qbBody .qcard'),c=cards[targetIndex];
+          if(c)c.scrollIntoView({block:'start',behavior:'auto'});
+        })});
+      }catch(_){}
     }
     lastPage=appPage;return r};
   window.renderAppDemo=renderAppDemo;

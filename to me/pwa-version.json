@@ -1,10 +1,15 @@
 {
   "app": "Shbace Medical",
   "platform": "Unified Chrome PWA",
-  "version": "1.3.10-to-me.55",
-  "displayVersion": "1.3.10.55 · Chrome (Phone + Computer)",
+  "version": "1.3.10-to-me.56",
+  "displayVersion": "1.3.10.56 · Chrome (Phone + Computer)",
   "releaseDate": "2026-12-03",
   "releaseNotes": [
+    "Removes outgoing-screen DOM cloning to stop stale page/iframe flashes; uses a lightweight incoming transition and the existing route-aware scroll controller.",
+    "Fixes Search topic counts, progress and open actions so they respect the selected specialty and bank; adds keyboard activation for Search topic cards.",
+    "Pauses timed quizzes when leaving the live Quiz route and resumes from the saved remaining time; remote-bank readiness refreshes only Quiz setup counts.",
+    "Adds modal/drawer focus management, keyboard trapping, Escape handling and history-aware Back, visible focus states and 48px drawer targets. Hides Android FCM setup outside native Android.",
+    "Applies UI UX Pro Max web accessibility and interaction principles while retaining SHBACE styling, student storage and offline update identities.",
     "Makes the shared Settings layout available in Chrome PWA, adds the Startup splash ON/OFF switch using the existing splash preference, and keeps the APK-only installer controls restricted to the native APK. Repairs the Chrome drawer container and exposes both ECG and Heart/Lung Auscultation entries through the verified browser library bridge.",
     "Hardens offline update downloads against transient Vercel/CDN responses: bypasses stale browser responses, limits parallel requests, honours Retry-After and retries temporary 408/425/429/5xx or network failures. Failure messages now identify sample file paths and HTTP statuses. Existing verified files, app cache and student progress are preserved.",
     "Adds optional, SHA-256-verified offline downloads for the complete ECG, Heart Auscultation and Lung Auscultation libraries in Chrome. Each library is downloaded separately into its own browser cache; the existing app cache, IndexedDB and student progress are preserved.",
