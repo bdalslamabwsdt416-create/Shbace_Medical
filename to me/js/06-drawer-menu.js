@@ -82,8 +82,14 @@ function drawerIsNativeAndroid(){
     if(cap&&typeof cap.getPlatform==='function'&&cap.getPlatform()==='android'&&
        typeof cap.isNativePlatform==='function'&&cap.isNativePlatform())return true;
   }catch(e){}
-  /* MainActivity injects this bridge before page scripts. It is a stronger native-host
-     signal and keeps the drawer working even if Capacitor's JS platform registry is late. */
+  /* Chrome PWA uses the verified web-package bridge; the APK keeps its native bridge above. */
+  try{
+    if(window.__SHBACE_CHROME_PWA__&&!window.Capacitor){
+      var web=window.__SHBACE_WEB_PACKS__;
+      return !!(web&&typeof web.getAuscultationPackState==='function'&&
+        typeof web.startAuscultationPackDownload==='function');
+    }
+  }catch(e){}
   try{
     var nativeBridge=window.ShbaceNative;
     return !!(nativeBridge&&typeof nativeBridge.getAuscultationPackState==='function'&&
@@ -129,13 +135,19 @@ function drawerAuscultationMarkup(){
 function ensureDrawerAuscultation(d){
   if(!d||!drawerIsNativeAndroid())return false;
   installDrawerAuscultationStyles();
-  if(d.querySelector('[data-shb-auscultation-menu]'))return true;
+  var body=d.querySelector('.dr-body');
+  if(body&&body.querySelector('[data-shb-auscultation-menu]'))return true;
+  if(!body&&d.querySelector('[data-shb-auscultation-menu]'))return true;
   var markup=drawerAuscultationMarkup();
   if(!markup)return false;
-  /* Recover a drawer that was created before the native bridge/platform check was ready. */
-  var brand=d.querySelector('.brand-small');
-  if(brand)brand.insertAdjacentHTML('afterend',markup);
-  else d.insertAdjacentHTML('afterbegin',markup);
+  /* New drawers keep library entries in .dr-body so ECG can be inserted after Auscultation.
+     A legacy/stale native drawer without that wrapper keeps the original under-brand recovery. */
+  if(body)body.insertAdjacentHTML('afterbegin',markup);
+  else{
+    var brand=d.querySelector('.brand-small');
+    if(brand)brand.insertAdjacentHTML('afterend',markup);
+    else d.insertAdjacentHTML('afterbegin',markup);
+  }
   return !!d.querySelector('[data-shb-auscultation-menu]');
 }
 document.addEventListener('click',function(event){
@@ -155,7 +167,7 @@ function toggleDrawer(f){
  if(!ph)return;
  let d=document.getElementById('drawer');
  if(!d){
-  ph.insertAdjacentHTML('beforeend',`<div id="drawerBk" class="drawer-bk" onclick="toggleDrawer(false)"></div><aside id="drawer" class="drawer"><div class="brand-small drawer-brand" style="margin:0 6px 8px"><b style="font-size:17px">Shbace <span style="color:var(--mint)">Medical</span></b></div>${drawerAuscultationMarkup()}${drawerGroups().map(([g,a])=>`<div class="dl">${drawerText(g)}</div>${a.map(([n,p,ic])=>`<button class="di" ${p?'data-shb-drawer-route="'+drawerText(p)+'"':''} ${p?'':'onclick="toggleDrawer(false)"'}>${drawerIcon(ic)}${drawerText(n)}</button>`).join('')}`).join('')}</aside>`);
+  ph.insertAdjacentHTML('beforeend',`<div id="drawerBk" class="drawer-bk" onclick="toggleDrawer(false)"></div><aside id="drawer" class="drawer"><div class="brand-small drawer-brand" style="margin:0 6px 8px"><b style="font-size:17px">Shbace <span style="color:var(--mint)">Medical</span></b></div><div class="dr-body">${drawerAuscultationMarkup()}${drawerGroups().map(([g,a])=>`<div class="dl">${drawerText(g)}</div>${a.map(([n,p,ic])=>`<button class="di" ${p?'data-shb-drawer-route="'+drawerText(p)+'"':''} ${p?'':'onclick="toggleDrawer(false)"'}>${drawerIcon(ic)}${drawerText(n)}</button>`).join('')}`).join('')}</div></aside>`);
   d=document.getElementById('drawer');
  }
  /* Run on every open/close, not only initial creation: recover stale drawers too. */

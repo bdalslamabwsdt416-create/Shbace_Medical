@@ -1,10 +1,11 @@
 {
   "app": "Shbace Medical",
   "platform": "Unified Chrome PWA",
-  "version": "1.3.10-to-me.54",
-  "displayVersion": "1.3.10.54 · Chrome (Phone + Computer)",
+  "version": "1.3.10-to-me.55",
+  "displayVersion": "1.3.10.55 · Chrome (Phone + Computer)",
   "releaseDate": "2026-12-03",
   "releaseNotes": [
+    "Makes the shared Settings layout available in Chrome PWA, adds the Startup splash ON/OFF switch using the existing splash preference, and keeps the APK-only installer controls restricted to the native APK. Repairs the Chrome drawer container and exposes both ECG and Heart/Lung Auscultation entries through the verified browser library bridge.",
     "Hardens offline update downloads against transient Vercel/CDN responses: bypasses stale browser responses, limits parallel requests, honours Retry-After and retries temporary 408/425/429/5xx or network failures. Failure messages now identify sample file paths and HTTP statuses. Existing verified files, app cache and student progress are preserved.",
     "Adds optional, SHA-256-verified offline downloads for the complete ECG, Heart Auscultation and Lung Auscultation libraries in Chrome. Each library is downloaded separately into its own browser cache; the existing app cache, IndexedDB and student progress are preserved.",
     "Adds the Read More control for remote-added questions with an extended explanation, and labels their source correctly.",
@@ -29,6 +30,6 @@
     "Shows the cinematic splash on every app open. The seven-day interval applies only to automatic update checks, not the splash."
   ],
   "summary": [
-    "Improves reliability of Chrome PWA updates when the file server responds temporarily with rate limits, gateway errors or interrupted responses. Existing saved files and student progress are preserved."
+    "Restores the ECG entry in the Chrome app menu, enables the Startup splash ON/OFF control and brings shared settings organization to the Chrome PWA without exposing APK-only installer controls."
   ]
 }

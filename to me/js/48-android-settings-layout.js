@@ -1,6 +1,6 @@
-/* SHBACE Medical · Android Settings Layout v1
- * Android APK only. Keeps every existing setting control and store intact;
- * this module only groups the existing DOM nodes into a predictable order.
+/* SHBACE Medical · Shared Settings Layout v1
+ * Reuses the existing controls and preference stores on Chrome PWA and native APK.
+ * APK installation UI remains restricted to the native Android host.
  */
 (function () {
   'use strict';
@@ -15,7 +15,12 @@
         window.ShbaceNative);
     } catch (e) { return false; }
   }
-  if (!isAndroidNative()) return;
+  function isChromePwa() {
+    return !!(window.__SHBACE_CHROME_PWA__ && !window.Capacitor);
+  }
+  var IS_ANDROID_NATIVE = isAndroidNative();
+  var IS_CHROME_PWA = isChromePwa();
+  if (!IS_ANDROID_NATIVE && !IS_CHROME_PWA) return;
   if (window.__SHBACE_ANDROID_SETTINGS_LAYOUT_V1__) return;
   window.__SHBACE_ANDROID_SETTINGS_LAYOUT_V1__ = true;
 
@@ -29,7 +34,9 @@
     { id: 'privacy', title: 'Privacy & data', description: 'Review the limited technical data used for basic app operation.' },
     { id: 'progress', title: 'Study progress', description: 'Manage answers and progress without removing your saved notes or bookmarks.' },
     { id: 'other', title: 'More settings', description: 'Other settings and controls remain available here.' },
-    { id: 'updates', title: 'Updates', description: 'Check for a new APK version and refresh learning content.' }
+    { id: 'updates', title: 'Updates', description: IS_ANDROID_NATIVE
+      ? 'Check for a new APK version and refresh learning content.'
+      : 'Check for PWA updates and refresh learning content.' }
   ];
 
   var SPLASH_ENABLED_KEY = 'shbace_startup_splash_enabled_v1';
@@ -572,9 +579,10 @@
       if (target && item.parentNode !== target) target.appendChild(item);
     });
 
-    /* The APK release checker is the last card in Settings; content updates remain alongside it. */
+    /* The shared splash preference and settings groups are available in Chrome and APK.
+       Only native Android receives the APK download / install controls. */
     ensureStartupSplashSetting(state.zones.experience);
-    ensureAppUpdateCard(state.zones.updates);
+    if (IS_ANDROID_NATIVE) ensureAppUpdateCard(state.zones.updates);
     var contentCard = state.zones.updates.querySelector('.shb-remote-settings');
     var contentButton = contentCard && contentCard.querySelector('[data-shb-remote-check]');
     if (contentButton && !contentButton.disabled) contentButton.textContent = 'Check learning content';
