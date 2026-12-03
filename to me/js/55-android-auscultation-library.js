@@ -2,7 +2,8 @@
 /* Release correction authorization: [republish-android-v1.3.12] */
 (function () {
   'use strict';
-  function isSupportedHost() {
+  var libraryBridge = null;
+  function isNativeAndroid() {
     try {
       var nativeBridge = window.ShbaceNative;
       var webBridge = !nativeBridge && window.__SHBACE_CHROME_PWA__ &&
@@ -21,11 +22,10 @@
       return true;
     } catch (_) { return false; }
   }
-  if (!isSupportedHost() || window.__SHBACE_AUSCULTATION_LIBRARY__) return;
+  if (!isNativeAndroid() || window.__SHBACE_AUSCULTATION_LIBRARY__) return;
 
   var ROUTES = { heart:'auscultationheart', lung:'auscultationlung' };
   var TITLES = { heart:'Heart Auscultation', lung:'Lung Auscultation' };
-  var libraryBridge = null;
   var lastPackPhase = { heart:'', lung:'' };
   var lastPackError = { heart:'', lung:'' };
 
