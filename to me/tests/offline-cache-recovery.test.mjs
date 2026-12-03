@@ -309,3 +309,21 @@ test("returns a previously installed student to the app without showing first-in
   assert.equal(harness.stores.meta.has("installed"), false, "offline mode should not fabricate a restored install record");
   assert.equal(harness.stores.meta.has("ready"), false);
 });
+
+
+test("download requests bypass stale browser responses and retry transient server failures", () => {
+  const retry = blockBetween("function retryAfterMs(headers)", "/* Streaming, cache-bypassing download");
+  assert.match(retry, /headers\.get\('Retry-After'\)/);
+  assert.match(retry, /status===429/);
+  assert.match(retry, /status>=500&&status<=599/);
+  assert.match(retry, /FILE_RETRY_DELAYS/);
+  const fetch = blockBetween("async function fetchBytes(url,ms,outer,onBytes)", "/* ---------- run engine ---------- */");
+  assert.match(fetch, /cache:'no-store'/);
+  assert.match(fetch, /status!==200/);
+  const download = blockBetween("async function downloadFile(f,target,sig)", "async function saveInstalled");
+  assert.match(download, /retryableDownloadError\(e\)/);
+  assert.match(download, /downloadRetryDelay\(e,n\)/);
+  const plan = blockBetween("async function runPlan(plan,mode)", "async function startPlan");
+  assert.match(plan, /The server could not deliver/);
+  assert.match(plan, /errors\.slice\(0,3\)/);
+});

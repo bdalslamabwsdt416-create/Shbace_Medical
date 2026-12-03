@@ -40,7 +40,8 @@ var VER_KEY='shbace_pkg_version_installed_v1',VER_AVAIL_KEY='shbace_pkg_version_
 var DAY=86400000;
 /* A single lightweight manifest check every 48 hours; manual Settings checks use the same updater. */
 var CHECK_EVERY=48*3600000,CHECK_RETRY=2*3600000,SNOOZE_DAYS=2,EXAM_QUIET_DAYS=7;
-var MANIFEST_TIMEOUT=10000,STALL_MS=45000,CONCURRENCY=3,MAX_TRIES=3,RETRY_DELAYS=[15000,60000,300000];
+var MANIFEST_TIMEOUT=10000,STALL_MS=90000,CONCURRENCY=2,MAX_TRIES=6,RETRY_DELAYS=[15000,60000,300000];
+var FILE_RETRY_DELAYS=[1000,3000,7000,15000,30000];
 var MANIFEST_URL=new URL('./offline-assets-manifest.json',location.href).href;
 var READY_URL=new URL('./__shbace_offline_ready__',location.href).href;
 function manifestSnapshotUrl(version){return MANIFEST_URL+(MANIFEST_URL.indexOf('?')>=0?'&':'?')+'__shbace_offline_snapshot='+encodeURIComponent(String(version));}
@@ -458,14 +459,41 @@ async function loadManifest(){
  data.totalBytes=Number(data.totalBytes)||data.files.reduce(function(s,f){return s+(Number(f.bytes)||0)},0);
  return data;
 }
-/* Streaming download with a total timeout; reports bytes as they arrive (feeds the stall watchdog). */
+/* Respect Retry-After from Vercel/CDN responses and retry only transient server/network failures. */
+function retryAfterMs(headers){
+ var value='';
+ try{value=headers&&headers.get?String(headers.get('Retry-After')||''):''}catch(e){}
+ if(!value)return 0;
+ var seconds=Number(value);
+ if(isFinite(seconds)&&seconds>=0)return Math.min(120000,seconds*1000);
+ var date=Date.parse(value);
+ return isFinite(date)?Math.min(120000,Math.max(0,date-Date.now())):0;
+}
+function retryableDownloadError(error){
+ if(!error||error.name==='AbortError')return false;
+ var status=Number(error.httpStatus)||0;
+ if(!status)return true;
+ return status===408||status===425||status===429||(status>=500&&status<=599);
+}
+function downloadRetryDelay(error,attempt){
+ var base=FILE_RETRY_DELAYS[Math.min(Math.max(0,attempt-1),FILE_RETRY_DELAYS.length-1)];
+ var server=Number(error&&error.retryAfterMs)||0;
+ return Math.min(120000,Math.max(base,server));
+}
+/* Streaming, cache-bypassing download with a total timeout; reports bytes as they arrive. */
 async function fetchBytes(url,ms,outer,onBytes){
  var ctl=new AbortController(),t=setTimeout(function(){ctl.abort()},ms),got=0;
  function onAbort(){ctl.abort()}
  if(outer){if(outer.aborted)ctl.abort();else outer.addEventListener('abort',onAbort,{once:true})}
  try{
-  var r=await fetch(url,{credentials:'same-origin',cache:'reload',signal:ctl.signal});
-  if(!r.ok)throw new Error('HTTP '+r.status);
+  var r=await fetch(url,{credentials:'same-origin',cache:'no-store',headers:{'Accept':'*/*'},signal:ctl.signal});
+  if(!r||r.status!==200){
+   var status=Number(r&&r.status)||0;
+   var e=new Error('Server returned HTTP '+(status||'no response')+(r&&r.statusText?' '+r.statusText:'')+'.');
+   e.httpStatus=status;
+   e.retryAfterMs=retryAfterMs(r&&r.headers);
+   throw e;
+  }
   var buf;
   if(r.body&&r.body.getReader){
    var rd=r.body.getReader(),chunks=[];
@@ -537,8 +565,8 @@ async function downloadFile(f,target,sig){
    return;
   }catch(e){
    if(r)bump(-r.got);
-   if(sig.aborted||isQuota(e)||n>=MAX_TRIES)throw e;
-   await wait(400*n*n+Math.random()*300);
+   if(sig.aborted||isQuota(e)||n>=MAX_TRIES||!retryableDownloadError(e))throw e;
+   await wait(downloadRetryDelay(e,n)+Math.floor(Math.random()*350));
   }
  }
 }
@@ -586,7 +614,7 @@ async function runPlan(plan,mode){
   await Promise.all(pool);
   if(fatal)throw fatal;
   if(sig.aborted){var ab=new Error(stalled?'Connection stalled. Retrying automatically.':'Interrupted. Retrying automatically.');throw ab}
-  if(errors.length)throw new Error('Some files could not be downloaded ('+errors.length+'). Saved files are kept; retrying automatically.');
+  if(errors.length)throw new Error('The server could not deliver '+errors.length+' file(s). First failures: '+errors.slice(0,3).map(function(x){return x.length>150?x.slice(0,147)+'…':x}).join(' | ')+'. Saved files are kept; retrying automatically.');
   var have=await urlSetOf(target);
   var missing=plan.files.filter(function(f){return !have[urlFor(f.path)]});
   if(missing.length)throw new Error('The final check found '+missing.length+' missing file(s). Retrying automatically.');
