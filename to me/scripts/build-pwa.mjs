@@ -107,7 +107,13 @@ const requiredFiles = [
   "js/41-collections-integration.js",
   "js/43-ai-bank-engine-adapter.js",
   "js/54-usage-analytics.js",
-  "js/55-android-auscultation-library.js"
+  "js/55-android-auscultation-library.js",
+  "js/56-android-ecg-library.js",
+  "js/57-palestine-page.js",
+  "js/58-chrome-library-packs.js",
+  "js/ecg/web-assets.js",
+  "js/auscultation/heart/web-assets.js",
+  "js/auscultation/lung/web-assets.js"
 ];
 const requiredDirs = ["css", "js", "data", "admin"];
 const imageDirs = ["img", "img1", "img2"];
@@ -238,6 +244,14 @@ const expectedCacheName = "shbace-chrome-offline-v1.3.10.37";
 const swSource = readFileSync(join(root, "sw.js"), "utf8");
 const offlineSetupSource = readFileSync(join(root, "js/29-offline-setup.js"), "utf8");
 if (packageMeta.version !== pwaVersion.version) fail("package.json and pwa-version.json must declare the same release");
+const indexSourceForLibraryOrder = readFileSync(join(root, "index.html"), "utf8");
+const libraryManagerPath = indexSourceForLibraryOrder.indexOf("js/58-chrome-library-packs.js");
+const auscultationPath = indexSourceForLibraryOrder.indexOf("js/55-android-auscultation-library.js");
+const ecgLibraryPath = indexSourceForLibraryOrder.indexOf("js/56-android-ecg-library.js");
+if (libraryManagerPath < 0 || auscultationPath < 0 || ecgLibraryPath < 0 ||
+    libraryManagerPath > auscultationPath || libraryManagerPath > ecgLibraryPath) {
+  fail("Chrome's offline library package manager must load before the ECG and auscultation libraries.");
+}
 if (!swSource.includes(expectedCacheName) || !offlineSetupSource.includes(expectedCacheName)) {
   fail("Service Worker and offline installer must retain the stable package cache namespace " + expectedCacheName + " across releases; rotating it forces a full offline download.");
 }

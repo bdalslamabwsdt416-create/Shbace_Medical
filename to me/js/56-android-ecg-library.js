@@ -5,7 +5,8 @@
   'use strict';
 
   var ROUTE = 'electrocardiography';
-  var native = window.ShbaceNative;
+  var native = window.ShbaceNative || (window.__SHBACE_CHROME_PWA__ && !window.Capacitor
+    ? window.__SHBACE_WEB_PACKS__ : null);
   if (!native || typeof native.getEcgPackState !== 'function' ||
       typeof native.startEcgPackDownload !== 'function' ||
       window.__SHBACE_ECG_LIBRARY__) return;
@@ -422,13 +423,13 @@
         addStylesheet('shb-ecg-specialty-css','js/ecg/shbace-ecg-specialty.css?v=shbace-theme-specialty-3'),
         addStylesheet('shb-ecg-native-theme','js/ecg/shbace-ecg-theme.css?v=shbace-native-theme-9')
       ]);
-      await loadScriptModule('js/ecg/native-assets.js');
+      await loadScriptModule(window.ShbaceNative ? 'js/ecg/native-assets.js' : 'js/ecg/web-assets.js');
       if (!window.__shbEcgAssets || typeof window.__shbEcgPrepareAssets !== 'function') {
         throw new Error('The offline ECG asset adapter is unavailable.');
       }
       await window.__shbEcgPrepareAssets();
       var response = await fetch(new URL('js/ecg/template.html', document.baseURI), {cache:'no-store'});
-      if (!response.ok) throw new Error('The ECG learning interface could not be loaded from the APK.');
+      if (!response.ok) throw new Error('The ECG learning interface could not be loaded from the app package.');
       var markup = await response.text();
       var parsed = new DOMParser().parseFromString(markup, 'text/html');
       var main = parsed.querySelector('.ecg-main');

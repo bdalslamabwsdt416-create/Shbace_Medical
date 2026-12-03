@@ -2,18 +2,23 @@
 /* Release correction authorization: [republish-android-v1.3.12] */
 (function () {
   'use strict';
+  var libraryBridge = null;
   function isNativeAndroid() {
     try {
-      var bridge = window.ShbaceNative;
+      var nativeBridge = window.ShbaceNative;
+      var webBridge = !nativeBridge && window.__SHBACE_CHROME_PWA__ &&
+        !window.Capacitor && window.__SHBACE_WEB_PACKS__;
+      var bridge = nativeBridge || webBridge;
       if (!bridge || typeof bridge.getAuscultationPackState !== 'function' ||
           typeof bridge.startAuscultationPackDownload !== 'function') return false;
-      var c = window.Capacitor;
-      if (c && typeof c.getPlatform === 'function') {
-        var platform = c.getPlatform();
-        if (platform && platform !== 'android' && platform !== 'web') return false;
-      }
-      /* The injected Shbace bridge is the native-host signal when Capacitor's
-         JavaScript platform registry is not ready yet. */
+      if (nativeBridge) {
+        var c = window.Capacitor;
+        if (c && typeof c.getPlatform === 'function') {
+          var platform = c.getPlatform();
+          if (platform && platform !== 'android' && platform !== 'web') return false;
+        }
+      } else if (!webBridge) return false;
+      libraryBridge = bridge;
       return true;
     } catch (_) { return false; }
   }
@@ -31,7 +36,7 @@
   }
   function packState(system) {
     try {
-      var value = window.ShbaceNative.getAuscultationPackState(system);
+      var value = libraryBridge.getAuscultationPackState(system);
       return value ? JSON.parse(value) : { installed:false, downloading:false };
     } catch (error) {
       return { installed:false, downloading:false, error:String(error && error.message || error) };
@@ -207,7 +212,7 @@
       return true;
     }
     var started = false;
-    try { started = !!window.ShbaceNative.startAuscultationPackDownload(system); }
+    try { started = !!libraryBridge.startAuscultationPackDownload(system); }
     catch (_) { notify('Could not start the ' + TITLES[system] + ' download.'); }
     if (started) {
       lastPackError[system] = '';
@@ -243,7 +248,9 @@
       var script = document.createElement('script');
       script.id = 'shb-auscultation-adapter-script';
       script.async = true;
-      script.src = new URL('js/auscultation/' + system + '/native-assets.js?v=shbace-integrated-3', document.baseURI).href;
+      script.src = new URL('js/auscultation/' + system + '/' +
+        (window.ShbaceNative ? 'native-assets.js?v=shbace-integrated-3' : 'web-assets.js?v=chrome-web-pack-1'),
+        document.baseURI).href;
       script.onload = function () {
         if (window.__shbAuscultationAssets && window.__shbAuscultationAssets.system === system) resolve();
         else reject(new Error('The offline ' + system + ' adapter did not initialize.'));

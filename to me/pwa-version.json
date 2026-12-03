@@ -1,10 +1,11 @@
 {
   "app": "Shbace Medical",
   "platform": "Unified Chrome PWA",
-  "version": "1.3.10-to-me.52",
-  "displayVersion": "1.3.10.52 · Chrome (Phone + Computer)",
-  "releaseDate": "2026-11-22",
+  "version": "1.3.10-to-me.53",
+  "displayVersion": "1.3.10.53 · Chrome (Phone + Computer)",
+  "releaseDate": "2026-12-03",
   "releaseNotes": [
+    "Adds optional, SHA-256-verified offline downloads for the complete ECG, Heart Auscultation and Lung Auscultation libraries in Chrome. Each library is downloaded separately into its own browser cache; the existing app cache, IndexedDB and student progress are preserved.",
     "Adds the Read More control for remote-added questions with an extended explanation, and labels their source correctly.",
     "Restores older installed copies from the cached offline manifest when IndexedDB or the READY marker is missing, preventing returning students from being forced through first-install Setup.",
     "Adds silent repair for returning installs with prior successful-install evidence and immediate online repair when the cached app shell is missing. Keeps the existing 48-hour update-check cadence, cache namespace, IndexedDB identity and student progress.",
@@ -27,6 +28,6 @@
     "Shows the cinematic splash on every app open. The seven-day interval applies only to automatic update checks, not the splash."
   ],
   "summary": [
-    "Remote-added questions now display their advanced explanation through Read More after the answer is submitted, while retaining the short explanation and source attribution."
+    "Chrome can now download the complete ECG, Heart Auscultation and Lung Auscultation teaching libraries for offline use, with independent progress and file-integrity verification."
   ]
 }
