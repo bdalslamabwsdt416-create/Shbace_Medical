@@ -18,6 +18,10 @@ const NET_TIMEOUT = 8000;      /* runtime fetch of a file that is not cached yet
 const VERSION_TIMEOUT = 10000; /* manifest / version checks */
 const VERSIONED_ASSETS = new Set([
   '/js/56-android-ecg-library.js',
+  '/js/58-chrome-library-packs.js',
+  '/js/ecg/web-assets.js',
+  '/js/auscultation/heart/web-assets.js',
+  '/js/auscultation/lung/web-assets.js',
   '/js/ecg/shbace-ecg-ui.js',
   '/js/auscultation/heart/teaching.css',
   '/js/auscultation/lung/teaching.css'
