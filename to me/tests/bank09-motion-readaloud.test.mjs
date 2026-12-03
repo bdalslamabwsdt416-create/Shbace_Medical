@@ -30,7 +30,7 @@ test("Topic navigation uses the standard fade/slide rather than stretching a clo
   assert.doesNotMatch(motion, /topicPending|topicOrigin|pg-topic-card|overlay\.animate/);
   assert.doesNotMatch(motion, /scale\([^)]*(?:sx|sy|tw|th)/);
   assert.match(motion, /pg-in-r/);
-  assert.match(motion, /pg-out-l/);
+  assert.doesNotMatch(motion, /pg-out-l|pg-out-r|cloneNode/);
 });
 
 test("Android Read aloud toggles and resets from real native TTS lifecycle callbacks", () => {

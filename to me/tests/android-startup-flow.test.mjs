@@ -227,9 +227,7 @@ test("question topics use the standard gentle fade/slide transition without a st
   assert.equal(motion.includes('scale('), false);
   assert.ok(motion.includes("matchMedia('(prefers-reduced-motion: reduce)')"));
   assert.match(motion, /pg-in-r/);
-  assert.match(motion, /pg-in-l/);
-  assert.match(motion, /pg-out-l/);
-  assert.match(motion, /pg-out-r/);
+  assert.doesNotMatch(motion, /pg-in-l|pg-out-l|pg-out-r|cloneNode/);
 });
 
 test("answer feedback is revealed within its scroll container without a page jump", () => {
