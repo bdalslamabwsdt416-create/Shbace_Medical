@@ -602,3 +602,14 @@ body.app-mode #phoneContent>.screen.app-shell>.app-scroll:has(.shb-ecg-route){wi
   .shb-ecg-root .ecg-main .measurement-case-vignette{padding:14px 15px}
   .shb-ecg-root .ecg-main .measurement-case-vignette>p{font-size:17px!important;line-height:1.75!important}
 }
+
+
+/* UI UX Pro Max touch targets. Electrode hit areas grow invisibly; positions remain fixed. */
+.shb-ecg-root .scene-tools button{box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;border-radius:10px!important}
+.shb-ecg-root .system-tabs button{min-height:44px!important;min-width:44px!important;padding-inline:8px!important}
+.shb-ecg-root .view-controls{height:auto!important;min-height:48px!important;padding:5px 10px!important;flex-wrap:wrap!important}
+.shb-ecg-root .segmented button{min-height:44px!important;padding:8px 12px!important}
+.shb-ecg-root .play-button{box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
+.shb-ecg-root .chestpiece button{min-height:44px!important;padding:8px 10px!important}
+.shb-ecg-root .point-chip{min-height:44px!important;padding:8px 11px!important}
+.shb-ecg-root .body-marker::before{content:"";position:absolute;inset:-8px;border-radius:50%}

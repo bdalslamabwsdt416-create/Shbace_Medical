@@ -13,6 +13,8 @@ const ai=read("js/43-ai-bank-engine-adapter.js");
 const reliability=read("js/59-uiux-reliability.js");
 const css=read("css/bundle-late.css");
 const html=read("index.html");
+const ausc=read("js/auscultation/shbace-integrated.css");
+const ecg=read("js/ecg/shbace-ecg-theme.css");
 test("outgoing route content is never cloned for a transition",()=>{
  assert.doesNotMatch(motion,/cloneNode\s*\(/);
  assert.doesNotMatch(motion,/pg-ghost|ghostTimer|scrolls\s*=/);
@@ -59,4 +61,23 @@ test("Android FCM setup is restricted to native Android",()=>{
 test("the reliability layer loads after the existing page/platform adapters",()=>{
  assert.match(html,/id="uiux-reliability-v1" data-src="js\/59-uiux-reliability\.js\?v=20261203-1"/);
  assert.ok(html.indexOf('id="uiux-reliability-v1"')>html.indexOf('id="palestine-page-v1"'))
+});
+
+test("subject topic cards are keyboard-operable and Search progress sorts both topics in the active scope",()=>{
+ assert.match(core,/role="button" tabindex="0" aria-label="Open \$\{esc\(n\)\} topic"/);
+ assert.match(core,/event\.preventDefault\(\);this\.click\(\)/);
+ assert.match(core,/q=>q\.spec===sid&&q\.topic===a\[0\]&&bankOk\(q,gBank\)/);
+ assert.match(core,/q=>q\.spec===sid&&q\.topic===b\[0\]&&bankOk\(q,gBank\)/);
+});
+test("AI bank system and topic cards respond to Enter and Space",()=>{
+ assert.match(reliability,/\.ped-system-card\[role="button"\],\.ped-bank-topics \.tpc\[role="button"\]/);
+ assert.match(reliability,/if\(card&&\(event\.key==='Enter'\|\|event\.key===' '\)\)\{event\.preventDefault\(\);card\.click\(\);return\}/);
+});
+test("ECG and auscultation touch controls meet the 44px baseline",()=>{
+ assert.match(ausc,/\.scene-tools button\{[^}]*width:44px!important;height:44px!important/);
+ assert.match(ausc,/\.recording-option\{min-height:44px!important/);
+ assert.match(ausc,/\.point-chip\{min-height:44px!important/);
+ assert.match(ecg,/\.scene-tools button\{[^}]*width:44px!important;height:44px!important/);
+ assert.match(ecg,/\.view-controls\{height:auto!important;min-height:48px!important/);
+ assert.match(ecg,/\.body-marker::before\{content:"";position:absolute;inset:-8px/);
 });

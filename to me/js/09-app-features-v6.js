@@ -645,7 +645,7 @@ function topicCards(){
   const done=answeredCount(list),p=pct(done,list.length);
   let hd='';
   if(sy&&sy!==lastSy){lastSy=sy;hd='<div class="soon-h">'+esc(sy)+'</div>'}
-  return hd+`<div class="card sc tpc" data-topic-spec="${qs.spec}" data-topic-id="${id}" onclick="openTopic('${qs.spec}',${id})">${topicIcon(qs.spec,n,id)}<div class="tpc-tx"><h3>${esc(n)}</h3><div class="meta">${list.length} questions${done?' · '+done+' answered':''}</div><div class="bar"><span style="width:${p}%"></span></div></div><span class="chev">›</span></div>`;
+  return hd+`<div class="card sc tpc" role="button" tabindex="0" aria-label="Open ${esc(n)} topic" data-topic-spec="${qs.spec}" data-topic-id="${id}" onclick="openTopic('${qs.spec}',${id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">${topicIcon(qs.spec,n,id)}<div class="tpc-tx"><h3>${esc(n)}</h3><div class="meta">${list.length} questions${done?' · '+done+' answered':''}</div><div class="bar"><span style="width:${p}%"></span></div></div><span class="chev">›</span></div>`;
  }).join('');
 }
 topicsView=function(){
@@ -701,7 +701,7 @@ function searchResults(){const n=gNeedle(),tok=gRawTok();GQ_TOK=tok.length?tok:n
  const specs=Object.entries(REAL.spec).filter(([s])=>(gSpec==='all'||s===gSpec)&&bankHas(s,gBank));
  if(!n.length&&!gFilterOn()){
   const rows=specs.map(([sid,sp])=>{let t=sp.topics.map(([id,nm,c,sy])=>[id,nm,QB.filter(q=>q.spec===sid&&q.topic===id&&bankOk(q,gBank)).length,sy]);
-   if(gSort==='az')t.sort((a,b)=>a[1].localeCompare(b[1]));else if(gSort==='size')t.sort((a,b)=>b[2]-a[2]);else if(gSort==='progress')t.sort((a,b)=>pct(answeredCount(QB.filter(q=>q.spec===sid&&q.topic===a[0]&&bankOk(q,gBank))),a[2])-pct(answeredCount(QB.filter(q=>q.topic===b[0])),b[2]));
+   if(gSort==='az')t.sort((a,b)=>a[1].localeCompare(b[1]));else if(gSort==='size')t.sort((a,b)=>b[2]-a[2]);else if(gSort==='progress')t.sort((a,b)=>pct(answeredCount(QB.filter(q=>q.spec===sid&&q.topic===a[0]&&bankOk(q,gBank))),a[2])-pct(answeredCount(QB.filter(q=>q.spec===sid&&q.topic===b[0]&&bankOk(q,gBank))),b[2]));
    return `<div class="soon-h">${esc(SPEC_NAME[sid]||sp.label||sid)} · ${t.length} topics</div>`+t.map(([id,nm,c,sy])=>topicRow(sid,id,nm,c,sy)).join('')}).join('');
   return rows||'<div class="card setcard"><p class="meta">No topics.</p></div>'}
  const tops=(n.length&&!gFilterOn())?specs.flatMap(([sid,sp])=>sp.topics.filter(([id,nm,c,sy])=>n.every(w=>nz(nm+' '+(SPEC_NAME[sid]||'')+' '+(sy||'')).includes(w))).map(([id,nm,c,sy])=>[sid,id,nm,c,sy])):[];

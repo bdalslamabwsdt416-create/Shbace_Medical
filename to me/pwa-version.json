@@ -6,7 +6,7 @@
   "releaseDate": "2026-12-03",
   "releaseNotes": [
     "Removes outgoing-screen DOM cloning to stop stale page/iframe flashes; uses a lightweight incoming transition and the existing route-aware scroll controller.",
-    "Fixes Search topic counts, progress and open actions so they respect the selected specialty and bank; adds keyboard activation for Search topic cards.",
+    "Fixes Search topic counts, both sides of progress sorting, and drill-in actions to respect the selected specialty and bank; Search and topic cards support keyboard activation.",
     "Pauses timed quizzes when leaving the live Quiz route and resumes from the saved remaining time; remote-bank readiness refreshes only Quiz setup counts.",
     "Adds modal/drawer focus management, keyboard trapping, Escape handling and history-aware Back, visible focus states and 48px drawer targets. Hides Android FCM setup outside native Android.",
     "Applies UI UX Pro Max web accessibility and interaction principles while retaining SHBACE styling, student storage and offline update identities.",
@@ -32,7 +32,8 @@
     "Retires the separate AI question renderers and blocks their legacy page routes. The current Home is redrawn after all startup scripts finish to prevent a stale first screen.",
     "Fixes AI Clinical Cases topic-to-case-to-questions navigation and retains the shared compact question-card styling.",
     "Updates bank validation to recognize Egyptian Book styling inside the consolidated late CSS bundle.",
-    "Shows the cinematic splash on every app open. The seven-day interval applies only to automatic update checks, not the splash."
+    "Shows the cinematic splash on every app open. The seven-day interval applies only to automatic update checks, not the splash.",
+    "Improves ECG and heart/lung auscultation controls to a 44px touch-target baseline; electrode hit areas expand invisibly without moving anatomical marker coordinates."
   ],
   "summary": [
     "Restores the ECG entry in the Chrome app menu, enables the Startup splash ON/OFF control and brings shared settings organization to the Chrome PWA without exposing APK-only installer controls."

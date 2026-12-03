@@ -100,6 +100,8 @@
   }
  }
  document.addEventListener('keydown',function(event){
+  var card=event.target&&event.target.closest?event.target.closest('.ped-system-card[role="button"],.ped-bank-topics .tpc[role="button"]'):null;
+  if(card&&(event.key==='Enter'||event.key===' ')){event.preventDefault();card.click();return}
   var modal=topModal();
   if(modal){
    if(event.key==='Escape'){event.preventDefault();event.stopPropagation();closeModal(modal);return}

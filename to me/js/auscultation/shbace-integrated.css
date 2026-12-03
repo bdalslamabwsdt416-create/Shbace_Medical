@@ -654,3 +654,16 @@
  }
  :host-context(.phone.light) .shb-ausc-layout .selected-callout{background:transparent!important;border:0!important;}
 }
+
+
+/* UI UX Pro Max touch targets: 44px controls without moving anatomical coordinates. */
+.shb-ausc-layout .scene-tools button{box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
+.shb-ausc-layout .system-tabs button{min-height:44px!important;min-width:44px!important;padding-inline:8px!important}
+.shb-ausc-layout .recording-option{min-height:44px!important;padding-block:9px!important}
+.shb-ausc-layout .recording-alternates summary{min-height:44px!important;display:flex;align-items:center}
+.shb-ausc-layout .segmented button{min-height:44px!important;padding-inline:12px!important}
+.shb-ausc-layout .point-chip{min-height:44px!important}
+.shb-ausc-layout .play-button{box-sizing:border-box!important;flex-basis:44px!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
+.shb-ausc-layout .chestpiece button{min-height:44px!important;padding-block:9px!important}
+.shb-ausc-layout #point-labels .body-marker::before{content:"";position:absolute;inset:-8px;border-radius:50%}
+.shb-ausc-layout .case-button{min-height:44px!important}
