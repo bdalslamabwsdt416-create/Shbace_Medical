@@ -112,16 +112,40 @@
     }
     return total === Number(manifest.totalBytes) && total > 0 && total <= 100 * 1024 * 1024;
   }
-  async function getManifest(id) {
-    if (manifests[id]) return manifests[id];
+  async function getManifest(id, forceRefresh) {
+    if (manifests[id] && !forceRefresh) return manifests[id];
     var pack = PACKS[id];
     if (!pack) throw new Error('Unknown offline library package.');
-    var response = await fetch(rawUrl(pack.path), { cache:'no-store', credentials:'omit' });
-    if (!response.ok) throw new Error('The ' + id + ' package manifest could not be reached.');
-    var manifest = await response.json();
-    if (!validManifest(id, manifest)) throw new Error('The ' + id + ' package manifest failed validation.');
-    manifests[id] = manifest;
-    return manifest;
+    var cache = await openCache();
+    var cached = await cache.match(cacheUrl(id, '__manifest.json'));
+    var cachedManifest = null;
+    if (cached) {
+      try {
+        var parsed = await cached.json();
+        if (validManifest(id, parsed)) cachedManifest = parsed;
+      } catch (_) {}
+    }
+    if (!forceRefresh && cachedManifest) {
+      manifests[id] = cachedManifest;
+      return cachedManifest;
+    }
+    try {
+      var response = await fetch(rawUrl(pack.path), { cache:'no-store', credentials:'omit' });
+      if (!response.ok) throw new Error('The ' + id + ' package manifest could not be reached.');
+      var manifest = await response.json();
+      if (!validManifest(id, manifest)) throw new Error('The ' + id + ' package manifest failed validation.');
+      await cache.put(cacheUrl(id, '__manifest.json'), new Response(JSON.stringify(manifest), {
+        status:200, headers:{ 'Content-Type':'application/json' }
+      }));
+      manifests[id] = manifest;
+      return manifest;
+    } catch (error) {
+      if (cachedManifest) {
+        manifests[id] = cachedManifest;
+        return cachedManifest;
+      }
+      throw error;
+    }
   }
   async function cachedFileIsValid(cache, id, file) {
     var response = await cache.match(cacheUrl(id, file.path));
@@ -136,7 +160,7 @@
     var saved = readStates()[id];
     if (!saved || saved.installed !== true) return;
     try {
-      var manifest = await getManifest(id);
+      var manifest = await getManifest(id, true);
       if (String(saved.version || '') !== String(manifest.version || '')) {
         writeState(id, { installed:false, error:'A newer library package is available. Download it to refresh the offline copy.' });
         return;
