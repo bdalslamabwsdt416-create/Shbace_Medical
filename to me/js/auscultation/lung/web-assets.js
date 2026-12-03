@@ -26,8 +26,22 @@
     var path = relativeAssetPath(url);
     if (!path) return fetch(url, options || {});
     if (options && options.signal && options.signal.aborted) {
-      try { throw new DOMException('The operation was aborted.', 'AbortError'); }
-      catch (error) { if (error && error.name === 'AbortError') throw error; }
+      var abort = new Error('The operation was aborted.');
+      abort.name = 'AbortError';
+      throw abort;
+    }
+    /* The lung scene shares a renderer that also requests the optional detailed
+       valve-heart mesh. That mesh is hidden in lung mode and is not part of the
+       lung package, so provide an empty model in the same manifest/data format. */
+    if (path === 'assets/models/valve-heart.json') {
+      return new Response(JSON.stringify({ bytes:12, meshes:[] }), {
+        status:200, headers:{ 'Content-Type':'application/json' }
+      });
+    }
+    if (path === 'assets/models/valve-heart.bin') {
+      return new Response(new Uint8Array(12), {
+        status:200, headers:{ 'Content-Type':'application/octet-stream' }
+      });
     }
     try { return await packs.fetchAsset(PACKAGE, path, options || {}); }
     catch (error) {
