@@ -80,7 +80,7 @@ function drawerIsNativeAndroid(){
   try{
     var cap=window.Capacitor;
     if(cap&&typeof cap.getPlatform==='function'&&cap.getPlatform()==='android'&&
-       typeof cap.isNativePlatform==='function'&&cap.isNativePlatform()&&window.ShbaceNative)return true;
+       typeof cap.isNativePlatform==='function'&&cap.isNativePlatform())return true;
   }catch(e){}
   /* Chrome PWA uses the verified web-package bridge; the APK keeps its native bridge above. */
   try{
