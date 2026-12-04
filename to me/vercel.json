@@ -4,6 +4,19 @@
   "installCommand": "npm install",
   "headers": [
     {
+      "source": "/(robots\\.txt|sitemap\\.xml|llms\\.txt|seo\\.css)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {
@@ -69,6 +82,10 @@
         {
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, nosnippet"
         }
       ]
     }
@@ -77,6 +94,23 @@
     {
       "path": "/api/analytics/cleanup",
       "schedule": "0 3 * * *"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/about",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/medical-question-banks",
+      "destination": "/medical-question-banks/",
+      "permanent": true
+    },
+    {
+      "source": "/clinical-skills",
+      "destination": "/clinical-skills/",
+      "permanent": true
     }
   ]
 }
