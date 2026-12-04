@@ -76,7 +76,16 @@ def main() -> None:
             )
             app_shell = page.locator("#phoneContent .app-shell")
             expect(app_shell).to_be_visible(timeout=30_000)
+            # A hidden-splash launch still uses a temporary opaque entry veil.
+            # Wait for its portal hand-off to finish before judging first paint.
+            page.wait_for_function(
+                "() => { const splash=document.getElementById('startupSplash');"
+                "return !splash || !splash.isConnected; }",
+                timeout=20_000,
+            )
             expect(page.locator("#shb-boot-failure")).to_have_count(0)
+            expect(page.locator("#phoneContent .app-shell")).to_be_visible()
+            expect(page.locator("#phoneContent .phone-appbar")).to_be_visible(timeout=10_000)
             metrics["boot"] = page.evaluate(
                 """() => {
                   const n = performance.getEntriesByType('navigation')[0];
@@ -110,6 +119,40 @@ def main() -> None:
                 "return !!(d && d.contains(document.activeElement)); }",
                 timeout=5_000,
             )
+            expect(menu).to_have_attribute("aria-expanded", "true")
+            # Verify the actual keyboard loop at both ends of the drawer.
+            page.evaluate(
+                """() => {
+                  const d=document.getElementById('drawer');
+                  const f=Array.from(d.querySelectorAll(
+                    'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
+                  )).filter(e => e.getClientRects().length && e.tabIndex >= 0);
+                  if (f.length < 2) throw new Error('Drawer needs at least two focusable controls');
+                  f[0].focus();
+                }"""
+            )
+            page.keyboard.press("Shift+Tab")
+            page.wait_for_function(
+                """() => {
+                  const d=document.getElementById('drawer');
+                  const f=Array.from(d.querySelectorAll(
+                    'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
+                  )).filter(e => e.getClientRects().length && e.tabIndex >= 0);
+                  return f.length >= 2 && document.activeElement === f[f.length - 1];
+                }""",
+                timeout=5_000,
+            )
+            page.keyboard.press("Tab")
+            page.wait_for_function(
+                """() => {
+                  const d=document.getElementById('drawer');
+                  const f=Array.from(d.querySelectorAll(
+                    'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
+                  )).filter(e => e.getClientRects().length && e.tabIndex >= 0);
+                  return f.length >= 2 && document.activeElement === f[0];
+                }""",
+                timeout=5_000,
+            )
             page.screenshot(
                 path=str(RESULTS / "drawer-open-mobile-390x844.png"),
                 full_page=False,
@@ -131,6 +174,18 @@ def main() -> None:
             expect(results).to_be_visible()
             search.fill("coarctation")
             expect(search).to_have_value("coarctation")
+            # Search updates are intentionally debounced; verify filtered output,
+            # not just that the input echoed the text.
+            page.wait_for_function(
+                """() => {
+                  const r=document.getElementById('gResults');
+                  return !!r && (!!r.querySelector('.qreact') ||
+                    (!!r.querySelector('.setcard h3') &&
+                    /No results for/.test(r.querySelector('.setcard h3').textContent)));
+                }""",
+                timeout=5_000,
+            )
+            metrics["search_result"] = page.locator("#gResults").inner_text()
             page.screenshot(
                 path=str(RESULTS / "search-mobile-390x844.png"),
                 full_page=False,
