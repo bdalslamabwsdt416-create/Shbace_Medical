@@ -18,6 +18,13 @@ const root = process.cwd();
 const output = join(root, "www");
 const requiredFiles = [
   "index.html",
+  "robots.txt",
+  "sitemap.xml",
+  "llms.txt",
+  "seo.css",
+  "about/index.html",
+  "medical-question-banks/index.html",
+  "clinical-skills/index.html",
   "palestine-source/shbace-palestine-page-v4.html",
   "admin/usage.html",
   "server/analytics/pwa-event.js",
@@ -115,7 +122,7 @@ const requiredFiles = [
   "js/auscultation/heart/web-assets.js",
   "js/auscultation/lung/web-assets.js"
 ];
-const requiredDirs = ["css", "js", "data", "admin"];
+const requiredDirs = ["css", "js", "data", "admin", "about", "medical-question-banks", "clinical-skills"];
 const imageDirs = ["img", "img1", "img2"];
 const optionalDirs = ["fonts", "audio", "media", "videos", "documents", "palestine-source"];
 
@@ -259,7 +266,7 @@ if (!swSource.includes(expectedCacheName) || !offlineSetupSource.includes(expect
 rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
 
-for (const file of ["index.html", "manifest.webmanifest", "sw.js", "pwa-version.json"]) {
+for (const file of ["index.html", "manifest.webmanifest", "sw.js", "pwa-version.json", "robots.txt", "sitemap.xml", "llms.txt", "seo.css"]) {
   copyFileSync(join(root, file), join(output, file));
 }
 for (const dir of requiredDirs) {
