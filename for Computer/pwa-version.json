@@ -1,10 +1,11 @@
 {
   "app": "Shbace Medical",
   "platform": "Computer PWA",
-  "version": "1.3.10-computer.9",
-  "displayVersion": "1.3.10.9 · Computer",
+  "version": "1.3.10-computer.10",
+  "displayVersion": "1.3.10.10 · Computer",
   "releaseDate": "2026-12-01",
   "releaseNotes": [
+    "Improves start-up on weak connections: longer network timeouts and up to three retries with a short wait before the recovery screen appears.",
     "Fixes the offline start-up failure ('could not finish loading'): the app now checks at launch that every file in its saved package exists and repairs only the missing files when online. If a file is still missing offline, the recovery screen names it and Retry repairs it once the device is online. Cache names, IndexedDB identity and all student progress are unchanged.",
     "Synchronizes the Clinical Case bank with To Me: 481 shared cases and 1,840 questions, preserving case and question IDs while aligning vignettes, stems, options, correct-answer text, explanations and validation metadata.",
     "Adds the direction-aware sticky Back control and route-aware scroll restoration from To Me, returning to the exact previous bank, system or topic-list position without resetting student progress.",

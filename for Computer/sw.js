@@ -14,7 +14,7 @@
 const CACHE_NAME = 'shbace-computer-offline-v1.3.4';
 const SCOPE = self.registration.scope;
 const INDEX_URL = new URL('index.html', SCOPE).href;
-const NET_TIMEOUT = 8000;      /* runtime fetch of a file that is not cached yet */
+const NET_TIMEOUT = 45000;      /* runtime fetch of a file that is not cached yet */
 const VERSION_TIMEOUT = 10000; /* manifest / version checks */
 
 const APP_SHELL = [
@@ -63,7 +63,7 @@ self.addEventListener('install', event => {
     await Promise.all(APP_SHELL.map(async url => {
       try {
         if (await cache.match(url)) return;
-        const res = await netFetch(new Request(url, { cache: 'reload' }), 15000);
+        const res = await netFetch(new Request(url, { cache: 'reload' }), 45000);
         if (res && res.status === 200) await cache.put(url, res);
       } catch (_) { /* the page-side updater will complete the package */ }
     }));
