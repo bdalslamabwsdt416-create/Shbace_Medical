@@ -1,9 +1,9 @@
 {
   "app": "Shbace Medical",
   "platform": "Unified Chrome PWA",
-  "version": "1.3.10-to-me.56",
-  "displayVersion": "1.3.10.56 · Chrome (Phone + Computer)",
-  "releaseDate": "2026-12-03",
+  "version": "1.3.10-to-me.57",
+  "displayVersion": "1.3.10.57 · Chrome (Phone + Computer)",
+  "releaseDate": "2026-12-04",
   "releaseNotes": [
     "Removes outgoing-screen DOM cloning to stop stale page/iframe flashes; uses a lightweight incoming transition and the existing route-aware scroll controller.",
     "Fixes Search topic counts, both sides of progress sorting, and drill-in actions to respect the selected specialty and bank; Search and topic cards support keyboard activation.",
@@ -33,9 +33,10 @@
     "Fixes AI Clinical Cases topic-to-case-to-questions navigation and retains the shared compact question-card styling.",
     "Updates bank validation to recognize Egyptian Book styling inside the consolidated late CSS bundle.",
     "Shows the cinematic splash on every app open. The seven-day interval applies only to automatic update checks, not the splash.",
-    "Improves ECG and heart/lung auscultation controls to a 44px touch-target baseline; electrode hit areas expand invisibly without moving anatomical marker coordinates."
+    "Improves ECG and heart/lung auscultation controls to a 44px touch-target baseline; electrode hit areas expand invisibly without moving anatomical marker coordinates.",
+    "Improves the drawer trigger's initial accessibility state with its controlled-dialog relationship, popup type and collapsed state; adds isolated Chromium/Playwright browser smoke coverage for startup, drawer focus and Escape, Search, Quiz and responsive overflow."
   ],
   "summary": [
-    "Restores the ECG entry in the Chrome app menu, enables the Startup splash ON/OFF control and brings shared settings organization to the Chrome PWA without exposing APK-only installer controls."
+    "Improves navigation accessibility from the menu's initial closed state and adds real-browser regression coverage for core SHBACE screens across phone, tablet and desktop layouts."
   ]
 }
