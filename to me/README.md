@@ -4,6 +4,10 @@ This independent delivery lives in the `to me/` folder and is built as a single 
 
 See `docs/ARCHITECTURE.md` for a short map of the code (the Setup-gated start-up order, the closed core script and its bridge, the question-bank flags, search).
 
+## Public search pages
+
+The PWA build also publishes three standalone, crawlable information pages at `/about/`, `/medical-question-banks/` and `/clinical-skills/`, plus root-level `robots.txt`, `sitemap.xml` and `llms.txt`. They are separate from the in-app screens. The Service Worker deliberately lets those three document navigations reach Vercel directly; the app-root local-first boot path and existing offline storage identities remain unchanged.
+
 ## What is included
 
 - Independent Clinical Case bank: 1,598 questions across 10 medical systems.
