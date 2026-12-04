@@ -11,6 +11,7 @@ const hub=read("js/37-study-hub-linkage.js");
 const core=read("js/09-app-features-v6.js");
 const ai=read("js/43-ai-bank-engine-adapter.js");
 const reliability=read("js/59-uiux-reliability.js");
+const drawer=read("js/06-drawer-menu.js");
 const css=read("css/bundle-late.css");
 const html=read("index.html");
 const ausc=read("js/auscultation/shbace-integrated.css");
@@ -80,4 +81,8 @@ test("ECG and auscultation touch controls meet the 44px baseline",()=>{
  assert.match(ecg,/\.scene-tools button\{[^}]*width:44px!important;height:44px!important/);
  assert.match(ecg,/\.view-controls\{height:auto!important;min-height:48px!important/);
  assert.match(ecg,/\.body-marker::before\{content:"";position:absolute;inset:-8px/);
+});
+
+test("drawer trigger exposes its collapsed state before the drawer is opened",()=>{
+ assert.match(drawer,/<button class="menu-btn" aria-label="Open menu" aria-controls="drawer" aria-expanded="false" aria-haspopup="dialog" onclick="toggleDrawer\(\)">/);
 });
