@@ -807,16 +807,8 @@ body.app-mode .phone-content>.screen:not(.intro):not(.cp-screen){padding-top:max
 .phone .pr-up.pr-lg{animation-name:prUpLg}
 @keyframes prUpLg{from{transform:scale(.985)}to{transform:scale(1)}}
 @keyframes pgInR{from{opacity:0;transform:translate3d(10px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-@keyframes pgInL{from{opacity:0;transform:translate3d(-10px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-@keyframes pgOutL{from{opacity:1;transform:translate3d(0,0,0)}to{opacity:0;transform:translate3d(-10px,0,0)}}
-@keyframes pgOutR{from{opacity:1;transform:translate3d(0,0,0)}to{opacity:0;transform:translate3d(10px,0,0)}}
 .app-shell>.app-scroll.pg-in-r{animation:pgInR .22s cubic-bezier(.22,.8,.25,1) backwards}
-.app-shell>.app-scroll.pg-in-l{animation:pgInL .22s cubic-bezier(.22,.8,.25,1) backwards}
-.app-shell>.app-scroll.pg-ghost{position:absolute!important;flex:none!important;z-index:6;pointer-events:none;margin:0!important}
-.pg-ghost *{animation:none!important;transition:none!important}
-.app-shell>.app-scroll.pg-ghost.pg-out-l{animation:pgOutL .18s cubic-bezier(.4,0,.7,1) both}
-.app-shell>.app-scroll.pg-ghost.pg-out-r{animation:pgOutR .18s cubic-bezier(.4,0,.7,1) both}
-@media(prefers-reduced-motion:reduce){.phone .pr-down{transform:none!important;filter:none!important}.phone .pr-up{animation:none!important}.app-shell>.app-scroll.pg-in-r,.app-shell>.app-scroll.pg-in-l{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.phone .pr-down{transform:none!important;filter:none!important}.phone .pr-up,.app-shell>.app-scroll.pg-in-r{animation:none!important}}
 
 /* ===== ob-unified-v10 ===== */
 /* ===== Onboarding v10 · unified visual system (backgrounds, glass cards, icons, first-screen composition) =====
@@ -2819,3 +2811,7 @@ body.eb-bank-mode .qcard.nl-clean .qacts .qa{direction:ltr}
 .shb-pal-frame-error h2{margin:0 0 12px;color:#d9a93f;font-size:22px}
 .shb-pal-frame-error p{margin:0 0 20px;max-width:360px;line-height:1.8;color:#e6dfcb;font-size:14px}
 .shb-pal-frame-error button{min-height:44px;padding:10px 20px;border:1px solid #d9a93f;border-radius:22px;background:#123b2b;color:#f4ecd8;font-weight:800}
+
+/* UI UX Pro Max: visible keyboard focus and practical navigation touch areas. */
+.phone :is(button,a,[role="button"],summary,input,select,textarea):focus-visible{outline:2px solid var(--mint,#58d9ff)!important;outline-offset:3px!important}
+#drawer .di,#drawer [data-shb-ausc-toggle]{min-height:48px}

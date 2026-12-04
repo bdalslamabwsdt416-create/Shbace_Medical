@@ -645,7 +645,7 @@ function topicCards(){
   const done=answeredCount(list),p=pct(done,list.length);
   let hd='';
   if(sy&&sy!==lastSy){lastSy=sy;hd='<div class="soon-h">'+esc(sy)+'</div>'}
-  return hd+`<div class="card sc tpc" data-topic-spec="${qs.spec}" data-topic-id="${id}" onclick="openTopic('${qs.spec}',${id})">${topicIcon(qs.spec,n,id)}<div class="tpc-tx"><h3>${esc(n)}</h3><div class="meta">${list.length} questions${done?' · '+done+' answered':''}</div><div class="bar"><span style="width:${p}%"></span></div></div><span class="chev">›</span></div>`;
+  return hd+`<div class="card sc tpc" role="button" tabindex="0" aria-label="Open ${esc(n)} topic" data-topic-spec="${qs.spec}" data-topic-id="${id}" onclick="openTopic('${qs.spec}',${id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">${topicIcon(qs.spec,n,id)}<div class="tpc-tx"><h3>${esc(n)}</h3><div class="meta">${list.length} questions${done?' · '+done+' answered':''}</div><div class="bar"><span style="width:${p}%"></span></div></div><span class="chev">›</span></div>`;
  }).join('');
 }
 topicsView=function(){
@@ -680,7 +680,11 @@ function gFields(x,n){const has=s=>n.some(w=>s.includes(w)),r=[];
 function gScore(x,n){let s=0;n.forEach(w=>{if(x.nq.includes(w))s+=4;if(x.no.includes(w))s+=3;if(x.nt.includes(w))s+=2;if(x.ne.includes(w))s+=1;if(x.ns.includes(w))s+=.5});return s}
 function gSnip(t,tok,len){len=len||170;t=String(t==null?'':t);const re=tokRe(tok);let p=-1;if(re){const m=new RegExp(re.source,'i').exec(t);if(m)p=m.index}
  const s=Math.max(0,p-50);return (s?'…':'')+t.slice(s,s+len)+(s+len<t.length?'…':'')}
-function topicRow(sid,id,n,c,sy){const l=QB.filter(q=>q.topic===id),d=answeredCount(l),p=pct(d,l.length);return `<div class="card sc tpc" role="button" tabindex="0" data-topic-spec="${sid}" data-topic-id="${id}" onclick="openTopic('${sid}',${id})">${topicIcon(sid,n,id)}<div class="tpc-tx"><div class="eyebrow">${esc(SPEC_NAME[sid]||sid)}</div><h3>${GQ_TOK?hl(n,GQ_TOK):esc(n)}</h3><div class="meta">${l.length} questions${d?` · ${d} answered`:''}</div><div class="bar"><span style="width:${p}%"></span></div></div><span class="chev">›</span></div>`}
+function gTopicQuestions(sid,id){return QB.filter(q=>q&&q.spec===sid&&q.topic===id&&bankOk(q,gBank))}
+function gApplySearchBank(){ACTIVE_QBANK=bankValid(gBank);ACTIVE_QBANK_TOPICS=null;var selected=ACTIVE_QBANK==='all'?'':ACTIVE_QBANK;if(typeof window.__shbSetPedCollection==='function')window.__shbSetPedCollection(selected);else window.__SHB_PED_COLLECTION__=selected}
+function gOpenTopic(sid,id){gApplySearchBank();window.openTopic(sid,id)}
+function gOpenQuestion(id){gApplySearchBank();window.openQ(id)}
+function topicRow(sid,id,n,c,sy){const l=gTopicQuestions(sid,id),d=answeredCount(l),p=pct(d,l.length);return `<div class="card sc tpc" role="button" tabindex="0" aria-label="Open ${esc(n)} topic" data-topic-spec="${sid}" data-topic-id="${id}" onclick="gOpenTopic('${sid}',${id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();gOpenTopic('${sid}',${id})}">${topicIcon(sid,n,id)}<div class="tpc-tx"><div class="eyebrow">${esc(SPEC_NAME[sid]||sid)}</div><h3>${GQ_TOK?hl(n,GQ_TOK):esc(n)}</h3><div class="meta">${l.length} questions${d?` · ${d} answered`:''}</div><div class="bar"><span style="width:${p}%"></span></div></div><span class="chev">›</span></div>`}
 let GQ_TOK=null;
 function gCard(x,n,tok){const q=x.q,f=tok.length?gFields(x,n):[];
  let prev;
@@ -692,12 +696,12 @@ function gCard(x,n,tok){const q=x.q,f=tok.length?gFields(x,n):[];
   else if(n.some(w=>x.ne.includes(w))&&!n.some(w=>x.nq.includes(w)))ev=`<div class="gmatch"><b>Explanation</b>: ${hl(gSnip(q.ex||'',tok),tok)}</div>`;
   else if(n.some(w=>x.ns.includes(w))&&!n.some(w=>x.nq.includes(w)))ev=`<div class="gmatch"><b>Source</b>: ${hl(gSnip(q.src||'',tok),tok)}</div>`}
  const a=S.ans[q.id];
- return `<div class="card sc gq" role="button" tabindex="0" data-qid="${esc(q.id)}" onclick="openQ('${q.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openQ('${q.id}')}"><div class="eyebrow">${esc(q.id)} · ${esc(q.sy||SPEC_NAME[q.spec]||q.spec)}</div><h3>${prev}</h3>${ev}${f.length?`<div class="gmf">${f.map(t=>`<span>${t}</span>`).join('')}</div>`:''}<div class="meta">${esc(TOPIC_NAME[q.topic]||'')} · ${esc(q.tag)} · ${esc(x.sg)}${a?' · '+(a.ok?'answered ✓':'answered ✕'):''}${qUnsure(q)?' · ⚠ needs review':''}</div></div>`}
+ return `<div class="card sc gq" role="button" tabindex="0" data-qid="${esc(q.id)}" aria-label="Open question ${esc(q.id)}" onclick="gOpenQuestion('${q.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();gOpenQuestion('${q.id}')}"><div class="eyebrow">${esc(q.id)} · ${esc(q.sy||SPEC_NAME[q.spec]||q.spec)}</div><h3>${prev}</h3>${ev}${f.length?`<div class="gmf">${f.map(t=>`<span>${t}</span>`).join('')}</div>`:''}<div class="meta">${esc(TOPIC_NAME[q.topic]||'')} · ${esc(q.tag)} · ${esc(x.sg)}${a?' · '+(a.ok?'answered ✓':'answered ✕'):''}${qUnsure(q)?' · ⚠ needs review':''}</div></div>`}
 function searchResults(){const n=gNeedle(),tok=gRawTok();GQ_TOK=tok.length?tok:null;
  const specs=Object.entries(REAL.spec).filter(([s])=>(gSpec==='all'||s===gSpec)&&bankHas(s,gBank));
  if(!n.length&&!gFilterOn()){
-  const rows=specs.map(([sid,sp])=>{let t=sp.topics.map(([id,nm,c,sy])=>[id,nm,QB.filter(q=>q.topic===id).length,sy]);
-   if(gSort==='az')t.sort((a,b)=>a[1].localeCompare(b[1]));else if(gSort==='size')t.sort((a,b)=>b[2]-a[2]);else if(gSort==='progress')t.sort((a,b)=>pct(answeredCount(QB.filter(q=>q.topic===a[0])),a[2])-pct(answeredCount(QB.filter(q=>q.topic===b[0])),b[2]));
+  const rows=specs.map(([sid,sp])=>{let t=sp.topics.map(([id,nm,c,sy])=>[id,nm,QB.filter(q=>q.spec===sid&&q.topic===id&&bankOk(q,gBank)).length,sy]);
+   if(gSort==='az')t.sort((a,b)=>a[1].localeCompare(b[1]));else if(gSort==='size')t.sort((a,b)=>b[2]-a[2]);else if(gSort==='progress')t.sort((a,b)=>pct(answeredCount(QB.filter(q=>q.spec===sid&&q.topic===a[0]&&bankOk(q,gBank))),a[2])-pct(answeredCount(QB.filter(q=>q.spec===sid&&q.topic===b[0]&&bankOk(q,gBank))),b[2]));
    return `<div class="soon-h">${esc(SPEC_NAME[sid]||sp.label||sid)} · ${t.length} topics</div>`+t.map(([id,nm,c,sy])=>topicRow(sid,id,nm,c,sy)).join('')}).join('');
   return rows||'<div class="card setcard"><p class="meta">No topics.</p></div>'}
  const tops=(n.length&&!gFilterOn())?specs.flatMap(([sid,sp])=>sp.topics.filter(([id,nm,c,sy])=>n.every(w=>nz(nm+' '+(SPEC_NAME[sid]||'')+' '+(sy||'')).includes(w))).map(([id,nm,c,sy])=>[sid,id,nm,c,sy])):[];
@@ -3378,10 +3382,13 @@ const niSvg=(k,sz)=>`<svg viewBox="0 0 24 24" width="${sz||20}" height="${sz||20
 function u10NiKind(n){const t=String(n.title||'');if(/^welcome/i.test(t))return['mega','welcome'];const k=n.kind||u10Kind(n.id,n.title);return k==='review'?['review','review']:k==='quiz'?['quiz','quiz']:k==='reminders'?['cap','reminders']:['star','updates']}
 function u10When(t){try{const d=new Date(t);return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+' • '+d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
 function u10PushReady(){return !!(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.PushNotifications)}
-function u10PrefCard(){const items=[['review','review','Review due','When items become due'],['quiz','quiz','Quiz / session completion','When a quiz is completed'],['reminders','cal','Study reminders','Local study reminders'],['updates','bell','App updates','Important app events']];const ok=u10PushReady();
- return `<div class="np${u10State.prefsOpen?' open':''}"><button type="button" class="np-head" aria-expanded="${!!u10State.prefsOpen}" onclick="nPrefToggle(this)"><span class="np-gear">${niSvg('gear',26)}</span><span class="np-t"><b>Notification preferences</b><small>Customize what notifications you want to receive</small></span><span class="np-chev">${niSvg('down',22)}</span></button>
- <div class="np-wrap"><div class="np-body"><div class="np-grid">${items.map(([k,ic,t,d])=>`<div class="np-it"><span class="np-ic">${niSvg(ic,22)}</span><b>${t}</b><small>${d}</small>${window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()&&window.Capacitor.getPlatform&&window.Capacitor.getPlatform()==='android'&&k==='reminders'?'<small dir="rtl" style="grid-column:1/-1;display:block;font-size:10px;line-height:1.5;color:var(--muted,#8498b2)">إذا ما وصلكش التذكير: فعّل إشعارات التطبيق و«المنبّهات والتذكيرات»، واضبط البطارية على «غير مقيّد» وأخرج SHBACE Medical من «التطبيقات النائمة».</small>':''}<label class="np-sw"><input type="checkbox" ${U10_PREFS[k]?'checked':''} onchange="nSetPref('${k}',this.checked)" aria-label="${t}"><i></i></label></div>`).join('')}</div>
- <button type="button" class="np-push" onclick="shbaceEnablePush()"><span class="np-ic">${niSvg('phone',26)}</span><span class="np-pt"><b>Android Push Notifications (FCM)</b><small>${ok?'Native push plugin detected; Firebase and backend setup still need verification.':'Push plugin not detected; Android plugin, Firebase configuration and backend are required.'}</small></span><span class="np-badge off">${ok?'Setup pending':'Not configured'}</span><span class="np-chev r">${niSvg('right',20)}</span></button></div></div></div>`}
+function u10IsNativeAndroid(){try{return !!(window.Capacitor&&typeof window.Capacitor.isNativePlatform==='function'&&window.Capacitor.isNativePlatform()&&typeof window.Capacitor.getPlatform==='function'&&window.Capacitor.getPlatform()==='android')}catch(e){return false}}
+function u10PrefCard(){
+ const items=[['review','review','Review due','When items become due'],['quiz','quiz','Quiz / session completion','When a quiz is completed'],['reminders','cal','Study reminders','Local study reminders'],['updates','bell','App updates','Important app events']];
+ const ok=u10PushReady();
+ const pushCard=u10IsNativeAndroid()?'<button type="button" class="np-push" onclick="shbaceEnablePush()"><span class="np-ic">'+niSvg('phone',26)+'</span><span class="np-pt"><b>Android Push Notifications (FCM)</b><small>'+(ok?'Native push plugin detected; Firebase and backend setup still need verification.':'Push plugin not detected; Android plugin, Firebase configuration and backend are required.')+'</small></span><span class="np-badge off">'+(ok?'Setup pending':'Not configured')+'</span><span class="np-chev r">'+niSvg('right',20)+'</span></button>':'';
+ return `<div class="np${u10State.prefsOpen?' open':''}"><button type="button" class="np-head" aria-expanded="${!!u10State.prefsOpen}" onclick="nPrefToggle(this)"><span class="np-gear">${niSvg('gear',26)}</span><span class="np-t"><b>Notification preferences</b><small>Customize what notifications you want to receive</small></span><span class="np-chev">${niSvg('down',22)}</span></button><div class="np-wrap"><div class="np-body"><div class="np-grid">${items.map(([k,ic,t,d])=>`<div class="np-it"><span class="np-ic">${niSvg(ic,22)}</span><b>${t}</b><small>${d}</small>${u10IsNativeAndroid()&&k==='reminders'?'<small dir="rtl" style="grid-column:1/-1;display:block;font-size:10px;line-height:1.5;color:var(--muted,#8498b2)">إذا ما وصلكش التذكير: فعّل إشعارات التطبيق و«المنبّهات والتذكيرات»، واضبط البطارية على «غير مقيّد» وأخرج SHBACE Medical من «التطبيقات النائمة».</small>':''}<label class="np-sw"><input type="checkbox" ${U10_PREFS[k]?'checked':''} onchange="nSetPref('${k}',this.checked)" aria-label="${t}"><i></i></label></div>`).join('')}</div>${pushCard}</div></div></div>`;
+}
 notifsView=function(){
  let rows=NOTIF.slice();if(u10State.filter==='unread')rows=rows.filter(n=>!n.read);else if(u10State.filter!=='all')rows=rows.filter(n=>(n.kind||u10Kind(n.id,n.title))===u10State.filter);
  rows.sort((a,b)=>u10State.sort==='priority'?((b.priority||u10Priority[b.kind]||1)-(a.priority||u10Priority[a.kind]||1))||b.t-a.t:b.t-a.t);
@@ -3620,4 +3627,22 @@ PAGES.notifs=notifsView;PAGES.settings=settingsView;
    native Android folder, google-services.json or deployed backend endpoint to bind. */
 
 })();
+/* Refresh only the visible Quiz setup counters after optional banks register. */
+window.__shbRefreshQuizAvailability=function(){
+ if(mode!=='app'||appPage!=='quiz')return false;
+ try{qcdUpdateUI();return true}catch(e){console.warn('Quiz availability refresh failed',e);return false}
+};
+/* Freeze timed quizzes on route exit and resume with their saved remaining duration. */
+window.__shbaceQuizRouteChanged=function(from,to){
+ const A=QZ.active;if(!A||A.mode!=='timed')return false;
+ if(from==='quizrun'&&to!=='quizrun'&&A.deadline){
+  A.remainingMs=Math.max(0,A.deadline-Date.now());A.deadline=0;A.paused=true;qzSave();return true
+ }
+ if(to==='quizrun'&&from!=='quizrun'&&A.paused){
+  const remaining=Math.max(0,Number(A.remainingMs)||0);
+  A.deadline=Date.now()+remaining;A.paused=false;delete A.remainingMs;qzSave();return true
+ }
+ return false
+};
+
 })();

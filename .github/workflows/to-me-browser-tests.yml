@@ -1,0 +1,78 @@
+name: To-me browser UI smoke
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "to me/**"
+      - ".github/workflows/to-me-browser-tests.yml"
+  push:
+    branches-ignore:
+      - main
+    paths:
+      - "to me/**"
+      - ".github/workflows/to-me-browser-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  chromium-ui:
+    name: Chromium UI regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the repair branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: "to me/package-lock.json"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install and build the to-me PWA
+        working-directory: to me
+        run: |
+          npm ci
+          npm run build:pwa
+
+      - name: Install Playwright Chromium
+        working-directory: to me
+        run: |
+          python -m pip install --upgrade pip playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Serve the built PWA
+        working-directory: to me
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 --directory www > /tmp/shbace-to-me-http.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:8765/ >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/shbace-to-me-http.log
+          exit 1
+
+      - name: Run browser interactions and responsive checks
+        working-directory: to me
+        env:
+          SHBACE_BASE_URL: http://127.0.0.1:8765/
+          SHBACE_BROWSER_RESULTS: browser-test-results
+        run: python tests/browser-ui-smoke.py
+
+      - name: Upload screenshots and browser diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shbace-to-me-browser-smoke
+          path: to me/browser-test-results/
+          if-no-files-found: ignore
+          retention-days: 14

@@ -281,7 +281,8 @@ function ensureStudyToolBanks(){
  studyToolLastAttempt=Date.now();
  studyToolPromise=Promise.all(Object.keys(BANKS).map(function(key){return ensureBank(key).catch(function(){return null;});})).then(function(results){
   studyToolReady=results.every(Boolean);studyToolPromise=null;
-  if(appPage==='quiz'||appPage==='quizrun'||appPage==='quizresult'||appPage==='quizhistory'||appPage==='review')renderAppDemo();
+  if(appPage==='quiz'&&typeof window.__shbRefreshQuizAvailability==='function')window.__shbRefreshQuizAvailability();
+  try{window.dispatchEvent(new CustomEvent('shbace:ai-banks-ready',{detail:{ready:studyToolReady}}));}catch(e){}
  });
  return studyToolPromise;
 }
