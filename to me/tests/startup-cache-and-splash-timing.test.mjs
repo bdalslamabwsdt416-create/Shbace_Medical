@@ -140,7 +140,7 @@ test("The build manifest covers the complete copied package and validates the bo
   assert.ok(build.includes("fileCount: offlineFiles.length"));
   assert.ok(build.includes("/(?:data-src|src)="), "parser-loaded Setup script must be syntax-checked by the build");
   assert.equal(pkg.version, pwa.version);
-  assert.equal(pwa.version, "1.3.10-to-me.55");
+  assert.equal(pwa.version, "1.3.10-to-me.56");
 });
 
 test("Splash uses shared Home portal timing and keeps the faster first-run Onboarding transition", () => {
