@@ -38,6 +38,15 @@ const APP_SHELL = [
   './js/29-offline-setup.js'
 ];
 const VERSION_FILES = ['/manifest.webmanifest', '/pwa-version.json', '/offline-assets-manifest.json'];
+/* Public static SEO pages are served as their own HTML documents. Do not let the
+   app-shell navigation fallback replace them with index.html. The app route keeps
+   the existing local-first behavior and unchanged cache identity. */
+const SEO_NAVIGATION_PATHS = new Set([
+  'about', 'about/',
+  'medical-question-banks', 'medical-question-banks/',
+  'clinical-skills', 'clinical-skills/'
+].map(path => new URL(path, SCOPE).pathname));
+
 
 function offlinePage(url) {
   const path = new URL(url).pathname.replace(/[&<>"]/g, '');
@@ -151,6 +160,9 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith('/sw.js')) return;
+
+  /* Let Vercel serve the public static SEO documents directly. */
+  if (request.mode === 'navigate' && SEO_NAVIGATION_PATHS.has(url.pathname)) return;
 
   /* Integrity downloads go straight to the network; hash verification belongs to the updater. */
   if (url.searchParams.has('__shbace_integrity')) return;
