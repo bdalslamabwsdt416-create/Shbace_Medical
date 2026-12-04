@@ -1,0 +1,24 @@
+# SHBACE Medical
+
+> SHBACE Medical is an interactive medical-learning platform designed for medical students. It brings question-bank practice, clinical-case study, pediatrics collections, ECG learning, heart and lung auscultation resources, and review tools into one study workspace.
+
+## Public pages
+
+- Home: https://shbace-medical-chrome.vercel.app/
+- About SHBACE Medical: https://shbace-medical-chrome.vercel.app/about/
+- Medical question banks: https://shbace-medical-chrome.vercel.app/medical-question-banks/
+- ECG and auscultation learning: https://shbace-medical-chrome.vercel.app/clinical-skills/
+
+## Product scope
+
+- Question collections include previous questions, clinical cases, AI-generated practice and textbook-oriented collections where available.
+- Clinical learning resources include an ECG library and heart and lung auscultation teaching material.
+- The Chrome app supports an offline-first study workflow after the required package or optional library has been downloaded and verified.
+
+## Use and limitations
+
+SHBACE Medical is an educational study resource. It is not a diagnostic device, clinical decision-support system, emergency service or substitute for qualified supervision, current medical references or local clinical guidance. Do not use it to make patient-care decisions.
+
+## Content accuracy
+
+Collection availability and the scope of questions or explanations can vary by bank. Verify clinical information against current authoritative sources and the references used by your medical programme.
