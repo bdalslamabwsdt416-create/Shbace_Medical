@@ -86,6 +86,8 @@ def main() -> None:
             expect(page.locator("#shb-boot-failure")).to_have_count(0)
             expect(page.locator("#phoneContent .app-shell")).to_be_visible()
             expect(page.locator("#phoneContent .phone-appbar")).to_be_visible(timeout=10_000)
+            # Let the portal dissolve finish after the veil node is removed.
+            page.wait_for_timeout(900)
             metrics["boot"] = page.evaluate(
                 """() => {
                   const n = performance.getEntriesByType('navigation')[0];
