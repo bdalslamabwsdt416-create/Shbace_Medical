@@ -4,10 +4,10 @@
 
 ## Public pages
 
-- Home: https://shbace-medical-chrome.vercel.app/
-- About SHBACE Medical: https://shbace-medical-chrome.vercel.app/about/
-- Medical question banks: https://shbace-medical-chrome.vercel.app/medical-question-banks/
-- ECG and auscultation learning: https://shbace-medical-chrome.vercel.app/clinical-skills/
+- Home: https://shbace-medical.vercel.app/
+- About SHBACE Medical: https://shbace-medical.vercel.app/about/
+- Medical question banks: https://shbace-medical.vercel.app/medical-question-banks/
+- ECG and auscultation learning: https://shbace-medical.vercel.app/clinical-skills/
 
 ## Product scope
 
