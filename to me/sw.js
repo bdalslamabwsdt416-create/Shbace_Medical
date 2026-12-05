@@ -44,7 +44,8 @@ const VERSION_FILES = ['/manifest.webmanifest', '/pwa-version.json', '/offline-a
 const SEO_NAVIGATION_PATHS = new Set([
   'about', 'about/',
   'medical-question-banks', 'medical-question-banks/',
-  'clinical-skills', 'clinical-skills/'
+  'clinical-skills', 'clinical-skills/',
+  'googlebc0a51c2e1cc7e2e.html'
 ].map(path => new URL(path, SCOPE).pathname));
 
 
