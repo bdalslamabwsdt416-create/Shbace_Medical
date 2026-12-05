@@ -22,6 +22,7 @@ const requiredFiles = [
   "sitemap.xml",
   "llms.txt",
   "seo.css",
+  "googlebc0a51c2e1cc7e2e.html",
   "about/index.html",
   "medical-question-banks/index.html",
   "clinical-skills/index.html",
@@ -266,7 +267,7 @@ if (!swSource.includes(expectedCacheName) || !offlineSetupSource.includes(expect
 rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
 
-for (const file of ["index.html", "manifest.webmanifest", "sw.js", "pwa-version.json", "robots.txt", "sitemap.xml", "llms.txt", "seo.css"]) {
+for (const file of ["index.html", "manifest.webmanifest", "sw.js", "pwa-version.json", "robots.txt", "sitemap.xml", "llms.txt", "seo.css", "googlebc0a51c2e1cc7e2e.html"]) {
   copyFileSync(join(root, file), join(output, file));
 }
 for (const dir of requiredDirs) {
