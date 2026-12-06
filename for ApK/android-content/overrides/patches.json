@@ -49,6 +49,1704 @@
         "kind": "Diagnosis",
         "source": "SHBACE Medical — Clinical Case"
       }
+    },
+    {
+      "id": "m34-q035",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Autism Spectrum Disorder & Developmental/Behavioural Disorders",
+      "question": {
+        "id": "m34-q035",
+        "stem": "Which of the following is a core feature of autism spectrum disorder according to pediatric diagnostic criteria?",
+        "options": [
+          "Global developmental regression after 10 years",
+          "Persistent deficits in social communication and restricted repetitive behaviours",
+          "Episodic mood swings with psychosis",
+          "Isolated language delay with normal social interactions"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q35\n\nASD core features: deficits in social communication plus restricted, repetitive behaviours.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q036",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Autism Spectrum Disorder & Developmental/Behavioural Disorders",
+      "question": {
+        "id": "m34-q036",
+        "stem": "The behavioral changes in attention-deficit/hyperactivity disorder (ADHD) should meet all of the following criteria. Which statement is incorrect?",
+        "options": [
+          "Must begin before age 6 yr.",
+          "Must be present for at least 6 mo",
+          "Must be present in 2 or more settings",
+          "Must not be secondary to another disorder."
+        ],
+        "correctIndex": 0,
+        "explanation": "Source: مقابلة 3-4 · Q36\n\nADHD symptoms must start before age 12 (DSM-5), not 6. ⚠️ (verify with your source)",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q056",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Meningitis & Encephalitis",
+      "question": {
+        "id": "m34-q056",
+        "stem": "A 12-year-old child presents with progressive intellectual deterioration, behavioural changes, and intermittent myoclonic jerks. History reveals measles at 18 months of age. Which of the following is the most likely long-term complication explaining this presentation?",
+        "options": [
+          "Acute disseminated encephalomyelitis (ADEM)",
+          "Subacute sclerosing panencephalitis (SSPE)",
+          "Measles inclusion body encephalitis (MIBE)",
+          "Post-infectious cerebellitis"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q56\n\nMeasles early in life followed by dementia and myoclonic jerks years later is SSPE.",
+        "tag": "Previous Years",
+        "kind": "Clinical Case",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q033",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Epilepsy",
+      "question": {
+        "id": "m34-q033",
+        "stem": "Which of the following is a hallmark clinical feature of West syndrome?",
+        "options": [
+          "Clonic seizures",
+          "Myoclonic jerks",
+          "Tonic-clonic seizures",
+          "Infantile spasm"
+        ],
+        "correctIndex": 3,
+        "explanation": "Source: مقابلة 3-4 · Q33\n\nInfantile spasms are the hallmark seizure type of West syndrome.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q032",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Neuromuscular Disorders",
+      "question": {
+        "id": "m34-q032",
+        "stem": "In Duchenne muscular dystrophy (DMD), the following is incorrect:",
+        "options": [
+          "It is an X-linked recessive disorder, and 1/3 of patients may have de novo mutations and/or language delay",
+          "The boys with DMD are often present with a waddling gait and inability to run properly compared with their peers",
+          "Plasma creatinine kinase is normal or only mildly elevated",
+          "Corticosteroids may help to preserve mobility and prevent scoliosis"
+        ],
+        "correctIndex": 2,
+        "explanation": "Source: مقابلة 3-4 · Q32\n\nIn DMD, creatine kinase is markedly elevated, not normal or mildly raised.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q006",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Cyanotic Congenital Heart Disease",
+      "question": {
+        "id": "m34-q006",
+        "stem": "A term neonate with central cyanosis not improving with 100% oxygen suggests a cyanotic congenital heart disease (positive hyperoxia test). The next step to confirm the diagnosis is:",
+        "options": [
+          "Chest X-ray",
+          "Arterial blood gas",
+          "Echocardiography",
+          "CBC"
+        ],
+        "correctIndex": 2,
+        "explanation": "Source: مقابلة 3-4 · Q6\n\nEchocardiography confirms cyanotic congenital heart disease after a positive hyperoxia test.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q029",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Cyanotic Congenital Heart Disease",
+      "question": {
+        "id": "m34-q029",
+        "stem": "Which clinical feature is most characteristic of TGA in neonates?",
+        "options": [
+          "Cyanosis unresponsive to oxygen therapy",
+          "Recurrent chest infections",
+          "Murmur ejection systolic",
+          "Clubbing of fingers in the first week"
+        ],
+        "correctIndex": 0,
+        "explanation": "Source: مقابلة 3-4 · Q29\n\nTGA gives severe cyanosis from birth that does not improve with oxygen.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q069",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Cyanotic Congenital Heart Disease",
+      "question": {
+        "id": "m34-q069",
+        "stem": "Which of the following is the first line of acute management of a cyanotic spell in tetralogy of Fallot (TOF)?",
+        "options": [
+          "Oxygen therapy alone",
+          "Morphine injection",
+          "Knee-chest position",
+          "Na HCO3 infusion"
+        ],
+        "correctIndex": 2,
+        "explanation": "Source: مقابلة 3-4 · Q69\n\nKnee-chest position increases systemic vascular resistance and is the first step in a TOF spell.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q027",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Acyanotic Congenital Heart Disease",
+      "question": {
+        "id": "m34-q027",
+        "stem": "Regarding congenital heart disease:",
+        "options": [
+          "The incidence is around 8 per 100 live births",
+          "It is the common cause of failure to thrive in the first year of life",
+          "The etiology of congenital heart disease is multi-factorial",
+          "A cyanotic congenital heart disease almost always has a benign course"
+        ],
+        "correctIndex": 2,
+        "explanation": "Source: مقابلة 3-4 · Q27\n\nCHD has multifactorial etiology (genetic plus environmental). Incidence is about 8 per 1000, not per 100.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q030",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Acyanotic Congenital Heart Disease",
+      "question": {
+        "id": "m34-q030",
+        "stem": "One of the following conditions is not associated with increased pulmonary blood flow:",
+        "options": [
+          "Atrial septal defect Ostium primum type",
+          "Ventricular septal defect",
+          "Complete A-V canal",
+          "Valvular pulmonary stenosis"
+        ],
+        "correctIndex": 3,
+        "explanation": "Source: مقابلة 3-4 · Q30\n\nValvular pulmonary stenosis obstructs outflow and does not increase pulmonary blood flow (unlike ASD, VSD and AV canal, which are left-to-right shunts).",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q071",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Heart Failure & Cardiomyopathy",
+      "question": {
+        "id": "m34-q071",
+        "stem": "What is the most probable diagnosis?",
+        "options": [
+          "Heart failure",
+          "Foreign body aspiration",
+          "Gastro-oesophageal reflux",
+          "Severe pneumonia"
+        ],
+        "correctIndex": 0,
+        "explanation": "Source: مقابلة 3-4 · Q71\n\nTachycardia, tachypnea, sweating with feeds and hepatomegaly mean heart failure.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "مقابلة 3-4",
+        "caseText": "A 10-month-old boy presented to the casualty at 9 PM with a history of interrupted feeding has increased for the last 10 days, associated with rapid breathing and sweating. He is a product of FTND with a normal post-natal period; his vaccination is up to date, and no history of previous admission to the hospital. 4 weeks before, the patient had a cough and cold. O/E: HR = 165 B/min, RR = 60 cycle/min, temp = 37.5 °C, O2 sat = 95%. Precordial examination: S1 muffled, S2 heard, and normal, grade 3 PSM at the apical area radiates to the axilla, and palpable liver with liver span of 10 cm."
+      }
+    },
+    {
+      "id": "m34-q072",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Heart Failure & Cardiomyopathy",
+      "question": {
+        "id": "m34-q072",
+        "stem": "The best and most useful investigation needed for this patient to reach the diagnosis is?",
+        "options": [
+          "Chest X-ray, Electrocardiogram",
+          "Blood for CBC, DLC, Renal function test",
+          "Echocardiography",
+          "Cardiac catheterization"
+        ],
+        "correctIndex": 2,
+        "explanation": "Source: مقابلة 3-4 · Q72\n\nEchocardiography is the best test to find the structural or functional cause.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "مقابلة 3-4",
+        "caseText": "A 10-month-old boy presented to the casualty at 9 PM with a history of interrupted feeding has increased for the last 10 days, associated with rapid breathing and sweating. He is a product of FTND with a normal post-natal period; his vaccination is up to date, and no history of previous admission to the hospital. 4 weeks before, the patient had a cough and cold. O/E: HR = 165 B/min, RR = 60 cycle/min, temp = 37.5 °C, O2 sat = 95%. Precordial examination: S1 muffled, S2 heard, and normal, grade 3 PSM at the apical area radiates to the axilla, and palpable liver with liver span of 10 cm."
+      }
+    },
+    {
+      "id": "m34-q073",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Heart Failure & Cardiomyopathy",
+      "question": {
+        "id": "m34-q073",
+        "stem": "The most probable underlying pathology for this condition is:",
+        "options": [
+          "Big Ventriculo-septal defect (VSD)",
+          "Acute myocarditis with dilated cardiomyopathy",
+          "Acute rheumatic fever",
+          "Infective endocarditis"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q73\n\nMitral regurgitation murmur after a recent viral illness suggests myocarditis with dilated cardiomyopathy, not a big VSD.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4",
+        "caseText": "A 10-month-old boy presented to the casualty at 9 PM with a history of interrupted feeding has increased for the last 10 days, associated with rapid breathing and sweating. He is a product of FTND with a normal post-natal period; his vaccination is up to date, and no history of previous admission to the hospital. 4 weeks before, the patient had a cough and cold. O/E: HR = 165 B/min, RR = 60 cycle/min, temp = 37.5 °C, O2 sat = 95%. Precordial examination: S1 muffled, S2 heard, and normal, grade 3 PSM at the apical area radiates to the axilla, and palpable liver with liver span of 10 cm."
+      }
+    },
+    {
+      "id": "m34-q019",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Pertussis & Foreign Body Aspiration",
+      "question": {
+        "id": "m34-q019",
+        "stem": "Which chest X-ray finding suggests foreign body aspiration in a child?",
+        "options": [
+          "Air crescent sign",
+          "Hyperinflation of the affected lung",
+          "Bilateral perihilar infiltrates",
+          "Cardiomegaly"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q19\n\nForeign body causes a ball-valve effect: air trapping and hyperinflation of the affected lung.",
+        "tag": "Previous Years",
+        "kind": "Investigation",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q017",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Asthma",
+      "question": {
+        "id": "m34-q017",
+        "stem": "Which medication is first-line for acute mild-to-moderate asthma exacerbation in children?",
+        "options": [
+          "Oral prednisolone",
+          "Inhaled short-acting beta-agonist (SABA)",
+          "Inhaled long-acting beta-agonist (LABA)",
+          "Intravenous magnesium sulfate"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q17\n\nInhaled SABA (e.g. salbutamol) is first-line for acute mild-to-moderate asthma attacks.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q022",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Asthma",
+      "question": {
+        "id": "m34-q022",
+        "stem": "Which asthma medication should be added first when a child requires a short-acting beta-agonist more than twice weekly?",
+        "options": [
+          "Oral montelukast",
+          "Low-dose inhaled corticosteroid (ICS)",
+          "Long-acting beta-agonist (LABA)",
+          "Theophylline"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q22\n\nNeeding SABA more than twice weekly means add a low-dose inhaled corticosteroid first.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q018",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Croup & Upper Airway Infections",
+      "question": {
+        "id": "m34-q018",
+        "stem": "A barking cough, hoarseness, and inspiratory stridor in a toddler are classic of which condition?",
+        "options": [
+          "Bronchiolitis",
+          "Bacterial tracheitis",
+          "Croup (laryngotracheobronchitis)",
+          "Epiglottitis"
+        ],
+        "correctIndex": 2,
+        "explanation": "Source: مقابلة 3-4 · Q18\n\nBarking cough, hoarseness and inspiratory stridor in a toddler is classic croup.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q020",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Pneumonia",
+      "question": {
+        "id": "m34-q020",
+        "stem": "What is the most common bacterial pathogen causing community-acquired pneumonia in a fully immunized 5-year-old?",
+        "options": [
+          "Mycoplasma pneumoniae",
+          "Staphylococcus aureus",
+          "Streptococcus pneumoniae",
+          "Chlamydia pneumoniae"
+        ],
+        "correctIndex": 2,
+        "explanation": "Source: مقابلة 3-4 · Q20\n\nStreptococcus pneumoniae is the most common bacterial cause of CAP in children.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q021",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Bronchiolitis & RSV",
+      "question": {
+        "id": "m34-q021",
+        "stem": "Which of the following is the recommended method for preventing severe RSV disease in high-risk infants?",
+        "options": [
+          "Annual inactivated RSV vaccine starting at 2 months.",
+          "Palivizumab (monoclonal antibody) prophylaxis during RSV season.",
+          "Oral ribavirin prophylaxis daily.",
+          "Live attenuated RSV vaccine at birth"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q21\n\nPalivizumab (monoclonal antibody) is used as RSV prophylaxis in high-risk infants during the season.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q016",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Acute & Chronic Diarrhoea",
+      "question": {
+        "id": "m34-q016",
+        "stem": "A 6-year-old girl returns from a camping trip with her family. Two weeks later, she develops intermittent loose stools, fatigue, abdominal cramping, and flatulence. Her physical exam is normal—no recent antibiotics or fever. Which diagnostic test has the highest sensitivity for Giardiasis?",
+        "options": [
+          "Single stool O&P (ova and parasite)",
+          "Multiple stool samples collected over three days",
+          "Stool culture",
+          "Abdominal ultrasound"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q16\n\nGiardia cysts are shed intermittently, so several stool samples on different days are more sensitive than one.",
+        "tag": "Previous Years",
+        "kind": "Investigation",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q050",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Acute & Chronic Diarrhoea",
+      "question": {
+        "id": "m34-q050",
+        "stem": "One of the following is an incorrect clinical feature of shigellosis:",
+        "options": [
+          "An incubation period of 12 hr to several days",
+          "Most children never progress to the stage of bloody diarrhea",
+          "Untreated diarrhea can last more than 4 weeks",
+          "Neurologic findings are the most common extraintestinal manifestations"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q50\n\nMost children with shigellosis DO progress to bloody diarrhea, so the statement is incorrect.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q012",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Gastro-oesophageal Reflux",
+      "question": {
+        "id": "m34-q012",
+        "stem": "A 5-month-old infant has frequent regurgitation, irritability, and poor weight gain. Which statement is correct?",
+        "options": [
+          "These symptoms confirm the infant is a \"Happy Spitter\"",
+          "The differential diagnosis includes GERD, Cow's Milk Protein Allergy, and anatomical obstructions.",
+          "If conservative measures fail, the next step is to start a proton-pump inhibitor (PPI) and use the Prone position during sleep",
+          "A Barium study is the gold standard for diagnosing acid reflux"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q12\n\nRegurgitation with irritability and poor weight gain is not a simple 'happy spitter': think GERD, cow's milk protein allergy and obstruction.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q015",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Coeliac Disease",
+      "question": {
+        "id": "m34-q015",
+        "stem": "Which of the following statements about Celiac Disease is incorrect?",
+        "options": [
+          "It is an IgE-mediated hypersensitivity reaction",
+          "It may predispose patients to intestinal lymphoma",
+          "Short stature may be a presenting feature in children",
+          "Lifelong adherence to a gluten-free diet is the mainstay of treatment"
+        ],
+        "correctIndex": 0,
+        "explanation": "Source: مقابلة 3-4 · Q15\n\nCeliac disease is an autoimmune (T-cell mediated) disease, not IgE-mediated.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q014",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Inflammatory Bowel Disease",
+      "question": {
+        "id": "m34-q014",
+        "stem": "In Crohn's disease, the following is correct:",
+        "options": [
+          "Is a disease of infancy",
+          "Presented with chronic constipation",
+          "Affect the small bowel only.",
+          "Can be presented by megaloblastic anemia"
+        ],
+        "correctIndex": 3,
+        "explanation": "Source: مقابلة 3-4 · Q14\n\nCrohn's can present with anemia (iron or B12 deficiency, e.g. terminal ileum disease).",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q054",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Liver Disease, Hepatitis & Portal Hypertension",
+      "question": {
+        "id": "m34-q054",
+        "stem": "The following is an incorrect cause of chronic liver failure in children:",
+        "options": [
+          "Tyrosinaemia type 1",
+          "Cystic fibrosis",
+          "Autoimmune hepatitis",
+          "Acute gastroenteritis"
+        ],
+        "correctIndex": 3,
+        "explanation": "Source: مقابلة 3-4 · Q54\n\nAcute gastroenteritis is self-limited and does not cause chronic liver failure.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q008",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Constipation & Hirschsprung Disease",
+      "question": {
+        "id": "m34-q008",
+        "stem": "A full-term newborn is brought with a history of failure to pass meconium within the first 48 hours of life, associated with progressive abdominal distension and vomiting. Which of the following is the most likely diagnosis?",
+        "options": [
+          "Necrotizing enterocolitis (NEC)",
+          "Hirschsprung disease",
+          "Meconium ileus",
+          "Intestinal atresia"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q8\n\nDelayed meconium (>48 h) with distension and vomiting suggests Hirschsprung disease (absent ganglion cells).",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q013",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Constipation & Hirschsprung Disease",
+      "question": {
+        "id": "m34-q013",
+        "stem": "Which one of the following statements about constipation in children is incorrect?",
+        "options": [
+          "Functional constipation accounts for most pediatric cases",
+          "Constipation may occur secondary to hyperthyroidism",
+          "Delayed passage of meconium within the first 24 hours is considered alarming",
+          "Constipation can be an initial manifestation of Celiac disease"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q13\n\nConstipation occurs with HYPOthyroidism, not hyperthyroidism.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q070",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Intussusception & Surgical Abdomen",
+      "question": {
+        "id": "m34-q070",
+        "stem": "Which of the following disease–radiological finding pairs is correct?",
+        "options": [
+          "Intussusception — Coffee bean sign",
+          "Necrotizing enterocolitis (NEC) — Pneumatosis intestinalis",
+          "Pyloric stenosis — Double bubble sign",
+          "Hirschsprung disease — Multiple air-fluid level"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q70\n\nNEC shows pneumatosis intestinalis. Double bubble is duodenal atresia; coffee bean is volvulus.",
+        "tag": "Previous Years",
+        "kind": "Investigation",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q041",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Urinary Tract Infection & Vesicoureteric Reflux",
+      "question": {
+        "id": "m34-q041",
+        "stem": "A 6-week-old child is being evaluated for a fever of unknown aetiology. As part of the laboratory evaluation, a urine specimen was obtained that grew E. coli with a colony count of 2000/µL. These findings would be definite evidence of a UTI if the sampled urine:",
+        "options": [
+          "Has a specific gravity of 1.008",
+          "Is from a urine bag attached to the perineum of an uncircumcised boy",
+          "Is from an ileal-loop bag",
+          "Is from a suprapubic tap"
+        ],
+        "correctIndex": 3,
+        "explanation": "Source: مقابلة 3-4 · Q41\n\nSuprapubic tap is sterile, so any growth of a pathogen is significant. Bag and ileal-loop samples are easily contaminated.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q039",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Nephrotic Syndrome",
+      "question": {
+        "id": "m34-q039",
+        "stem": "A 7-year-old boy presents with swelling around his eyes, legs, and abdomen for 1 week. O/E: he has generalised oedema. BP is 110/70 mmHg. Urinalysis shows heavy proteinuria 4+. S albumin is 1.8 g/dL (3.4 to 5.4 g/dL), cholesterol level is 300 mg/dL (<170 mg/dL). He diagnosed with Nephrotic syndrome. What is the most important test to confirm the diagnosis?",
+        "options": [
+          "Serum albumin",
+          "Renal biopsy",
+          "Morning urine sample for Protein: Creatinine Ratio",
+          "Serum Immunoglobulin"
+        ],
+        "correctIndex": 2,
+        "explanation": "Source: مقابلة 3-4 · Q39\n\nNephrotic syndrome is confirmed by heavy proteinuria; the morning spot urine protein:creatinine ratio quantifies it.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q040",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Acute & Chronic Renal Failure, Haemolytic Uraemic Syndrome",
+      "question": {
+        "id": "m34-q040",
+        "stem": "One of the following is not true in the RIFLE classification of ARF.",
+        "options": [
+          "Risk (R) - Increase in serum creatinine level X 1.5, decrease in GFR by 25%, or UO < 0.5 ml/kg/h for 6 hours",
+          "Injury (I) - Increase in serum creatinine level X 2.0 or decrease in GFR by 50%, or UO < 0.5 mL/kg/h for 12 hours",
+          "Failure (F) - Increase in serum creatinine level X 3.0, or decrease in GFR by 75%, or UO < 0.3 ml/kg/h for 24 hours, or anuric for 12 hours",
+          "Loss (L) - Persistent ARF, complete loss of kidney function > 8 weeks"
+        ],
+        "correctIndex": 3,
+        "explanation": "Source: مقابلة 3-4 · Q40\n\nIn RIFLE, 'Loss' means persistent kidney failure for more than 4 weeks (ESKD is more than 3 months), not 8 weeks. ⚠️ (verify with your source)",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q042",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Glomerulonephritis & Henoch-Schönlein Purpura",
+      "question": {
+        "id": "m34-q042",
+        "stem": "A 7-year-old had a sore throat 10 days ago. Today she manifests with periorbital oedema and tea-colored urine. Her blood pressure is 155/95. Her serum C3 is low. The most likely diagnosis is:",
+        "options": [
+          "Lupus nephritis",
+          "Nephrotic syndrome",
+          "Berger syndrome",
+          "Poststreptococcal GN"
+        ],
+        "correctIndex": 3,
+        "explanation": "Source: مقابلة 3-4 · Q42\n\nSore throat 10 days ago, edema, tea-colored urine, hypertension and low C3 is post-streptococcal GN.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q043",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Glomerulonephritis & Henoch-Schönlein Purpura",
+      "question": {
+        "id": "m34-q043",
+        "stem": "A 11-year-old girl was presented to the clinic with a 6-month history of recurrent gross hematuria after attacks of upper respiratory tract infections. The patient reports no dysuria or flank pain. O/E was unremarkable. Urine analysis reveals red blood cells but no proteinuria. Renal ultrasound and voiding cystourethrogram results are normal. What would be the most appropriate next step for management?",
+        "options": [
+          "Reassurance and observation",
+          "Empiric treatment with antibiotics",
+          "Repeat urine analysis in 3 months",
+          "Renal biopsy"
+        ],
+        "correctIndex": 0,
+        "explanation": "Source: مقابلة 3-4 · Q43\n\nRecurrent gross hematuria after URTI with no proteinuria and normal imaging is likely IgA nephropathy: reassure and follow up.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q028",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Hypertension in Children",
+      "question": {
+        "id": "m34-q028",
+        "stem": "Concerning the determination of blood pressure:",
+        "options": [
+          "With the cuff technique, blood pressure is normally lower in the legs than in the arms",
+          "Use of a cuff which is too large will result in false high reading of blood pressure",
+          "The most common cause of high blood pressure in children is a renal problem",
+          "Coarctation of the aorta seldom causes an increase in blood pressure"
+        ],
+        "correctIndex": 2,
+        "explanation": "Source: مقابلة 3-4 · Q28\n\nRenal disease is the most common cause of hypertension in children. A too-small cuff gives falsely high readings; leg BP is normally higher than arm BP.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q098",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Calcium, Vitamin D, Rickets & Parathyroid Disorders",
+      "question": {
+        "id": "m34-q098",
+        "stem": "What is the most likely diagnosis?",
+        "options": [
+          "Hypophosphatasia",
+          "DiGeorge Syndrome",
+          "Autoimmune hypoparathyroidism",
+          "Vitamin D-dependent rickets type 1"
+        ],
+        "correctIndex": 2,
+        "explanation": "Source: مقابلة 3-4 · Q98\n\nLow calcium, high phosphate and low PTH with no dysmorphic features is hypoparathyroidism (autoimmune). DiGeorge would show other features.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "مقابلة 3-4",
+        "caseText": "A 9-year-old male is brought to the ER department after experiencing multiple episodes of carpopedal spasm. He has no history of other problems. O/E: No dysmorphic features or skeletal abnormalities. Neurological was normal. Initial Lab. Results: Total Serum Calcium: 6 mg/dL, Serum Magnesium: 1.8 mg/dL, Phosphate level 8 mg/dL, PTH: 5 pg/ml (10-65 pg/ml)."
+      }
+    },
+    {
+      "id": "m34-q099",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Calcium, Vitamin D, Rickets & Parathyroid Disorders",
+      "question": {
+        "id": "m34-q099",
+        "stem": "What is the appropriate emergency management for this patient's symptomatic hypocalcemia?",
+        "options": [
+          "Oral Vitamin D3 600,000 IU stat",
+          "Rapid IV bolus of 10% Calcium Chloride",
+          "Slow IV infusion of 10% Calcium Gluconate (1-3 ml/kg) with ECG monitoring",
+          "Intramuscular injection of Magnesium Sulfate"
+        ],
+        "correctIndex": 2,
+        "explanation": "Source: مقابلة 3-4 · Q99\n\nSymptomatic hypocalcemia: slow IV 10% calcium gluconate with ECG monitoring. Rapid bolus risks arrhythmia.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "مقابلة 3-4",
+        "caseText": "A 9-year-old male is brought to the ER department after experiencing multiple episodes of carpopedal spasm. He has no history of other problems. O/E: No dysmorphic features or skeletal abnormalities. Neurological was normal. Initial Lab. Results: Total Serum Calcium: 6 mg/dL, Serum Magnesium: 1.8 mg/dL, Phosphate level 8 mg/dL, PTH: 5 pg/ml (10-65 pg/ml)."
+      }
+    },
+    {
+      "id": "m34-q100",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Calcium, Vitamin D, Rickets & Parathyroid Disorders",
+      "question": {
+        "id": "m34-q100",
+        "stem": "What long-term therapy should be advised for this condition?",
+        "options": [
+          "Active form of vitamin D and calcium.",
+          "Thyroxine tab 50 mcg daily will help",
+          "Calcium and magnesium supplements",
+          "Increase calcium intake during meals"
+        ],
+        "correctIndex": 0,
+        "explanation": "Source: مقابلة 3-4 · Q100\n\nLong-term treatment of hypoparathyroidism: active vitamin D (calcitriol/alfacalcidol) plus calcium.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "مقابلة 3-4",
+        "caseText": "A 9-year-old male is brought to the ER department after experiencing multiple episodes of carpopedal spasm. He has no history of other problems. O/E: No dysmorphic features or skeletal abnormalities. Neurological was normal. Initial Lab. Results: Total Serum Calcium: 6 mg/dL, Serum Magnesium: 1.8 mg/dL, Phosphate level 8 mg/dL, PTH: 5 pg/ml (10-65 pg/ml)."
+      }
+    },
+    {
+      "id": "m34-q057",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Hyperthyroidism & Graves Disease",
+      "question": {
+        "id": "m34-q057",
+        "stem": "A girl, aged 15 years, had 3 months of diarrhea, weight loss and palpitations. Suspect hyperthyroidism. Which combination of thyroid function test results would confirm the diagnosis?",
+        "options": [
+          "High TSH and high FT4 levels",
+          "High TSH and low FT4 levels",
+          "Low TSH and high FT4 levels",
+          "Low TSH and low FT4 levels"
+        ],
+        "correctIndex": 2,
+        "explanation": "Source: مقابلة 3-4 · Q57\n\nHyperthyroidism: low TSH (negative feedback) with high FT4.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q004",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Respiratory Distress Syndrome & Neonatal Lung Disease",
+      "question": {
+        "id": "m34-q004",
+        "stem": "Which of the following is an indication for surfactant therapy?",
+        "options": [
+          "Transient tachypnea of the newborn (TTN)",
+          "Meconium aspiration syndrome (MAS) mild",
+          "RDS in preterm infants",
+          "Neonatal pneumonia"
+        ],
+        "correctIndex": 2,
+        "explanation": "Source: مقابلة 3-4 · Q4\n\nSurfactant is given for RDS in preterm infants (surfactant deficiency).",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q086",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Neonatal Jaundice & Kernicterus",
+      "question": {
+        "id": "m34-q086",
+        "stem": "What is the most likely diagnosis?",
+        "options": [
+          "Physiological jaundice",
+          "ABO incompatibility",
+          "Breast milk jaundice",
+          "Neonatal sepsis"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q86\n\nJaundice in the first 24 h, mother O and baby A, with positive Coombs is ABO incompatibility.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "مقابلة 3-4",
+        "caseText": "A 12-hour-old full-term male newborn presents with jaundice. He is exclusively breastfed and clinically well. Labs: Blood group: Mother O+, Baby A+, Total bilirubin: 5 mg/dL, Direct bilirubin: 0.3 mg/dL, Hb: 17 g/dL, Reticulocyte count: 2%, Coombs's test: weakly positive."
+      }
+    },
+    {
+      "id": "m34-q087",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Neonatal Jaundice & Kernicterus",
+      "question": {
+        "id": "m34-q087",
+        "stem": "After assessment using the bilirubin nomogram, the level is above the treatment threshold. What is the most appropriate management now?",
+        "options": [
+          "Observe only",
+          "Start intensive phototherapy",
+          "Exchange transfusion",
+          "Stop breastfeeding"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q87\n\nIf above the treatment threshold, start intensive phototherapy. Exchange transfusion is for failure or very high levels.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "مقابلة 3-4",
+        "caseText": "A 12-hour-old full-term male newborn presents with jaundice. He is exclusively breastfed and clinically well. Labs: Blood group: Mother O+, Baby A+, Total bilirubin: 5 mg/dL, Direct bilirubin: 0.3 mg/dL, Hb: 17 g/dL, Reticulocyte count: 2%, Coombs's test: weakly positive."
+      }
+    },
+    {
+      "id": "m34-q088",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Neonatal Jaundice & Kernicterus",
+      "question": {
+        "id": "m34-q088",
+        "stem": "What is the most serious complication you were trying to prevent?",
+        "options": [
+          "Anemia",
+          "Dehydration",
+          "Kernicterus",
+          "Hypoglycemia"
+        ],
+        "correctIndex": 2,
+        "explanation": "Source: مقابلة 3-4 · Q88\n\nThe main danger of severe hyperbilirubinemia is kernicterus (bilirubin brain damage).",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4",
+        "caseText": "A 12-hour-old full-term male newborn presents with jaundice. He is exclusively breastfed and clinically well. Labs: Blood group: Mother O+, Baby A+, Total bilirubin: 5 mg/dL, Direct bilirubin: 0.3 mg/dL, Hb: 17 g/dL, Reticulocyte count: 2%, Coombs's test: weakly positive."
+      }
+    },
+    {
+      "id": "m34-q003",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Hypoxic-Ischaemic Encephalopathy & Birth Asphyxia",
+      "question": {
+        "id": "m34-q003",
+        "stem": "APGAR score is assessed at:",
+        "options": [
+          "1 and 10 minutes",
+          "1 and 5 minutes",
+          "5 and 15 minutes",
+          "2 and 10 minutes"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q3\n\nAPGAR is scored at 1 and 5 minutes of life.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q002",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Neonatal Sepsis",
+      "question": {
+        "id": "m34-q002",
+        "stem": "The most sensitive sign suggestive of neonatal sepsis is:",
+        "options": [
+          "Elevated temperature",
+          "Poor feeding",
+          "Increased heart rate",
+          "High white blood cell count"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q2\n\nPoor feeding is one of the earliest and most sensitive signs of neonatal sepsis. Some sources say temperature instability. WBC count is not sensitive. ⚠️ (verify with your source)",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q005",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Neonatal Sepsis",
+      "question": {
+        "id": "m34-q005",
+        "stem": "The most common organism causing early-onset neonatal sepsis:",
+        "options": [
+          "Staphylococcus aureus",
+          "E. coli",
+          "Group B Streptococcus",
+          "Klebsiella"
+        ],
+        "correctIndex": 2,
+        "explanation": "Source: مقابلة 3-4 · Q5\n\nGroup B Streptococcus is the most common cause of early-onset neonatal sepsis (acquired from the mother during delivery).",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q010",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Newborn Examination & Neonatal Skin/Umbilical Conditions",
+      "question": {
+        "id": "m34-q010",
+        "stem": "Regarding cephalohematoma, one of the following is incorrect:",
+        "options": [
+          "It is a subperiosteal hemorrhage",
+          "It may extend across the midline and across suture lines",
+          "No discolouration of the overlying scalp",
+          "An underlying skull fracture may be associated with 10-25% of cases"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q10\n\nCephalohematoma is subperiosteal, so it does NOT cross suture lines. Caput succedaneum does.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q009",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Neonatal Seizures",
+      "question": {
+        "id": "m34-q009",
+        "stem": "The most common cause of neonatal seizures:",
+        "options": [
+          "Hypoglycemia",
+          "Hypocalcemia",
+          "Hypoxic ischemic encephalopathy",
+          "Infection"
+        ],
+        "correctIndex": 2,
+        "explanation": "Source: مقابلة 3-4 · Q9\n\nHypoxic ischemic encephalopathy is the most common cause of neonatal seizures.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q007",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Prematurity & Low Birth Weight",
+      "question": {
+        "id": "m34-q007",
+        "stem": "Which of the following is a risk factor for neonatal hypothermia?",
+        "options": [
+          "Macrosomia",
+          "Prematurity",
+          "Post-term infant",
+          "Polycythemia"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q7\n\nPrematurity: large surface area and little subcutaneous fat cause rapid heat loss.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q011",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Neonatal Hypoglycemia & Metabolic Problems",
+      "question": {
+        "id": "m34-q011",
+        "stem": "The following is not a manifestation of hypocalcemia in the neonate:",
+        "options": [
+          "Jitteriness",
+          "Seizures",
+          "Carpopedal Spasm",
+          "Laryngospasm"
+        ],
+        "correctIndex": 2,
+        "explanation": "Source: مقابلة 3-4 · Q11\n\nCarpopedal spasm (tetany) is rare in neonates. Jitteriness and seizures are the usual signs. ⚠️ (verify with your source)",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q051",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Exanthems & Childhood Infectious Fevers",
+      "question": {
+        "id": "m34-q051",
+        "stem": "Hand-foot-mouth disease is one of the more distinctive rash syndromes; it is most frequently caused by:",
+        "options": [
+          "coxsackievirus A6",
+          "coxsackievirus A16",
+          "enterovirus 71",
+          "coxsackievirus B2"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q51\n\nHand-foot-mouth disease is most commonly caused by coxsackievirus A16.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q067",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Vaccination & Immunisation",
+      "question": {
+        "id": "m34-q067",
+        "stem": "At what age is the routine Human Papillomavirus (HPV) vaccine series typically recommended for boys and girls?",
+        "options": [
+          "At birth",
+          "At 2-4 months",
+          "At 11-12 years",
+          "At 18 years"
+        ],
+        "correctIndex": 2,
+        "explanation": "Source: مقابلة 3-4 · Q67\n\nHPV vaccine is routinely given at 11-12 years.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q053",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "HIV & Mother-to-Child Transmission",
+      "question": {
+        "id": "m34-q053",
+        "stem": "In a child perinatally infected with HIV, which laboratory parameter is the most important predictor of disease progression and need for antiretroviral therapy (ART)?",
+        "options": [
+          "Absolute lymphocyte count",
+          "CD4+ T lymphocyte percentage or count",
+          "Serum HIV RNA viral load alone",
+          "Platelet count"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q53\n\nCD4+ percentage or count is the key marker of immune status and need for ART. Viral load alone is not enough. ⚠️ (verify with your source)",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q049",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Malaria, Parasitic & Tropical Infections",
+      "question": {
+        "id": "m34-q049",
+        "stem": "A 2-month-old infant with failure to thrive is found to have hydrocephalus and diffuse intracranial calcifications. Mother had no prenatal care. An ophthalmologist notes macular scarring. No prenatal TORCH screening was done. What is the most likely mode of transmission?",
+        "options": [
+          "Vertical transmission during delivery",
+          "Transplacental transmission during maternal primary infection",
+          "Postnatal transmission via breast milk",
+          "Exposure to infected blood products"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q49\n\nHydrocephalus, intracranial calcifications and chorioretinitis: congenital infection (Toxoplasma/CMV) crossing the placenta during maternal primary infection.",
+        "tag": "Previous Years",
+        "kind": "Clinical Case",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q055",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Malaria, Parasitic & Tropical Infections",
+      "question": {
+        "id": "m34-q055",
+        "stem": "Which of the following is a classic manifestation of congenital toxoplasmosis?",
+        "options": [
+          "Maculopapular rash",
+          "Hydrocephalus, chorioretinitis, and intracranial calcifications.",
+          "Cough and wheezing",
+          "Hepatosplenomegaly and jaundice only"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q55\n\nCongenital toxoplasmosis classic triad: hydrocephalus, chorioretinitis and intracranial calcifications.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q045",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Solid Tumours (Wilms, Neuroblastoma, Brain)",
+      "question": {
+        "id": "m34-q045",
+        "stem": "A 2-year-old child presents with an abdominal mass crossing the midline and periorbital ecchymoses. Which diagnostic test is most specific for confirming neuroblastoma?",
+        "options": [
+          "Abdominal ultrasound",
+          "Serum alpha-fetoprotein (AFP)",
+          "Urinary vanillylmandelic acid (VMA) and Homovanillic acid (HVA)",
+          "Bone marrow biopsy"
+        ],
+        "correctIndex": 2,
+        "explanation": "Source: مقابلة 3-4 · Q45\n\nUrinary VMA and HVA (catecholamine metabolites) are elevated in neuroblastoma.",
+        "tag": "Previous Years",
+        "kind": "Investigation",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q047",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Solid Tumours (Wilms, Neuroblastoma, Brain)",
+      "question": {
+        "id": "m34-q047",
+        "stem": "In brain tumours in children, the following statement is incorrect:",
+        "options": [
+          "Are almost always primary",
+          "Headache is classically worse on lying down",
+          "Most of them are supratentorial",
+          "MRI is the best method for diagnosis"
+        ],
+        "correctIndex": 2,
+        "explanation": "Source: مقابلة 3-4 · Q47\n\nMost childhood brain tumours are infratentorial (posterior fossa), not supratentorial.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q048",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Iron Deficiency Anaemia",
+      "question": {
+        "id": "m34-q048",
+        "stem": "A 15-month-old child diagnosed with iron deficiency anaemia (IDA) was started on oral iron therapy 2 months ago. Haemoglobin has not improved. The NEXT best step in management:",
+        "options": [
+          "Increase the dose of oral iron",
+          "Switch to vitamin B12",
+          "Assess drug adherence",
+          "Schedule a bone marrow biopsy"
+        ],
+        "correctIndex": 2,
+        "explanation": "Source: مقابلة 3-4 · Q48\n\nNo response to oral iron: first check adherence (also dose and ongoing losses) before further tests.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q095",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Leukaemia, Lymphoma & Childhood Cancers",
+      "question": {
+        "id": "m34-q095",
+        "stem": "The following is not one of the abnormalities seen in lab results:",
+        "options": [
+          "Thrombocytopenia",
+          "Pancytopenia",
+          "Microcytic hypochromic anaemia",
+          "Reticulocytopenia"
+        ],
+        "correctIndex": 2,
+        "explanation": "Source: مقابلة 3-4 · Q95\n\nMCV 89 fl means normocytic anemia, not microcytic hypochromic.",
+        "tag": "Previous Years",
+        "kind": "Investigation",
+        "source": "مقابلة 3-4",
+        "caseText": "A boy aged 10 years was generally unwell (febrile for the last 4 weeks). O/E: revealed pallor, petechiae, hepatosplenomegaly and lymphadenopathy. CBC showed Hb 6.4 g/dl, WBC 1.5 × 10⁹/L, and platelets 15.0 × 10⁹/L, MCV 89 fl, MCH 30 pg, MCHC 33 gm/dl. Reticulocyte < 1%, blood urea 20 mg/dl."
+      }
+    },
+    {
+      "id": "m34-q096",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Leukaemia, Lymphoma & Childhood Cancers",
+      "question": {
+        "id": "m34-q096",
+        "stem": "The following is not included among investigations needed to confirm the diagnosis:",
+        "options": [
+          "Bone isotope scan",
+          "Blood film",
+          "Bone marrow aspiration",
+          "Immune phenotype"
+        ],
+        "correctIndex": 0,
+        "explanation": "Source: مقابلة 3-4 · Q96\n\nBone isotope scan is not needed to confirm leukaemia. Blood film, bone marrow and immunophenotyping are.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "مقابلة 3-4",
+        "caseText": "A boy aged 10 years was generally unwell (febrile for the last 4 weeks). O/E: revealed pallor, petechiae, hepatosplenomegaly and lymphadenopathy. CBC showed Hb 6.4 g/dl, WBC 1.5 × 10⁹/L, and platelets 15.0 × 10⁹/L, MCV 89 fl, MCH 30 pg, MCHC 33 gm/dl. Reticulocyte < 1%, blood urea 20 mg/dl."
+      }
+    },
+    {
+      "id": "m34-q097",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Leukaemia, Lymphoma & Childhood Cancers",
+      "question": {
+        "id": "m34-q097",
+        "stem": "The most probable diagnosis is:",
+        "options": [
+          "Aplastic anaemia",
+          "Leukaemia",
+          "Iron deficiency anaemia",
+          "Haemolytic anaemia"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q97\n\nFever, pallor, petechiae, hepatosplenomegaly, lymphadenopathy and pancytopenia point to leukaemia (aplastic anemia has no organomegaly).",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "مقابلة 3-4",
+        "caseText": "A boy aged 10 years was generally unwell (febrile for the last 4 weeks). O/E: revealed pallor, petechiae, hepatosplenomegaly and lymphadenopathy. CBC showed Hb 6.4 g/dl, WBC 1.5 × 10⁹/L, and platelets 15.0 × 10⁹/L, MCV 89 fl, MCH 30 pg, MCHC 33 gm/dl. Reticulocyte < 1%, blood urea 20 mg/dl."
+      }
+    },
+    {
+      "id": "m34-q044",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Thalassaemia & Sickle Cell Disease",
+      "question": {
+        "id": "m34-q044",
+        "stem": "Which one of the following is an incorrect indication for blood transfusion therapy in a child with Sickle Cell Anaemia?",
+        "options": [
+          "Acute chest syndrome",
+          "Stroke",
+          "Chronic intolerable pain syndrome",
+          "Splenic sequestration"
+        ],
+        "correctIndex": 2,
+        "explanation": "Source: مقابلة 3-4 · Q44\n\nChronic pain is not an indication for transfusion in sickle cell disease. Acute chest syndrome, stroke and splenic sequestration are.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q046",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Haemolytic Anaemias & Bone Marrow Failure",
+      "question": {
+        "id": "m34-q046",
+        "stem": "Regarding Hereditary spherocytosis, the following statement is incorrect:",
+        "options": [
+          "Can cause severe early neonatal anemia",
+          "Hemoglobin Electrophoresis is diagnostic",
+          "Splenectomy is beneficial",
+          "Gallstone is a recognized complication"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q46\n\nHereditary spherocytosis is diagnosed by osmotic fragility or EMA binding, not Hb electrophoresis.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q038",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Normal Development & Developmental Milestones",
+      "question": {
+        "id": "m34-q038",
+        "stem": "Ghalia is a 19-month-old girl who presents in primary care. Her Mum is concerned because she is still only babbling and says no distinct words. She can walk, scribbles with crayons and feeds herself with a spoon. What is the most appropriate first action?",
+        "options": [
+          "Hearing test",
+          "Assessment by a team specializing in autism spectrum disorders",
+          "Reassure the health visitor",
+          "Refer to an ear, nose and throat surgeon"
+        ],
+        "correctIndex": 0,
+        "explanation": "Source: مقابلة 3-4 · Q38\n\nSpeech delay with otherwise normal development: check hearing first.",
+        "tag": "Previous Years",
+        "kind": "Clinical Case",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q023",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Malnutrition (PEM, Kwashiorkor, Marasmus)",
+      "question": {
+        "id": "m34-q023",
+        "stem": "Which of the following is the best initial management step for a child with severe Kwashiorkor?",
+        "options": [
+          "High-protein diet immediately",
+          "Intravenous diuretics",
+          "Slow introduction of nutrients with electrolyte correction",
+          "High-dose iron supplementation"
+        ],
+        "correctIndex": 2,
+        "explanation": "Source: مقابلة 3-4 · Q23\n\nSevere kwashiorkor: start feeding slowly and correct electrolytes. Fast feeding, diuretics and early iron are harmful.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q024",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Vitamins & Micronutrient Deficiencies",
+      "question": {
+        "id": "m34-q024",
+        "stem": "A child with vitamin B3 deficiency typically presents with which of the following symptoms?",
+        "options": [
+          "Muscle cramps, edema, and skin lesions",
+          "Sore throat, fever, and swollen glands",
+          "Dermatitis, diarrhea, and dementia",
+          "Jaundice and enlarged liver"
+        ],
+        "correctIndex": 2,
+        "explanation": "Source: مقابلة 3-4 · Q24\n\nNiacin (B3) deficiency causes pellagra: dermatitis, diarrhea, dementia.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q001",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Breastfeeding & Infant Feeding",
+      "question": {
+        "id": "m34-q001",
+        "stem": "An absolute contraindication to breastfeeding is:",
+        "options": [
+          "Hepatitis C infection of the mother.",
+          "Alcohol intake.",
+          "Herpes simplex lesion of the lips.",
+          "Active pulmonary tuberculosis."
+        ],
+        "correctIndex": 3,
+        "explanation": "Source: مقابلة 3-4 · Q1\n\nActive (untreated) pulmonary TB is an absolute contraindication, at least until treated. Hep C and lip HSV lesions do not stop breastfeeding.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q025",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Breastfeeding & Infant Feeding",
+      "question": {
+        "id": "m34-q025",
+        "stem": "The daily nutritional requirement for a normal newborn is incorrect:",
+        "options": [
+          "Protein 2-2.5 g/kg/day",
+          "Vitamin D 100 I.U/day",
+          "Water 150 ml/kg/day",
+          "Sodium 2-4 mmol/kg/day"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q25\n\nNewborn vitamin D requirement is 400 IU/day, not 100.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q026",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Obesity & Growth Assessment",
+      "question": {
+        "id": "m34-q026",
+        "stem": "The following is incorrect regarding normal height velocity in healthy children:",
+        "options": [
+          "During the first year of life, height velocity is 25 cm/year",
+          "During the second year of life, height velocity is 4 cm/year",
+          "During the childhood period, height velocity is 5-6 cm/year",
+          "During the pubertal period, height velocity is 6-12 cm/year"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q26\n\nHeight velocity in the 2nd year is about 10-12 cm/year, not 4.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q031",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Eczema & Skin Disorders",
+      "question": {
+        "id": "m34-q031",
+        "stem": "In Sturge-Weber syndrome, the following statement is incorrect:",
+        "options": [
+          "Autosomal recessive (AR) inheritance.",
+          "A port-wine stain always involves the ophthalmic division of the trigeminal nerve",
+          "May present with epilepsy, intellectual disability, and contralateral hemiplegia",
+          "Ipsilateral glaucoma should be assessed in the neonatal period"
+        ],
+        "correctIndex": 0,
+        "explanation": "Source: مقابلة 3-4 · Q31\n\nSturge-Weber is sporadic (somatic mutation), not autosomal recessive.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q034",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Eczema & Skin Disorders",
+      "question": {
+        "id": "m34-q034",
+        "stem": "The following is not the usual feature of neurofibromatosis type I:",
+        "options": [
+          "Six or more café-au-lait spots",
+          "Optic glioma",
+          "Axillary or inguinal freckling",
+          "Angiofibromata (adenoma sebaceum)"
+        ],
+        "correctIndex": 3,
+        "explanation": "Source: مقابلة 3-4 · Q34\n\nAdenoma sebaceum (angiofibromas) belongs to tuberous sclerosis, not NF1.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q052",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Eczema & Skin Disorders",
+      "question": {
+        "id": "m34-q052",
+        "stem": "Stevens-Johnson syndrome is most frequently triggered by which of the following?",
+        "options": [
+          "Bacterial infections from contaminated food",
+          "Genetic mutations inherited from parents",
+          "Adverse reactions to certain medications",
+          "Severe psychological stress"
+        ],
+        "correctIndex": 2,
+        "explanation": "Source: مقابلة 3-4 · Q52\n\nMedications (sulfonamides, anticonvulsants, etc.) are the most frequent trigger of Stevens-Johnson syndrome.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q037",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Chromosomal Disorders (Down, Turner, Klinefelter...)",
+      "question": {
+        "id": "m34-q037",
+        "stem": "A highly educated young couple has their first baby with Down syndrome; they are asking you about his development. Of the following, the MOST appropriate answer is:",
+        "options": [
+          "Programs of stimulation will achieve eventual normal development",
+          "Motor development is the most affected domain with fair cognitive delay",
+          "Developmental delay will be in the initial first few years, but it will normalize later on",
+          "Developmental delay is universal, and social development is relatively spared"
+        ],
+        "correctIndex": 3,
+        "explanation": "Source: مقابلة 3-4 · Q37\n\nDown syndrome: developmental delay is universal, with relatively preserved social skills.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q066",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Poisoning & Toxicology",
+      "question": {
+        "id": "m34-q066",
+        "stem": "Regarding childhood poisoning, the following is correct:",
+        "options": [
+          "It should always be treated with an antiemetic",
+          "Uses of child-resistant containers reduce the risk",
+          "Inhalation is the most common route of exposure",
+          "Obtaining an accurate problem-oriented history is of secondary importance."
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q66\n\nChild-resistant containers reduce poisoning. Ingestion is the most common route, and emetics are not routine.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
+    },
+    {
+      "id": "m34-q074",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Juvenile Idiopathic Arthritis, SLE & Vasculitis",
+      "question": {
+        "id": "m34-q074",
+        "stem": "What is the most likely diagnosis?",
+        "options": [
+          "Septic arthritis",
+          "Juvenile Idiopathic Arthritis – oligoarticular type",
+          "Acute rheumatic fever",
+          "Reactive arthritis"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q74\n\nSingle swollen knee, morning stiffness, ANA positive and RF negative is oligoarticular JIA.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "مقابلة 3-4",
+        "caseText": "A 4-year-old girl presents with swelling of the right knee for 2 months. There is no significant pain. Her mother reports morning stiffness lasting 20–30 minutes; no fever or rash. O/E: Single swollen knee. No systemic features. Labs: ESR mildly elevated; ANA positive; RF negative."
+      }
+    },
+    {
+      "id": "m34-q075",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Juvenile Idiopathic Arthritis, SLE & Vasculitis",
+      "question": {
+        "id": "m34-q075",
+        "stem": "What is the most important complication to screen for?",
+        "options": [
+          "Endocarditis",
+          "Chronic anterior uveitis",
+          "Nephrotic syndrome",
+          "Pulmonary fibrosis"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q75\n\nOligoarticular JIA with positive ANA carries a high risk of chronic anterior uveitis; screen with slit-lamp.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4",
+        "caseText": "A 4-year-old girl presents with swelling of the right knee for 2 months. There is no significant pain. Her mother reports morning stiffness lasting 20–30 minutes; no fever or rash. O/E: Single swollen knee. No systemic features. Labs: ESR mildly elevated; ANA positive; RF negative."
+      }
+    },
+    {
+      "id": "m34-q076",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Juvenile Idiopathic Arthritis, SLE & Vasculitis",
+      "question": {
+        "id": "m34-q076",
+        "stem": "What is the best initial management?",
+        "options": [
+          "IV antibiotics",
+          "NSAIDs ± intra-articular steroids",
+          "Immediate methotrexate",
+          "Bed rest only"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q76\n\nFirst-line treatment is NSAIDs, with intra-articular steroid injection if needed.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "مقابلة 3-4",
+        "caseText": "A 4-year-old girl presents with swelling of the right knee for 2 months. There is no significant pain. Her mother reports morning stiffness lasting 20–30 minutes; no fever or rash. O/E: Single swollen knee. No systemic features. Labs: ESR mildly elevated; ANA positive; RF negative."
+      }
+    },
+    {
+      "id": "m34-q083",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Primary Immunodeficiency & Allergy",
+      "question": {
+        "id": "m34-q083",
+        "stem": "What is the most likely diagnosis?",
+        "options": [
+          "Leukocyte adhesion deficiency (LAD)",
+          "Wiskott-Aldrich syndrome (WAS)",
+          "Chronic granulomatous disease (CGD)",
+          "DiGeorge syndrome"
+        ],
+        "correctIndex": 2,
+        "explanation": "Source: مقابلة 3-4 · Q83\n\nRecurrent abscesses, Aspergillus pneumonia and negative NBT test indicate chronic granulomatous disease.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "مقابلة 3-4",
+        "caseText": "Mohammed, a 2-year-old boy, has had recurrent skin abscesses and pneumonia with Aspergillus and chronic lymphadenitis. A Nitro Blue Tetrazolium (NBT) test shows no reduction of the dye."
+      }
+    },
+    {
+      "id": "m34-q084",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Primary Immunodeficiency & Allergy",
+      "question": {
+        "id": "m34-q084",
+        "stem": "What is the gold standard investigation to confirm the diagnosis of Mohammed's case?",
+        "options": [
+          "Complete blood count with differential",
+          "Dihydrorhodamine (DHR) 123 flow cytometry assay",
+          "Serum immunoglobulin levels",
+          "Lymphocyte subset analysis by flow cytometry"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q84\n\nDihydrorhodamine (DHR) 123 flow cytometry is the gold-standard test for CGD.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "مقابلة 3-4",
+        "caseText": "Mohammed, a 2-year-old boy, has had recurrent skin abscesses and pneumonia with Aspergillus and chronic lymphadenitis. A Nitro Blue Tetrazolium (NBT) test shows no reduction of the dye."
+      }
+    },
+    {
+      "id": "m34-q085",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Primary Immunodeficiency & Allergy",
+      "question": {
+        "id": "m34-q085",
+        "stem": "In addition to treating acute infections, which of the following is the most appropriate prophylactic regimen to reduce the frequency of bacterial and fungal infections in his condition?",
+        "options": [
+          "Trimethoprim-Sulfamethoxazole + Itraconazole",
+          "Amoxicillin-clavulanate alone",
+          "Intravenous immunoglobulin (IVIG) monthly",
+          "Prednisolone daily"
+        ],
+        "correctIndex": 0,
+        "explanation": "Source: مقابلة 3-4 · Q85\n\nCGD prophylaxis: TMP-SMX plus itraconazole (interferon-gamma may be added).",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "مقابلة 3-4",
+        "caseText": "Mohammed, a 2-year-old boy, has had recurrent skin abscesses and pneumonia with Aspergillus and chronic lymphadenitis. A Nitro Blue Tetrazolium (NBT) test shows no reduction of the dye."
+      }
+    },
+    {
+      "id": "m34-q068",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Clinical Practice, Injury Prevention & Other General Paediatrics",
+      "question": {
+        "id": "m34-q068",
+        "stem": "Which of the following is the most reliable early sign of shock?",
+        "options": [
+          "Hypotension",
+          "Tachycardia",
+          "Cold, clammy extremities",
+          "Oliguria"
+        ],
+        "correctIndex": 1,
+        "explanation": "Source: مقابلة 3-4 · Q68\n\nTachycardia is the earliest sign of shock. Hypotension is a late sign.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "مقابلة 3-4"
+      }
     }
   ],
   "collections": []
