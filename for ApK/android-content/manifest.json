@@ -1,24 +1,24 @@
 {
   "schema": "shbace-android-content-v1",
-  "version": "1.0.5",
-  "generatedAt": "2026-11-22T14:35:00.000Z",
+  "version": "1.0.6",
+  "generatedAt": "2026-12-06T05:30:00.000Z",
   "catalogPath": "catalog.json",
-  "contentVersionCode": 5,
+  "contentVersionCode": 6,
   "minAppVersionCode": 19,
   "channel": "stable",
-  "releaseNotes": "Adds an abdominal migraine clinical case to the existing Pediatrics GI topic.",
+  "releaseNotes": "Adds 80 Pediatrics MCQs from مقابلة 3-4 to matching Previous Questions topics.",
   "files": [
     {
       "path": "catalog.json",
       "bytes": 203,
-      "sha256": "f6d3e4d5e8e09531446912df717b0bc905071227df853c0d733c0f4fd4745202",
+      "sha256": "0263b87c81585aaa3d05a4b528f6fd4de9eb9a96c6efb4cab3a7aa20b6266d46",
       "mime": "application/json",
       "kind": "catalog"
     },
     {
       "path": "overrides/patches.json",
-      "bytes": 4815,
-      "sha256": "0c645f69160f00dd80b4a5673398f432e017b3b9b4878b3db9209ddbcc6e9ea0",
+      "bytes": 78768,
+      "sha256": "6895a2c6ccec373cbfa078d6c3d1d8dc3ed97fae80adb9efb0606ac30f2c6d5c",
       "mime": "application/json",
       "kind": "overrides"
     }
