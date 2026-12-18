@@ -88,7 +88,7 @@ test("questionAdds waits for lazily registered banks and uses bank/topic names r
   assert.match(remote, /originalRegisterExternalBank\.apply\(this, arguments\)/);
   assert.match(adapter, /if\(nativeAndroid\)B\.AI_BANK_REGISTRY=registry/);
   assert.match(core, /if\(!nativeAndroid\)return/);
-  assert.equal(packageManifest.version, "1.0.5");
+  assert.equal(packageManifest.version, "1.0.6");
   assert.equal(packageManifest.contentVersionCode, 5);
   assert.equal(packageManifest.minAppVersionCode, 19);
   assert.equal(packageCatalog.version, packageManifest.version);

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
-const base = "https://shbace-medical-chrome.vercel.app";
+const base = "https://shbace-medical.vercel.app";
 const index = read("../index.html");
 const sw = read("../sw.js");
 const build = read("../scripts/build-pwa.mjs");
