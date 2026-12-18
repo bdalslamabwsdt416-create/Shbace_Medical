@@ -11,7 +11,32 @@ let restoringPop=false;
 
 const marker='__shbaceHistory';
 const collection=()=>String(window.__SHB_PED_COLLECTION__||'');
-const key=()=>mode+'|'+slide+'|'+appPage+'|'+collection();
+const collectionSystem=()=>String(window.__SHB_PED_COLLECTION_SYSTEM__||'');
+function questionState(){
+ const q=(window.__SHB_BRIDGE&&window.__SHB_BRIDGE.qs)||window.__qs;
+ if(!q||typeof q!=='object')return null;
+ const out={};
+ ['spec','topic','filter','tag','idx','view','lim','sort'].forEach(function(k){
+  if(Object.prototype.hasOwnProperty.call(q,k))out[k]=q[k];
+ });
+ return out;
+}
+function restoreQuestionState(saved){
+ if(!saved||typeof saved!=='object')return;
+ const q=(window.__SHB_BRIDGE&&window.__SHB_BRIDGE.qs)||window.__qs;
+ if(!q||typeof q!=='object')return;
+ ['spec','topic','filter','tag','idx','view','lim','sort'].forEach(function(k){
+  if(Object.prototype.hasOwnProperty.call(saved,k))q[k]=saved[k];
+ });
+}
+const key=()=>{
+ const base=mode+'|'+slide+'|'+appPage+'|'+collection();
+ if(mode==='app'&&appPage==='topics'){
+  const q=questionState()||{};
+  return base+'|'+String(q.spec||'')+'|'+collectionSystem();
+ }
+ return base;
+};
 
 function scrollHost(){
  const phone=document.getElementById('phoneContent');
@@ -31,7 +56,8 @@ function readScroll(){
  };
 }
 function makeState(){
- return {__shbaceHistory:1,id:++sequence,m:mode,s:slide,p:appPage,c:collection(),scroll:readScroll()};
+ return {__shbaceHistory:1,id:++sequence,m:mode,s:slide,p:appPage,c:collection(),
+  cs:collectionSystem(),q:questionState(),scroll:readScroll()};
 }
 function saveCurrentScroll(){
  if(restoringPop)return;
@@ -95,7 +121,8 @@ window.__SHBACE_HISTORY_BACK__=function(){
   if(stack.length<2)return false;
   const current=history.state;
   const top=stack[stack.length-1];
-  if(!current||current[marker]!==1||!top||current.id!==top.id)return false;
+  const previous=stack[stack.length-2];
+  if(!current||current[marker]!==1||!top||current.id!==top.id||!previous||previous.m!==mode)return false;
   history.back();
   return true;
  }catch(_){return false;}
@@ -119,7 +146,13 @@ addEventListener('popstate',function(e){
  mode=st.m;
  slide=st.s;
  appPage=st.p;
- if(Object.prototype.hasOwnProperty.call(st,'c'))window.__SHB_PED_COLLECTION__=st.c;
+ if(Object.prototype.hasOwnProperty.call(st,'c')){
+  try{
+   if(typeof window.__shbSetPedCollection==='function')window.__shbSetPedCollection(st.c,st.cs||'');
+   else window.__SHB_PED_COLLECTION__=st.c;
+  }catch(_){window.__SHB_PED_COLLECTION__=st.c;}
+ }
+ restoreQuestionState(st.q);
  last=key();
  restoringPop=true;
  try{setModeUI();}catch(_){}
@@ -129,9 +162,6 @@ addEventListener('popstate',function(e){
   st.__shbacePickerRestored=true;
   try{window.openPediatricCollections();}catch(_){if(typeof window.renderAppDemo==='function')window.renderAppDemo();else ra();}
  }else{
-  if(Object.prototype.hasOwnProperty.call(st,'c')&&typeof window.__shbSetPedCollection==='function'){
-   try{window.__shbSetPedCollection(st.c);}catch(_){}
-  }
   if(mode==='preview'){if(typeof window.renderSlide==='function')window.renderSlide();else rs();}
   else if(mode==='app'){if(typeof window.renderAppDemo==='function')window.renderAppDemo();else ra();}
  }

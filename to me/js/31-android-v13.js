@@ -222,6 +222,8 @@ function closeOverlay(){
 }
 window.navBack=function(){
  if(closeOverlay())return;
+ /* Prefer the route-aware browser history: it owns the exact parent route and saved scroll state. */
+ try{if(typeof window.__SHBACE_HISTORY_BACK__==='function'&&window.__SHBACE_HISTORY_BACK__())return}catch(_){}
  var to=stack.length?stack.pop():null;
  if(!to){try{to=window.__shbGetBackTarget(appPage)}catch(_){}}
  if(to==='*'){try{to=window.__qs&&window.__qs.spec&&window.__qs.spec!=='all'?'topics':'subjects'}catch(_){to='subjects'}}
