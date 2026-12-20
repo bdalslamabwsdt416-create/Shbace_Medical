@@ -1747,6 +1747,4384 @@
         "kind": "Knowledge",
         "source": "مقابلة 3-4"
       }
+    },
+    {
+      "id": "peds-html-20261220-q001",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Neonatal Sepsis",
+      "question": {
+        "id": "peds-html-20261220-q001",
+        "stem": "Most common organism causing early-onset neonatal sepsis:",
+        "options": [
+          "Staphylococcus aureus",
+          "E. coli",
+          "Group B Streptococcus",
+          "Klebsiella"
+        ],
+        "correctIndex": 2,
+        "explanation": "GBS colonises the maternal genital tract and is acquired during delivery, so it dominates the first 72 hours.",
+        "extendedExplanation": "Other options: E. coli is second most common. S. aureus and Klebsiella are mostly late-onset or hospital-acquired.\n\nHigh-yield: Early-onset: GBS then E. coli. Late-onset: coagulase-negative staph and S. aureus.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q001"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q002",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Neonatal Sepsis",
+      "question": {
+        "id": "peds-html-20261220-q002",
+        "stem": "Most sensitive sign suggestive of neonatal sepsis:",
+        "options": [
+          "Elevated temperature",
+          "Poor feeding",
+          "Increased heart rate",
+          "High white blood cell count"
+        ],
+        "correctIndex": 1,
+        "explanation": "Poor feeding and lethargy are the earliest and most sensitive signs in a neonate.",
+        "extendedExplanation": "Other options: Fever, tachycardia and high WBC are non-specific. Neonates often develop hypothermia instead of fever.\n\nHigh-yield: A neonate who stops feeding is septic until proven otherwise.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q002"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q003",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Neonatal Sepsis",
+      "question": {
+        "id": "peds-html-20261220-q003",
+        "stem": "The following is NOT a presentation of major neonatal sepsis:",
+        "options": [
+          "Abdominal distension",
+          "Erythema neonatorum (erythema toxicum)",
+          "Hyperglycemia",
+          "Hypothermia"
+        ],
+        "correctIndex": 1,
+        "explanation": "Erythema toxicum is a normal, benign rash of the first days of life.",
+        "extendedExplanation": "Other options: Abdominal distension, hyperglycemia and hypothermia are all recognised signs of sepsis.\n\nHigh-yield: Erythema toxicum: blotchy rash with pustules, harmless, resolves alone.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q003"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q004",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Respiratory Distress Syndrome & Neonatal Lung Disease",
+      "question": {
+        "id": "peds-html-20261220-q004",
+        "stem": "Which of the following is an indication for surfactant therapy?",
+        "options": [
+          "Transient tachypnea of the newborn",
+          "Mild meconium aspiration syndrome",
+          "RDS in preterm infants",
+          "Neonatal pneumonia"
+        ],
+        "correctIndex": 2,
+        "explanation": "RDS is caused by surfactant deficiency in preterm lungs, so replacement treats the cause.",
+        "extendedExplanation": "Other options: TTN resolves on its own. Mild MAS and pneumonia do not routinely need surfactant.\n\nHigh-yield: RDS: ground-glass lungs with air bronchograms. Start CPAP early in a breathing baby.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q004"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q005",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Respiratory Distress Syndrome & Neonatal Lung Disease",
+      "question": {
+        "id": "peds-html-20261220-q005",
+        "stem": "A newborn has respiratory distress, scaphoid abdomen and decreased breath sounds on the left. Most likely diagnosis:",
+        "options": [
+          "Congenital diaphragmatic hernia",
+          "Meconium aspiration syndrome",
+          "Neonatal pneumonia",
+          "Transient tachypnea of the newborn"
+        ],
+        "correctIndex": 0,
+        "explanation": "Bowel herniates into the left chest, so the abdomen looks scaphoid and the left chest has reduced air entry.",
+        "extendedExplanation": "Other options: MAS, pneumonia and TTN do not cause a scaphoid abdomen.\n\nHigh-yield: CDH: no bag-mask ventilation, pass an orogastric tube, intubate.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q005"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q006",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Neonatal Jaundice & Kernicterus",
+      "question": {
+        "id": "peds-html-20261220-q006",
+        "stem": "Phototherapy lowers bilirubin because it:",
+        "options": [
+          "Breaks red blood cells",
+          "Converts bilirubin to a water-soluble form",
+          "Increases liver metabolism",
+          "Removes bilirubin directly"
+        ],
+        "correctIndex": 1,
+        "explanation": "Light converts unconjugated bilirubin into water-soluble isomers that are excreted without conjugation.",
+        "extendedExplanation": "Other options: It does not destroy red cells, boost the liver, or physically remove bilirubin.\n\nHigh-yield: Exchange transfusion is the one that physically removes bilirubin and antibodies.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q006"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q007",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Constipation & Hirschsprung Disease",
+      "question": {
+        "id": "peds-html-20261220-q007",
+        "stem": "A full-term newborn fails to pass meconium within 48 hours, with progressive abdominal distension and vomiting. Most likely diagnosis:",
+        "options": [
+          "Necrotizing enterocolitis",
+          "Hirschsprung disease",
+          "Meconium ileus",
+          "Intestinal atresia"
+        ],
+        "correctIndex": 1,
+        "explanation": "Delayed passage of meconium beyond 24-48 hours in a term baby points to Hirschsprung disease.",
+        "extendedExplanation": "Other options: NEC occurs in preterm babies. Meconium ileus is linked to cystic fibrosis. Atresia presents with early vomiting.\n\nHigh-yield: Hirschsprung: absent ganglion cells, rectal biopsy is diagnostic.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q007"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q008",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Necrotizing Enterocolitis",
+      "question": {
+        "id": "peds-html-20261220-q008",
+        "stem": "A premature infant has abdominal distension, bloody stool and pneumatosis intestinalis on imaging. Diagnosis:",
+        "options": [
+          "Hirschsprung disease",
+          "Malrotation",
+          "Necrotizing enterocolitis",
+          "Volvulus"
+        ],
+        "correctIndex": 2,
+        "explanation": "Pneumatosis intestinalis (gas in the bowel wall) is the radiological hallmark of NEC.",
+        "extendedExplanation": "Other options: The other conditions do not produce gas in the bowel wall.\n\nHigh-yield: NEC: stop feeds, antibiotics, watch for perforation (free air).",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q008"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q009",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Neonatal Seizures",
+      "question": {
+        "id": "peds-html-20261220-q009",
+        "stem": "Most common cause of neonatal seizures:",
+        "options": [
+          "Hypoglycemia",
+          "Hypocalcemia",
+          "Hypoxic ischemic encephalopathy",
+          "Infection"
+        ],
+        "correctIndex": 2,
+        "explanation": "HIE after perinatal asphyxia is the leading cause, usually in the first 24-48 hours.",
+        "extendedExplanation": "Other options: Metabolic causes and infection are less common and should be excluded.\n\nHigh-yield: Always check glucose and calcium, then look for the cause.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q009"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q010",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Croup & Upper Airway Infections",
+      "question": {
+        "id": "peds-html-20261220-q010",
+        "stem": "A barking cough, hoarseness and inspiratory stridor in a toddler are classic for:",
+        "options": [
+          "Bronchiolitis",
+          "Bacterial tracheitis",
+          "Croup (laryngotracheobronchitis)",
+          "Epiglottitis"
+        ],
+        "correctIndex": 2,
+        "explanation": "This triad is typical of viral croup with subglottic swelling.",
+        "extendedExplanation": "Other options: Bronchiolitis gives wheeze. Tracheitis and epiglottitis are toxic-looking children, and epiglottitis has drooling.\n\nHigh-yield: Steeple sign on neck X-ray. Treat with a single dose of oral dexamethasone.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q010"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q011",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Croup & Upper Airway Infections",
+      "question": {
+        "id": "peds-html-20261220-q011",
+        "stem": "The most common causative organism of acute epiglottitis in children is:",
+        "options": [
+          "Streptococcus pneumoniae",
+          "Haemophilus influenzae type b",
+          "Parainfluenza virus",
+          "Moraxella catarrhalis"
+        ],
+        "correctIndex": 1,
+        "explanation": "Hib causes epiglottitis, and it has become rare since vaccination.",
+        "extendedExplanation": "Other options: Parainfluenza causes croup. Moraxella causes sinusitis and otitis media.\n\nHigh-yield: Thumb sign on X-ray. Secure the airway first, do not examine the throat.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q011"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q012",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Pertussis & Foreign Body Aspiration",
+      "question": {
+        "id": "peds-html-20261220-q012",
+        "stem": "A sudden onset of wheezing and choking in a 1-year-old is most suggestive of:",
+        "options": [
+          "Viral wheeze",
+          "Asthma",
+          "Foreign body aspiration",
+          "GERD"
+        ],
+        "correctIndex": 2,
+        "explanation": "Sudden choking followed by wheeze or cough in a toddler means inhaled foreign body until proven otherwise.",
+        "extendedExplanation": "Other options: Viral wheeze and asthma are gradual with a trigger. GERD does not cause sudden choking.\n\nHigh-yield: CXR: hyperinflation of the affected lung. Bronchoscopy is diagnostic and therapeutic.",
+        "tag": "Previous Years",
+        "kind": "Clinical Case",
+        "source": "peds_mcq.html — Q012"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q013",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Asthma",
+      "question": {
+        "id": "peds-html-20261220-q013",
+        "stem": "First-line medication for acute mild-to-moderate asthma exacerbation in children:",
+        "options": [
+          "Oral prednisolone",
+          "Inhaled short-acting beta-agonist (SABA)",
+          "Inhaled long-acting beta-agonist",
+          "IV magnesium sulfate"
+        ],
+        "correctIndex": 1,
+        "explanation": "SABA (salbutamol) gives the fastest bronchodilation and is the first step in every attack.",
+        "extendedExplanation": "Other options: Steroids are added after SABA. LABA is never used alone for an attack. Magnesium is for severe cases.\n\nHigh-yield: SABA first, then add steroids if the response is incomplete.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q013"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q014",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Bronchiolitis & RSV",
+      "question": {
+        "id": "peds-html-20261220-q014",
+        "stem": "All are correct about bronchiolitis in infants EXCEPT:",
+        "options": [
+          "Most commonly caused by RSV",
+          "First-line treatment is supportive care",
+          "Antibiotics are routinely indicated",
+          "Peak incidence is under 2 years"
+        ],
+        "correctIndex": 2,
+        "explanation": "Bronchiolitis is viral, so antibiotics are not routinely given.",
+        "extendedExplanation": "Other options: The other statements are all true.\n\nHigh-yield: Prevention of severe RSV in high-risk infants: palivizumab during RSV season.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q014"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q015",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Cystic Fibrosis",
+      "question": {
+        "id": "peds-html-20261220-q015",
+        "stem": "All are features of cystic fibrosis EXCEPT:",
+        "options": [
+          "Chronic Pseudomonas infections",
+          "Pancreatic insufficiency with steatorrhea",
+          "Autosomal dominant inheritance",
+          "High sweat chloride"
+        ],
+        "correctIndex": 2,
+        "explanation": "Cystic fibrosis is autosomal recessive (CFTR gene).",
+        "extendedExplanation": "Other options: Pseudomonas infection, steatorrhea and high sweat chloride are all classic.\n\nHigh-yield: Sweat chloride above 60 mmol/L is diagnostic. Meconium ileus in the newborn is a clue.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q015"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q016",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Cyanotic Congenital Heart Disease",
+      "question": {
+        "id": "peds-html-20261220-q016",
+        "stem": "First-line management of a cyanotic spell in tetralogy of Fallot:",
+        "options": [
+          "Oxygen alone",
+          "Morphine injection",
+          "Knee-chest position",
+          "Sodium bicarbonate infusion"
+        ],
+        "correctIndex": 2,
+        "explanation": "The knee-chest (squatting) position raises systemic vascular resistance and pushes more blood to the lungs.",
+        "extendedExplanation": "Other options: Oxygen alone is not enough. Morphine and bicarbonate come after positioning if the spell continues.\n\nHigh-yield: Next steps: oxygen, morphine, fluids, then propranolol.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q016"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q017",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Cyanotic Congenital Heart Disease",
+      "question": {
+        "id": "peds-html-20261220-q017",
+        "stem": "Which component has the greatest impact on the physiology of tetralogy of Fallot?",
+        "options": [
+          "Size of the VSD",
+          "Aortic override",
+          "Degree of pulmonary stenosis",
+          "Right ventricular hypertrophy"
+        ],
+        "correctIndex": 2,
+        "explanation": "The severity of pulmonary stenosis decides how much blood shunts right-to-left, so it decides cyanosis.",
+        "extendedExplanation": "Other options: The VSD is large and unrestrictive. Override and RVH are consequences.\n\nHigh-yield: Mild PS gives a pink (acyanotic) TOF.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q017"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q018",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Infective Endocarditis",
+      "question": {
+        "id": "peds-html-20261220-q018",
+        "stem": "A 10-year-old with an unrepaired VSD has low-grade fever, weight loss, pallor, a new regurgitant murmur, splinter hemorrhages and microscopic hematuria. Diagnosis:",
+        "options": [
+          "Acute rheumatic fever",
+          "Viral myocarditis",
+          "Infective endocarditis",
+          "Pericardial effusion"
+        ],
+        "correctIndex": 2,
+        "explanation": "Fever with a new regurgitant murmur on a structural heart defect, plus embolic and immune signs, is endocarditis.",
+        "extendedExplanation": "Other options: ARF is polyarthritis after a sore throat. Myocarditis and effusion do not cause splinter hemorrhages.\n\nHigh-yield: Most common organism: viridans streptococci. Treat with high-dose penicillin plus an aminoglycoside for 4-6 weeks.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q018"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q019",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Glomerulonephritis & Henoch-Schönlein Purpura",
+      "question": {
+        "id": "peds-html-20261220-q019",
+        "stem": "A 7-year-old had a sore throat 10 days ago and now has periorbital edema, tea-colored urine, BP 155/95 and low C3. Diagnosis:",
+        "options": [
+          "Lupus nephritis",
+          "Nephrotic syndrome",
+          "Berger syndrome",
+          "Post-streptococcal glomerulonephritis"
+        ],
+        "correctIndex": 3,
+        "explanation": "Nephritic picture 1-3 weeks after a strep infection with low C3 is PSGN.",
+        "extendedExplanation": "Other options: Lupus also has low C3 but a different history. Nephrotic syndrome has no hypertension or hematuria. Berger (IgA) has normal C3.\n\nHigh-yield: Low C3: PSGN, lupus nephritis, MPGN. Normal C3: IgA nephropathy, HSP.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q019"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q020",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Nephrotic Syndrome",
+      "question": {
+        "id": "peds-html-20261220-q020",
+        "stem": "A 7-year-old boy has generalised edema, heavy proteinuria, low albumin and high cholesterol. The most important test to confirm the diagnosis:",
+        "options": [
+          "Serum albumin",
+          "Renal biopsy",
+          "Morning urine protein:creatinine ratio",
+          "Serum immunoglobulin"
+        ],
+        "correctIndex": 2,
+        "explanation": "A morning urine protein:creatinine ratio confirms nephrotic-range proteinuria.",
+        "extendedExplanation": "Other options: Albumin supports it but does not confirm. Biopsy is not needed in a typical child.\n\nHigh-yield: Most common type is minimal change disease. Treat with prednisolone.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q020"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q021",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Adrenal Disorders (CAH, Addison, Cushing)",
+      "question": {
+        "id": "peds-html-20261220-q021",
+        "stem": "A baby with a disorder of sexual differentiation is suspected of congenital adrenal hyperplasia. Which result confirms it?",
+        "options": [
+          "Low testosterone",
+          "Low 17-hydroxyprogesterone",
+          "Raised cortisol",
+          "Markedly raised plasma 17-hydroxyprogesterone"
+        ],
+        "correctIndex": 3,
+        "explanation": "21-hydroxylase deficiency blocks the pathway, so the precursor 17-OHP builds up.",
+        "extendedExplanation": "Other options: Cortisol is low, not raised. Testosterone is not the diagnostic marker.\n\nHigh-yield: Salt-wasting crisis: hyponatremia, hyperkalemia, hypoglycemia.",
+        "tag": "Previous Years",
+        "kind": "Investigation",
+        "source": "peds_mcq.html — Q021"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q022",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Calcium, Vitamin D, Rickets & Parathyroid Disorders",
+      "question": {
+        "id": "peds-html-20261220-q022",
+        "stem": "A 9-year-old has carpopedal spasm, calcium 6 mg/dL, high phosphate and PTH 5 pg/mL. Most likely diagnosis:",
+        "options": [
+          "Hypophosphatasia",
+          "DiGeorge syndrome",
+          "Autoimmune hypoparathyroidism",
+          "Vitamin D-dependent rickets type 1"
+        ],
+        "correctIndex": 2,
+        "explanation": "Low calcium, high phosphate and low PTH point to hypoparathyroidism. The absence of dysmorphic features favors the autoimmune type.",
+        "extendedExplanation": "Other options: DiGeorge has dysmorphism. Rickets gives high PTH.\n\nHigh-yield: Emergency: slow IV 10% calcium gluconate with ECG monitoring. Long term: active vitamin D plus calcium.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q022"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q023",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Bleeding Disorders (ITP, vWD, Platelets)",
+      "question": {
+        "id": "peds-html-20261220-q023",
+        "stem": "A 9-month-old boy has painful swelling of both knees, and his maternal uncle follows up in an adult hematology clinic. Most likely result:",
+        "options": [
+          "Normal PT, PTT and platelets",
+          "Prolonged PT, normal PTT, low platelets",
+          "Normal PT and prolonged PTT with normal platelets",
+          "Prolonged PT and PTT"
+        ],
+        "correctIndex": 2,
+        "explanation": "Hemarthrosis in a boy with a maternal uncle affected suggests hemophilia A (X-linked), with prolonged PTT.",
+        "extendedExplanation": "Other options: PT is normal because the extrinsic pathway is intact.\n\nHigh-yield: Hemophilia A: factor VIII. Hemophilia B: factor IX.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q023"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q024",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Solid Tumours (Wilms, Neuroblastoma, Brain)",
+      "question": {
+        "id": "peds-html-20261220-q024",
+        "stem": "A 2-year-old has an abdominal mass crossing the midline and periorbital ecchymoses. The most specific test for the diagnosis:",
+        "options": [
+          "Abdominal ultrasound",
+          "Serum AFP",
+          "Urinary VMA and HVA",
+          "Bone marrow biopsy"
+        ],
+        "correctIndex": 2,
+        "explanation": "Neuroblastoma secretes catecholamines, so urinary VMA and HVA are raised.",
+        "extendedExplanation": "Other options: Ultrasound shows the mass but is not specific. AFP is for hepatoblastoma and germ cell tumors.\n\nHigh-yield: Wilms tumor does not cross the midline. Neuroblastoma does.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q024"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q025",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Epilepsy",
+      "question": {
+        "id": "peds-html-20261220-q025",
+        "stem": "A 6-year-old girl has brief attacks of loss of awareness with eye fluttering, and EEG shows 3-Hz spike-and-wave. First-choice therapy:",
+        "options": [
+          "Vigabatrin",
+          "Phenobarbital",
+          "Lamotrigine",
+          "Ethosuximide"
+        ],
+        "correctIndex": 3,
+        "explanation": "This is childhood absence epilepsy, and ethosuximide is the first choice.",
+        "extendedExplanation": "Other options: Vigabatrin is for infantile spasms. Phenobarbital is for neonatal seizures.\n\nHigh-yield: Triggered by hyperventilation. Valproate is used if generalised tonic-clonic seizures coexist.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q025"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q026",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Epilepsy",
+      "question": {
+        "id": "peds-html-20261220-q026",
+        "stem": "A hallmark clinical feature of West syndrome:",
+        "options": [
+          "Clonic seizures",
+          "Myoclonic jerks",
+          "Tonic-clonic seizures",
+          "Infantile spasms"
+        ],
+        "correctIndex": 3,
+        "explanation": "West syndrome is the triad of infantile spasms, developmental regression and hypsarrhythmia on EEG.",
+        "extendedExplanation": "Other options: The other seizure types do not define it.\n\nHigh-yield: Treat with vigabatrin (tuberous sclerosis) or ACTH.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q026"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q027",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Pyloric Stenosis",
+      "question": {
+        "id": "peds-html-20261220-q027",
+        "stem": "Correct statement about hypertrophic pyloric stenosis:",
+        "options": [
+          "Metabolic acidosis is a typical finding",
+          "More common in females",
+          "Presents with bile-stained vomiting",
+          "Surgical intervention is the treatment of choice"
+        ],
+        "correctIndex": 3,
+        "explanation": "Pyloromyotomy (Ramstedt) is the definitive treatment.",
+        "extendedExplanation": "Other options: It causes hypochloremic hypokalemic metabolic alkalosis, is more common in boys, and the vomiting is non-bilious.\n\nHigh-yield: Projectile vomiting at 2-6 weeks with an olive-shaped mass.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q027"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q028",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Biliary Atresia & Cholestatic Jaundice",
+      "question": {
+        "id": "peds-html-20261220-q028",
+        "stem": "A neonate with conjugated jaundice, cataract, hypoglycemia and poor feeding most likely has:",
+        "options": [
+          "Alpha-1 antitrypsin deficiency",
+          "Cystic fibrosis",
+          "Galactosemia",
+          "Gilbert syndrome"
+        ],
+        "correctIndex": 2,
+        "explanation": "Cataract with direct hyperbilirubinemia and hypoglycemia is the galactosemia picture.",
+        "extendedExplanation": "Other options: A1AT and CF give cholestasis without cataract. Gilbert is unconjugated and mild.\n\nHigh-yield: Galactosemia predisposes to E. coli sepsis. Treat with a galactose-free formula.",
+        "tag": "Previous Years",
+        "kind": "Clinical Case",
+        "source": "peds_mcq.html — Q028"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q029",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Biliary Atresia & Cholestatic Jaundice",
+      "question": {
+        "id": "peds-html-20261220-q029",
+        "stem": "Next best step if biliary atresia is suspected:",
+        "options": [
+          "Start phototherapy",
+          "Liver biopsy and plan Kasai portoenterostomy",
+          "Observation only",
+          "Immediate liver transplant"
+        ],
+        "correctIndex": 1,
+        "explanation": "Biliary atresia needs early confirmation and Kasai surgery.",
+        "extendedExplanation": "Other options: Phototherapy and observation delay treatment. Transplant is for failed Kasai.\n\nHigh-yield: Clay stools, dark urine, GGT high. Kasai before 60 days of life.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q029"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q030",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Coeliac Disease",
+      "question": {
+        "id": "peds-html-20261220-q030",
+        "stem": "Incorrect statement about celiac disease:",
+        "options": [
+          "It is an IgE-mediated hypersensitivity reaction",
+          "It may predispose to intestinal lymphoma",
+          "Short stature may be a presenting feature",
+          "Lifelong gluten-free diet is the mainstay of treatment"
+        ],
+        "correctIndex": 0,
+        "explanation": "Celiac disease is an autoimmune, T-cell mediated enteropathy, not IgE-mediated.",
+        "extendedExplanation": "Other options: Lymphoma risk, short stature and the gluten-free diet are all true.\n\nHigh-yield: Anti-tTG IgA then biopsy. Atypical presentations (anemia, short stature) are common.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q030"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q031",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Acute & Chronic Diarrhoea",
+      "question": {
+        "id": "peds-html-20261220-q031",
+        "stem": "Treatment NOT recommended in pediatric acute gastroenteritis:",
+        "options": [
+          "Anti-motility drugs",
+          "Continue feeding",
+          "ORS",
+          "Zinc supplement"
+        ],
+        "correctIndex": 0,
+        "explanation": "Anti-motility drugs are unsafe in children and do not help.",
+        "extendedExplanation": "Other options: Feeding, ORS and zinc are all recommended.\n\nHigh-yield: ORS is the mainstay. Zinc shortens the illness.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q031"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q032",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Exanthems & Childhood Infectious Fevers",
+      "question": {
+        "id": "peds-html-20261220-q032",
+        "stem": "Hand-foot-mouth disease is most frequently caused by:",
+        "options": [
+          "Coxsackievirus A6",
+          "Coxsackievirus A16",
+          "Enterovirus 71",
+          "Coxsackievirus B2"
+        ],
+        "correctIndex": 1,
+        "explanation": "Coxsackie A16 is the classic cause.",
+        "extendedExplanation": "Other options: EV71 causes severe disease with neurological complications but is less frequent.\n\nHigh-yield: Vesicles on hands, feet and mouth. Supportive care.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q032"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q033",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Exanthems & Childhood Infectious Fevers",
+      "question": {
+        "id": "peds-html-20261220-q033",
+        "stem": "A 12-year-old with progressive intellectual deterioration and myoclonic jerks had measles at 18 months. Most likely complication:",
+        "options": [
+          "ADEM",
+          "Subacute sclerosing panencephalitis (SSPE)",
+          "Measles inclusion body encephalitis",
+          "Post-infectious cerebellitis"
+        ],
+        "correctIndex": 1,
+        "explanation": "SSPE appears years after measles with dementia and myoclonus.",
+        "extendedExplanation": "Other options: ADEM is acute after infection. MIBE occurs in immunocompromised children.\n\nHigh-yield: Prevented by measles vaccination. EEG shows periodic complexes.",
+        "tag": "Previous Years",
+        "kind": "Clinical Case",
+        "source": "peds_mcq.html — Q033"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q034",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Malaria, Parasitic & Tropical Infections",
+      "question": {
+        "id": "peds-html-20261220-q034",
+        "stem": "A classic manifestation of congenital toxoplasmosis:",
+        "options": [
+          "Maculopapular rash",
+          "Hydrocephalus, chorioretinitis and intracranial calcifications",
+          "Cough and wheezing",
+          "Hepatosplenomegaly and jaundice only"
+        ],
+        "correctIndex": 1,
+        "explanation": "This triad defines congenital toxoplasmosis.",
+        "extendedExplanation": "Other options: The others are not the classic triad.\n\nHigh-yield: Toxoplasmosis: diffuse calcifications and macrocephaly. CMV: periventricular calcifications and microcephaly.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q034"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q035",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Juvenile Idiopathic Arthritis, SLE & Vasculitis",
+      "question": {
+        "id": "peds-html-20261220-q035",
+        "stem": "A 4-year-old girl has a single swollen knee for 2 months, mildly raised ESR and positive ANA. Most important complication to screen for:",
+        "options": [
+          "Endocarditis",
+          "Chronic anterior uveitis",
+          "Nephrotic syndrome",
+          "Pulmonary fibrosis"
+        ],
+        "correctIndex": 1,
+        "explanation": "Oligoarticular JIA with positive ANA carries a high risk of silent chronic anterior uveitis.",
+        "extendedExplanation": "Other options: The other complications are not linked to JIA.\n\nHigh-yield: Regular slit-lamp screening. Treat with NSAIDs plus intra-articular steroids.",
+        "tag": "Previous Years",
+        "kind": "Clinical Case",
+        "source": "peds_mcq.html — Q035"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q036",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Rheumatic Fever & Rheumatic Heart Disease",
+      "question": {
+        "id": "peds-html-20261220-q036",
+        "stem": "A 9-year-old with 6 weeks of knee and ankle pain, fever, faint erythematous trunk rash and a sore throat 2 months ago most likely has:",
+        "options": [
+          "Acute rheumatic fever",
+          "Henoch-Schonlein purpura",
+          "Kawasaki disease",
+          "SLE"
+        ],
+        "correctIndex": 0,
+        "explanation": "Migratory polyarthritis, fever, erythema marginatum and a preceding strep infection fit ARF.",
+        "extendedExplanation": "Other options: Kawasaki has red eyes, lips and palms. HSP has palpable purpura.\n\nHigh-yield: Jones criteria. Prevent recurrence with benzathine penicillin.",
+        "tag": "Previous Years",
+        "kind": "Clinical Case",
+        "source": "peds_mcq.html — Q036"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q037",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Inborn Errors of Metabolism",
+      "question": {
+        "id": "peds-html-20261220-q037",
+        "stem": "Which enzyme deficiency causes accumulation of phenylalanine in PKU?",
+        "options": [
+          "Tyrosine hydroxylase",
+          "Phenylalanine dehydrogenase",
+          "Phenylalanine hydroxylase (PAH)",
+          "Dihydropteridine reductase"
+        ],
+        "correctIndex": 2,
+        "explanation": "PAH normally converts phenylalanine to tyrosine.",
+        "extendedExplanation": "Other options: The other enzymes are not the classic cause.\n\nHigh-yield: Untreated PKU causes intellectual disability. Treat with a low-phenylalanine diet.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q037"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q038",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Patterns of Inheritance",
+      "question": {
+        "id": "peds-html-20261220-q038",
+        "stem": "Incorrect characteristic of autosomal recessive inheritance:",
+        "options": [
+          "Vertical transmission",
+          "Males and females equally affected",
+          "Consanguinity plays an important role",
+          "25% recurrence risk"
+        ],
+        "correctIndex": 0,
+        "explanation": "Vertical transmission is a feature of autosomal dominant inheritance.",
+        "extendedExplanation": "Other options: The other three are typical of AR.\n\nHigh-yield: AR: horizontal pedigree (siblings affected, parents healthy carriers).",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q038"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q039",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Malnutrition (PEM, Kwashiorkor, Marasmus)",
+      "question": {
+        "id": "peds-html-20261220-q039",
+        "stem": "Best initial management step for a child with severe kwashiorkor:",
+        "options": [
+          "High-protein diet immediately",
+          "Intravenous diuretics",
+          "Slow introduction of nutrients with electrolyte correction",
+          "High-dose iron supplementation"
+        ],
+        "correctIndex": 2,
+        "explanation": "Careful slow refeeding with electrolyte correction avoids refeeding syndrome.",
+        "extendedExplanation": "Other options: Rapid protein loading is dangerous. Diuretics worsen electrolyte imbalance. Iron is delayed.\n\nHigh-yield: Check potassium and magnesium, treat infection and hypoglycemia first.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q039"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q040",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Vitamins & Micronutrient Deficiencies",
+      "question": {
+        "id": "peds-html-20261220-q040",
+        "stem": "A child with vitamin B3 deficiency typically presents with:",
+        "options": [
+          "Muscle cramps, edema and skin lesions",
+          "Sore throat, fever and swollen glands",
+          "Dermatitis, diarrhea and dementia",
+          "Jaundice and enlarged liver"
+        ],
+        "correctIndex": 2,
+        "explanation": "Pellagra is the 3 Ds: dermatitis, diarrhea, dementia.",
+        "extendedExplanation": "Other options: The others do not match niacin deficiency.\n\nHigh-yield: Sun-exposed skin (Casal necklace) is characteristic.",
+        "tag": "Previous Years",
+        "kind": "Clinical Case",
+        "source": "peds_mcq.html — Q040"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q041",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Poisoning & Toxicology",
+      "question": {
+        "id": "peds-html-20261220-q041",
+        "stem": "Incorrect matching of poison and antidote:",
+        "options": [
+          "Acetaminophen - N-acetylcysteine",
+          "Iron - Deferoxamine",
+          "Benzodiazepines - Nalorphine",
+          "Carbon monoxide - 100% oxygen"
+        ],
+        "correctIndex": 2,
+        "explanation": "The benzodiazepine antidote is flumazenil.",
+        "extendedExplanation": "Other options: The other pairs are correct.\n\nHigh-yield: Opioids: naloxone. Organophosphates: atropine.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q041"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q042",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Poisoning & Toxicology",
+      "question": {
+        "id": "peds-html-20261220-q042",
+        "stem": "A 10-year-old is found unconscious after a gas heater overnight, with HR 110, RR 24, SpO2 99% and normal PaO2. Most likely cause:",
+        "options": [
+          "Hypoglycemia",
+          "Carbon monoxide poisoning",
+          "Viral encephalitis",
+          "Acute asthma exacerbation"
+        ],
+        "correctIndex": 1,
+        "explanation": "Normal SpO2 and PaO2 do not exclude CO poisoning because pulse oximetry reads carboxyhemoglobin as oxyhemoglobin.",
+        "extendedExplanation": "Other options: Glucose is normal. Encephalitis and asthma do not fit the exposure.\n\nHigh-yield: Treat with 100% oxygen. Confirm with co-oximetry.",
+        "tag": "Previous Years",
+        "kind": "Clinical Case",
+        "source": "peds_mcq.html — Q042"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q043",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Primary Immunodeficiency & Allergy",
+      "question": {
+        "id": "peds-html-20261220-q043",
+        "stem": "A 2-year-old with recurrent skin abscesses, Aspergillus pneumonia and a positive NBT test. Gold standard investigation:",
+        "options": [
+          "Complete blood count",
+          "Dihydrorhodamine (DHR) 123 flow cytometry",
+          "Serum immunoglobulin levels",
+          "Lymphocyte subset analysis"
+        ],
+        "correctIndex": 1,
+        "explanation": "The case is chronic granulomatous disease, and DHR flow cytometry confirms the oxidative burst defect.",
+        "extendedExplanation": "Other options: CBC and immunoglobulins are normal in CGD.\n\nHigh-yield: Prophylaxis: TMP-SMX plus itraconazole.",
+        "tag": "Previous Years",
+        "kind": "Investigation",
+        "source": "peds_mcq.html — Q043"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q044",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Primary Immunodeficiency & Allergy",
+      "question": {
+        "id": "peds-html-20261220-q044",
+        "stem": "A 6-month-old with severe eczema, thrombocytopenia, recurrent infections, low IgM and high IgA/IgE:",
+        "options": [
+          "DiGeorge syndrome",
+          "Ataxia-telangiectasia",
+          "Wiskott-Aldrich syndrome",
+          "Severe combined immunodeficiency"
+        ],
+        "correctIndex": 2,
+        "explanation": "The triad of eczema, thrombocytopenia and infections with this Ig pattern is Wiskott-Aldrich.",
+        "extendedExplanation": "Other options: DiGeorge has hypocalcemia and heart defects. Ataxia-telangiectasia has ataxia. SCID has severe early infections.\n\nHigh-yield: X-linked recessive. Small platelets.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q044"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q045",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Prematurity & Low Birth Weight",
+      "question": {
+        "id": "peds-html-20261220-q045",
+        "stem": "Risk factor for neonatal hypothermia:",
+        "options": [
+          "Macrosomia",
+          "Prematurity",
+          "Post-term infant",
+          "Polycythemia"
+        ],
+        "correctIndex": 1,
+        "explanation": "Preterm babies have a large surface area, little fat and poor heat production.",
+        "extendedExplanation": "Other options: The other options are not recognised risk factors.\n\nHigh-yield: Keep the baby warm: dry, skin-to-skin, hat.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q045"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q047",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Congenital Anomalies & Neonatal Surgical Conditions",
+      "question": {
+        "id": "peds-html-20261220-q047",
+        "stem": "A neonate with cyanosis that improves with crying likely has:",
+        "options": [
+          "Choanal atresia",
+          "Pulmonary atresia",
+          "Tetralogy of Fallot",
+          "Transposition of the great arteries"
+        ],
+        "correctIndex": 0,
+        "explanation": "Newborns are obligate nose breathers, so bilateral choanal atresia causes cyanosis that relieves when they cry and open the mouth.",
+        "extendedExplanation": "Other options: Cardiac causes get worse with crying.\n\nHigh-yield: Cannot pass a nasogastric tube through the nose.",
+        "tag": "Previous Years",
+        "kind": "Clinical Case",
+        "source": "peds_mcq.html — Q047"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q048",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Infant of Diabetic Mother",
+      "question": {
+        "id": "peds-html-20261220-q048",
+        "stem": "Most common cause of hypoglycemia in infants of diabetic mothers:",
+        "options": [
+          "Hyperinsulinism",
+          "Infection",
+          "Liver failure",
+          "Poor feeding"
+        ],
+        "correctIndex": 0,
+        "explanation": "Maternal hyperglycemia causes fetal islet hyperplasia, so insulin stays high after birth.",
+        "extendedExplanation": "Other options: The others are not the main mechanism.\n\nHigh-yield: Feed early and check glucose.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q048"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q049",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Neonatal Jaundice & Kernicterus",
+      "question": {
+        "id": "peds-html-20261220-q049",
+        "stem": "A 12-hour-old breastfed baby, mother O+, baby A+, bilirubin 5, weakly positive Coombs. Diagnosis:",
+        "options": [
+          "Physiological jaundice",
+          "ABO incompatibility",
+          "Breast milk jaundice",
+          "Neonatal sepsis"
+        ],
+        "correctIndex": 1,
+        "explanation": "Jaundice in the first 24 hours is always pathological, and the O mother with A baby plus positive Coombs gives ABO incompatibility.",
+        "extendedExplanation": "Other options: Physiological and breast milk jaundice start after day 2-3.\n\nHigh-yield: Treat with intensive phototherapy. Kernicterus is the complication to prevent.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q049"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q050",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Newborn Examination & Neonatal Skin/Umbilical Conditions",
+      "question": {
+        "id": "peds-html-20261220-q050",
+        "stem": "Incorrect statement about cephalohematoma:",
+        "options": [
+          "It is a subperiosteal hemorrhage",
+          "It may extend across the midline",
+          "No discoloration of the overlying scalp",
+          "May be associated with an underlying skull fracture"
+        ],
+        "correctIndex": 1,
+        "explanation": "It is limited by suture lines and does not cross the midline.",
+        "extendedExplanation": "Other options: The other statements are true.\n\nHigh-yield: Caput succedaneum crosses sutures. Subgaleal hemorrhage crosses sutures and can be dangerous.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q050"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q051",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Pneumonia",
+      "question": {
+        "id": "peds-html-20261220-q051",
+        "stem": "Most common bacterial cause of community-acquired pneumonia in a fully immunized 5-year-old:",
+        "options": [
+          "Mycoplasma pneumoniae",
+          "Staphylococcus aureus",
+          "Streptococcus pneumoniae",
+          "Chlamydia pneumoniae"
+        ],
+        "correctIndex": 2,
+        "explanation": "Pneumococcus remains the leading cause at this age.",
+        "extendedExplanation": "Other options: Mycoplasma is more typical above 5 years. Staph and Chlamydia are less common.\n\nHigh-yield: First-line treatment: amoxicillin or co-amoxiclav.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q051"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q052",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Pneumonia",
+      "question": {
+        "id": "peds-html-20261220-q052",
+        "stem": "A 4-year-old with fever, cough, crackles over the right lower zone and right lower lobe consolidation. First-line treatment:",
+        "options": [
+          "Oseltamivir",
+          "Supportive care only",
+          "Co-amoxicillin",
+          "Azithromycin"
+        ],
+        "correctIndex": 2,
+        "explanation": "Lobar consolidation is bacterial pneumonia, so give a beta-lactam.",
+        "extendedExplanation": "Other options: Oseltamivir is for influenza. Azithromycin is for atypical organisms.\n\nHigh-yield: Complication: pleural effusion.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q052"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q053",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Asthma",
+      "question": {
+        "id": "peds-html-20261220-q053",
+        "stem": "Medication to add first when a child needs SABA more than twice weekly:",
+        "options": [
+          "Oral montelukast",
+          "Low-dose inhaled corticosteroid",
+          "Long-acting beta-agonist",
+          "Theophylline"
+        ],
+        "correctIndex": 1,
+        "explanation": "Frequent SABA use means uncontrolled asthma, and ICS is the preventer of choice.",
+        "extendedExplanation": "Other options: The others are add-ons or second-line.\n\nHigh-yield: Step up: ICS, then ICS plus LABA.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q053"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q054",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Asthma",
+      "question": {
+        "id": "peds-html-20261220-q054",
+        "stem": "A 4-year-old with chronic nocturnal cough and intermittent wheeze. How should his bronchodilator be delivered?",
+        "options": [
+          "Dry powder inhaler",
+          "Metered dose inhaler alone",
+          "Metered dose inhaler with spacer",
+          "Nebulizer"
+        ],
+        "correctIndex": 2,
+        "explanation": "Young children cannot coordinate an inhaler, so a spacer is needed.",
+        "extendedExplanation": "Other options: Dry powder needs a strong inspiration. A nebulizer is not first choice.\n\nHigh-yield: Add a mask under 3 years.",
+        "tag": "Previous Years",
+        "kind": "Clinical Case",
+        "source": "peds_mcq.html — Q054"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q055",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Heart Failure & Cardiomyopathy",
+      "question": {
+        "id": "peds-html-20261220-q055",
+        "stem": "Beck's triad is most associated with:",
+        "options": [
+          "Dilated cardiomyopathy",
+          "Viral myocarditis",
+          "Cardiac tamponade",
+          "Congestive heart failure"
+        ],
+        "correctIndex": 2,
+        "explanation": "Beck's triad: hypotension, muffled heart sounds, raised JVP.",
+        "extendedExplanation": "Other options: The others do not produce this triad.\n\nHigh-yield: Treat with pericardiocentesis.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q055"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q056",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Cyanotic Congenital Heart Disease",
+      "question": {
+        "id": "peds-html-20261220-q056",
+        "stem": "Most characteristic feature of TGA in neonates:",
+        "options": [
+          "Cyanosis unresponsive to oxygen",
+          "Recurrent chest infections",
+          "Ejection systolic murmur",
+          "Clubbing in the first week"
+        ],
+        "correctIndex": 0,
+        "explanation": "Two parallel circulations cause severe cyanosis that oxygen does not fix.",
+        "extendedExplanation": "Other options: Chest infections suggest left-to-right shunts. Clubbing needs months.\n\nHigh-yield: Keep the ductus open with prostaglandin E1.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q056"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q057",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Acyanotic Congenital Heart Disease",
+      "question": {
+        "id": "peds-html-20261220-q057",
+        "stem": "NOT associated with increased pulmonary blood flow:",
+        "options": [
+          "ASD ostium primum",
+          "VSD",
+          "Complete AV canal",
+          "Valvular pulmonary stenosis"
+        ],
+        "correctIndex": 3,
+        "explanation": "Pulmonary stenosis obstructs flow, so pulmonary blood flow falls.",
+        "extendedExplanation": "Other options: The others are left-to-right shunts.\n\nHigh-yield: Left-to-right shunts: ASD, VSD, PDA, AVSD.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q057"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q058",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Urinary Tract Infection & Vesicoureteric Reflux",
+      "question": {
+        "id": "peds-html-20261220-q058",
+        "stem": "Drug causing hemorrhagic cystitis:",
+        "options": [
+          "Cyclophosphamide",
+          "Sulfonamides",
+          "Chloroquine",
+          "Gentamycin"
+        ],
+        "correctIndex": 0,
+        "explanation": "Its metabolite acrolein damages the bladder lining.",
+        "extendedExplanation": "Other options: The others cause other toxicities.\n\nHigh-yield: Prevent with mesna and hydration.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q058"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q059",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Acute & Chronic Renal Failure, Haemolytic Uraemic Syndrome",
+      "question": {
+        "id": "peds-html-20261220-q059",
+        "stem": "A 12-year-old with Hb 6.9, creatinine 10.2, K 6.8, ECG with tall T waves and small kidneys. Most immediately life-threatening abnormality:",
+        "options": [
+          "Hyperkalemia",
+          "Hyperphosphatemia",
+          "Hypertension",
+          "Hypocalcemia"
+        ],
+        "correctIndex": 0,
+        "explanation": "Hyperkalemia causes fatal arrhythmias.",
+        "extendedExplanation": "Other options: The others are important but not as immediate.\n\nHigh-yield: This is end-stage renal disease: small kidneys mean chronic.",
+        "tag": "Previous Years",
+        "kind": "Clinical Case",
+        "source": "peds_mcq.html — Q059"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q060",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Type 1 Diabetes Mellitus & DKA",
+      "question": {
+        "id": "peds-html-20261220-q060",
+        "stem": "Initial fluid for resuscitation in DKA:",
+        "options": [
+          "5% Dextrose water",
+          "0.9% Saline",
+          "Ringer's lactate only",
+          "3% Saline"
+        ],
+        "correctIndex": 1,
+        "explanation": "Restore volume with isotonic saline.",
+        "extendedExplanation": "Other options: Dextrose is added later. Hypertonic saline is not used.\n\nHigh-yield: Correct fluids slowly to avoid cerebral edema.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q060"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q061",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Type 1 Diabetes Mellitus & DKA",
+      "question": {
+        "id": "peds-html-20261220-q061",
+        "stem": "Incorrect about diagnosing type 1 diabetes:",
+        "options": [
+          "FBG 126 or more",
+          "RBG 200 or more",
+          "Low C-peptide",
+          "HbA1c 5.7% or less"
+        ],
+        "correctIndex": 3,
+        "explanation": "HbA1c of 6.5% or more is diagnostic.",
+        "extendedExplanation": "Other options: The other criteria are correct.\n\nHigh-yield: 5.7-6.4% is prediabetes.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q061"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q062",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Short Stature & Growth Hormone Disorders",
+      "question": {
+        "id": "peds-html-20261220-q062",
+        "stem": "Which does NOT stimulate growth hormone release?",
+        "options": [
+          "Sleep",
+          "Exercise",
+          "Puberty",
+          "Hyperglycemia"
+        ],
+        "correctIndex": 3,
+        "explanation": "High glucose suppresses GH.",
+        "extendedExplanation": "Other options: The other three stimulate it.\n\nHigh-yield: Hypoglycemia stimulates GH, used in provocation tests.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q062"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q063",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Puberty & Precocious/Delayed Puberty",
+      "question": {
+        "id": "peds-html-20261220-q063",
+        "stem": "A 14-year-old boy with no puberty, short stature, normal growth velocity and delayed bone age:",
+        "options": [
+          "Kallmann syndrome",
+          "Constitutional delay of growth and puberty",
+          "GH deficiency",
+          "Hypergonadotropic hypogonadism"
+        ],
+        "correctIndex": 1,
+        "explanation": "Normal growth velocity with delayed bone age means he will catch up.",
+        "extendedExplanation": "Other options: The others have low velocity or lack of smell.\n\nHigh-yield: Often a family history of late puberty.",
+        "tag": "Previous Years",
+        "kind": "Clinical Case",
+        "source": "peds_mcq.html — Q063"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q064",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Iron Deficiency Anaemia",
+      "question": {
+        "id": "peds-html-20261220-q064",
+        "stem": "A 15-month-old with iron deficiency anemia, no improvement after 2 months of oral iron. Next step:",
+        "options": [
+          "Increase the dose",
+          "Switch to vitamin B12",
+          "Assess drug adherence",
+          "Bone marrow biopsy"
+        ],
+        "correctIndex": 2,
+        "explanation": "Poor compliance is the most common reason for failure.",
+        "extendedExplanation": "Other options: Other tests come after adherence and ongoing blood loss are checked.\n\nHigh-yield: Check diet and malabsorption next.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q064"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q065",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Thalassaemia & Sickle Cell Disease",
+      "question": {
+        "id": "peds-html-20261220-q065",
+        "stem": "Incorrect indication for blood transfusion in sickle cell anemia:",
+        "options": [
+          "Acute chest syndrome",
+          "Stroke",
+          "Chronic intolerable pain syndrome",
+          "Splenic sequestration"
+        ],
+        "correctIndex": 2,
+        "explanation": "Pain is treated with analgesia and fluids, not transfusion.",
+        "extendedExplanation": "Other options: The others are accepted indications.\n\nHigh-yield: Stroke prevention: transcranial doppler screening.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q065"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q066",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Normal Development & Developmental Milestones",
+      "question": {
+        "id": "peds-html-20261220-q066",
+        "stem": "A 19-month-old only babbles, no distinct words, walks and feeds with a spoon. First action:",
+        "options": [
+          "Hearing test",
+          "Assessment by an autism team",
+          "Reassure",
+          "Refer to ENT surgeon"
+        ],
+        "correctIndex": 0,
+        "explanation": "Isolated speech delay needs hearing assessment first.",
+        "extendedExplanation": "Other options: Normal social skills make autism unlikely. Reassurance is unsafe.\n\nHigh-yield: Exclude hearing loss in every speech delay.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q066"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q067",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Neuromuscular Disorders",
+      "question": {
+        "id": "peds-html-20261220-q067",
+        "stem": "Incorrect about Duchenne muscular dystrophy:",
+        "options": [
+          "X-linked recessive",
+          "Waddling gait",
+          "Creatine kinase normal or mildly raised",
+          "Steroids preserve mobility"
+        ],
+        "correctIndex": 2,
+        "explanation": "CK is markedly elevated, often 10-100 times normal.",
+        "extendedExplanation": "Other options: The other statements are true.\n\nHigh-yield: Gowers sign and calf pseudohypertrophy.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q067"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q068",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Neuromuscular Disorders",
+      "question": {
+        "id": "peds-html-20261220-q068",
+        "stem": "A 4-year-old can't stand for 3 days, URTI 2 weeks ago, reduced power and tone, absent reflexes. Diagnosis:",
+        "options": [
+          "Muscular dystrophy",
+          "Poliomyelitis",
+          "Spinal muscular atrophy",
+          "Guillain-Barre syndrome"
+        ],
+        "correctIndex": 3,
+        "explanation": "Ascending flaccid paralysis with areflexia after infection is GBS.",
+        "extendedExplanation": "Other options: Polio is asymmetric with fever. SMA and dystrophy are not post-infectious.\n\nHigh-yield: CSF: high protein with normal cells. Treat with IVIG or plasmapheresis.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q068"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q069",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Hydrocephalus, Head Size & Neural Tube Defects",
+      "question": {
+        "id": "peds-html-20261220-q069",
+        "stem": "A child with a VP shunt has headache, vomiting, drowsiness, bradycardia and hypertension. Most likely diagnosis:",
+        "options": [
+          "Shunt infection",
+          "Shunt malfunction",
+          "Acute gastroenteritis",
+          "Migraine"
+        ],
+        "correctIndex": 1,
+        "explanation": "No fever with raised ICP signs means obstruction.",
+        "extendedExplanation": "Other options: Infection would cause fever.\n\nHigh-yield: Bradycardia with hypertension is the Cushing reflex. Do CT brain first.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q069"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q070",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Hypoxic-Ischaemic Encephalopathy & Birth Asphyxia",
+      "question": {
+        "id": "peds-html-20261220-q070",
+        "stem": "First step immediately after birth if the newborn is not crying and breathing:",
+        "options": [
+          "Call for help immediately",
+          "Give positive pressure ventilation",
+          "Provide chest compression",
+          "Warm, dry, position, stimulate and clear airway if needed"
+        ],
+        "correctIndex": 3,
+        "explanation": "Initial steps come before ventilation: warmth, drying, positioning and stimulation.",
+        "extendedExplanation": "Other options: PPV is started if apnea or HR below 100 persists. Compressions only if HR stays below 60.\n\nHigh-yield: Most babies respond to the initial steps.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q070"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q071",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Gastro-oesophageal Reflux",
+      "question": {
+        "id": "peds-html-20261220-q071",
+        "stem": "A 5-month-old has frequent regurgitation, irritability and poor weight gain. Correct statement:",
+        "options": [
+          "The infant is a happy spitter",
+          "Differential includes GERD, cow's milk protein allergy and anatomical obstruction",
+          "If conservative measures fail, start a PPI and use prone position during sleep",
+          "A barium study is the gold standard for acid reflux"
+        ],
+        "correctIndex": 1,
+        "explanation": "Poor weight gain and irritability exclude a simple happy spitter and need a differential.",
+        "extendedExplanation": "Other options: Prone sleeping raises SIDS risk. Barium is not the gold standard.\n\nHigh-yield: Happy spitters thrive and are not distressed.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q071"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q072",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Constipation & Hirschsprung Disease",
+      "question": {
+        "id": "peds-html-20261220-q072",
+        "stem": "Incorrect statement about constipation in children:",
+        "options": [
+          "Functional constipation accounts for most cases",
+          "It may occur secondary to hyperthyroidism",
+          "Delayed passage of meconium beyond 24 hours is alarming",
+          "It can be an initial presentation of celiac disease"
+        ],
+        "correctIndex": 1,
+        "explanation": "Hypothyroidism, not hyperthyroidism, causes constipation.",
+        "extendedExplanation": "Other options: The other statements are true.\n\nHigh-yield: Late meconium: think Hirschsprung and cystic fibrosis.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q072"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q073",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Inflammatory Bowel Disease",
+      "question": {
+        "id": "peds-html-20261220-q073",
+        "stem": "A 12-year-old with chronic abdominal pain, diarrhea, anemia, raised ESR, skip lesions in the terminal ileum and non-caseating granulomas. Diagnosis:",
+        "options": [
+          "Irritable bowel syndrome",
+          "Celiac disease",
+          "Crohn's disease",
+          "Acute gastroenteritis"
+        ],
+        "correctIndex": 2,
+        "explanation": "Transmural inflammation with skip lesions and granulomas is Crohn's.",
+        "extendedExplanation": "Other options: IBS has normal investigations. Celiac affects villi, not granulomas.\n\nHigh-yield: Extra-intestinal: arthritis. Mild disease: aminosalicylates.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q073"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q074",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Acute & Chronic Diarrhoea",
+      "question": {
+        "id": "peds-html-20261220-q074",
+        "stem": "Incorrect about Enterobius vermicularis (pinworm):",
+        "options": [
+          "Nocturnal perianal pruritus",
+          "Mebendazole is the drug of choice",
+          "A common cause of failure to thrive",
+          "Cellophane tape test in the early morning"
+        ],
+        "correctIndex": 2,
+        "explanation": "Pinworm does not cause malabsorption or failure to thrive.",
+        "extendedExplanation": "Other options: The others are true.\n\nHigh-yield: Treat the whole family.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q074"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q075",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Tuberculosis",
+      "question": {
+        "id": "peds-html-20261220-q075",
+        "stem": "First-line regimen for drug-susceptible pulmonary TB in a child:",
+        "options": [
+          "Isoniazid alone for 6 months",
+          "HRZE for 2 months then HR for 4 months",
+          "Rifampin plus pyrazinamide for 6 months",
+          "Isoniazid plus ethambutol for 12 months"
+        ],
+        "correctIndex": 1,
+        "explanation": "Four drugs for the intensive phase then two for the continuation phase.",
+        "extendedExplanation": "Other options: Single or two-drug regimens risk resistance.\n\nHigh-yield: Gold standard: culture of sputum or gastric aspirate.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q075"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q076",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Other Bacterial Infections & Antibiotic Use",
+      "question": {
+        "id": "peds-html-20261220-q076",
+        "stem": "Incorrect clinical feature of shigellosis:",
+        "options": [
+          "Incubation period of 12 hours to several days",
+          "Most children never progress to bloody diarrhea",
+          "Untreated diarrhea lasts more than 4 weeks",
+          "Seizure is the most common extra-intestinal manifestation"
+        ],
+        "correctIndex": 2,
+        "explanation": "Untreated shigellosis is self-limited and ends in about 2 weeks.",
+        "extendedExplanation": "Other options: The other statements are true.\n\nHigh-yield: Febrile seizures are the most frequent neurologic complication.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q076"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q077",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "HIV & Mother-to-Child Transmission",
+      "question": {
+        "id": "peds-html-20261220-q077",
+        "stem": "In a perinatally infected child, the most important predictor of progression and need for ART:",
+        "options": [
+          "Absolute lymphocyte count",
+          "CD4+ T lymphocyte percentage or count",
+          "Serum HIV RNA alone",
+          "Platelet count"
+        ],
+        "correctIndex": 1,
+        "explanation": "CD4 reflects immune damage and guides ART decisions.",
+        "extendedExplanation": "Other options: Viral load alone does not show disease severity.\n\nHigh-yield: CD4 percentage is used in young children.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q077"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q078",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Liver Disease, Hepatitis & Portal Hypertension",
+      "question": {
+        "id": "peds-html-20261220-q078",
+        "stem": "Treatment of acute viral hepatitis includes all EXCEPT:",
+        "options": [
+          "Avoid vigorous activity",
+          "Aspirin is the drug of choice for fever",
+          "IV dextrose saline if persistently vomiting",
+          "High-calorie, low-fat diet"
+        ],
+        "correctIndex": 1,
+        "explanation": "Aspirin is avoided because of liver injury and Reye syndrome.",
+        "extendedExplanation": "Other options: The others are supportive measures.\n\nHigh-yield: Use paracetamol cautiously for fever.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q078"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q079",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Vaccination & Immunisation",
+      "question": {
+        "id": "peds-html-20261220-q079",
+        "stem": "Incorrect about the rotavirus vaccine in the Libyan schedule:",
+        "options": [
+          "Live attenuated vaccine",
+          "Given orally",
+          "Given at 2, 4 and 6 months",
+          "Given at nine months"
+        ],
+        "correctIndex": 3,
+        "explanation": "It is given in early infancy, not at nine months.",
+        "extendedExplanation": "Other options: The other statements are true.\n\nHigh-yield: Measles vaccine is injected, not oral.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q079"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q080",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Heart Failure & Cardiomyopathy",
+      "question": {
+        "id": "peds-html-20261220-q080",
+        "stem": "A 10-month-old with heart failure, muffled S1, an apical pansystolic murmur and a cold 4 weeks ago. Likely pathology:",
+        "options": [
+          "Big VSD",
+          "Acute myocarditis with dilated cardiomyopathy",
+          "Acute rheumatic fever",
+          "Infective endocarditis"
+        ],
+        "correctIndex": 1,
+        "explanation": "Heart failure after a viral illness means post-viral myocarditis.",
+        "extendedExplanation": "Other options: VSD would give a harsh murmur earlier. ARF is unusual under 5 years.\n\nHigh-yield: Echocardiography is the best test.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q080"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q081",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Acyanotic Congenital Heart Disease",
+      "question": {
+        "id": "peds-html-20261220-q081",
+        "stem": "Regarding congenital heart disease:",
+        "options": [
+          "The incidence is about 8 per 100 live births",
+          "A common cause of failure to thrive in the first year",
+          "Etiology is multifactorial",
+          "Cyanotic CHD almost always has a benign course"
+        ],
+        "correctIndex": 2,
+        "explanation": "Most CHD arises from genes plus environment.",
+        "extendedExplanation": "Other options: The incidence is about 8 per 1000. Cyanotic CHD is serious.\n\nHigh-yield: Chromosomal causes: Down, Turner, DiGeorge.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q081"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q082",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Thalassaemia & Sickle Cell Disease",
+      "question": {
+        "id": "peds-html-20261220-q082",
+        "stem": "A 10-month-old with progressive pallor, jaundice, abdominal distension and hepatosplenomegaly. Diagnosis:",
+        "options": [
+          "Beta thalassemia major",
+          "Alpha thalassemia",
+          "Iron deficiency anemia",
+          "B12 deficiency anemia"
+        ],
+        "correctIndex": 0,
+        "explanation": "Hemolysis with extramedullary hematopoiesis shows at 6-12 months when HbF falls.",
+        "extendedExplanation": "Other options: Iron deficiency does not cause splenomegaly.\n\nHigh-yield: Microcytic anemia and target cells.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q082"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q083",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Haemolytic Anaemias & Bone Marrow Failure",
+      "question": {
+        "id": "peds-html-20261220-q083",
+        "stem": "Incorrect about hereditary spherocytosis:",
+        "options": [
+          "Can cause severe early neonatal anemia",
+          "Hemoglobin electrophoresis is diagnostic",
+          "Splenectomy is beneficial",
+          "Gallstones are a complication"
+        ],
+        "correctIndex": 1,
+        "explanation": "Diagnosis uses the osmotic fragility test or EMA binding.",
+        "extendedExplanation": "Other options: The rest are true.\n\nHigh-yield: Splenectomy is delayed until after age 5.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q083"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q084",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Solid Tumours (Wilms, Neuroblastoma, Brain)",
+      "question": {
+        "id": "peds-html-20261220-q084",
+        "stem": "A 2-year-old with a left abdominal mass that does not cross the midline, no hepatosplenomegaly. Diagnosis:",
+        "options": [
+          "Wilms tumor (nephroblastoma)",
+          "Lymphoma",
+          "Neuroblastoma",
+          "Hepatoblastoma"
+        ],
+        "correctIndex": 0,
+        "explanation": "A well child with a unilateral flank mass is Wilms.",
+        "extendedExplanation": "Other options: Neuroblastoma crosses the midline.\n\nHigh-yield: Look for hypertension and hematuria.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q084"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q085",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Leukaemia, Lymphoma & Childhood Cancers",
+      "question": {
+        "id": "peds-html-20261220-q085",
+        "stem": "Incorrect about tumor lysis syndrome:",
+        "options": [
+          "Hypercalcemia",
+          "Hyperuricemia",
+          "Hyperkalemia",
+          "High blood urea"
+        ],
+        "correctIndex": 0,
+        "explanation": "TLS causes hypocalcemia from hyperphosphatemia.",
+        "extendedExplanation": "Other options: The others are features.\n\nHigh-yield: Prevent with hydration and allopurinol or rasburicase.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q085"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q086",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Leukaemia, Lymphoma & Childhood Cancers",
+      "question": {
+        "id": "peds-html-20261220-q086",
+        "stem": "A 5-year-old with pallor, fever, petechiae, generalised lymphadenopathy, Hb 8, WBC 65 and platelets 50. Most likely diagnosis:",
+        "options": [
+          "Acute lymphoblastic leukemia",
+          "Histiocytosis",
+          "Acute myeloid leukemia",
+          "Lymphoma"
+        ],
+        "correctIndex": 0,
+        "explanation": "Cytopenias with a high WBC and lymphadenopathy are ALL, the commonest childhood cancer.",
+        "extendedExplanation": "Other options: AML is less common in this age.\n\nHigh-yield: Next step: blood film and bone marrow aspiration.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q086"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q087",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Solid Tumours (Wilms, Neuroblastoma, Brain)",
+      "question": {
+        "id": "peds-html-20261220-q087",
+        "stem": "Incorrect about brain tumors in children:",
+        "options": [
+          "Almost always primary",
+          "Headache is worse on lying down",
+          "Most are supratentorial",
+          "MRI is the best method for diagnosis"
+        ],
+        "correctIndex": 2,
+        "explanation": "Most childhood brain tumors are infratentorial.",
+        "extendedExplanation": "Other options: The other statements are correct.\n\nHigh-yield: Medulloblastoma is the most common malignant tumor.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q087"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q088",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Eczema & Skin Disorders",
+      "question": {
+        "id": "peds-html-20261220-q088",
+        "stem": "Incorrect about Sturge-Weber syndrome:",
+        "options": [
+          "Autosomal recessive inheritance",
+          "Port-wine stain involves the ophthalmic division of V",
+          "Epilepsy, intellectual disability and hemiplegia",
+          "Ipsilateral glaucoma assessment"
+        ],
+        "correctIndex": 0,
+        "explanation": "It is sporadic, not inherited.",
+        "extendedExplanation": "Other options: The rest are correct.\n\nHigh-yield: Tram-track calcification on CT.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q088"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q089",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Normal Development & Developmental Milestones",
+      "question": {
+        "id": "peds-html-20261220-q089",
+        "stem": "Most appropriate answer to parents of a baby with Down syndrome about development:",
+        "options": [
+          "Stimulation will achieve normal development",
+          "Motor development is the most affected",
+          "Delay will normalise later",
+          "Delay is universal, social development relatively spared"
+        ],
+        "correctIndex": 3,
+        "explanation": "Global developmental delay occurs in all, with relatively preserved social skills.",
+        "extendedExplanation": "Other options: Stimulation helps but cannot normalise.\n\nHigh-yield: Language is more affected than motor.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q089"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q090",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Autism Spectrum Disorder & Developmental/Behavioural Disorders",
+      "question": {
+        "id": "peds-html-20261220-q090",
+        "stem": "Incorrect about ADHD diagnosis:",
+        "options": [
+          "Must begin before age 6",
+          "Present for at least 6 months",
+          "Present in 2 or more settings",
+          "Not secondary to another disorder"
+        ],
+        "correctIndex": 0,
+        "explanation": "Symptoms must start before age 12.",
+        "extendedExplanation": "Other options: The others are criteria.\n\nHigh-yield: First-line in school-age children: behavioral therapy and stimulants.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q090"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q091",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Chromosomal Disorders (Down, Turner, Klinefelter...)",
+      "question": {
+        "id": "peds-html-20261220-q091",
+        "stem": "NOT found in a baby with Edwards syndrome (trisomy 18):",
+        "options": [
+          "Clenched fists",
+          "Rocker-bottom feet",
+          "Cardiac malformations",
+          "Macrocephaly"
+        ],
+        "correctIndex": 3,
+        "explanation": "Edwards has microcephaly.",
+        "extendedExplanation": "Other options: The others are classic.\n\nHigh-yield: Overlapping fingers, low-set ears.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q091"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q092",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Hyperthyroidism & Graves Disease",
+      "question": {
+        "id": "peds-html-20261220-q092",
+        "stem": "A 15-year-old with diarrhea, weight loss and palpitations. Which result confirms hyperthyroidism?",
+        "options": [
+          "High TSH, high FT4",
+          "High TSH, low FT4",
+          "Low TSH, high FT4",
+          "Low TSH, low FT4"
+        ],
+        "correctIndex": 2,
+        "explanation": "Excess thyroid hormone suppresses TSH.",
+        "extendedExplanation": "Other options: High TSH with low FT4 is primary hypothyroidism.\n\nHigh-yield: Most common cause: Graves disease.",
+        "tag": "Previous Years",
+        "kind": "Investigation",
+        "source": "peds_mcq.html — Q092"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q093",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Congenital & Acquired Hypothyroidism",
+      "question": {
+        "id": "peds-html-20261220-q093",
+        "stem": "About congenital hypothyroidism:",
+        "options": [
+          "The earlier the diagnosis and treatment, the better the prognosis",
+          "Screen within first 24 hours",
+          "Most features present in the first week",
+          "Causes advanced bone age"
+        ],
+        "correctIndex": 0,
+        "explanation": "Early levothyroxine prevents intellectual disability.",
+        "extendedExplanation": "Other options: Screening is days 2-5. Features appear later and bone age is delayed.\n\nHigh-yield: Treat with levothyroxine.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q093"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q094",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Urinary Tract Infection & Vesicoureteric Reflux",
+      "question": {
+        "id": "peds-html-20261220-q094",
+        "stem": "A 6-week-old with E. coli at 2000 colonies/uL. Definite UTI evidence if urine is taken from:",
+        "options": [
+          "A specific gravity of 1.008",
+          "A urine bag on the perineum",
+          "An ileal-loop bag",
+          "A suprapubic tap"
+        ],
+        "correctIndex": 3,
+        "explanation": "Suprapubic aspiration avoids contamination, so any growth is significant.",
+        "extendedExplanation": "Other options: Bag samples are often contaminated.\n\nHigh-yield: Catheter specimen is the other acceptable method.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q094"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q095",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Clinical Practice, Injury Prevention & Other General Paediatrics",
+      "question": {
+        "id": "peds-html-20261220-q095",
+        "stem": "Most reliable early sign of shock:",
+        "options": [
+          "Hypotension",
+          "Tachycardia",
+          "Cold clammy extremities",
+          "Oliguria"
+        ],
+        "correctIndex": 1,
+        "explanation": "Tachycardia appears first, as compensation.",
+        "extendedExplanation": "Other options: Hypotension and oliguria are late.\n\nHigh-yield: Hypotension means decompensated shock.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q095"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q096",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Breastfeeding & Infant Feeding",
+      "question": {
+        "id": "peds-html-20261220-q096",
+        "stem": "Which is an indication to stop breastfeeding?",
+        "options": [
+          "Extremely low birth weight",
+          "Mother on chemotherapy",
+          "Cow's milk allergy",
+          "Cracked nipple"
+        ],
+        "correctIndex": 1,
+        "explanation": "Chemotherapy drugs pass into milk.",
+        "extendedExplanation": "Other options: The others are not contraindications.\n\nHigh-yield: Others: HIV where safe alternatives exist, galactosemia.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q096"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q097",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Newborn Examination & Neonatal Skin/Umbilical Conditions",
+      "question": {
+        "id": "peds-html-20261220-q097",
+        "stem": "Incorrect for the newborn baby:",
+        "options": [
+          "Birth weight 2.5-4.5 kg",
+          "Core body temperature 35.5 C",
+          "Early vaginal bleeding is common",
+          "Respiratory rate below 60 per minute"
+        ],
+        "correctIndex": 1,
+        "explanation": "Normal core temperature is 36.5-37.5 C. 35.5 C is mild hypothermia.",
+        "extendedExplanation": "Other options: The other statements are normal findings.\n\nHigh-yield: Withdrawal bleeding from maternal hormones is benign.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q097"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q098",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Neonatal Seizures",
+      "question": {
+        "id": "peds-html-20261220-q098",
+        "stem": "Possible causes of neonatal seizures EXCEPT:",
+        "options": [
+          "Febrile convulsion",
+          "Hypoxic ischemic encephalopathy",
+          "Intraventricular hemorrhage",
+          "Vitamin B6 deficiency"
+        ],
+        "correctIndex": 0,
+        "explanation": "Febrile convulsions begin after 6 months of age.",
+        "extendedExplanation": "Other options: The others cause neonatal seizures.\n\nHigh-yield: Check glucose, calcium and sepsis in every neonatal seizure.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q098"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q099",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Neonatal Jaundice & Kernicterus",
+      "question": {
+        "id": "peds-html-20261220-q099",
+        "stem": "The most serious complication that phototherapy aims to prevent in severe jaundice:",
+        "options": [
+          "Anemia",
+          "Dehydration",
+          "Kernicterus",
+          "Hypoglycemia"
+        ],
+        "correctIndex": 2,
+        "explanation": "High unconjugated bilirubin crosses the blood-brain barrier and damages the basal ganglia.",
+        "extendedExplanation": "Other options: The others are not the main concern.\n\nHigh-yield: Exchange transfusion if bilirubin approaches exchange level or signs of encephalopathy appear.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q099"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q100",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Respiratory Distress Syndrome & Neonatal Lung Disease",
+      "question": {
+        "id": "peds-html-20261220-q100",
+        "stem": "A 36-hour-old full-term baby with tachypnea, retractions and ground-glass lungs with air bronchograms. Best initial management:",
+        "options": [
+          "Immediate intubation and ventilation",
+          "Continuous positive airway pressure",
+          "IV surfactant",
+          "High flow nasal cannula"
+        ],
+        "correctIndex": 1,
+        "explanation": "For a breathing baby with moderate respiratory distress, CPAP is the first step.",
+        "extendedExplanation": "Other options: Intubation and surfactant are for severe cases or CPAP failure.\n\nHigh-yield: Surfactant lowers alveolar surface tension.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q100"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q101",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Constipation & Hirschsprung Disease",
+      "question": {
+        "id": "peds-html-20261220-q101",
+        "stem": "A correct disease and radiological sign pair:",
+        "options": [
+          "Intussusception - coffee bean sign",
+          "Necrotizing enterocolitis - pneumatosis intestinalis",
+          "Pyloric stenosis - double bubble sign",
+          "Hirschsprung disease - multiple air-fluid levels"
+        ],
+        "correctIndex": 1,
+        "explanation": "Gas in the bowel wall is NEC.",
+        "extendedExplanation": "Other options: Double bubble is duodenal atresia. Intussusception shows the target sign. Air-fluid levels point to intestinal obstruction.\n\nHigh-yield: Pyloric stenosis: olive mass and ultrasound.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q101"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q102",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Cyanotic Congenital Heart Disease",
+      "question": {
+        "id": "peds-html-20261220-q102",
+        "stem": "A term neonate with central cyanosis not improving with 100% oxygen (positive hyperoxia test). Next step to confirm the diagnosis:",
+        "options": [
+          "Chest X-ray",
+          "Arterial blood gas",
+          "Echocardiography",
+          "CBC"
+        ],
+        "correctIndex": 2,
+        "explanation": "Echocardiography gives the definitive diagnosis of the heart defect.",
+        "extendedExplanation": "Other options: X-ray and ABG support but do not confirm.\n\nHigh-yield: Start prostaglandin E1 if a duct-dependent lesion is suspected.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q102"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q103",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Acyanotic Congenital Heart Disease",
+      "question": {
+        "id": "peds-html-20261220-q103",
+        "stem": "Correct statement about persistent ductus arteriosus (PDA):",
+        "options": [
+          "Fetal blood flow through the duct is left to right",
+          "Absence of a continuous murmur excludes PDA",
+          "In preterm infants PDA is considered congenital heart disease",
+          "Transcatheter closure with coil or device is a treatment option"
+        ],
+        "correctIndex": 3,
+        "explanation": "Percutaneous closure is a standard option in older children.",
+        "extendedExplanation": "Other options: The fetal shunt is right to left. A murmur may be absent in large PDA. Preterm PDA is physiological delay.\n\nHigh-yield: Continuous machinery murmur and bounding pulses.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q103"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q104",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Acyanotic Congenital Heart Disease",
+      "question": {
+        "id": "peds-html-20261220-q104",
+        "stem": "Uncomplicated VSD in an 8-year-old girl may be associated with:",
+        "options": [
+          "Collapsing pulse",
+          "A pansystolic murmur of grade 4/6",
+          "Clubbing of the fingers",
+          "Wide fixed splitting of S2"
+        ],
+        "correctIndex": 1,
+        "explanation": "A small VSD gives a loud pansystolic murmur.",
+        "extendedExplanation": "Other options: Collapsing pulse is PDA. Clubbing needs cyanosis. Fixed splitting is ASD.\n\nHigh-yield: Small VSDs often close spontaneously.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q104"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q105",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Pneumonia",
+      "question": {
+        "id": "peds-html-20261220-q105",
+        "stem": "Regarding atypical pneumonia in school-age children, the incorrect statement:",
+        "options": [
+          "History of fever, sore throat and headache followed by cough",
+          "Staphylococcus is the causative organism",
+          "Erythromycin is the treatment of choice",
+          "Cold agglutinin test is positive"
+        ],
+        "correctIndex": 1,
+        "explanation": "The cause is Mycoplasma pneumoniae.",
+        "extendedExplanation": "Other options: The other statements fit Mycoplasma.\n\nHigh-yield: Macrolides treat it. Cold agglutinins can cause hemolysis.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q105"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q106",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Croup & Upper Airway Infections",
+      "question": {
+        "id": "peds-html-20261220-q106",
+        "stem": "Recommended management for moderate to severe viral croup:",
+        "options": [
+          "IV dexamethasone routinely for all cases",
+          "Oral dexamethasone as a single dose",
+          "Nebulized hypertonic saline",
+          "Nebulized bronchodilator"
+        ],
+        "correctIndex": 1,
+        "explanation": "One dose of oral dexamethasone reduces airway edema.",
+        "extendedExplanation": "Other options: Hypertonic saline and bronchodilators do not help croup.\n\nHigh-yield: Add nebulized adrenaline for severe stridor at rest.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q106"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q107",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Liver Disease, Hepatitis & Portal Hypertension",
+      "question": {
+        "id": "peds-html-20261220-q107",
+        "stem": "Incorrect cause of chronic liver failure in children:",
+        "options": [
+          "Tyrosinemia type 1",
+          "Cystic fibrosis",
+          "Autoimmune hepatitis",
+          "Acute gastroenteritis"
+        ],
+        "correctIndex": 3,
+        "explanation": "Gastroenteritis does not damage the liver.",
+        "extendedExplanation": "Other options: The others cause chronic liver disease.\n\nHigh-yield: Tyrosinemia: cabbage-like odor, treat with NTBC.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q107"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q108",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Acute & Chronic Diarrhoea",
+      "question": {
+        "id": "peds-html-20261220-q108",
+        "stem": "The most characteristic feature of toddler's diarrhea:",
+        "options": [
+          "Bloody stool",
+          "Frequent loose stool with normal growth",
+          "Large-volume watery diarrhea",
+          "Severe dehydration"
+        ],
+        "correctIndex": 1,
+        "explanation": "The child is thriving despite loose stools, with undigested food particles.",
+        "extendedExplanation": "Other options: Blood or dehydration suggests infection.\n\nHigh-yield: Reassure and give normal fat intake.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q108"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q109",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Intussusception & Surgical Abdomen",
+      "question": {
+        "id": "peds-html-20261220-q109",
+        "stem": "Indications for urgent surgical referral EXCEPT:",
+        "options": [
+          "Esophageal atresia",
+          "Imperforate anus",
+          "Omphalocele",
+          "Umbilical hernia"
+        ],
+        "correctIndex": 3,
+        "explanation": "Umbilical hernias usually close by 2-3 years.",
+        "extendedExplanation": "Other options: The others need early surgery.\n\nHigh-yield: Refer if it persists beyond 2-3 years.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q109"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q110",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Inflammatory Bowel Disease",
+      "question": {
+        "id": "peds-html-20261220-q110",
+        "stem": "In Crohn's disease the following is correct:",
+        "options": [
+          "A disease of infancy",
+          "Presents with chronic constipation",
+          "Affects the small bowel only",
+          "Can present with megaloblastic anemia"
+        ],
+        "correctIndex": 3,
+        "explanation": "Terminal ileal disease reduces B12 absorption.",
+        "extendedExplanation": "Other options: It affects older children and any part of the GI tract.\n\nHigh-yield: Terminal ileum is the usual site.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q110"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q111",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Vaccination & Immunisation",
+      "question": {
+        "id": "peds-html-20261220-q111",
+        "stem": "The following about the measles vaccine in Libya is incorrect:",
+        "options": [
+          "Usually given by the end of the first year",
+          "Gives long-term immunity",
+          "Live attenuated vaccine",
+          "Can be given orally"
+        ],
+        "correctIndex": 3,
+        "explanation": "It is given by injection. Rotavirus and OPV are the oral vaccines.",
+        "extendedExplanation": "Other options: The other statements are true.\n\nHigh-yield: MMR at 12 and 18 months.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q111"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q112",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Exanthems & Childhood Infectious Fevers",
+      "question": {
+        "id": "peds-html-20261220-q112",
+        "stem": "A 2-month-old with hydrocephalus, intracranial calcifications and macular scarring. Most likely transmission:",
+        "options": [
+          "Vertical transmission during delivery",
+          "Transplacental transmission during maternal primary infection",
+          "Postnatal via breast milk",
+          "Infected blood products"
+        ],
+        "correctIndex": 1,
+        "explanation": "This is congenital toxoplasmosis, which crosses the placenta.",
+        "extendedExplanation": "Other options: The other routes do not cause these fetal findings.\n\nHigh-yield: Mother needs primary infection during pregnancy.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q112"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q113",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Other Bacterial Infections & Antibiotic Use",
+      "question": {
+        "id": "peds-html-20261220-q113",
+        "stem": "Incorrect about acute otitis media:",
+        "options": [
+          "Infants are prone",
+          "Pneumococcus is one of the bacterial causes",
+          "If recurrent, it does not result in otitis media with effusion",
+          "Amoxicillin is widely used"
+        ],
+        "correctIndex": 2,
+        "explanation": "Recurrent AOM often leads to glue ear.",
+        "extendedExplanation": "Other options: The other statements are true.\n\nHigh-yield: Persistent effusion over 3 months needs ENT review.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q113"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q114",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Eczema & Skin Disorders",
+      "question": {
+        "id": "peds-html-20261220-q114",
+        "stem": "Stevens-Johnson syndrome is most frequently triggered by:",
+        "options": [
+          "Contaminated food",
+          "Inherited mutations",
+          "Adverse reactions to certain medications",
+          "Severe psychological stress"
+        ],
+        "correctIndex": 2,
+        "explanation": "Drugs like antibiotics and anticonvulsants are the main triggers.",
+        "extendedExplanation": "Other options: It is not inherited or caused by food.\n\nHigh-yield: Stop the drug immediately.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q114"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q115",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Dehydration & Fluid Therapy",
+      "question": {
+        "id": "peds-html-20261220-q115",
+        "stem": "A 9-month-old with hypernatremic dehydration (Na 167) has a seizure 12 hours after starting IV fluids. Most likely reason:",
+        "options": [
+          "Ongoing dehydration",
+          "Too rapid correction of serum sodium",
+          "Meningitis",
+          "Sepsis-induced encephalopathy"
+        ],
+        "correctIndex": 1,
+        "explanation": "Rapid fall in sodium shifts water into brain cells, causing cerebral edema.",
+        "extendedExplanation": "Other options: Other causes are less likely given the timing.\n\nHigh-yield: Correct hypernatremia slowly over 48 hours.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q115"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q116",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Dehydration & Fluid Therapy",
+      "question": {
+        "id": "peds-html-20261220-q116",
+        "stem": "Best next step for that seizure caused by cerebral edema:",
+        "options": [
+          "Hypertonic saline",
+          "More free water",
+          "Intubate and hyperventilate",
+          "Stop fluids and monitor"
+        ],
+        "correctIndex": 0,
+        "explanation": "Hypertonic saline reduces cerebral edema.",
+        "extendedExplanation": "Other options: Free water worsens it.\n\nHigh-yield: Treat the seizure and monitor Na.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q116"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q117",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Acute & Chronic Renal Failure, Haemolytic Uraemic Syndrome",
+      "question": {
+        "id": "peds-html-20261220-q117",
+        "stem": "A child with ESRD, creatinine above 10 and K 6.8. Most appropriate immediate step:",
+        "options": [
+          "Start erythropoietin",
+          "Oral phosphate binders",
+          "Emergency dialysis",
+          "Calcium supplements"
+        ],
+        "correctIndex": 2,
+        "explanation": "Life-threatening hyperkalemia and uremia need dialysis.",
+        "extendedExplanation": "Other options: Erythropoietin and binders are chronic care.\n\nHigh-yield: Give calcium gluconate for ECG changes.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q117"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q118",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Acute & Chronic Renal Failure, Haemolytic Uraemic Syndrome",
+      "question": {
+        "id": "peds-html-20261220-q118",
+        "stem": "A lab finding that suggests pre-renal AKI:",
+        "options": [
+          "Urinary Na above 40",
+          "FeNa above 2%",
+          "Urine specific gravity above 1020",
+          "Urine osmolarity below 350"
+        ],
+        "correctIndex": 2,
+        "explanation": "Concentrated urine means the kidneys are retaining water.",
+        "extendedExplanation": "Other options: The others suggest intrinsic damage.\n\nHigh-yield: FeNa below 1% in pre-renal.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q118"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q119",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Calcium, Vitamin D, Rickets & Parathyroid Disorders",
+      "question": {
+        "id": "peds-html-20261220-q119",
+        "stem": "Long-term therapy for hypoparathyroidism:",
+        "options": [
+          "Active vitamin D and calcium",
+          "Thyroxine",
+          "Calcium and magnesium only",
+          "Increase dietary calcium"
+        ],
+        "correctIndex": 0,
+        "explanation": "PTH is deficient, so active vitamin D is needed.",
+        "extendedExplanation": "Other options: The others do not correct PTH deficiency.\n\nHigh-yield: Monitor calcium to avoid hypercalciuria.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q119"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q120",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Short Stature & Growth Hormone Disorders",
+      "question": {
+        "id": "peds-html-20261220-q120",
+        "stem": "Short stature with normal height velocity is a feature of:",
+        "options": [
+          "Growth hormone deficiency",
+          "Familial short stature",
+          "Malabsorption syndrome",
+          "Panhypopituitarism"
+        ],
+        "correctIndex": 1,
+        "explanation": "Normal velocity with a normal bone age points to genetic short stature.",
+        "extendedExplanation": "Other options: The others slow growth velocity.\n\nHigh-yield: Constitutional delay has delayed bone age.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q120"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q121",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Puberty & Precocious/Delayed Puberty",
+      "question": {
+        "id": "peds-html-20261220-q121",
+        "stem": "About precocious puberty:",
+        "options": [
+          "Associated with short stature at presentation",
+          "Onset before 10 years in males",
+          "Idiopathic in 50% of males",
+          "Usually starts with menarche in females"
+        ],
+        "correctIndex": 2,
+        "explanation": "Males more often have an organic cause, and about half are idiopathic.",
+        "extendedExplanation": "Other options: Early growth is tall, onset is before 9 in boys, and girls begin with breast development.\n\nHigh-yield: Girls: usually idiopathic.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q121"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q122",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Inborn Errors of Metabolism",
+      "question": {
+        "id": "peds-html-20261220-q122",
+        "stem": "Irreversible complication of untreated galactosemia:",
+        "options": [
+          "Sepsis",
+          "Cataract",
+          "Myocardial damage",
+          "Intellectual disability"
+        ],
+        "correctIndex": 1,
+        "explanation": "Galactitol accumulates in the lens, and the cataract may persist.",
+        "extendedExplanation": "Other options: Sepsis and other features reverse with diet.\n\nHigh-yield: Treat sepsis with antibiotics and give a galactose-free diet.\n\nSource note (preserved from the uploaded file; review this item): الإجابة زي الورقة (cataract). أنا أشوف الأقرب intellectual disability لأن الضرر العصبي ما يرجع، والكتراكت ممكن يتحسن مع الحمية المبكرة.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q122"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q123",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Patterns of Inheritance",
+      "question": {
+        "id": "peds-html-20261220-q123",
+        "stem": "For an infant to be affected by an autosomal recessive disease like PKU, the parents must be:",
+        "options": [
+          "One affected and one carrier",
+          "Both affected",
+          "Both carriers",
+          "X-linked so mother carrier and father affected"
+        ],
+        "correctIndex": 1,
+        "explanation": "Marked on the paper as the answer.",
+        "extendedExplanation": "Other options: Option c (both parents carriers) is what I believe is correct for an autosomal recessive disease.\n\nHigh-yield: AR: two carrier parents, 25% risk in each pregnancy.\n\nSource note (preserved from the uploaded file; review this item): إجابة الورقة b وخليتها زي ما هي. أنا أشوف الصح c لأن المرض المتنحي يحتاج أبوين حاملين وما يلزم يكونوا مصابين.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q123"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q124",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Normal Development & Developmental Milestones",
+      "question": {
+        "id": "peds-html-20261220-q124",
+        "stem": "A nine-month-old is NOT expected to:",
+        "options": [
+          "Be afraid of strangers",
+          "Look for fallen objects",
+          "Have a mature pincer grasp",
+          "Turn to the source of a voice"
+        ],
+        "correctIndex": 2,
+        "explanation": "Mature pincer grasp comes at about 10 months.",
+        "extendedExplanation": "Other options: The other skills are present by 9 months.\n\nHigh-yield: Palmar grasp at 6 months, immature pincer at 9.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q124"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q125",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Hydrocephalus, Head Size & Neural Tube Defects",
+      "question": {
+        "id": "peds-html-20261220-q125",
+        "stem": "Primary pathology in craniosynostosis:",
+        "options": [
+          "Overgrowth of brain tissue",
+          "Premature fusion of one or more cranial sutures",
+          "Defective CSF production",
+          "Delayed ossification of cranial bones"
+        ],
+        "correctIndex": 1,
+        "explanation": "Sutures fuse early, restricting skull growth.",
+        "extendedExplanation": "Other options: The others describe other conditions.\n\nHigh-yield: Surgery in the first year.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q125"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q126",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Hip Disorders (DDH, Irritable Hip, SCFE)",
+      "question": {
+        "id": "peds-html-20261220-q126",
+        "stem": "A 5-year-old afebrile and well limps for 2 days with pain on internal rotation of the left hip. Diagnosis:",
+        "options": [
+          "Septic arthritis",
+          "Transient synovitis",
+          "Legg-Calve-Perthes disease",
+          "Osteomyelitis"
+        ],
+        "correctIndex": 1,
+        "explanation": "A well afebrile child after a recent viral illness is typical.",
+        "extendedExplanation": "Other options: Septic arthritis would be febrile and toxic.\n\nHigh-yield: Ultrasound shows effusion.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q126"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q127",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Glomerulonephritis & Henoch-Schönlein Purpura",
+      "question": {
+        "id": "peds-html-20261220-q127",
+        "stem": "Diagnosis of IgA vasculitis (HSP) typically requires:",
+        "options": [
+          "Leukocytoclastic vasculitis with IgA deposition on skin biopsy",
+          "Positive ANCA",
+          "Necrotizing granulomas",
+          "It is rarely diagnosed clinically"
+        ],
+        "correctIndex": 0,
+        "explanation": "Biopsy shows IgA deposits.",
+        "extendedExplanation": "Other options: ANCA and granulomas suggest other vasculitides.\n\nHigh-yield: Palpable purpura, arthritis, abdominal pain.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q127"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q128",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Thalassaemia & Sickle Cell Disease",
+      "question": {
+        "id": "peds-html-20261220-q128",
+        "stem": "A 3-year-old girl with jaundice, enlarged spleen, anemia, Hb 6 and MCV 60. Most likely diagnosis:",
+        "options": [
+          "G6PD deficiency",
+          "Hereditary spherocytosis",
+          "Sickle cell disease",
+          "Thalassemia"
+        ],
+        "correctIndex": 3,
+        "explanation": "Microcytic anemia with hemolysis and splenomegaly suggests thalassemia.",
+        "extendedExplanation": "Other options: The others are normocytic.\n\nHigh-yield: Thalassemia and iron deficiency are the microcytic anemias.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q128"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q129",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Poisoning & Toxicology",
+      "question": {
+        "id": "peds-html-20261220-q129",
+        "stem": "Correct regarding childhood poisoning:",
+        "options": [
+          "Always treat with an antiemetic",
+          "Child-resistant containers reduce the risk",
+          "Inhalation is the most common route of exposure",
+          "Problem-oriented history is of secondary importance"
+        ],
+        "correctIndex": 1,
+        "explanation": "Safe packaging prevents ingestion.",
+        "extendedExplanation": "Other options: Antiemetics are not routine. Ingestion is the common route.\n\nHigh-yield: Take a thorough history of what and when.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q129"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q130",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Newborn Examination & Neonatal Skin/Umbilical Conditions",
+      "question": {
+        "id": "peds-html-20261220-q130",
+        "stem": "Regarding neonatal screening in Libya, which is fully established in teaching hospitals?",
+        "options": [
+          "Neonatal clinical screening",
+          "Screening for hypothyroidism",
+          "Screening for phenylketonuria",
+          "Ultrasound for DDH screening"
+        ],
+        "correctIndex": 0,
+        "explanation": "Clinical examination of the newborn is the screening that is routinely done.",
+        "extendedExplanation": "Other options: The other screening programs are not fully established.\n\nHigh-yield: Examine hips, heart, eyes and testes in every newborn.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q130"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q131",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Hypoxic-Ischaemic Encephalopathy & Birth Asphyxia",
+      "question": {
+        "id": "peds-html-20261220-q131",
+        "stem": "A male term infant at 1 minute: breathing regularly, HR 140, grimacing, pink centrally but blue extremities, good flexion but not actively moving. Apgar score:",
+        "options": [
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "correctIndex": 0,
+        "explanation": "Respiration 2, heart rate 2, reflex 1, color 1, tone 1 gives 7.",
+        "extendedExplanation": "Other options: A higher score would need active movement and full pinkness.\n\nHigh-yield: Apgar: appearance, pulse, grimace, activity, respiration.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q131"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q132",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Acute & Chronic Diarrhoea",
+      "question": {
+        "id": "peds-html-20261220-q132",
+        "stem": "The diagnostic test with the highest sensitivity for Giardia:",
+        "options": [
+          "Single stool O&P",
+          "Multiple stool samples over three days",
+          "Stool culture",
+          "Abdominal ultrasound"
+        ],
+        "correctIndex": 1,
+        "explanation": "Cysts are shed intermittently, so three samples raise sensitivity to about 95%.",
+        "extendedExplanation": "Other options: A single sample misses many cases. Culture and ultrasound do not detect it.\n\nHigh-yield: Treat with metronidazole.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q132"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q133",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Inflammatory Bowel Disease",
+      "question": {
+        "id": "peds-html-20261220-q133",
+        "stem": "A common extra-intestinal manifestation of Crohn's disease:",
+        "options": [
+          "Eczema",
+          "Arthritis",
+          "Asthma",
+          "Migraine"
+        ],
+        "correctIndex": 1,
+        "explanation": "Arthritis and erythema nodosum are typical.",
+        "extendedExplanation": "Other options: The others are not linked.\n\nHigh-yield: Mild disease: aminosalicylates.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q133"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q134",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Biliary Atresia & Cholestatic Jaundice",
+      "question": {
+        "id": "peds-html-20261220-q134",
+        "stem": "A 6-week-old with persistent jaundice, pale clay stools, direct bilirubin 7 and GGT 450. The INCORRECT differential:",
+        "options": [
+          "Tyrosinemia",
+          "Alagille syndrome",
+          "Biliary atresia",
+          "Hemolytic disease (ABO incompatibility)"
+        ],
+        "correctIndex": 3,
+        "explanation": "Hemolysis causes unconjugated hyperbilirubinemia, not direct.",
+        "extendedExplanation": "Other options: The others cause cholestasis.\n\nHigh-yield: Clay stools mean no bilirubin is reaching the intestine.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q134"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q135",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Bronchiolitis & RSV",
+      "question": {
+        "id": "peds-html-20261220-q135",
+        "stem": "Recommended method for preventing severe RSV disease in high-risk infants:",
+        "options": [
+          "Annual inactivated RSV vaccine from 2 months",
+          "Palivizumab prophylaxis during RSV season",
+          "Daily oral ribavirin",
+          "Live attenuated RSV vaccine at birth"
+        ],
+        "correctIndex": 1,
+        "explanation": "Monthly monoclonal antibody protects high-risk infants.",
+        "extendedExplanation": "Other options: The other options are not used.\n\nHigh-yield: High-risk: prematurity, chronic lung disease, hemodynamic CHD.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q135"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q136",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Pneumonia",
+      "question": {
+        "id": "peds-html-20261220-q136",
+        "stem": "A complication of lobar pneumonia:",
+        "options": [
+          "Pleural effusion",
+          "Pulmonary hypertension",
+          "Pulmonary embolism",
+          "Myocardial infarction"
+        ],
+        "correctIndex": 0,
+        "explanation": "Pneumonia may spread to the pleura, causing a parapneumonic effusion.",
+        "extendedExplanation": "Other options: The others are not complications.\n\nHigh-yield: Dull percussion and reduced breath sounds.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q136"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q137",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Pertussis & Foreign Body Aspiration",
+      "question": {
+        "id": "peds-html-20261220-q137",
+        "stem": "Incorrect about whooping cough:",
+        "options": [
+          "Caused by Bordetella pertussis",
+          "Apnea may be seen in infancy",
+          "Very high neutrophils on blood film",
+          "Diagnosed by culture of a per-nasal swab"
+        ],
+        "correctIndex": 2,
+        "explanation": "Pertussis causes marked lymphocytosis.",
+        "extendedExplanation": "Other options: The others are true.\n\nHigh-yield: Treat with a macrolide.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q137"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q138",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Infective Endocarditis",
+      "question": {
+        "id": "peds-html-20261220-q138",
+        "stem": "Most appropriate management of infective endocarditis:",
+        "options": [
+          "High-dose penicillin and aminoglycoside for 4-6 weeks",
+          "Oral amoxicillin for 10 days",
+          "Prednisolone",
+          "IVIG"
+        ],
+        "correctIndex": 0,
+        "explanation": "Prolonged IV bactericidal therapy is required.",
+        "extendedExplanation": "Other options: Short oral courses do not clear vegetations.\n\nHigh-yield: Take blood cultures before antibiotics.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q138"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q139",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Infective Endocarditis",
+      "question": {
+        "id": "peds-html-20261220-q139",
+        "stem": "Most common causative organism of infective endocarditis in children with CHD:",
+        "options": [
+          "Coagulase-negative streptococci",
+          "Staphylococcus aureus",
+          "Candida",
+          "Viridans streptococci"
+        ],
+        "correctIndex": 3,
+        "explanation": "Oral streptococci are the usual cause in structural heart disease.",
+        "extendedExplanation": "Other options: Staph aureus is more common after cardiac surgery and in drug use.\n\nHigh-yield: Dental care prevents it.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q139"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q140",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Hypertension in Children",
+      "question": {
+        "id": "peds-html-20261220-q140",
+        "stem": "The most common renal cause of hypertension in children:",
+        "options": [
+          "Nephritic syndrome",
+          "Renal artery stenosis",
+          "Renal scarring from pyelonephritis",
+          "Polycystic kidney disease"
+        ],
+        "correctIndex": 2,
+        "explanation": "Reflux nephropathy and scarring are the most frequent renal causes.",
+        "extendedExplanation": "Other options: The others are less common.\n\nHigh-yield: Most childhood hypertension is secondary.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q140"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q141",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Acute & Chronic Renal Failure, Haemolytic Uraemic Syndrome",
+      "question": {
+        "id": "peds-html-20261220-q141",
+        "stem": "NOT true in the RIFLE classification of ARF:",
+        "options": [
+          "Risk: creatinine x1.5, GFR drop 25%",
+          "Injury: creatinine x2.0 or GFR drop 50%",
+          "Failure: creatinine x3.0 or GFR drop 75%",
+          "Loss: complete loss of function for more than 8 weeks"
+        ],
+        "correctIndex": 3,
+        "explanation": "Loss is persistent failure for more than 4 weeks.",
+        "extendedExplanation": "Other options: The other categories are correct.\n\nHigh-yield: End-stage is loss beyond 3 months.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q141"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q142",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Adrenal Disorders (CAH, Addison, Cushing)",
+      "question": {
+        "id": "peds-html-20261220-q142",
+        "stem": "A newborn with ambiguous genitalia. NOT needed in management:",
+        "options": [
+          "Bone age",
+          "ACTH level",
+          "17-hydroxyprogesterone level",
+          "Karyotyping"
+        ],
+        "correctIndex": 0,
+        "explanation": "Bone age does not help in the newborn period.",
+        "extendedExplanation": "Other options: The others work up CAH and sex chromosomes.\n\nHigh-yield: Do not assign sex before investigations.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q142"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q143",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Type 1 Diabetes Mellitus & DKA",
+      "question": {
+        "id": "peds-html-20261220-q143",
+        "stem": "NOT part of the management of ketotic hypoglycemia:",
+        "options": [
+          "Educate parents about illness",
+          "Start diazoxide tablets",
+          "Advise frequent meals",
+          "Avoid prolonged fasting"
+        ],
+        "correctIndex": 1,
+        "explanation": "Diazoxide is for hyperinsulinism, not ketotic hypoglycemia.",
+        "extendedExplanation": "Other options: The others are the standard measures.\n\nHigh-yield: Typical: thin child aged 2-5 with morning hypoglycemia and ketosis.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q143"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q144",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Calcium, Vitamin D, Rickets & Parathyroid Disorders",
+      "question": {
+        "id": "peds-html-20261220-q144",
+        "stem": "Appropriate emergency management of symptomatic hypocalcemia:",
+        "options": [
+          "Oral vitamin D3 600,000 IU",
+          "Rapid IV 10% calcium chloride",
+          "Slow IV 10% calcium gluconate with ECG monitoring",
+          "IM magnesium sulfate"
+        ],
+        "correctIndex": 2,
+        "explanation": "Slow infusion with ECG avoids arrhythmias.",
+        "extendedExplanation": "Other options: Rapid push is dangerous. Oral vitamin D is slow.\n\nHigh-yield: Calcium chloride is irritant to veins.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q144"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q145",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Leukaemia, Lymphoma & Childhood Cancers",
+      "question": {
+        "id": "peds-html-20261220-q145",
+        "stem": "NOT included among investigations to confirm leukemia:",
+        "options": [
+          "Bone isotope scan",
+          "Blood film",
+          "Bone marrow aspiration",
+          "Immune phenotype"
+        ],
+        "correctIndex": 0,
+        "explanation": "Bone scan is not used to diagnose leukemia.",
+        "extendedExplanation": "Other options: The others are standard.\n\nHigh-yield: Marrow shows over 25% blasts.",
+        "tag": "Previous Years",
+        "kind": "Investigation",
+        "source": "peds_mcq.html — Q145"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q146",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Leukaemia, Lymphoma & Childhood Cancers",
+      "question": {
+        "id": "peds-html-20261220-q146",
+        "stem": "A child with pallor, fever, petechiae and cytopenias. Next step:",
+        "options": [
+          "Start steroids",
+          "Blood film and bone marrow aspiration and biopsy",
+          "Transfusion then send home",
+          "Lymph node biopsy"
+        ],
+        "correctIndex": 1,
+        "explanation": "Confirm the diagnosis before any treatment.",
+        "extendedExplanation": "Other options: Steroids before diagnosis can mask leukemia.\n\nHigh-yield: Avoid steroids until marrow is taken.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q146"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q147",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Eczema & Skin Disorders",
+      "question": {
+        "id": "peds-html-20261220-q147",
+        "stem": "NOT a usual feature of neurofibromatosis type 1:",
+        "options": [
+          "Six or more cafe-au-lait spots",
+          "Optic glioma",
+          "Axillary freckling",
+          "Angiofibromata (adenoma sebaceum)"
+        ],
+        "correctIndex": 3,
+        "explanation": "Adenoma sebaceum is a feature of tuberous sclerosis.",
+        "extendedExplanation": "Other options: The others are NF1.\n\nHigh-yield: Lisch nodules too.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q147"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q148",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Autism Spectrum Disorder & Developmental/Behavioural Disorders",
+      "question": {
+        "id": "peds-html-20261220-q148",
+        "stem": "A core feature of autism spectrum disorder:",
+        "options": [
+          "Global regression after 10 years",
+          "Persistent deficits in social communication and restricted repetitive behaviours",
+          "Episodic mood swings with psychosis",
+          "Isolated language delay with normal social interaction"
+        ],
+        "correctIndex": 1,
+        "explanation": "These are the two defining domains.",
+        "extendedExplanation": "Other options: Isolated language delay is not autism.\n\nHigh-yield: Early signs: poor eye contact, delayed speech.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q148"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q149",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Autism Spectrum Disorder & Developmental/Behavioural Disorders",
+      "question": {
+        "id": "peds-html-20261220-q149",
+        "stem": "Incorrect about a child with autism:",
+        "options": [
+          "Tends to have speech and language delay",
+          "Has poor social interaction",
+          "Has a good prognosis",
+          "Treatment is mainly behavioral management"
+        ],
+        "correctIndex": 2,
+        "explanation": "Prognosis is variable and often guarded.",
+        "extendedExplanation": "Other options: The others are true.\n\nHigh-yield: Early intervention improves outcome.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q149"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q150",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Hydrocephalus, Head Size & Neural Tube Defects",
+      "question": {
+        "id": "peds-html-20261220-q150",
+        "stem": "Most appropriate initial investigation in suspected shunt malfunction:",
+        "options": [
+          "Lumbar puncture",
+          "CT scan of the brain",
+          "EEG",
+          "Abdominal ultrasound"
+        ],
+        "correctIndex": 1,
+        "explanation": "CT shows ventricular size.",
+        "extendedExplanation": "Other options: Lumbar puncture is dangerous with raised ICP.\n\nHigh-yield: Compare with the previous scan.",
+        "tag": "Previous Years",
+        "kind": "Investigation",
+        "source": "peds_mcq.html — Q150"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q151",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Neuromuscular Disorders",
+      "question": {
+        "id": "peds-html-20261220-q151",
+        "stem": "CSF expected in Guillain-Barre syndrome:",
+        "options": [
+          "Raised red blood cells",
+          "High protein level",
+          "Low glucose",
+          "Polymorph leukocytosis"
+        ],
+        "correctIndex": 1,
+        "explanation": "Albuminocytologic dissociation: high protein with normal cells.",
+        "extendedExplanation": "Other options: The others suggest meningitis.\n\nHigh-yield: Treat with IVIG or plasmapheresis; antibiotics are not used.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q151"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q152",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Tuberculosis",
+      "question": {
+        "id": "peds-html-20261220-q152",
+        "stem": "A 4-year-old with 3 weeks of cough, low-grade fever, night sweats, weight loss and hilar lymphadenopathy. Diagnosis:",
+        "options": [
+          "Bacterial pneumonia",
+          "Bronchiectasis",
+          "Primary pulmonary tuberculosis",
+          "Foreign body aspiration"
+        ],
+        "correctIndex": 2,
+        "explanation": "Hilar nodes with systemic symptoms and crowded household suggest TB.",
+        "extendedExplanation": "Other options: The others lack the prolonged course and contact.\n\nHigh-yield: Source is usually an adult contact.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q152"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q153",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Tuberculosis",
+      "question": {
+        "id": "peds-html-20261220-q153",
+        "stem": "Gold standard to confirm TB in a child:",
+        "options": [
+          "Chest X-ray",
+          "Tuberculin skin test",
+          "IGRA",
+          "Mycobacterial culture"
+        ],
+        "correctIndex": 3,
+        "explanation": "Culture of gastric aspirate or sputum isolates the organism.",
+        "extendedExplanation": "Other options: X-ray, skin test and IGRA show exposure or suggest disease.\n\nHigh-yield: Culture also gives drug sensitivity.",
+        "tag": "Previous Years",
+        "kind": "Investigation",
+        "source": "peds_mcq.html — Q153"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q154",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Vaccination & Immunisation",
+      "question": {
+        "id": "peds-html-20261220-q154",
+        "stem": "The routine HPV vaccine is recommended at:",
+        "options": [
+          "Birth",
+          "2-4 months",
+          "11-12 years",
+          "18 years"
+        ],
+        "correctIndex": 2,
+        "explanation": "Given before sexual exposure.",
+        "extendedExplanation": "Other options: The other ages are not routine.\n\nHigh-yield: Two doses if started before 15.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q154"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q155",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Exanthems & Childhood Infectious Fevers",
+      "question": {
+        "id": "peds-html-20261220-q155",
+        "stem": "A newborn with microcephaly and periventricular calcifications. Likely cause:",
+        "options": [
+          "Cytomegalovirus",
+          "Herpes simplex virus",
+          "Rubella",
+          "Toxoplasmosis"
+        ],
+        "correctIndex": 0,
+        "explanation": "CMV causes microcephaly with periventricular calcifications.",
+        "extendedExplanation": "Other options: Toxoplasma gives diffuse calcifications. Rubella gives cataract and deafness.\n\nHigh-yield: CMV is the most common congenital infection.",
+        "tag": "Previous Years",
+        "kind": "Clinical Case",
+        "source": "peds_mcq.html — Q155"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q156",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Juvenile Idiopathic Arthritis, SLE & Vasculitis",
+      "question": {
+        "id": "peds-html-20261220-q156",
+        "stem": "A 12-year-old girl with joint pain and swelling in the hands and feet, positive ANA. Most likely diagnosis:",
+        "options": [
+          "Juvenile idiopathic arthritis",
+          "SLE",
+          "Juvenile dermatomyositis",
+          "Mixed connective tissue disease"
+        ],
+        "correctIndex": 0,
+        "explanation": "Chronic arthritis of the small joints with ANA fits polyarticular JIA.",
+        "extendedExplanation": "Other options: The others have extra features such as rash or weakness.\n\nHigh-yield: Screen for uveitis.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q156"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q157",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Juvenile Idiopathic Arthritis, SLE & Vasculitis",
+      "question": {
+        "id": "peds-html-20261220-q157",
+        "stem": "Best initial management of oligoarticular JIA:",
+        "options": [
+          "IV antibiotics",
+          "NSAIDs with or without intra-articular steroids",
+          "Immediate methotrexate",
+          "Bed rest only"
+        ],
+        "correctIndex": 1,
+        "explanation": "NSAIDs and joint injection are first-line.",
+        "extendedExplanation": "Other options: Antibiotics and rest do not treat the disease.\n\nHigh-yield: Methotrexate if refractory.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q157"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q158",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Inborn Errors of Metabolism",
+      "question": {
+        "id": "peds-html-20261220-q158",
+        "stem": "Most significant clinical consequence of untreated PKU:",
+        "options": [
+          "Hemolytic anemia",
+          "Hepatomegaly",
+          "Chronic kidney disease",
+          "Progressive intellectual disability and neurological problems"
+        ],
+        "correctIndex": 3,
+        "explanation": "Phenylalanine is toxic to the developing brain.",
+        "extendedExplanation": "Other options: The others are not features.\n\nHigh-yield: Mousy odor and fair skin.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q158"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q159",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Obesity & Growth Assessment",
+      "question": {
+        "id": "peds-html-20261220-q159",
+        "stem": "Incorrect about normal height velocity in healthy children:",
+        "options": [
+          "First year: 25 cm",
+          "Second year: 4 cm per year",
+          "Childhood: 5-6 cm per year",
+          "Puberty: 6-12 cm per year"
+        ],
+        "correctIndex": 1,
+        "explanation": "In the second year growth is about 12 cm.",
+        "extendedExplanation": "Other options: The other values are correct.\n\nHigh-yield: Growth slows to 5-6 cm per year in childhood.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q159"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q160",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Breastfeeding & Infant Feeding",
+      "question": {
+        "id": "peds-html-20261220-q160",
+        "stem": "Incorrect daily nutritional requirement for a normal newborn:",
+        "options": [
+          "Protein 2-2.5 g/kg",
+          "Vitamin D 100 IU",
+          "Water 150 ml/kg",
+          "Sodium 2-4 mmol/kg"
+        ],
+        "correctIndex": 1,
+        "explanation": "The daily vitamin D dose is 400 IU.",
+        "extendedExplanation": "Other options: The other values are correct.\n\nHigh-yield: Breastfed babies need vitamin D supplements.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q160"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q161",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Neonatal Hypoglycemia & Metabolic Problems",
+      "question": {
+        "id": "peds-html-20261220-q161",
+        "stem": "NOT a manifestation of hypocalcemia in the neonate:",
+        "options": [
+          "Jitteriness",
+          "Seizures",
+          "Carpopedal spasm",
+          "Laryngospasm"
+        ],
+        "correctIndex": 2,
+        "explanation": "Neonates show jitteriness and seizures, and carpopedal spasm is typically a feature of older children.",
+        "extendedExplanation": "Other options: Jitteriness, seizures and laryngospasm can occur.\n\nHigh-yield: Check calcium in any jittery or fitting newborn.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q161"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q162",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Respiratory Distress Syndrome & Neonatal Lung Disease",
+      "question": {
+        "id": "peds-html-20261220-q162",
+        "stem": "A term baby with grunting, ground-glass CXR with air bronchograms. Most likely diagnosis:",
+        "options": [
+          "Transient tachypnea of the newborn",
+          "Congenital heart disease",
+          "Hyaline membrane disease (RDS)",
+          "Neonatal sepsis"
+        ],
+        "correctIndex": 2,
+        "explanation": "Ground-glass lungs with air bronchograms are RDS.",
+        "extendedExplanation": "Other options: TTN shows fluid lines. CHD and sepsis do not give this picture.\n\nHigh-yield: Also occurs in term babies, especially after cesarean delivery or maternal diabetes.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q162"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q163",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Respiratory Distress Syndrome & Neonatal Lung Disease",
+      "question": {
+        "id": "peds-html-20261220-q163",
+        "stem": "Mechanism of surfactant:",
+        "options": [
+          "Reduces alveolar surface tension",
+          "Stimulates lung fluid absorption",
+          "Increases pulmonary blood flow",
+          "Increases diaphragmatic contractility"
+        ],
+        "correctIndex": 0,
+        "explanation": "It prevents alveolar collapse at end-expiration.",
+        "extendedExplanation": "Other options: The other options are not its action.\n\nHigh-yield: Antenatal steroids speed up surfactant production.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q163"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q164",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Neonatal Jaundice & Kernicterus",
+      "question": {
+        "id": "peds-html-20261220-q164",
+        "stem": "A 12-hour-old with jaundice and bilirubin above the treatment threshold. Most appropriate management now:",
+        "options": [
+          "Observe only",
+          "Start intensive phototherapy",
+          "Exchange transfusion",
+          "Stop breastfeeding"
+        ],
+        "correctIndex": 1,
+        "explanation": "Intensive phototherapy is the first treatment when bilirubin is above threshold.",
+        "extendedExplanation": "Other options: Exchange is for failure or encephalopathy. Breastfeeding should continue.\n\nHigh-yield: Early jaundice is always pathological.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q164"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q165",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Pertussis & Foreign Body Aspiration",
+      "question": {
+        "id": "peds-html-20261220-q165",
+        "stem": "A chest X-ray finding suggesting foreign body aspiration:",
+        "options": [
+          "Air crescent sign",
+          "Hyperinflation of the affected lung",
+          "Bilateral perihilar infiltrates",
+          "Cardiomegaly"
+        ],
+        "correctIndex": 1,
+        "explanation": "A ball-valve effect traps air in the affected lung.",
+        "extendedExplanation": "Other options: Air crescent suggests fungal disease. Perihilar infiltrates suggest viral infection or edema.\n\nHigh-yield: Expiratory film shows air trapping.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q165"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q166",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Pneumonia",
+      "question": {
+        "id": "peds-html-20261220-q166",
+        "stem": "A 4-year-old with fever, cough, crackles and right lower lobe consolidation. Most likely organism:",
+        "options": [
+          "Respiratory syncytial virus",
+          "Streptococcus pneumoniae",
+          "Mycoplasma pneumoniae",
+          "Hemophilus influenzae type b"
+        ],
+        "correctIndex": 1,
+        "explanation": "Lobar consolidation without wheeze is bacterial, usually pneumococcal.",
+        "extendedExplanation": "Other options: RSV causes bronchiolitis. Mycoplasma has extrapulmonary features.\n\nHigh-yield: Treat with co-amoxiclav.",
+        "tag": "Previous Years",
+        "kind": "Clinical Case",
+        "source": "peds_mcq.html — Q166"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q167",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Heart Failure & Cardiomyopathy",
+      "question": {
+        "id": "peds-html-20261220-q167",
+        "stem": "A 10-month-old with rapid breathing, sweating while feeding, HR 165, grade 3 apical murmur and a 10 cm liver. Most probable diagnosis:",
+        "options": [
+          "Heart failure",
+          "Foreign body aspiration",
+          "GERD",
+          "Severe pneumonia"
+        ],
+        "correctIndex": 0,
+        "explanation": "Tachypnea with feeding difficulty, sweating, tachycardia and hepatomegaly is heart failure.",
+        "extendedExplanation": "Other options: Pneumonia would not enlarge the liver.\n\nHigh-yield: Failure to thrive is common.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q167"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q168",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Heart Failure & Cardiomyopathy",
+      "question": {
+        "id": "peds-html-20261220-q168",
+        "stem": "The best investigation for the diagnosis of infant heart failure:",
+        "options": [
+          "Chest X-ray and ECG",
+          "Blood for CBC and renal function",
+          "Echocardiography",
+          "Cardiac catheterization"
+        ],
+        "correctIndex": 2,
+        "explanation": "Echocardiography shows structure and function.",
+        "extendedExplanation": "Other options: X-ray and ECG support but cannot diagnose.\n\nHigh-yield: Catheterization is for intervention.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q168"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q169",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Dehydration & Fluid Therapy",
+      "question": {
+        "id": "peds-html-20261220-q169",
+        "stem": "A 9-month-old with high Na (167), pH 7.2, HCO3 9, PCO2 29, base excess -12. The abnormality:",
+        "options": [
+          "Hypernatremia with partially compensated metabolic acidosis",
+          "Hypernatremia with metabolic alkalosis",
+          "Hypokalemia with metabolic alkalosis",
+          "Normal"
+        ],
+        "correctIndex": 0,
+        "explanation": "Low pH and low bicarbonate show metabolic acidosis, and low PCO2 is compensation.",
+        "extendedExplanation": "Other options: Alkalosis would show raised pH.\n\nHigh-yield: Diarrhea and dehydration cause this.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q169"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q170",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Acute & Chronic Renal Failure, Haemolytic Uraemic Syndrome",
+      "question": {
+        "id": "peds-html-20261220-q170",
+        "stem": "A 12-year-old with fatigue, hypertension, pallor, Hb 6.9, creatinine 10.2 and shrunken kidneys. Diagnosis:",
+        "options": [
+          "Acute kidney injury",
+          "Chronic kidney disease stage 2",
+          "End-stage renal disease",
+          "Nephrotic syndrome"
+        ],
+        "correctIndex": 2,
+        "explanation": "Small kidneys with anemia and severe uremia mean end-stage renal disease.",
+        "extendedExplanation": "Other options: AKI has normal-size kidneys.\n\nHigh-yield: Anemia is from low erythropoietin.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q170"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q171",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Acute & Chronic Renal Failure, Haemolytic Uraemic Syndrome",
+      "question": {
+        "id": "peds-html-20261220-q171",
+        "stem": "The cause of acute kidney injury in a 2-year-old with diarrhea, vomiting, oliguria and CRT above 3 seconds:",
+        "options": [
+          "Posterior urethral valve",
+          "Post-streptococcal glomerulonephritis",
+          "Renal stone",
+          "Dehydration"
+        ],
+        "correctIndex": 3,
+        "explanation": "Volume depletion causes pre-renal AKI.",
+        "extendedExplanation": "Other options: The others do not fit the history.\n\nHigh-yield: Treat with fluid resuscitation.",
+        "tag": "Previous Years",
+        "kind": "Clinical Case",
+        "source": "peds_mcq.html — Q171"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q172",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Calcium, Vitamin D, Rickets & Parathyroid Disorders",
+      "question": {
+        "id": "peds-html-20261220-q172",
+        "stem": "Low calcium, low PTH and high phosphate in a 9-year-old. Diagnosis:",
+        "options": [
+          "Hypophosphatasia",
+          "DiGeorge syndrome",
+          "Autoimmune hypoparathyroidism",
+          "Vitamin D-dependent rickets type 1"
+        ],
+        "correctIndex": 2,
+        "explanation": "Low PTH means parathyroid failure.",
+        "extendedExplanation": "Other options: Rickets has raised PTH.\n\nHigh-yield: Also check for adrenal disease.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q172"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q173",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Inflammatory Bowel Disease",
+      "question": {
+        "id": "peds-html-20261220-q173",
+        "stem": "First-line treatment for mild Crohn's disease:",
+        "options": [
+          "Corticosteroids",
+          "Aminosalicylates",
+          "Antibiotics only",
+          "Biologic therapy"
+        ],
+        "correctIndex": 1,
+        "explanation": "Mild disease is treated with aminosalicylates such as sulfasalazine.",
+        "extendedExplanation": "Other options: Steroids and biologics are for moderate to severe disease.\n\nHigh-yield: Enteral nutrition is another option.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q173"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q174",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Biliary Atresia & Cholestatic Jaundice",
+      "question": {
+        "id": "peds-html-20261220-q174",
+        "stem": "Clay-colored stools mean:",
+        "options": [
+          "Low fat",
+          "Low bilirubin reaching the intestine",
+          "High iron in stool",
+          "Malabsorption"
+        ],
+        "correctIndex": 1,
+        "explanation": "Bile pigment gives stools their color.",
+        "extendedExplanation": "Other options: The others do not change color this way.\n\nHigh-yield: Think biliary atresia.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q174"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q175",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Leukaemia, Lymphoma & Childhood Cancers",
+      "question": {
+        "id": "peds-html-20261220-q175",
+        "stem": "A 10-year-old unwell for 4 weeks with pallor, petechiae, hepatosplenomegaly, lymphadenopathy, Hb 6.4, WBC 1.5 and platelets 15. Most probable diagnosis:",
+        "options": [
+          "Aplastic anemia",
+          "Leukemia",
+          "Iron deficiency anemia",
+          "Hemolytic anemia"
+        ],
+        "correctIndex": 1,
+        "explanation": "Pancytopenia with organomegaly points to marrow infiltration.",
+        "extendedExplanation": "Other options: Aplastic anemia has no organomegaly.\n\nHigh-yield: Do blood film and marrow.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q175"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q176",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Neuromuscular Disorders",
+      "question": {
+        "id": "peds-html-20261220-q176",
+        "stem": "A 4-year-old with difficulty standing, reduced power and tone, absent reflexes after a URTI. Treatment options EXCEPT:",
+        "options": [
+          "IV antibiotics",
+          "IV immunoglobulin",
+          "Plasma pheresis",
+          "Ventilatory support in severe cases"
+        ],
+        "correctIndex": 0,
+        "explanation": "GBS is autoimmune, so antibiotics do not help.",
+        "extendedExplanation": "Other options: The others are standard.\n\nHigh-yield: Watch respiratory function (FVC).",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q176"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q177",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Hydrocephalus, Head Size & Neural Tube Defects",
+      "question": {
+        "id": "peds-html-20261220-q177",
+        "stem": "Bradycardia and hypertension in a child with raised ICP are explained by:",
+        "options": [
+          "Hypovolemia",
+          "Cushing reflex",
+          "Septic shock",
+          "Electrolyte imbalance"
+        ],
+        "correctIndex": 1,
+        "explanation": "Raised ICP triggers hypertension with reflex bradycardia.",
+        "extendedExplanation": "Other options: Hypovolemia and shock cause tachycardia.\n\nHigh-yield: Late sign, with irregular breathing.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q177"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q178",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Primary Immunodeficiency & Allergy",
+      "question": {
+        "id": "peds-html-20261220-q178",
+        "stem": "Prophylaxis to reduce infections in chronic granulomatous disease:",
+        "options": [
+          "TMP-SMX plus itraconazole",
+          "Amoxicillin-clavulanate alone",
+          "Monthly IVIG",
+          "Daily prednisolone"
+        ],
+        "correctIndex": 0,
+        "explanation": "Covers catalase-positive bacteria and fungi such as Aspergillus.",
+        "extendedExplanation": "Other options: The others do not address the defect.\n\nHigh-yield: Interferon gamma is also used.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q178"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q179",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Breastfeeding & Infant Feeding",
+      "question": {
+        "id": "peds-html-20261220-q179",
+        "stem": "An absolute (temporary) contraindication to breastfeeding is:",
+        "options": [
+          "Hepatitis C infection of the mother",
+          "Alcohol intake",
+          "Herpes simplex lesion of the lips",
+          "Active pulmonary tuberculosis"
+        ],
+        "correctIndex": 3,
+        "explanation": "Untreated active TB is the one that stops direct breastfeeding until the mother is treated.",
+        "extendedExplanation": "Other options: Hepatitis C, occasional alcohol and a lip herpes lesion are not absolute reasons to stop.\n\nHigh-yield: Herpes lesions on the breast do stop feeding on that side.\n\nSource note (preserved from the uploaded file; review this item): إجابتي: هذي الإجابة المعلّمة في الورقة، وهي مقبولة لأنها مؤقتة بس.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q179"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q180",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Glomerulonephritis & Henoch-Schönlein Purpura",
+      "question": {
+        "id": "peds-html-20261220-q180",
+        "stem": "An 11-year-old with recurrent gross hematuria after URTI, normal exam, no proteinuria, normal ultrasound. Most appropriate next step:",
+        "options": [
+          "Reassurance and observation",
+          "Empiric antibiotics",
+          "Repeat urine analysis in 3 months",
+          "Renal biopsy"
+        ],
+        "correctIndex": 0,
+        "explanation": "This looks like IgA nephropathy with a benign course, so observation is appropriate.",
+        "extendedExplanation": "Other options: There is no infection. Biopsy is reserved for proteinuria, hypertension or reduced function.\n\nHigh-yield: Hematuria 1-3 days after URTI means IgA nephropathy.\n\nSource note (preserved from the uploaded file; review this item): إجابتي أنا لأن الورقة معلّمة فيها أكتر من اختيار.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q180"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q181",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Acute & Chronic Renal Failure, Haemolytic Uraemic Syndrome",
+      "question": {
+        "id": "peds-html-20261220-q181",
+        "stem": "A 2-year-old with creatinine 2.5 times baseline and urine output below 0.5 ml/kg/h for 12 hours. KDIGO AKI stage:",
+        "options": [
+          "Stage 1",
+          "Stage 2",
+          "Stage 3",
+          "Normal kidney function"
+        ],
+        "correctIndex": 1,
+        "explanation": "Creatinine 2.0-2.9 times baseline is stage 2, and urine output below 0.5 for 12 hours or more is also stage 2.",
+        "extendedExplanation": "Other options: Stage 1 is 1.5-1.9 times. Stage 3 needs 3 times or urine output below 0.3 for 24 hours.\n\nHigh-yield: Treat the cause: rehydrate.\n\nSource note (preserved from the uploaded file; review this item): إجابتي أنا. الورقة معلّمة a، وحسب KDIGO الصح b.",
+        "tag": "Previous Years",
+        "kind": "Clinical Case",
+        "source": "peds_mcq.html — Q181"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q182",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Type 1 Diabetes Mellitus & DKA",
+      "question": {
+        "id": "peds-html-20261220-q182",
+        "stem": "A diagnostic feature of hyperosmolar hyperglycemic state:",
+        "options": [
+          "Plasma glucose 280 mg/dL",
+          "Venous pH 7.10",
+          "Serum bicarbonate 8 mmol/L",
+          "Effective serum osmolality above 320 mOsm/kg"
+        ],
+        "correctIndex": 3,
+        "explanation": "HHS is defined by marked hyperglycemia and effective osmolality above 320.",
+        "extendedExplanation": "Other options: Low pH and low bicarbonate mean DKA. Glucose must be above 600 in HHS.\n\nHigh-yield: HHS is more common in adults.\n\nSource note (preserved from the uploaded file; review this item): إجابتي أنا. الورقة معلّمة c.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q182"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q183",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Acute & Chronic Diarrhoea",
+      "question": {
+        "id": "peds-html-20261220-q183",
+        "stem": "Regarding chronic diarrhea, the incorrect statement:",
+        "options": [
+          "Controlled food challenge has no role in diagnosing cow's milk protein allergy",
+          "Erythematous rash around anus and mouth suggests zinc deficiency",
+          "Meconium ileus suggests cystic fibrosis",
+          "Watery, frothy, explosive stool suggests disaccharide intolerance"
+        ],
+        "correctIndex": 0,
+        "explanation": "A supervised elimination and challenge test is the gold standard for CMPA.",
+        "extendedExplanation": "Other options: The other statements are true.\n\nHigh-yield: Steatorrhea with emaciated buttocks suggests celiac disease.\n\nSource note (preserved from the uploaded file; review this item): إجابتي أنا. الورقة معلّمة d.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q183"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q184",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Constipation & Hirschsprung Disease",
+      "question": {
+        "id": "peds-html-20261220-q184",
+        "stem": "Incorrect about constipation in children:",
+        "options": [
+          "Infrequent passage of dry hard feces",
+          "Failure to pass meconium points to an organic cause",
+          "Neurological examination of the lower limbs is part of assessment",
+          "Senna is not recommended in children"
+        ],
+        "correctIndex": 3,
+        "explanation": "Senna is a stimulant laxative that is used in children.",
+        "extendedExplanation": "Other options: The other statements are true.\n\nHigh-yield: Spinal problems can cause neuropathic bowel.\n\nSource note (preserved from the uploaded file; review this item): إجابتي أنا.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q184"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q185",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Obesity & Growth Assessment",
+      "question": {
+        "id": "peds-html-20261220-q185",
+        "stem": "A 16-year-old boy below the 2nd percentile with bone age 12 years. Which finding gives the best prognosis for normal adult height?",
+        "options": [
+          "A bone age of 16 years",
+          "A bone age of 12 years",
+          "A bone age of 15 years",
+          "Pubertal stage IV-V"
+        ],
+        "correctIndex": 1,
+        "explanation": "A delayed bone age means growth plates are open, so there is time to catch up.",
+        "extendedExplanation": "Other options: An advanced bone age means little growth remains.\n\nHigh-yield: Constitutional delay is the typical example.\n\nSource note (preserved from the uploaded file; review this item): إجابتي أنا.",
+        "tag": "Previous Years",
+        "kind": "Clinical Case",
+        "source": "peds_mcq.html — Q185"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q186",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Epilepsy",
+      "question": {
+        "id": "peds-html-20261220-q186",
+        "stem": "Which best defines epilepsy in children?",
+        "options": [
+          "Abnormal EEG finding",
+          "Febrile seizure occurring during childhood",
+          "A single seizure with identifiable cause",
+          "At least two unprovoked seizures more than 24 hours apart"
+        ],
+        "correctIndex": 3,
+        "explanation": "Epilepsy needs recurrent unprovoked seizures.",
+        "extendedExplanation": "Other options: An abnormal EEG alone does not define epilepsy.\n\nHigh-yield: Febrile seizures and provoked seizures are not epilepsy.\n\nSource note (preserved from the uploaded file; review this item): إجابتي أنا. الورقة معلّمة a.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q186"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q187",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Hydrocephalus, Head Size & Neural Tube Defects",
+      "question": {
+        "id": "peds-html-20261220-q187",
+        "stem": "Most concerning finding in an infant with macrocephaly:",
+        "options": [
+          "A family history of large head size",
+          "Normal neurodevelopmental milestones",
+          "Progressive head circumference increase crossing percentiles",
+          "Symmetrical growth of head, height and weight"
+        ],
+        "correctIndex": 2,
+        "explanation": "Crossing percentiles suggests hydrocephalus or a mass.",
+        "extendedExplanation": "Other options: The others point to benign familial macrocephaly.\n\nHigh-yield: Measure the parents' head size.\n\nSource note (preserved from the uploaded file; review this item): إجابتي أنا. الورقة معلّمة a.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q187"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q188",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Tuberculosis",
+      "question": {
+        "id": "peds-html-20261220-q188",
+        "stem": "Incorrect about tuberculosis in childhood:",
+        "options": [
+          "Children usually acquire TB from an infected adult in the house",
+          "Individuals with TB should be tested for HIV",
+          "Latent TB is more likely to progress in infants and young children",
+          "Three early morning gastric aspirates with negative culture exclude TB"
+        ],
+        "correctIndex": 3,
+        "explanation": "Negative cultures do not exclude TB because children are often culture-negative.",
+        "extendedExplanation": "Other options: The other statements are true.\n\nHigh-yield: Diagnosis is clinical plus contact and tests.\n\nSource note (preserved from the uploaded file; review this item): إجابتي أنا.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q188"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q189",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Exanthems & Childhood Infectious Fevers",
+      "question": {
+        "id": "peds-html-20261220-q189",
+        "stem": "A 7-year-old with high fever, myalgia, sore throat and dry cough, lymphocytosis and CRP 25. Which diagnosis is LEAST likely?",
+        "options": [
+          "Influenza",
+          "COVID-19",
+          "Measles",
+          "Adenovirus"
+        ],
+        "correctIndex": 2,
+        "explanation": "Measles presents with cough, coryza, conjunctivitis and rash, which are not described.",
+        "extendedExplanation": "Other options: The others fit.\n\nHigh-yield: Koplik spots appear before the rash.\n\nSource note (preserved from the uploaded file; review this item): إجابتي أنا. الورقة معلّمة b.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q189"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q190",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Primary Immunodeficiency & Allergy",
+      "question": {
+        "id": "peds-html-20261220-q190",
+        "stem": "A 3-year-old at a party develops widespread urticaria and facial flushing, with normal vital signs and no respiratory compromise. Which medication would you give?",
+        "options": [
+          "Intramuscular antihistamine",
+          "IV hydrocortisone",
+          "Oral antihistamine",
+          "Oral corticosteroid"
+        ],
+        "correctIndex": 2,
+        "explanation": "This is acute urticaria without airway involvement, so an oral antihistamine is enough.",
+        "extendedExplanation": "Other options: IM antihistamine and IV steroids are not needed. Steroids are not first-line.\n\nHigh-yield: If breathing or BP is affected, give IM adrenaline.\n\nSource note (preserved from the uploaded file; review this item): إجابتي أنا. الورقة معلّمة a، وفيها ملاحظة anaphylaxis وIM adrenaline.",
+        "tag": "Previous Years",
+        "kind": "Clinical Case",
+        "source": "peds_mcq.html — Q190"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q191",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Hypertension in Children",
+      "question": {
+        "id": "peds-html-20261220-q191",
+        "stem": "Concerning the determination of blood pressure in children:",
+        "options": [
+          "With the cuff technique, BP is normally lower in the legs than the arms",
+          "A cuff that is too large gives a false high reading",
+          "The most common cause of high blood pressure in children is a renal problem",
+          "Coarctation of the aorta seldom causes an increase in blood pressure"
+        ],
+        "correctIndex": 2,
+        "explanation": "Most childhood hypertension is secondary, and renal disease is the commonest cause.",
+        "extendedExplanation": "Other options: Leg BP is higher than arm BP. A large cuff gives a false low reading. Coarctation commonly causes arm hypertension.\n\nHigh-yield: Use a cuff covering two thirds of the upper arm.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q191"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q192",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Juvenile Idiopathic Arthritis, SLE & Vasculitis",
+      "question": {
+        "id": "peds-html-20261220-q192",
+        "stem": "A 4-year-old girl with a single swollen knee for 2 months, morning stiffness, no fever or rash, mildly raised ESR and positive ANA. Most likely diagnosis:",
+        "options": [
+          "Septic arthritis",
+          "Juvenile idiopathic arthritis, oligoarticular type",
+          "Acute rheumatic fever",
+          "Reactive arthritis"
+        ],
+        "correctIndex": 1,
+        "explanation": "Chronic arthritis of one large joint with ANA in a young girl is oligoarticular JIA.",
+        "extendedExplanation": "Other options: Septic arthritis is acute and febrile. ARF and reactive arthritis are short-lived.\n\nHigh-yield: Arthritis must last more than 6 weeks.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q192"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q193",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Primary Immunodeficiency & Allergy",
+      "question": {
+        "id": "peds-html-20261220-q193",
+        "stem": "A 2-year-old with recurrent skin abscesses, pneumonia with Aspergillus, chronic lymphadenitis and an NBT test showing no dye reduction. Diagnosis:",
+        "options": [
+          "Leukocyte adhesion deficiency",
+          "Wiskott-Aldrich syndrome",
+          "Chronic granulomatous disease",
+          "DiGeorge syndrome"
+        ],
+        "correctIndex": 2,
+        "explanation": "A negative NBT with catalase-positive infections is CGD.",
+        "extendedExplanation": "Other options: LAD has delayed cord separation. WAS has eczema and low platelets. DiGeorge has hypocalcemia.\n\nHigh-yield: The NBT is a screening test and DHR is the gold standard.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q193"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q194",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Leukaemia, Lymphoma & Childhood Cancers",
+      "question": {
+        "id": "peds-html-20261220-q194",
+        "stem": "A 10-year-old with pancytopenia, Hb 6.4, MCV 89, MCH 30 and reticulocytes below 1%. NOT one of the abnormalities in his lab results:",
+        "options": [
+          "Thrombocytopenia",
+          "Pancytopenia",
+          "Microcytic hypochromic anemia",
+          "Reticulocytopenia"
+        ],
+        "correctIndex": 2,
+        "explanation": "MCV 89 and MCH 30 are normal, so the anemia is normocytic normochromic.",
+        "extendedExplanation": "Other options: The others are present.\n\nHigh-yield: Low reticulocytes mean marrow failure or infiltration.",
+        "tag": "Previous Years",
+        "kind": "Clinical Case",
+        "source": "peds_mcq.html — Q194"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q195",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Glomerulonephritis & Henoch-Schönlein Purpura",
+      "question": {
+        "id": "peds-html-20261220-q195",
+        "stem": "Low serum C3 is found in:",
+        "options": [
+          "Minimal change disease",
+          "Post-streptococcal glomerulonephritis",
+          "HSP nephritis",
+          "IgA nephropathy"
+        ],
+        "correctIndex": 1,
+        "explanation": "PSGN lowers C3 in the first weeks and it returns to normal in about 8 weeks.",
+        "extendedExplanation": "Other options: The others have normal complement.\n\nHigh-yield: Persistent low C3 over 12 weeks suggests MPGN.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q195"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q196",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Nephrotic Syndrome",
+      "question": {
+        "id": "peds-html-20261220-q196",
+        "stem": "The specific period for a child with nephrotic syndrome before being considered steroid resistant is called:",
+        "options": [
+          "Steroid resistant period",
+          "Confirmatory period",
+          "Complete remission period",
+          "Steroid dependent period"
+        ],
+        "correctIndex": 1,
+        "explanation": "The confirmatory period is the time on steroids before resistance is confirmed, with no remission after 4-6 weeks.",
+        "extendedExplanation": "Other options: The other terms describe an outcome, not the waiting period.\n\nHigh-yield: Steroid resistance usually needs a renal biopsy.\n\nSource note (preserved from the uploaded file; review this item): إجابتي أنا. الورقة ما كانت واضحة في هذا السؤال.",
+        "tag": "Previous Years",
+        "kind": "Knowledge",
+        "source": "peds_mcq.html — Q196"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q197",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Type 1 Diabetes Mellitus & DKA",
+      "question": {
+        "id": "peds-html-20261220-q197",
+        "stem": "A 2-year-old with morning drowsiness, sweating, glucose 35 mg/dL, normal gas and electrolytes, who improves after IV fluids. The first test that helps the diagnosis:",
+        "options": [
+          "Isotope scan for pancreas",
+          "C-peptide and insulin level",
+          "Blood for amino acids",
+          "Urine for ketones"
+        ],
+        "correctIndex": 3,
+        "explanation": "Urine ketones at the time of hypoglycemia is the simplest first test, and ketones point to ketotic hypoglycemia.",
+        "extendedExplanation": "Other options: Insulin and C-peptide look for hyperinsulinism. Scans and amino acids come later.\n\nHigh-yield: A critical sample at the time of hypoglycemia is the best.\n\nSource note (preserved from the uploaded file; review this item): إجابتي أنا. الورقة ما فيها إجابة واضحة.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q197"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q198",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Type 1 Diabetes Mellitus & DKA",
+      "question": {
+        "id": "peds-html-20261220-q198",
+        "stem": "The most likely diagnosis in this 2-year-old with fasting hypoglycemia and no family history:",
+        "options": [
+          "Fatty acid oxidation defect",
+          "Febrile convulsion",
+          "Ketotic hypoglycemia",
+          "Von Gierke disease"
+        ],
+        "correctIndex": 2,
+        "explanation": "A healthy child with fasting hypoglycemia and a normal metabolic work-up has ketotic hypoglycemia.",
+        "extendedExplanation": "Other options: Fatty acid oxidation defects give non-ketotic hypoglycemia. Von Gierke has hepatomegaly. She is afebrile.\n\nHigh-yield: Management: frequent meals and avoid fasting.\n\nSource note (preserved from the uploaded file; review this item): إجابتي أنا. الورقة معلّمة أكثر من اختيار.",
+        "tag": "Previous Years",
+        "kind": "Diagnosis",
+        "source": "peds_mcq.html — Q198"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q199",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Exanthems & Childhood Infectious Fevers",
+      "question": {
+        "id": "peds-html-20261220-q199",
+        "stem": "A 7-year-old with sudden high fever, severe myalgia, sore throat and dry cough, sibling similar, normal chest exam. Best next step:",
+        "options": [
+          "Start oral azithromycin",
+          "Order a rapid influenza diagnostic test",
+          "Start inhaled corticosteroid",
+          "Chest X-ray"
+        ],
+        "correctIndex": 1,
+        "explanation": "The picture is influenza, and a rapid test confirms it.",
+        "extendedExplanation": "Other options: Antibiotics are for bacterial infection. Steroids do not help. The chest exam is normal, so X-ray is not needed.\n\nHigh-yield: Treat early if high-risk or severe.\n\nSource note (preserved from the uploaded file; review this item): إجابتي أنا. الورقة معلّمة d.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q199"
+      }
+    },
+    {
+      "id": "peds-html-20261220-q200",
+      "targetSpec": "exams",
+      "targetBank": "previous",
+      "targetTopicName": "Exanthems & Childhood Infectious Fevers",
+      "question": {
+        "id": "peds-html-20261220-q200",
+        "stem": "Best management of this healthy child with influenza-like illness:",
+        "options": [
+          "No treatment",
+          "Oseltamivir",
+          "Start antibiotics",
+          "Give the influenza vaccine"
+        ],
+        "correctIndex": 0,
+        "explanation": "A healthy child usually recovers with supportive care.",
+        "extendedExplanation": "Other options: Antibiotics do not treat influenza. Vaccination does not treat an infection.\n\nHigh-yield: Oseltamivir is for high-risk or severe illness.\n\nSource note (preserved from the uploaded file; review this item): إجابة الورقة مقبولة لطفل سليم. لو في عوامل خطورة أو مرض شديد يعطى oseltamivir.",
+        "tag": "Previous Years",
+        "kind": "Management",
+        "source": "peds_mcq.html — Q200"
+      }
     }
   ],
   "collections": []
