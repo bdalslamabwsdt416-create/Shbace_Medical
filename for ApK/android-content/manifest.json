@@ -1,24 +1,24 @@
 {
   "schema": "shbace-android-content-v1",
-  "version": "1.0.6",
-  "generatedAt": "2026-12-06T05:30:00.000Z",
+  "version": "1.0.7",
+  "generatedAt": "2026-12-20T02:52:17.078Z",
   "catalogPath": "catalog.json",
-  "contentVersionCode": 6,
+  "contentVersionCode": 7,
   "minAppVersionCode": 19,
   "channel": "stable",
-  "releaseNotes": "Adds 80 Pediatrics MCQs from مقابلة 3-4 to matching Previous Questions topics.",
+  "releaseNotes": "Adds 199 new Pediatrics MCQs from peds_mcq.html to existing Previous Questions topics; one exact duplicate removed.",
   "files": [
     {
       "path": "catalog.json",
       "bytes": 203,
-      "sha256": "0263b87c81585aaa3d05a4b528f6fd4de9eb9a96c6efb4cab3a7aa20b6266d46",
+      "sha256": "07c54027d3fec28283431536b4cba6277fb254b40977593c5564e40e62cb2d79",
       "mime": "application/json",
       "kind": "catalog"
     },
     {
       "path": "overrides/patches.json",
-      "bytes": 78768,
-      "sha256": "6895a2c6ccec373cbfa078d6c3d1d8dc3ed97fae80adb9efb0606ac30f2c6d5c",
+      "bytes": 264224,
+      "sha256": "c618919bba7d1d30a3cba71f9dfb733881622eee1db2ff13dad94641b090822b",
       "mime": "application/json",
       "kind": "overrides"
     }
